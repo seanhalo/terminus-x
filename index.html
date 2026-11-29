@@ -737,7 +737,7 @@ body.theme-chase .path-scope .chip{background:rgba(255,255,255,.06)}
 .path-scope .sheet-actions{display:flex;gap:10px;margin-top:6px}
 .path-scope .sheet-actions .btn{padding:13px;border-radius:14px;font-size:14px}
 .path-scope .sheet-actions .danger{flex:0 0 auto;background:transparent;color:var(--status-red);border:1px solid rgba(255,59,48,.3)}
-.path-scope.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%) translateY(-8px); background:rgba(29,29,31,.94);color:#fff;font-size:12px;font-weight:600;padding:10px 18px;border-radius:999px; z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:80vw;text-align:center}
+.path-scope.toast{position:fixed;top:max(72px, calc(env(safe-area-inset-top) + 12px));left:50%;transform:translateX(-50%) translateY(-8px); background:rgba(29,29,31,.94);color:#fff;font-size:12px;font-weight:600;padding:10px 18px;border-radius:999px; z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:80vw;text-align:center}
 .path-scope.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 body.theme-chase .path-scope.toast{background:rgba(29,29,31,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* ===== 车费计算器 ===== */
@@ -1059,7 +1059,7 @@ body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250
 @keyframes ls-node{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 html{background-color:#F5F5F7}
 
-#tx-toast{top:calc(env(safe-area-inset-top) + 12px)!important}
+#tx-toast{top:max(72px, calc(env(safe-area-inset-top) + 12px))!important}
 
 /* iOS 安全区兜底：宁可离顶部远一点，也不让弹窗钻到灵动岛下面 */
 .modal-overlay,
@@ -1069,6 +1069,11 @@ html{background-color:#F5F5F7}
   padding-top:max(72px, calc(env(safe-area-inset-top) + 12px))!important;
 }
 #settings-modal .modal-content{max-height:calc(100dvh - 96px)}
+
+/* iOS PWA 顶部固定留白：不依赖可能为 0 的 safe-area */
+@supports (-webkit-touch-callout: none) {
+  body { padding-top: max(72px, calc(env(safe-area-inset-top) + 16px)); }
+}
 </style>
 </head>
 <body class="launching">
@@ -8368,7 +8373,7 @@ function uid(){ return 's' + Date.now().toString(36) + Math.random().toString(36
       let visibleBottom;
       if (kb > 0) visibleBottom = window.innerHeight - kb;
       else if (vv && vv.height < window.innerHeight - 40) visibleBottom = vv.offsetTop + vv.height;
-      else visibleBottom = window.innerHeight * 0.52;
+      else visibleBottom = window.innerHeight;
       const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
       let delta = 0;
       if (r.bottom > visibleBottom - 18) delta = r.bottom - (visibleBottom - 18);
