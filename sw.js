@@ -1,4 +1,4 @@
-const CACHE = 'terminus-shell-v1';
+const CACHE = 'terminus-shell-v3'; // bump when app shell changes
 const SHELL = [
   './',
   './index.html',
@@ -31,6 +31,22 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 图标 / manifest / SVG 走网络优先，更新后不必只依赖缓存版本号
+  if (url.pathname.indexOf('/icons/') !== -1 || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('.svg')) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req);
+      })
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(

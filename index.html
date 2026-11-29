@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#F5F5F7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
@@ -1023,9 +1023,64 @@ body.kb-open #sheet.center-modal{top:calc(50% - var(--kb, 0px) / 2);max-height:c
 html, body{overscroll-behavior:none;overscroll-behavior-y:none}
 body{overflow-x:hidden}
 .modal-content,#sheet.center-modal,.lm-card,.time-col,.game-stage{overscroll-behavior:contain}
+
+/* ===== PWA standalone：刘海与底部安全区 ===== */
+body{
+  padding-top:max(20px, env(safe-area-inset-top));
+  padding-left:max(20px, env(safe-area-inset-left));
+  padding-right:max(20px, env(safe-area-inset-right));
+}
+
+/* ===== 冷启动动画 ===== */
+#launch-splash{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:transparent;
+  opacity:1;visibility:visible;transition:opacity .42s var(--ease), visibility .42s var(--ease);
+}
+body.launching{overflow:hidden}
+body.launching .app-container,body.launching .tabbar{visibility:hidden}
+body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250px)}
+#launch-splash .ls-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .32s var(--ease),transform .38s var(--ease)}
+#launch-splash.ls-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s var(--ease) .16s,visibility .42s var(--ease) .16s}
+#launch-splash.ls-done .ls-stage{opacity:0;transform:translateY(-8px) scale(.98)}
+#launch-splash .ls-mark{width:min(40vw,236px);height:min(40vw,236px);overflow:visible;filter:drop-shadow(0 10px 34px rgba(0,0,0,.35))}
+#launch-splash .ls-line{fill:none;stroke-width:94;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ls-draw .85s cubic-bezier(.22,1,.36,1) forwards}
+#launch-splash .ls-warm{stroke:url(#lsWarm);animation-delay:.06s}
+#launch-splash .ls-cool{stroke:url(#lsCool);animation-delay:.16s}
+#launch-splash .ls-node{fill:#14162A;stroke:#FFECC8;stroke-width:7;transform-origin:512px 512px;animation:ls-node .45s cubic-bezier(.22,1,.36,1) .58s both}
+#launch-splash.ls-reduced .ls-line,#launch-splash.ls-reduced .ls-node,#launch-splash.ls-reduced .ls-word,#launch-splash.ls-reduced .ls-sub,#launch-splash.ls-reduced .ls-bar,#launch-splash.ls-reduced .ls-bar i{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;width:100%}
+@keyframes ls-draw{to{stroke-dashoffset:0}}
+@keyframes ls-node{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
-<body>
+<body class="launching">
+<div id="launch-splash" aria-hidden="true">
+  <div class="ls-stage">
+  <svg class="ls-mark" viewBox="0 0 1024 1024">
+    <defs>
+      <linearGradient id="lsWarm" x1="251" y1="773" x2="773" y2="251" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#C4A87E"/><stop offset="1" stop-color="#E8A44C"/>
+      </linearGradient>
+      <linearGradient id="lsCool" x1="251" y1="251" x2="773" y2="773" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#33406A"/><stop offset="1" stop-color="#5E9CFF"/>
+      </linearGradient>
+      <filter id="lsGlowW" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="26"/>
+      </filter>
+      <filter id="lsGlowC" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="26"/>
+      </filter>
+    </defs>
+    <path d="M251 773 L773 251" fill="none" stroke="#E8A44C" stroke-width="94" stroke-linecap="round" opacity=".35" filter="url(#lsGlowW)"/>
+    <path d="M251 251 L773 773" fill="none" stroke="#5E9CFF" stroke-width="94" stroke-linecap="round" opacity=".35" filter="url(#lsGlowC)"/>
+    <path class="ls-line ls-warm" pathLength="1" d="M251 773 L773 251"/>
+    <path class="ls-line ls-cool" pathLength="1" d="M251 251 L773 773"/>
+    <circle class="ls-node" cx="512" cy="512" r="64"/>
+  </svg>
+  </div>
+</div>
+
 <script>
 /* 首帧主题：在样式计算前套用已保存主题，避免切主题时闪色 */
 (function () {
@@ -9513,6 +9568,46 @@ window.PathApp = { enter: function(){ render(); } };
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
+})();
+</script>
+<script>
+(function () {
+  function syncNativeBars() {
+    var C = window.Capacitor;
+    if (!C || !C.Plugins || !C.Plugins.StatusBar) return;
+    try {
+      var chase = document.body.classList.contains('theme-chase');
+      // StatusBar.Style.Dark = light text on dark background; Style.Light = dark text on light background
+      C.Plugins.StatusBar.setStyle({ style: chase ? 'DARK' : 'LIGHT' });
+      C.Plugins.StatusBar.setBackgroundColor({ color: chase ? '#0B0F18' : '#F5F5F7' });
+    } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', syncNativeBars);
+  if (document.body) {
+    new MutationObserver(syncNativeBars).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var el = document.getElementById('launch-splash');
+  if (!el) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('terminus_launch_seen') === '1'; } catch (e) {}
+  if (seen) { el.remove(); document.body.classList.remove('launching'); return; }
+  try { sessionStorage.setItem('terminus_launch_seen', '1'); } catch (e) {}
+  var reduced = false;
+  try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduced) {
+    el.classList.add('ls-reduced');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
+    return;
+  }
+  setTimeout(function () {
+    el.classList.add('ls-done');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
+  }, 1080);
 })();
 </script>
 </body>
