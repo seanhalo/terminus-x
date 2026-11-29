@@ -45,13 +45,10 @@
     <path d="M251 251 L773 773" fill="none" stroke="url(#cool)" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>
 
     <!-- glass-like inner highlight -->
-    <path d="M251 773 L773 251" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.18"/>
-    <path d="M251 251 L773 773" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.14"/>
 
     <!-- portal node -->
     <circle cx="512" cy="512" r="64" fill="#14162A" stroke="#FFECC8" stroke-width="7"/>
   </g>
 
   <!-- card edge -->
-  <rect x="5" y="5" width="1014" height="1014" rx="225" ry="225" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="3"/>
 </svg>

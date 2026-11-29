@@ -9,10 +9,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
-    <link rel="icon" type="image/svg+xml" href="logo-a-purple.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+    <link rel="icon" type="image/svg+xml" href="logo-a-purple.svg?v=4">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=4">
     <title>晨昏线 Terminus X</title>
     <style>:root {
             color-scheme: light;
@@ -1012,11 +1014,12 @@ body.theme-chase .segment-action:active{background:rgba(255,255,255,.12)}
 
 /* ===== 移动端软键盘：避免弹窗被键盘压扁/遮住底部操作 ===== */
 body.kb-open .modal-overlay,
-body.kb-open .lm-overlay.center-modal{align-items:flex-start;padding-top:12px;padding-bottom:calc(12px + var(--kb, 0px))}
+body.kb-open .lm-overlay.center-modal{align-items:center;padding-top:20px;padding-bottom:20px}
+/* 键盘打开时弹窗不缩小，只让内部内容按焦点滚动 */
 body.kb-open .modal-content,
 body.kb-open .lm-overlay.center-modal .lm-card,
-body.kb-open #timePicker.center-modal .lm-card{max-height:calc(100dvh - var(--kb, 0px) - 24px)!important}
-body.kb-open #sheet.center-modal{top:calc(50% - var(--kb, 0px) / 2);max-height:calc(100dvh - var(--kb, 0px) - 24px)!important}
+body.kb-open #timePicker.center-modal .lm-card{max-height:90dvh!important}
+body.kb-open #sheet.center-modal{top:50%;max-height:88dvh!important}
 
 
 /* ===== 移动端滚动/回弹：避免整页被拉动拉伸 ===== */
@@ -1039,7 +1042,9 @@ body{
   opacity:1;visibility:visible;transition:opacity .42s var(--ease), visibility .42s var(--ease);
 }
 body.launching{overflow:hidden}
-body.launching .app-container,body.launching .tabbar{visibility:hidden}
+/* 启动时隐藏所有页面内容和弹窗，只留下启动 logo */
+body.launching > *:not(#launch-splash){visibility:hidden!important}
+body.launching #launch-splash{visibility:visible!important}
 body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250px)}
 #launch-splash .ls-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .32s var(--ease),transform .38s var(--ease)}
 #launch-splash.ls-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s var(--ease) .16s,visibility .42s var(--ease) .16s}
@@ -8335,10 +8340,38 @@ function uid(){ return 's' + Date.now().toString(36) + Math.random().toString(36
 (function syncKeyboard(){
   const vv = window.visualViewport;
   if(!vv) return;
+  let focusOpen = false;
+  const editable = el => !!(el && (el.matches('input,textarea,select') || el.isContentEditable));
+  const revealFocused = () => {
+    const el = document.activeElement;
+    if(!editable(el)) return;
+    const box = el.closest('.modal-content, .lm-card, #sheet, .time-col');
+    if(!box) return;
+    setTimeout(function(){
+      const kb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb')) || 0;
+      const vv = window.visualViewport;
+      let visibleBottom;
+      if (kb > 0) visibleBottom = window.innerHeight - kb;
+      else if (vv && vv.height < window.innerHeight - 40) visibleBottom = vv.offsetTop + vv.height;
+      else visibleBottom = window.innerHeight * 0.52;
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      let delta = 0;
+      if (r.bottom > visibleBottom - 18) delta = r.bottom - (visibleBottom - 18);
+      if (r.top < b.top + 18) delta = Math.min(delta, r.top - (b.top + 18));
+      if (delta !== 0) box.scrollTop += delta;
+    }, 300);
+  };
+  document.addEventListener('focusin', function(e){
+    if(editable(e.target)){ focusOpen = true; document.body.classList.add('kb-open'); revealFocused(); setTimeout(revealFocused, 620); }
+  });
+  document.addEventListener('focusout', function(){
+    setTimeout(function(){ if(!editable(document.activeElement)){ focusOpen = false; document.body.classList.remove('kb-open'); } }, 80);
+  });
   const apply = () => {
     const kb = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
     document.documentElement.style.setProperty('--kb', kb + 'px');
-    document.body.classList.toggle('kb-open', kb > 60);
+    document.body.classList.toggle('kb-open', kb > 60 || focusOpen);
+    if (focusOpen) setTimeout(revealFocused, 120);
   };
   vv.addEventListener('resize', apply);
   vv.addEventListener('scroll', apply);
