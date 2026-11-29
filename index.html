@@ -414,7 +414,7 @@ input[type="time"] {
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: #F5F5F7; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(128,128,128,0.15); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
         .tabbar {
-            position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px);
+            position: fixed; left: 50%; bottom: 2px; bottom: calc(env(safe-area-inset-bottom) + 2px);
             transform: translateX(-50%);
             width: min(90vw, 400px);
             display: flex; gap: 2px; padding: 3px;
@@ -1074,9 +1074,54 @@ html{background-color:#F5F5F7}
 @supports (-webkit-touch-callout: none) {
   body { padding-top: max(72px, calc(env(safe-area-inset-top) + 16px)); }
 }
+
+/* ===== iOS PWA 顶部固定安全区 + 弹窗滚动锁 ===== */
+#top-safe{display:none}
+html.ios-device #top-safe{
+  display:block;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;
+  height:72px;
+  height:max(72px, calc(env(safe-area-inset-top) + 16px));
+  background:var(--bg-tint-a);
+}
+html.ios-device body{
+  padding-top:92px;
+  padding-top:max(92px, calc(env(safe-area-inset-top) + 32px));
+}
+body.theme-chase #top-safe,
+html.ios-device body.theme-chase #top-safe{
+  background:var(--chase-a);
+}
+body.modal-lock{
+  position:fixed;left:0;right:0;top:0;width:100%;height:100dvh;overflow:hidden;
+}
+html.ios-device #tx-toast,
+html.ios-device .path-scope.toast{
+  top:92px!important;
+  top:max(92px, calc(env(safe-area-inset-top) + 32px))!important;
+}
+
+/* 无论 UA 判断是否命中，只要以 PWA 独立窗口运行就启用顶部安全区 */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  #top-safe{
+    display:block;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;
+    height:72px;
+    height:max(72px, calc(env(safe-area-inset-top) + 16px));
+    background:var(--bg-tint-a);
+  }
+  body{
+    padding-top:92px;
+    padding-top:max(92px, calc(env(safe-area-inset-top) + 32px));
+  }
+  #tx-toast,
+  .path-scope.toast{
+    top:92px!important;
+    top:max(92px, calc(env(safe-area-inset-top) + 32px))!important;
+  }
+}
 </style>
 </head>
 <body class="launching">
+<div id="top-safe" aria-hidden="true"></div>
 <div id="launch-splash" aria-hidden="true">
   <div class="ls-stage">
   <svg class="ls-mark" viewBox="0 0 1024 1024">
@@ -1103,6 +1148,13 @@ html{background-color:#F5F5F7}
   </div>
 </div>
 
+<script>
+/* 识别 iOS PWA，激活顶部安全区 */
+(function () {
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS) document.documentElement.classList.add('ios-device');
+})();
+</script>
 <script>
 /* 首帧主题：在样式计算前套用已保存主题，避免切主题时闪色 */
 (function () {
@@ -8382,7 +8434,15 @@ function uid(){ return 's' + Date.now().toString(36) + Math.random().toString(36
     }, 300);
   };
   document.addEventListener('focusin', function(e){
-    if(editable(e.target)){ focusOpen = true; document.body.classList.add('kb-open'); revealFocused(); setTimeout(revealFocused, 620); }
+    if(editable(e.target)){
+      focusOpen = true;
+      document.body.classList.add('kb-open');
+      if (document.querySelector('.modal-overlay.active, .lm-overlay.show, .path-scope.sheet.show, .center-modal.show')) {
+        document.body.classList.add('modal-lock');
+      }
+      revealFocused();
+      setTimeout(revealFocused, 620);
+    }
   });
   document.addEventListener('focusout', function(){
     setTimeout(function(){ if(!editable(document.activeElement)){ focusOpen = false; document.body.classList.remove('kb-open'); } }, 80);
@@ -9661,6 +9721,68 @@ window.PathApp = { enter: function(){ render(); } };
     el.classList.add('ls-done');
     setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
   }, 1080);
+})();
+</script>
+
+<script>
+(function () {
+  /* 悬浮岛：用 visualViewport 的真实底边锚定，避免 iOS fixed 底边漂移 */
+  var bar = document.getElementById('tabbar');
+  if (!bar) return;
+  var probe = document.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none;';
+  document.body.appendChild(probe);
+  var tick = 0;
+  function dock() {
+    if (!bar) return;
+    if (document.body.classList.contains('launching') || document.body.classList.contains('kb-open') || document.body.classList.contains('subview')) return;
+    var vv = window.visualViewport;
+    var h = window.innerHeight || 0;
+    if (vv && vv.height && vv.height > h) h = vv.height;
+    var safe = probe.offsetHeight || 0;
+    var top = Math.max(8, Math.round(h - bar.offsetHeight - Math.max(2, safe)));
+    bar.style.top = top + 'px';
+    bar.style.bottom = 'auto';
+  }
+  function schedule() {
+    if (tick) cancelAnimationFrame(tick);
+    tick = requestAnimationFrame(function () { setTimeout(dock, 30); });
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', function () { setTimeout(schedule, 260); });
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('visibilitychange', schedule);
+  document.addEventListener('click', function () { setTimeout(schedule, 80); }, true);
+  new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(schedule, 300);
+  setTimeout(schedule, 1600);
+  setTimeout(schedule, 3000);
+})();
+</script>
+<script>
+(function () {
+  /* 弹窗打开时锁住 body，阻止 iOS 在键盘弹出时推整个页面 */
+  var locked = false, savedY = 0;
+  function anyOpen() {
+    return !!document.querySelector('.modal-overlay.active, .lm-overlay.show, .path-scope.sheet.show, .path-scope.lm-overlay.show, .center-modal.show');
+  }
+  function sync() {
+    var open = anyOpen();
+    if (open && !locked) {
+      savedY = window.scrollY || 0;
+      document.body.style.top = (-savedY) + 'px';
+      document.body.classList.add('modal-lock');
+      locked = true;
+    } else if (!open && locked) {
+      document.body.classList.remove('modal-lock');
+      document.body.style.top = '';
+      window.scrollTo(0, savedY);
+      locked = false;
+    }
+  }
+  new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
 })();
 </script>
 </body>
