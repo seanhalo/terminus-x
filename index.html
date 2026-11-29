@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#F5F5F7">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="晨昏线">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+    <link rel="icon" type="image/svg+xml" href="logo-a-purple.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
     <title>晨昏线 Terminus X</title>
     <style>:root {
             color-scheme: light;
@@ -98,7 +107,37 @@
         }/* 逐光：卡片外文字加阴影，亮天下也能看清 */
         body.theme-chase .header, body.theme-chase .date-row, body.theme-chase .hero-card, body.theme-chase .section-title, body.theme-chase .game-hint, body.theme-chase .subview-title {
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
-        }/* ===== 逐光 · 白天：地图切回浅色（真实日出日落切换，0.6s 淡入淡出）===== */
+        }
+        /* 逐光白天：保持白色文字，用更深的柔和阴影拉出对比 */
+        body.theme-chase.chase-bright .header-title,
+        body.theme-chase.chase-bright .subview-title,
+        body.theme-chase.chase-bright .back-btn{
+            color:#F8FAFF !important;
+            text-shadow:0 1px 2px rgba(6,10,20,.72),0 2px 14px rgba(6,10,20,.46),0 0 28px rgba(6,10,20,.24);
+        }
+        body.theme-chase.chase-bright .header-sub,
+        body.theme-chase.chase-bright .date-line,
+        body.theme-chase.chase-bright .section-title,
+        body.theme-chase.chase-bright .group-label,
+        body.theme-chase.chase-bright .fleet-group-label,
+        body.theme-chase.chase-bright .game-hint,
+        body.theme-chase.chase-bright .cum{
+            color:rgba(248,250,255,.94) !important;
+            text-shadow:0 1px 2px rgba(6,10,20,.68),0 2px 12px rgba(6,10,20,.40);
+        }
+        body.theme-chase.chase-bright .section-title,
+        body.theme-chase.chase-bright .group-label{font-weight:600}
+        body.theme-chase.chase-bright .cum b{color:#F8FAFF !important;text-shadow:inherit}
+        body.theme-chase.chase-bright .header-actions,
+        body.theme-chase.chase-bright .settings-icon{color:#F8FAFF !important}
+        body.theme-chase.chase-bright .header-sub{color:rgba(248,250,255,.82) !important}
+        body.theme-chase.chase-bright .path-scope .add{
+            color:#F8FAFF !important;
+            border-color:rgba(255,255,255,.42) !important;
+            background:rgba(10,14,24,.12);
+            text-shadow:0 1px 2px rgba(6,10,20,.62);
+        }
+/* ===== 逐光 · 白天：地图切回浅色（真实日出日落切换，0.6s 淡入淡出）===== */
         body.theme-chase.map-day #view-map {
             --m-sea: #E8EDF3; --m-sz: #FFFFFF; --m-hk: #CCD8E6; --m-coast: #A8B5C4;
             --m-region: rgba(29, 29, 31, 0.32);
@@ -371,7 +410,7 @@ input[type="time"] {
         .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:hover { color: var(--text-main); }.cl-del:active { background: #E5E5EA; }.cl-add-btn { width: 100%; padding: 12px; border: 1px dashed rgba(150,150,150,0.45); border-radius: 10px; background: transparent; color: var(--text-sub); font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.15s, border-color 0.15s; }.cl-add-btn:hover { color: var(--text-main); border-color: rgba(150,150,150,0.7); }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
         .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: #D1D1D6; position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFF; transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--accent-color); }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
-        .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: #F5F5F7; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(128,128,128,0.15); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
+        .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: #F5F5F7; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(128,128,128,0.15); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
         .tabbar {
             position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px);
             transform: translateX(-50%);
@@ -627,9 +666,10 @@ body.theme-chase .input-group .time-trigger{background:rgba(255,255,255,.05);bor
 #theme-fade{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none;background-attachment:fixed;background-size:cover}
 #timePicker .time-card{width:min(92vw,320px);max-width:320px;max-height:64vh}
 #timePicker .time-cols{display:flex;gap:8px;height:260px;min-height:0;flex:1 1 auto;margin:4px 0 10px}
-#timePicker .time-col{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;border:1px solid var(--line);border-radius:12px;background:rgba(150,150,150,.06);padding:4px}
+#timePicker .time-col{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:none;border:1px solid var(--line);border-radius:12px;background:rgba(150,150,150,.06);padding:4px;position:relative;scrollbar-width:none;-ms-overflow-style:none}
+#timePicker .time-col::-webkit-scrollbar{display:none}
 body.theme-chase #timePicker .time-col{background:rgba(255,255,255,.06)}
-#timePicker .time-cell{width:100%;height:40px;border:0;background:transparent;color:var(--text-main);font-family:inherit;font-size:17px;font-weight:550;border-radius:8px;scroll-snap-align:center;cursor:pointer;font-variant-numeric:tabular-nums}
+#timePicker .time-cell{display:block;flex:0 0 40px;width:100%;height:40px;min-height:40px;max-height:40px;border:0;background:transparent;color:var(--text-main);font-family:inherit;font-size:17px;font-weight:550;border-radius:8px;scroll-snap-align:none;cursor:pointer;font-variant-numeric:tabular-nums}
 #timePicker .time-cell.on{background:var(--text-main);color:var(--bg-color)}
 #timePicker .time-actions{display:flex;gap:10px}
 #timePicker .time-actions button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
@@ -969,6 +1009,20 @@ body:not(.theme-chase) .segment-action{background:rgba(255,255,255,.26);border-c
 body:not(.theme-chase) .segment-action:active{background:rgba(255,255,255,.38)}
 body.theme-chase .segment-action{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 body.theme-chase .segment-action:active{background:rgba(255,255,255,.12)}
+
+/* ===== 移动端软键盘：避免弹窗被键盘压扁/遮住底部操作 ===== */
+body.kb-open .modal-overlay,
+body.kb-open .lm-overlay.center-modal{align-items:flex-start;padding-top:12px;padding-bottom:calc(12px + var(--kb, 0px))}
+body.kb-open .modal-content,
+body.kb-open .lm-overlay.center-modal .lm-card,
+body.kb-open #timePicker.center-modal .lm-card{max-height:calc(100dvh - var(--kb, 0px) - 24px)!important}
+body.kb-open #sheet.center-modal{top:calc(50% - var(--kb, 0px) / 2);max-height:calc(100dvh - var(--kb, 0px) - 24px)!important}
+
+
+/* ===== 移动端滚动/回弹：避免整页被拉动拉伸 ===== */
+html, body{overscroll-behavior:none;overscroll-behavior-y:none}
+body{overflow-x:hidden}
+.modal-content,#sheet.center-modal,.lm-card,.time-col,.game-stage{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -3244,9 +3298,25 @@ JOIE 乐行	JOIE
         return { sunrise: toLocal(noon - 4 * ha), sunset: toLocal(noon + 4 * ha) };
     }
 
+    function chaseLum(color) {
+        const str = String(color || '');
+        let rgb = null;
+        const m = str.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/);
+        if (m) rgb = [Number(m[1]), Number(m[2]), Number(m[3])];
+        else {
+            const h = str.replace('#', '');
+            if (h.length === 6) rgb = [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+        }
+        if (!rgb) return 0.2;
+        const c = rgb.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
     function applyChaseTint() {
         const isChase = document.body.classList.contains('theme-chase');
-        if (!isChase) { document.body.classList.remove('map-day'); return; }
+        if (!isChase) {
+            document.body.classList.remove('map-day', 'chase-bright');
+            return;
+        }
         const now = new Date();
         const t = chaseTintAt(now.getHours() + now.getMinutes() / 60);
         document.documentElement.style.setProperty('--chase-a', t.a);
@@ -3254,6 +3324,9 @@ JOIE 乐行	JOIE
         const st = sunTimes(now);
         const h = now.getHours() + now.getMinutes() / 60;
         document.body.classList.toggle('map-day', h >= st.sunrise && h < st.sunset);
+        // 背景越亮，直接落在背景上的文字越需要深色
+        const lum = chaseLum(t.a) * 0.35 + chaseLum(t.b) * 0.65;
+        document.body.classList.toggle('chase-bright', lum > 0.30);
     }
 
     function applyTheme(theme, animate) {
@@ -6933,9 +7006,22 @@ JOIE 乐行	JOIE
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var W = 400, H = 560;
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = W * DPR; canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    function fitCanvas() {
+        var cssW = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || W;
+        var cssH = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 0) || Math.round(cssW * H / W);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var bw = Math.max(1, Math.round(cssW * dpr));
+        var bh = Math.max(1, Math.round(cssH * dpr));
+        if (canvas.width === bw && canvas.height === bh) return;
+        canvas.width = bw;
+        canvas.height = bh;
+        ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+    }
+    fitCanvas();
+    window.addEventListener('resize', fitCanvas);
+    if (window.ResizeObserver) {
+        try { new ResizeObserver(fitCanvas).observe(canvas.parentElement); } catch (e) {}
+    }
 
     var groundY = H - 92;
     var GRAVITY = 2200, JUMP = -760;
@@ -7176,7 +7262,7 @@ JOIE 乐行	JOIE
     requestAnimationFrame(loop);
 
     window.__gameTrain = {
-        start: function () { toReady(); paused = false; last = 0; },
+        start: function () { fitCanvas(); toReady(); paused = false; last = 0; },
         pause: function () { paused = true; }
     };
 })();
@@ -7188,9 +7274,22 @@ JOIE 乐行	JOIE
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var W = 400, H = 560;
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = W * DPR; canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    function fitCanvas() {
+        var cssW = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || W;
+        var cssH = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 0) || Math.round(cssW * H / W);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var bw = Math.max(1, Math.round(cssW * dpr));
+        var bh = Math.max(1, Math.round(cssH * dpr));
+        if (canvas.width === bw && canvas.height === bh) return;
+        canvas.width = bw;
+        canvas.height = bh;
+        ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+    }
+    fitCanvas();
+    window.addEventListener('resize', fitCanvas);
+    if (window.ResizeObserver) {
+        try { new ResizeObserver(fitCanvas).observe(canvas.parentElement); } catch (e) {}
+    }
 
     var groundY = H - 100;
     var PX = 96;
@@ -7501,7 +7600,7 @@ JOIE 乐行	JOIE
     requestAnimationFrame(loop);
 
     window.__gameChase = {
-        start: function () { toReady(); paused = false; last = 0; },
+        start: function () { fitCanvas(); toReady(); paused = false; last = 0; },
         pause: function () { paused = true; }
     };
 })();
@@ -8184,6 +8283,7 @@ function uid(){ return 's' + Date.now().toString(36) + Math.random().toString(36
   const apply = () => {
     const kb = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
     document.documentElement.style.setProperty('--kb', kb + 'px');
+    document.body.classList.toggle('kb-open', kb > 60);
   };
   vv.addEventListener('resize', apply);
   vv.addEventListener('scroll', apply);
@@ -8717,6 +8817,13 @@ function renderTimeCells(){
     return `<button type="button" class="time-cell${i===timePickM?' on':''}" data-m="${i}">${timeP2(i)}</button>`;
   }).join('');
 }
+function centerTimeCell(col, cell){
+  if(!col || !cell) return;
+  const cr = col.getBoundingClientRect();
+  const br = cell.getBoundingClientRect();
+  const target = col.scrollTop + (br.top - cr.top) - (cr.height - br.height) / 2;
+  col.scrollTop = Math.max(0, Math.min(col.scrollHeight - col.clientHeight, target));
+}
 function openTimePicker(){
   const v = document.getElementById('input-school-time')?.value || '08:00';
   const parts = String(v).split(':');
@@ -8726,8 +8833,8 @@ function openTimePicker(){
   renderTimeCells();
   document.getElementById('timePicker').classList.add('show');
   setTimeout(function(){
-    document.querySelector('#timeHourCol .time-cell.on')?.scrollIntoView({block:'center'});
-    document.querySelector('#timeMinuteCol .time-cell.on')?.scrollIntoView({block:'center'});
+    centerTimeCell(document.getElementById('timeHourCol'), document.querySelector('#timeHourCol .time-cell.on'));
+    centerTimeCell(document.getElementById('timeMinuteCol'), document.querySelector('#timeMinuteCol .time-cell.on'));
   }, 30);
 }
 function closeTimePicker(){
@@ -9397,6 +9504,16 @@ window.PathApp = { enter: function(){ render(); } };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+</script>
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!secure) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+})();
 </script>
 </body>
 </html>

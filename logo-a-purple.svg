@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="晨昏线 Terminus X">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#343458"/>
+      <stop offset="1" stop-color="#1A1E38"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="251" y1="773" x2="773" y2="251" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4A87E"/>
+      <stop offset="1" stop-color="#E8A44C"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="251" y1="251" x2="773" y2="773" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#33406A"/>
+      <stop offset="1" stop-color="#5E9CFF"/>
+    </linearGradient>
+    <radialGradient id="portalGlow" cx="512" cy="512" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8A44C" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#E8A44C" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#E8A44C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1024" height="1024" rx="230" ry="230"/>
+    </clipPath>
+    <filter id="warmGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="coolGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+
+    <!-- soft center glow -->
+    <circle cx="512" cy="512" r="230" fill="url(#portalGlow)"/>
+
+    <!-- warm route glow -->
+    <path d="M251 773 L773 251" fill="none" stroke="#E8A44C" stroke-width="94" stroke-linecap="round" stroke-linejoin="round" opacity="0.46" filter="url(#warmGlow)"/>
+    <!-- cool route glow -->
+    <path d="M251 251 L773 773" fill="none" stroke="#5E9CFF" stroke-width="94" stroke-linecap="round" stroke-linejoin="round" opacity="0.46" filter="url(#coolGlow)"/>
+
+    <!-- warm route -->
+    <path d="M251 773 L773 251" fill="none" stroke="url(#warm)" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cool route -->
+    <path d="M251 251 L773 773" fill="none" stroke="url(#cool)" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- glass-like inner highlight -->
+    <path d="M251 773 L773 251" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.18"/>
+    <path d="M251 251 L773 773" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.14"/>
+
+    <!-- portal node -->
+    <circle cx="512" cy="512" r="64" fill="#14162A" stroke="#FFECC8" stroke-width="7"/>
+  </g>
+
+  <!-- card edge -->
+  <rect x="5" y="5" width="1014" height="1014" rx="225" ry="225" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="3"/>
+</svg>
