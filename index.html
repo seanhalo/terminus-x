@@ -1079,13 +1079,13 @@ html{background-color:#F5F5F7}
 #top-safe{display:none}
 html.ios-device #top-safe{
   display:block;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;
-  height:72px;
-  height:max(72px, calc(env(safe-area-inset-top) + 16px));
+  height:64px;
+  height:max(64px, calc(env(safe-area-inset-top) + 8px));
   background:var(--bg-tint-a);
 }
 html.ios-device body{
-  padding-top:92px;
-  padding-top:max(92px, calc(env(safe-area-inset-top) + 32px));
+  padding-top:80px;
+  padding-top:max(80px, calc(env(safe-area-inset-top) + 20px));
 }
 body.theme-chase #top-safe,
 html.ios-device body.theme-chase #top-safe{
@@ -1096,26 +1096,26 @@ body.modal-lock{
 }
 html.ios-device #tx-toast,
 html.ios-device .path-scope.toast{
-  top:92px!important;
-  top:max(92px, calc(env(safe-area-inset-top) + 32px))!important;
+  top:80px!important;
+  top:max(80px, calc(env(safe-area-inset-top) + 20px))!important;
 }
 
 /* 无论 UA 判断是否命中，只要以 PWA 独立窗口运行就启用顶部安全区 */
 @media (display-mode: standalone), (display-mode: fullscreen) {
   #top-safe{
     display:block;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;
-    height:72px;
-    height:max(72px, calc(env(safe-area-inset-top) + 16px));
+    height:64px;
+    height:max(64px, calc(env(safe-area-inset-top) + 8px));
     background:var(--bg-tint-a);
   }
   body{
-    padding-top:92px;
-    padding-top:max(92px, calc(env(safe-area-inset-top) + 32px));
+    padding-top:80px;
+    padding-top:max(80px, calc(env(safe-area-inset-top) + 20px));
   }
   #tx-toast,
   .path-scope.toast{
-    top:92px!important;
-    top:max(92px, calc(env(safe-area-inset-top) + 32px))!important;
+    top:80px!important;
+    top:max(80px, calc(env(safe-area-inset-top) + 20px))!important;
   }
 }
 </style>
@@ -9741,7 +9741,8 @@ window.PathApp = { enter: function(){ render(); } };
     var h = window.innerHeight || 0;
     if (vv && vv.height && vv.height > h) h = vv.height;
     var safe = probe.offsetHeight || 0;
-    var top = Math.max(8, Math.round(h - bar.offsetHeight - Math.max(2, safe)));
+    var gap = Math.max(2, safe - 20);
+    var top = Math.max(8, Math.round(h - bar.offsetHeight - gap));
     bar.style.top = top + 'px';
     bar.style.bottom = 'auto';
   }
