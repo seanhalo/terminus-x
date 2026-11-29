@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#F5F5F7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
@@ -1057,6 +1057,7 @@ body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250
 #launch-splash.ls-reduced .ls-line,#launch-splash.ls-reduced .ls-node,#launch-splash.ls-reduced .ls-word,#launch-splash.ls-reduced .ls-sub,#launch-splash.ls-reduced .ls-bar,#launch-splash.ls-reduced .ls-bar i{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;width:100%}
 @keyframes ls-draw{to{stroke-dashoffset:0}}
 @keyframes ls-node{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+html{background-color:#F5F5F7}
 </style>
 </head>
 <body class="launching">
@@ -3375,12 +3376,14 @@ JOIE 乐行	JOIE
         const isChase = document.body.classList.contains('theme-chase');
         if (!isChase) {
             document.body.classList.remove('map-day', 'chase-bright');
+            document.documentElement.style.backgroundColor = '#F5F5F7';
             return;
         }
         const now = new Date();
         const t = chaseTintAt(now.getHours() + now.getMinutes() / 60);
         document.documentElement.style.setProperty('--chase-a', t.a);
         document.documentElement.style.setProperty('--chase-b', t.b);
+        document.documentElement.style.backgroundColor = t.b;
         const st = sunTimes(now);
         const h = now.getHours() + now.getMinutes() / 60;
         document.body.classList.toggle('map-day', h >= st.sunrise && h < st.sunset);
@@ -3408,6 +3411,7 @@ JOIE 乐行	JOIE
             fade.style.display = 'block';
         }
         document.body.classList.toggle('theme-chase', theme === 'chase');
+        document.documentElement.style.backgroundColor = theme === 'chase' ? '#0B0F18' : '#F5F5F7';
         localStorage.setItem('terminus_theme', theme);
         const tc = { light: '#F5F5F7', chase: '#0B0F18' };
         const meta = document.querySelector('meta[name="theme-color"]');
