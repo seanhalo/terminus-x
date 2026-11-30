@@ -992,7 +992,7 @@ body{overflow-x:hidden}
 }
 body.launching{overflow:hidden}
 /* 启动时隐藏所有页面内容和弹窗，只留下启动 logo */
-body.launching > *:not(#launch-splash){visibility:hidden!important}
+body.launching > *:not(#launch-splash):not(#app-bg){visibility:hidden!important}
 body.launching #launch-splash{visibility:visible!important}
 body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250px)}
 #launch-splash .ls-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .32s var(--ease),transform .38s var(--ease)}
@@ -1011,9 +1011,33 @@ body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250
 /* 获取定位按钮：不显示额外外框 */
 #view-map .glass-btn:focus,
 #view-map .glass-btn:focus-visible { outline: none; }
+
+html.native-shell .view-enter-tab,
+html.native-shell .view-enter-tab-back,
+html.native-shell .view-enter-sub,
+html.native-shell .view-enter-sub-back{animation:none!important}
+
+/* ===== 稳定背景层：不随 Safari 工具栏 / 页面高度缩放 ===== */
+html{background-color:#F5F5F7}
+#app-bg{
+  position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;
+  z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,#FFF5EC 0%,#F4F5F8 60%,#F5F5F7 100%);
+}
+body.theme-chase #app-bg{
+  background:linear-gradient(180deg,var(--chase-a,#101726),var(--chase-b,#0A0E18));
+}
+/* 页面自身不再绘制背景，避免重复层 */
+body,
+body:not(.theme-chase),
+body.theme-chase{
+  background:transparent!important;
+  background-attachment:scroll!important;
+}
 </style>
 </head>
 <body class="launching">
+<div id="app-bg" aria-hidden="true"></div>
 <div id="launch-splash" aria-hidden="true">
   <div class="ls-stage">
   <svg class="ls-mark" viewBox="0 0 1024 1024">
@@ -1040,6 +1064,12 @@ body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250
   </div>
 </div>
 
+<script>
+/* Android 原生壳：关闭页面切换动画，避免 WebView 文字合成层渲染碎片 */
+(function () {
+  if (window.Capacitor) document.documentElement.classList.add('native-shell');
+})();
+</script>
 <script>
 /* 首帧主题：在样式计算前套用已保存主题，避免切主题时闪色 */
 (function () {
@@ -3353,8 +3383,9 @@ JOIE 乐行	JOIE
         theme = (theme === 'chase' || theme === 'dark') ? 'chase' : 'light';
         let fade = null;
         if (animate) {
-            const oldBgImage = getComputedStyle(document.body).backgroundImage;
-            const oldBgColor = getComputedStyle(document.body).backgroundColor;
+            const bgEl = document.getElementById('app-bg') || document.body;
+            const oldBgImage = getComputedStyle(bgEl).backgroundImage;
+            const oldBgColor = getComputedStyle(bgEl).backgroundColor;
             fade = document.getElementById('theme-fade');
             if (!fade) {
                 fade = document.createElement('div');
