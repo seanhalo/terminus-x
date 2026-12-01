@@ -44,6 +44,12 @@
             --action-primary-text: #FFFFFF;
             --toggle-track: #D1D1D6;
             --toggle-knob: #FFFFFF;
+            --control-bg: rgba(255, 255, 255, 0.55);
+            --control-border: rgba(255, 255, 255, 0.42);
+            --control-shadow: 0 8px 22px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            --control-blur: 20px;
+            --control-sat: 180%;
+            --control-active: rgba(255, 255, 255, 0.85);
             /* ===== 间距刻度（4 基） ===== */
             --sp-2: 8px; --sp-4: 16px;
             /* ===== 圆角刻度 12 / 16 / 24 / 胶囊 ===== */
@@ -103,6 +109,12 @@
             --action-primary-text: #1D1D1F;
             --toggle-track: rgba(255, 255, 255, 0.16);
             --toggle-knob: #FFFFFF;
+            --control-bg: rgba(38, 46, 62, 0.52);
+            --control-border: rgba(255, 255, 255, 0.06);
+            --control-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            --control-blur: 20px;
+            --control-sat: 140%;
+            --control-active: rgba(58, 66, 84, 0.65);
             --glass-sat: 150%;
             --glass-bg: rgba(20, 24, 34, 0.42);
             --glass-border: rgba(255, 255, 255, 0.16);
@@ -174,7 +186,7 @@
             --m-accent: #E4693C; --m-ring: rgba(228, 105, 60, 0.58); --m-halo-op: 0.13;
             --m-hair: #F0F0F2; --m-sw-border: #BFC9D6;
             --m-plate-hair: rgba(29, 29, 31, 0.05); --m-plate-shadow: rgba(29, 29, 31, 0.04);
-        }body.theme-chase.map-day #view-map .glass-btn {background: rgba(255, 255, 255, 0.6) !important; border: 1px solid rgba(0, 0, 0, 0.08) !important; color: #1D1D1F !important; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(24px) saturate(180%) !important; -webkit-backdrop-filter: blur(24px) saturate(180%) !important;}#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
+        }#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
             transition: fill .6s ease, stroke .6s ease, background .6s ease, color .6s ease;
         }* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-tap-highlight-color: transparent; }/* iOS Safari 默认按钮样式（蓝色文字 / 系统底色）重置 */
         button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:hover { color: var(--text-main); }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
@@ -1034,6 +1046,32 @@ body.theme-chase{
   background:transparent!important;
   background-attachment:scroll!important;
 }
+
+/* ===== 统一玻璃控件：打卡按钮 / 地图定位按钮 ===== */
+body.theme-chase .action-card:not(.secondary),
+body:not(.theme-chase) .action-card:not(.secondary),
+body #view-map .glass-btn{
+  background:var(--control-bg)!important;
+  border:1px solid var(--control-border)!important;
+  box-shadow:var(--control-shadow)!important;
+  backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat))!important;
+  -webkit-backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat))!important;
+  color:var(--text-main)!important;
+  transition:background .16s ease,transform .12s ease,box-shadow .16s ease!important;
+}
+body.theme-chase .action-card:not(.secondary):active,
+body:not(.theme-chase) .action-card:not(.secondary):active,
+body #view-map .glass-btn:active{
+  background:var(--control-active)!important;
+  opacity:1!important;
+  transform:scale(.98)!important;
+}
+body.theme-chase .action-card:not(.secondary):focus,
+body:not(.theme-chase) .action-card:not(.secondary):focus,
+body #view-map .glass-btn:focus,
+body.theme-chase .action-card:not(.secondary):focus-visible,
+body:not(.theme-chase) .action-card:not(.secondary):focus-visible,
+body #view-map .glass-btn:focus-visible{outline:none!important}
 </style>
 </head>
 <body class="launching">
