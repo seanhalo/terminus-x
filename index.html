@@ -171,12 +171,6 @@
         body.theme-chase.chase-bright .header-actions,
         body.theme-chase.chase-bright .settings-icon{color:#F8FAFF !important}
         body.theme-chase.chase-bright .header-sub{color:rgba(248,250,255,.82) !important}
-        body.theme-chase.chase-bright .path-scope .add{
-            color:#F8FAFF !important;
-            border-color:rgba(255,255,255,.42) !important;
-            background:rgba(10,14,24,.12);
-            text-shadow:0 1px 2px rgba(6,10,20,.62);
-        }
 /* ===== 逐光 · 白天：地图切回浅色（真实日出日落切换，0.6s 淡入淡出）===== */
         body.theme-chase.map-day #view-map {
             --m-sea: #E8EDF3; --m-sz: #FFFFFF; --m-hk: #CCD8E6; --m-coast: #A8B5C4;
@@ -189,7 +183,7 @@
         }#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
             transition: fill .6s ease, stroke .6s ease, background .6s ease, color .6s ease;
         }* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-tap-highlight-color: transparent; }/* iOS Safari 默认按钮样式（蓝色文字 / 系统底色）重置 */
-        button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:hover { color: var(--text-main); }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
+        button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
 input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type="time"]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 input[type="time"] {
@@ -384,7 +378,7 @@ input[type="time"] {
             fill: var(--m-label); font-size: 19px; letter-spacing: 0.4px;
             paint-order: stroke; stroke: var(--m-label-stroke); stroke-width: 5; stroke-linejoin: round;
         }#omMap .rt.k { fill: var(--text-main); font-weight: 600; }#omHalo { fill: var(--m-accent); opacity: var(--m-halo-op); }#omRing { fill: none; stroke: var(--m-ring); stroke-width: 1.5; stroke-dasharray: 3.2 3.2; }#omDot { fill: var(--m-accent); stroke: #FFF; stroke-width: 1.6; }body.theme-chase #omDot { stroke: #12161D; }/* ===== 启程检查单（Checklist）===== */
-        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:hover { color: var(--text-main); }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; padding: 12px; border: 1px dashed rgba(150,150,150,0.45); border-radius: 10px; background: transparent; color: var(--text-sub); font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.15s, border-color 0.15s; }.cl-add-btn:hover { color: var(--text-main); border-color: rgba(150,150,150,0.7); }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
+        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
         .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--toggle-track); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--toggle-knob); transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--accent-color); }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: var(--surface-chip); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--surface-subtle-border); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
@@ -469,10 +463,10 @@ input[type="time"] {
             color: var(--seg-active-text) !important;
             box-shadow: none !important;
         }/* ===== 统一排版与组件（token 驱动） ===== */
-        .header { min-height: var(--header-h); padding: var(--sp-2) 0; }.header-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.header-sub { font-size: var(--fs-xs); color: var(--text-sub); }.subview-header { min-height: var(--header-h); padding: var(--sp-2) 0; gap: var(--sp-2); }.subview-title { flex: 1; text-align: left; font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.section-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }.modal-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.info-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.card-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); }.setting-row { font-size: var(--fs-lg); padding: var(--sp-4) 0; }.hero-title { font-size: var(--fs-md); }.hero-sub { font-size: var(--fs-sm); }.chip { font-size: var(--fs-md); border-radius: var(--radius-sm); }.cl-chip { border-radius: var(--radius-pill); }.cl-add-btn { border-radius: var(--radius-sm); }.day-btn { font-size: var(--fs-sm); }.btn-save { border-radius: var(--radius-md); font-size: var(--fs-md); }.action-card { border-radius: var(--radius-md); font-size: var(--fs-md); }.glass-btn { border-radius: var(--radius-md); }.input-group input { border-radius: var(--radius-sm); border-color: var(--line); }.engine-switch { border-radius: var(--radius-pill); }.port-name { font-size: var(--fs-md); }.port-status { font-size: var(--fs-lg); }.weather-city-name { font-size: var(--fs-md); }.weather-temp { font-size: var(--fs-3xl); }.weather-desc { font-size: var(--fs-sm); }.game-ov-title { font-size: var(--fs-2xl); }.game-ov-sub, .game-hint { font-size: var(--fs-sm); }
-#view-fleet{--fleet-ice:rgba(248,160,96,.18);--fleet-ice-press:rgba(248,160,96,.10);--fleet-ice-line:rgba(248,160,96,.34);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.90);--fleet-sheen-a:rgba(255,255,255,.55);--fleet-sheen-b:rgba(255,255,255,.26);--fleet-off-bg:rgba(29,29,31,.06);--fleet-off-text:rgba(29,29,31,.34);--fleet-seg-inactive:#8A8A8F;--fleet-mark:rgba(248,160,96,.82);--fleet-press-line:rgba(248,160,96,.22);--fleet-hover:rgba(255,255,255,.52);font-variant-numeric:tabular-nums}
-body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-press:rgba(232,164,76,.09);--fleet-ice-line:rgba(232,164,76,.32);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.20);--fleet-sheen-a:rgba(255,255,255,.14);--fleet-sheen-b:rgba(255,255,255,.07);--fleet-off-bg:rgba(255,255,255,.08);--fleet-off-text:rgba(229,231,235,.38);--fleet-seg-inactive:#98989D;--fleet-mark:rgba(232,164,76,.78);--fleet-press-line:rgba(232,164,76,.18);--fleet-hover:rgba(255,255,255,.10)}
-body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:rgba(232,164,76,.34);--fleet-ice-shadow:none;--fleet-sheen-a:rgba(255,255,255,.08);--fleet-sheen-b:rgba(255,255,255,.04);--fleet-mark:rgba(232,164,76,.78);--fleet-press-line:rgba(232,164,76,.18);--fleet-hover:rgba(255,255,255,.08)}
+        .header { min-height: var(--header-h); padding: var(--sp-2) 0; }.header-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.header-sub { font-size: var(--fs-xs); color: var(--text-sub); }.subview-header { min-height: var(--header-h); padding: var(--sp-2) 0; gap: var(--sp-2); }.subview-title { flex: 1; text-align: left; font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.section-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }.modal-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.info-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.card-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); }.setting-row { font-size: var(--fs-lg); padding: var(--sp-4) 0; }.hero-title { font-size: var(--fs-md); }.hero-sub { font-size: var(--fs-sm); }.chip { font-size: var(--fs-md); border-radius: var(--radius-sm); }.cl-chip { border-radius: var(--radius-pill); }.cl-add-btn { border-radius: var(--radius-md); }.day-btn { font-size: var(--fs-sm); }.btn-save { border-radius: var(--radius-md); font-size: var(--fs-md); }.action-card { border-radius: var(--radius-md); font-size: var(--fs-md); }.glass-btn { border-radius: var(--radius-md); }.input-group input { border-radius: var(--radius-sm); border-color: var(--line); }.engine-switch { border-radius: var(--radius-pill); }.port-name { font-size: var(--fs-md); }.port-status { font-size: var(--fs-lg); }.weather-city-name { font-size: var(--fs-md); }.weather-temp { font-size: var(--fs-3xl); }.weather-desc { font-size: var(--fs-sm); }.game-ov-title { font-size: var(--fs-2xl); }.game-ov-sub, .game-hint { font-size: var(--fs-sm); }
+#view-fleet{--fleet-ice:rgba(248,160,96,.18);--fleet-ice-press:rgba(248,160,96,.10);--fleet-ice-line:rgba(248,160,96,.34);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.90);--fleet-sheen-a:rgba(255,255,255,.55);--fleet-sheen-b:rgba(255,255,255,.26);--fleet-off-bg:rgba(29,29,31,.06);--fleet-off-text:rgba(29,29,31,.34);--fleet-seg-inactive:#8A8A8F;--fleet-mark:rgba(248,160,96,.82);--fleet-press-line:rgba(248,160,96,.22);font-variant-numeric:tabular-nums}
+body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-press:rgba(232,164,76,.09);--fleet-ice-line:rgba(232,164,76,.32);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.20);--fleet-sheen-a:rgba(255,255,255,.14);--fleet-sheen-b:rgba(255,255,255,.07);--fleet-off-bg:rgba(255,255,255,.08);--fleet-off-text:rgba(229,231,235,.38);--fleet-seg-inactive:#98989D;--fleet-mark:rgba(232,164,76,.78);--fleet-press-line:rgba(232,164,76,.18);}
+body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:rgba(232,164,76,.34);--fleet-ice-shadow:none;--fleet-sheen-a:rgba(255,255,255,.08);--fleet-sheen-b:rgba(255,255,255,.04);--fleet-mark:rgba(232,164,76,.78);--fleet-press-line:rgba(232,164,76,.18);}
 
 #view-fleet .subview-title{font-size:clamp(14px,4.2vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view-fleet .fleet-seg{position:relative;flex:0 0 auto;display:flex;gap:2px;padding:3px;background:var(--seg-bg);border:1px solid var(--seg-border);border-radius:var(--radius-pill);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
@@ -489,8 +483,8 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
 #view-fleet .fleet-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(140% 160% at 8% -20%,var(--fleet-sheen-a),transparent 58%),linear-gradient(180deg,var(--fleet-sheen-b),transparent 46%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none;z-index:0}
 #view-fleet .fleet-card::after{content:"";position:absolute;left:0;top:50%;width:2px;height:24px;border-radius:0 2px 2px 0;background:var(--fleet-mark);opacity:0;transform:translateY(-50%) scaleY(.35);transform-origin:center;transition:opacity .35s var(--ease),transform .45s var(--ease);pointer-events:none;z-index:1}
 #view-fleet .fleet-card:active{transform:translateY(1px) scale(.992);background-color:var(--fleet-ice-press);box-shadow:inset 0 1px 0 var(--fleet-top),inset 0 0 0 1px var(--fleet-press-line);transition-duration:.14s}
-@media (hover:hover){#view-fleet .fleet-card:hover{background-color:var(--fleet-hover)}}
-#view-fleet .fleet-card:hover:active{background-color:var(--fleet-ice-press);transform:translateY(1px) scale(.992);box-shadow:inset 0 1px 0 var(--fleet-top),inset 0 0 0 1px var(--fleet-press-line);transition-duration:.14s}
+
+
 #view-fleet .fleet-card.is-on{background-color:var(--fleet-ice);border-color:var(--fleet-ice-line);box-shadow:inset 0 1px 0 var(--fleet-top)}
 #view-fleet .fleet-card.is-on::before{opacity:1}
 #view-fleet .fleet-card.is-on::after{opacity:1;transform:translateY(-50%) scaleY(1)}
@@ -557,7 +551,7 @@ body.theme-chase .path-scope .chips .chip.on{background:var(--text-main);color:v
 .path-scope .group-label::after{content:"";flex:1;height:1px;background:var(--line)}
 .path-scope .seg{display:flex;gap:12px;padding:14px;margin-bottom:8px;border-radius:var(--radius-md); border:1px solid var(--glass-border);background:var(--glass-bg); box-shadow:var(--glass-shadow); backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%); cursor:pointer;transition:transform .16s var(--ease),background .16s var(--ease); position:relative}
 .path-scope .seg:active{transform:scale(.992);background:var(--seg-active-bg)}
-.path-scope .seg .idx{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--line); display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text-sub); margin-top:2px}
+.path-scope .seg .idx{flex:0 0 26px;width:26px;height:26px;margin-top:2px;overflow:visible}.path-scope .seg .idx .idx-ring{fill:none;stroke:var(--line);stroke-width:1}.path-scope .seg .idx .idx-num{fill:var(--text-sub);font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
 .path-scope .seg .body{flex:1;min-width:0}
 .path-scope .seg .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .path-scope .seg .type{font-size:13px;font-weight:650}
@@ -580,16 +574,16 @@ body.theme-chase .path-scope .seg .tag.sz,body.theme-chase .path-scope .seg .tag
 .path-scope .seg.live{border-color:rgba(0,113,227,.45);background:rgba(0,113,227,.06); box-shadow:0 0 0 3px rgba(0,113,227,.08),0 8px 22px rgba(0,0,0,.04)}
 body.theme-chase .path-scope .seg.live{border-color:rgba(94,156,255,.55);background:rgba(94,156,255,.10); box-shadow:0 0 0 3px rgba(94,156,255,.12),0 8px 22px rgba(0,0,0,.30)}
 body.theme-chase .path-scope .seg.live{border-color:rgba(232,164,76,.55);background:rgba(232,164,76,.10); box-shadow:0 0 0 3px rgba(232,164,76,.12),0 8px 22px rgba(0,0,0,.30)}
-.path-scope .seg.done .idx{background:var(--text-main);color:var(--bg-color);border-color:var(--text-main)}
+.path-scope .seg.done .idx .idx-ring{fill:var(--text-main);stroke:var(--text-main)}.path-scope .seg.done .idx .idx-num{fill:var(--bg-color)}
 .path-scope .seg.done .plan{color:var(--text-sub)}
 .path-scope .seg .del{position:absolute;right:10px;top:8px;border:none;background:transparent;color:var(--text-sub); font-size:16px;cursor:pointer;padding:2px 4px;display:none}
 .path-scope .seg.editing .del{display:block}
-.path-scope .add{width:100%;padding:12px;border-radius:var(--radius-sm);border:1px dashed rgba(150,150,150,.45); background:transparent;color:var(--text-sub);font-size:14px;font-weight:500;cursor:pointer;margin-top:2px; display:flex;align-items:center;justify-content:center;gap:6px;transition:color .15s,border-color .15s}
-.path-scope .add:hover{color:var(--text-main);border-color:rgba(150,150,150,.7)}
-.path-scope .add.loose{padding:18px;font-size:15px;border-radius:var(--radius-md);margin-top:12px}
+.path-scope .add{width:100%;height:48px;padding:0 14px;box-sizing:border-box;border-radius:16px;border:1px solid var(--glass-border); background:var(--glass-bg);color:var(--text-main);font-size:15px;font-weight:600;box-shadow:var(--glass-shadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);cursor:pointer;margin-top:2px; display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .14s var(--ease),opacity .14s}
+
+.path-scope .add.loose{height:48px;padding:0 14px;font-size:15px;border-radius:16px;margin-top:2px}
 .path-scope .actions{display:flex;gap:10px;margin-top:18px}
 .path-scope .btn{flex:1;border:1px solid var(--glass-border);border-radius:16px;padding:14px;font-size:15px;font-weight:600;cursor:pointer; font-family:inherit;background:var(--glass-bg);color:var(--text-main); box-shadow:var(--glass-shadow); backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%); transition:transform .14s var(--ease),opacity .14s}
-.path-scope .btn:active{transform:scale(.97)}
+.path-scope .add:active,.cl-add-btn:active{transform:scale(.98)}.path-scope .btn:active{transform:scale(.97)}
 .path-scope .btn.primary{background:var(--glass-float-bg);font-weight:700}
 
 .path-scope .cum{margin-top:18px;text-align:center;font-size:13px;color:var(--text-sub)}
@@ -1072,6 +1066,25 @@ body #view-map .glass-btn:focus,
 body.theme-chase .action-card:not(.secondary):focus-visible,
 body:not(.theme-chase) .action-card:not(.secondary):focus-visible,
 body #view-map .glass-btn:focus-visible{outline:none!important}
+
+/* ===== 自动路径规划 ===== */
+#autoPlanBtn{width:100%;flex:none;margin:10px 0 0;padding:14px;border-radius:16px;font-size:15px;font-weight:600;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);color:var(--text-main);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.plan-overlay{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0}
+.plan-overlay.show{display:flex}
+.plan-card{width:min(100vw,420px);max-height:88dvh;overflow-y:auto;background:var(--glass-float-bg);border:1px solid var(--glass-border);border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);color:var(--text-main)}
+.plan-head{display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;text-align:center}
+.plan-route{position:relative;border:1px solid var(--glass-border);background:var(--glass-bg);border-radius:18px;padding:14px;margin:10px 0;box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.plan-route-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.plan-route-port{font-size:14px;font-weight:700}
+.plan-route-time{font-size:18px;font-weight:700;color:var(--text-main);white-space:nowrap}
+.plan-leg{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:12px;line-height:1.5;border-top:1px solid var(--surface-line)}
+.plan-leg:first-of-type{border-top:none}
+.plan-leg-type{flex:0 0 54px;color:var(--text-sub)}
+.plan-leg-body{flex:1;min-width:0}
+.plan-leg-min{flex:0 0 auto;color:var(--text-sub)}
+.plan-apply{width:100%;border:1px solid var(--glass-border);border-radius:16px;padding:15px;margin-top:12px;background:var(--glass-float-bg);color:var(--text-main);font-size:16px;font-weight:600;font-family:inherit;box-shadow:var(--glass-shadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);cursor:pointer}
+.plan-apply:active{transform:scale(.985);background:var(--seg-active-bg)}
+.plan-empty{text-align:center;color:var(--text-sub);font-size:13px;padding:24px 0;line-height:1.7}
 </style>
 </head>
 <body class="launching">
@@ -1296,7 +1309,7 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
                 </div>
             </div>
             <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径</span><span class="setting-chev">›</span></button>
+            <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径规划</span><span class="setting-chev">›</span></button>
             <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev">›</span></button>
             <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev">›</span></button>
             <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev">›</span></button>
@@ -1441,6 +1454,10 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
             </div>
             <div class="fleet-card" data-url="https://www.amigo.taxi/">
                 <div class="fleet-name">Amigo</div>
+                <button class="fleet-go" type="button" disabled>前往网页预约<svg viewBox="0 0 14 14" aria-hidden="true" fill="none"><path d="M4 10L10 4M5.5 4h4.5v4.5"/></svg></button>
+            </div>
+            <div class="fleet-card" data-url="https://h5.taxi.bigbee-hk.com/">
+                <div class="fleet-name">大黄蜂爱心车队</div>
                 <button class="fleet-go" type="button" disabled>前往网页预约<svg viewBox="0 0 14 14" aria-hidden="true" fill="none"><path d="M4 10L10 4M5.5 4h4.5v4.5"/></svg></button>
             </div>
             <div class="fleet-card" data-url="https://booking.joie.io">
@@ -1635,11 +1652,12 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
     <div id="view-path" class="view path-scope" style="display:none;">
         <div class="subview-header">
             <button class="back-btn" id="backBtn" aria-label="返回">&lt;</button>
-            <div class="subview-title">去程通勤路径</div>
+            <div class="subview-title">去程路径规划</div>
             <span class="back-btn-spacer"></span>
         </div>
         <div id="list"></div>
-        <button class="add" id="addBtn">＋ 添加行程</button>
+        <button class="add" id="addBtn">添加行程</button>
+        <button class="btn auto-plan" id="autoPlanBtn" type="button">自动规划行程</button>
         <div class="actions">
             <button class="btn solid" id="saveBtn">保存路线</button>
             <button class="btn primary" id="startBtn">开始行程</button>
@@ -1648,6 +1666,15 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
     </div>
 </div>
 
+
+<div class="plan-overlay" id="planOverlay" aria-hidden="true">
+  <div class="plan-card" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <div class="plan-head">
+      <b id="planTitle">自动规划行程</b>
+    </div>
+    <div id="planBody"></div>
+  </div>
+</div>
 <nav class="tabbar" id="tabbar">
     <span class="tab-indicator" id="tabIndicator"></span>
     <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">
@@ -2223,10 +2250,12 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 选择起点和终点后计算	Choose origin and destination
 通勤设置	Commute setup
 通勤档案	Commute log
+通勤路径规划	Commute route planning
+去程路径规划	Outbound route planning
 通勤路径	Commute path
 去程通勤路径	Outbound commute path
 添加行程	Add leg
-＋ 添加行程	+ Add leg
++ 添加行程	+ Add leg
 保存路线	Save route
 开始行程	Start trip
 累积时间	Cumulative
@@ -2357,7 +2386,7 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 关闭	Close
 逐一点亮随身物品，全部点亮即自动出发	Tap each item to light it up — all lit, you’re off
 保存检查单	Save checklist
-+ 添加物品	+ Add item
+添加物品	Add item
 输入物品名称，回车或离开保存	Item name — press Enter to save
 通勤备注	Commute note
 给这次通勤写点什么…	Add a note for this trip…
@@ -2573,7 +2602,15 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 预约附加费	Booking surcharge
 可选预约车队	Available fleets
 前往网页预约	Book online
+自动规划行程	Auto-plan trip
+自动规划	Plan route
+应用这条路线	Use this route
+到口岸	Arrive at port
+过关	Border crossing
+排队与查验	Queue & inspection
+依据 OSM 站点坐标、本地线路与口岸规则估算；应用前请核对。	Estimated from OSM stop coordinates and local route data — check before saving.
 星群的士	SynCab
+大黄蜂爱心车队	Big Bee Taxi
 JOIE 乐行	JOIE
 `;
     var EN = {};
@@ -3271,6 +3308,21 @@ JOIE 乐行	JOIE
         setInterval(fetchPortQueue, 5 * 60 * 1000);
         // 打卡计时与跨日状态：30 秒一次轻量重算
         setInterval(tickHome, 30 * 1000);
+
+        // 启动时网络可能尚未就绪：恢复联网/回到前台时补拉数据
+        window.addEventListener('online', function () {
+            weatherRetryCount = 0;
+            fetchWeather();
+            fetchPortQueue();
+            fetchHoliday();
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) return;
+            if (!weatherData.shenzhen || weatherData.shenzhen.error) {
+                weatherRetryCount = 0;
+                fetchWeather();
+            }
+        });
     };
 
     /* 只在必要时重绘：打卡进行中重算已用时；其余情况只对齐日期与分段控件 */
@@ -3865,7 +3917,10 @@ JOIE 乐行	JOIE
     }
 
     // ============ 天气：香港天文台 + Open-Meteo 双直连 ============
+    let weatherRetryTimer = null;
+    let weatherRetryCount = 0;
     async function fetchWeather() {
+        if (weatherRetryTimer) { clearTimeout(weatherRetryTimer); weatherRetryTimer = null; }
         weatherData.loading = true;
         renderWeather();
 
@@ -3890,6 +3945,15 @@ JOIE 乐行	JOIE
         }
 
         weatherData.loading = false;
+
+        const weatherFailed = (hk.status !== 'fulfilled') || (sz.status !== 'fulfilled');
+        if (weatherFailed && navigator.onLine && weatherRetryCount < 3) {
+            const delays = [3000, 10000, 30000];
+            weatherRetryTimer = setTimeout(fetchWeather, delays[weatherRetryCount]);
+            weatherRetryCount += 1;
+        } else if (!weatherFailed) {
+            weatherRetryCount = 0;
+        }
 
         renderWeather();
         renderUI();
@@ -4308,6 +4372,8 @@ JOIE 乐行	JOIE
 
     function manualRefresh() {
         weatherData.szHourly = null;
+        weatherRetryCount = 0;
+        if (weatherRetryTimer) { clearTimeout(weatherRetryTimer); weatherRetryTimer = null; }
         fetchWeather();
         fetchHoliday();
         fetchWarnings();
@@ -4368,7 +4434,7 @@ JOIE 乐行	JOIE
             if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 0);
         } else {
             addArea.innerHTML = canAdd
-                ? '<button type="button" class="cl-add-btn" onclick="startAddChecklistItem()">+ 添加物品</button>'
+                ? '<button type="button" class="cl-add-btn" onclick="startAddChecklistItem()">添加物品</button>'
                 : '';
         }
     }
@@ -8359,6 +8425,7 @@ const LINES = { sz: SZ_METRO, hk: buildHkMetro() };
     });
   });
 })();
+window.ROUTE_LINES = LINES;
 function buildHkMetro(){
   const out = {};
   try{
@@ -8500,7 +8567,7 @@ function render(){
     const liveCls = live && live.index === i ? ' live' : '';
     const doneCls = live && i < live.index ? ' done' : '';
     html += `<div class="seg${liveCls}${doneCls}" data-id="${s.id}" data-i="${i}">
-      <div class="idx">${String(i+1).padStart(2,'0')}</div>
+      <svg class="idx" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle class="idx-ring" cx="13" cy="13" r="12.5"></circle><text class="idx-num" x="13" y="13">${String(i+1).padStart(2,'0')}</text></svg>
       <div class="body">
         <div class="top"><span class="type">${typeLabelOut(s)}</span><span class="tag ${region.cls}">${pt(region.label, region.cls==='sz'?'Shenzhen':region.cls==='hk'?'Hong Kong':'Port')}</span></div>
         <div class="main">${esc(segText(s))}</div>
@@ -8883,6 +8950,13 @@ async function fetchNlbStops(routeNo){
 async function ensureStops(op, line){
   if(!op || !line) return false;
   const key = op + ':' + line;
+  // 当前 ETA 口岸线已有内置站点，优先本地，不请求 API
+  const local = window.LOCAL_BUS_STOPS && window.LOCAL_BUS_STOPS[key];
+  if(Array.isArray(local) && local.length){
+    busStops = [...new Set(local)];
+    busStopsLoaded = true;
+    return true;
+  }
   const cache = readStopCache();
   if(Array.isArray(cache[key]) && cache[key].length){
     busStops = cache[key]; busStopsLoaded = true; return true;
@@ -9340,7 +9414,20 @@ window.addEventListener('resize', function(){ if(document.getElementById('sheet'
 setInterval(tickLive, 1000);
 load();
 render();
-window.PathApp = { enter: function(){ render(); } };
+window.PathApp = {
+  enter: function(){ render(); },
+  applyPlan: function(legs){
+    if(!Array.isArray(legs) || !legs.length) return false;
+    segments = legs.map(function(l, i){
+      var x = { type:l.type, region:l.region, plan:(l.type==='portArrive'?null:Number(l.plan)), id:'ai'+Date.now().toString(36)+i };
+      ['line','from','to','station','toStation','fromLine','toLine','op'].forEach(function(k){ if(l[k]) x[k]=l[k]; });
+      return x;
+    });
+    saveTemplate(); render();
+    toast('已应用自动规划行程，请核对后再开始行程');
+    return true;
+  }
+};
 
 })();
 </script>
@@ -9711,6 +9798,165 @@ window.PathApp = { enter: function(){ render(); } };
     el.classList.add('ls-done');
     setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
   }, 1080);
+})();
+</script>
+
+
+<script id="bus-data" type="application/json">{"source":"HK DATA.GOV.HK / KMB / CTB / NLB / GMB","stops":{"152":["深圳湾口岸",22.49743,113.95051],"170":["天盛苑",22.44699,114.00279],"171":["天水围警署",22.45017,114.0025],"172":["嘉湖山庄赏湖居",22.45255,114.00217],"167":["天水围公园",22.45456,114.00254],"166":["天瑞邨",22.45699,113.99886],"173":["天颂苑",22.45986,114.00008],"174":["嘉湖山庄丽湖居",22.45893,114.00359],"175":["嘉湖山庄景湖居",22.45736,114.0058],"162":["天水围 (天慈邨)",22.45354,114.00711],"196":["蓝地轻铁站",22.41844,113.98215],"153":["青砖围",22.42245,113.9853],"154":["泥围轻铁站",22.42365,113.98631],"147":["亦园村",22.42717,113.98973],"146":["钟屋村轻铁站",22.42967,113.99223],"145":["洪水桥轻铁站",22.43386,113.99775],"144":["大道村",22.43645,114.00146],"143":["灰沙围",22.43851,114.00465],"155":["塘坊村轻铁站",22.44021,114.00731],"156":["屏山轻铁站",22.44322,114.01293],"157":["朗庭园",22.44426,114.01819],"158":["喜利径",22.44465,114.0258],"159":["同乐街",22.44463,114.02823],"160":["谷亭街",22.44458,114.03023],"134":["元朗港铁站",22.44615,114.03389],"176":["天水围 (天耀邨)",22.45053,114.00303],"003208":["深圳湾口岸",22.50166,113.94519],"003193":["红桥, 屯门公路",22.40214,113.9775],"002601":["屯门官立中学, 屯兴路",22.39035,113.97886],"003198":["屯门市中心, 屯门乡事会路",22.39236,113.97514],"003219":["屯门市中心, 屯门乡事会路",22.39164,113.97549],"002602":["屯门官立中学, 屯兴路",22.39059,113.97876],"003988":["显发邨, 青山公路 - 青山湾段",22.38934,113.98032],"002041":["恒顺园, 青山公路",22.38778,113.98071],"002031":["恒丰园, 青山公路",22.38514,113.98101],"001923":["恒福花园, 海荣路",22.38271,113.97629],"003220":["翠宁花园, 海珠路",22.38377,113.97413],"003848":["龙逸邨, 皇珠路",22.38712,113.96803],"001935":["富健花园, 龙门路",22.38368,113.96455],"001936":["新屯门中心, 龙门路",22.38228,113.96387],"001937":["兆山苑, 龙门路",22.37768,113.96165],"002008":["蝴蝶邨蝶心楼, 湖翠路",22.37434,113.96201],"002009":["湖景邨湖碧楼, 湖翠路",22.37349,113.96448],"003221":["兆禧苑, 湖翠路",22.37322,113.96604],"003194":["屯门码头",22.37259,113.96709],"003262":["富泰商场, 青山公路",22.41249,113.98238],"003351":["五柳路, 蓝地交汇处",22.41544,113.97968],"003209":["欣田邨, 青麟路",22.41475,113.97739],"004004":["菁田邨",22.41309,113.97231],"003767":["NOVO LAND, 欣宝路",22.412,113.97035],"003752":["和田邨",22.41284,113.96864],"003264":["盈丰园, 鸣琴路",22.40801,113.96727],"003265":["良景邨, 田景路",22.40651,113.9638],"003266":["田景邨田裕楼, 田景路",22.4054,113.96471],"003267":["建生邨乐生楼, 青田路",22.40511,113.96885],"003213":["大兴体育馆, 震寰路",22.40373,113.9728],"003214":["翠林花园, 石排头路",22.40108,113.97196],"003201":["山景邨景丽楼, 石排头路",22.40096,113.96646],"372":["皇岗口岸",22.52257,114.06858],"370":["新田运输交汇处",22.50304,114.08236],"373":["广福邨",22.44638,114.17303],"374":["广福球场",22.44771,114.17187],"375":["林村河",22.44973,114.17171],"376":["白石角变电站",22.43478,114.20148],"377":["天赋海湾",22.43182,114.20142],"378":["云汇",22.42961,114.20367],"379":["创新路",22.42871,114.20513],"380":["科研路",22.42626,114.20886],"381":["科学园第一期",22.42444,114.21153],"382":["香港生物科技研究院",22.42276,114.21417],"383":["水上活动中心",22.41869,114.21426],"384":["马料水公众码头",22.41615,114.21391],"385":["锦骏苑",22.41187,114.22411],"386":["恒安邨",22.41798,114.23047],"387":["马鞍山运动场",22.42179,114.22855],"388":["福安花园",22.42358,114.22826],"389":["海柏花园",22.42504,114.23151],"390":["雅典居",22.42592,114.23639],"391":["利安邨",22.4276,114.2403],"392":["乌溪沙站",22.4283,114.24313],"003939":["皇岗口岸",22.52333,114.06741],"003623":["新田",22.50309,114.08206],"003624":["朗厦, 新潭路",22.46947,114.05548],"003625":["壆围, 新潭路",22.46477,114.05403],"003626":["模范乡, 新潭路",22.46171,114.05328],"003627":["逢吉乡, 新潭路",22.45734,114.05239],"003628":["沙埔村, 新潭路",22.45255,114.05096],"003629":["红毛桥, 青山公路",22.44722,114.04951],"003630":["凹头, 锦田公路",22.44366,114.04942],"003631":["下高埔村, 锦田公路",22.44236,114.05195],"003632":["高埔村, 锦田公路",22.44031,114.05619],"001973":["大榄隧道巴士转乘站",22.42081,114.06438],"001629":["西区海底隧道巴士转乘站",22.30423,114.1598],"001027":["中环 (港澳码头)",22.28827,114.15042],"001029":["海港政府大楼, 统一码头道",22.2867,114.15536],"001176":["国际金融中心商场, 民祥街",22.28507,114.15858],"001256":["琴行街, 渣华道",22.29247,114.20074],"001257":["电照街, 渣华道",22.29283,114.20251],"001258":["北角消防局, 渣华道",22.29213,114.20782],"001267":["北角官立小学, 英皇道",22.28883,114.20987],"001268":["新威园, 英皇道",22.28554,114.21134],"001393":["船坞里, 英皇道",22.28477,114.21421],"001270":["太古城中心, 英皇道",22.28529,114.21758],"001296":["太安楼, 筲箕湾道",22.2825,114.22171],"001297":["海晏街, 筲箕湾道",22.28078,114.22364],"001298":["爱秩序湾道, 筲箕湾道",22.28035,114.22504],"001299":["南安里, 筲箕湾道",22.27785,114.22691],"001216":["阿公岩道, 柴湾道",22.27445,114.23122],"001218":["大潭道, 柴湾道",22.27147,114.23324],"001219":["东区医院, 柴湾道",22.26852,114.23363],"001220":["高威阁, 柴湾道",22.26678,114.23371],"001221":["康民街, 柴湾道",22.26446,114.23465],"001222":["怡泰街, 柴湾道",22.26331,114.23897],"001224":["渔湾邨, 柴湾道",22.26526,114.24181],"001225":["常安街, 柴湾道",22.26596,114.24532],"001362":["富欣花园, 小西湾道",22.26466,114.24821],"001369":["富怡花园, 小西湾道",22.26248,114.25029],"001370":["富景花园, 小西湾道",22.26351,114.25181],"001382":["小西湾 (蓝湾半岛)",22.26635,114.25095],"003911":["中电总部, 承启道",22.32288,114.19503],"003932":["宋皇台站 - D出口, 世运道",22.32664,114.1904],"003933":["启德简约公屋, 世运道",22.33005,114.19431],"003934":["启德(世运道)",22.33031,114.19479],"003977":["洪福邨, 洪天路",22.43758,113.99892],"003648":["尚城, 青山公路",22.43529,114.00029],"003649":["轻铁洪水桥站, 青山公路",22.43359,113.99785],"003650":["轻铁锺屋村站, 青山公路",22.42974,113.99273],"003651":["亦园村, 青山公路",22.42745,113.99034],"003652":["泥围, 青山公路",22.42381,113.98694],"003653":["福亨村, 青山公路",22.42244,113.98565],"003654":["妙法寺, 青山公路",22.42034,113.98369],"003655":["轻铁蓝地站, 青山公路",22.4183,113.98232],"003656":["虎地, 屯门公路",22.41386,113.9807],"003218":["屯门站-德政围, 屯门乡事会路",22.39488,113.97466],"003973":["安定邨, 屯门乡事会路",22.38759,113.97532],"003974":["兆麟苑, 屯门乡事会路",22.38476,113.97532],"003733":["御海湾, 海皇路",22.38167,113.97031],"002034":["屯门中央广场, 海荣路",22.3811,113.97218],"001922":["老鼠洲儿童游乐场, 海荣路",22.38287,113.97629],"001885":["三圣邨, 青山公路",22.38133,113.97911],"003976":["屯门(青山湾)",22.37972,113.98057],"0E38C53383FCAC6C":["皇岗口岸",22.52318,114.06743],"BBDE4A93A0A5D7D3":["新田运输交汇处",22.50308,114.08211],"14157BA5C06B0B6B":["元点",22.4444,114.03447],"F63C4B8B958E9830":["元朗又新街",22.4443,114.03097],"78AD2432201EF5EE":["元朗大棠路",22.44434,114.02833],"1B0FD9C27F5FE0BE":["元朗警署",22.44445,114.02396],"A010FE2C473103A8":["水边村",22.44444,114.02135],"70FEB409760C77EE":["元朗公园",22.44409,114.01887],"1D202282C0A82F12":["天耀邨耀丰楼",22.45305,114.00593],"D813C93D9AD1C45B":["景湖居",22.45876,114.00506],"7BB395B6FE66E102":["丽湖居",22.46034,114.00467],"6D4E7B9D5F9584E7":["天晴邨晴云楼",22.46371,114.00396],"47AB1894215AECEE":["慧景轩",22.46577,114.0048],"42AEF6365E78DA56":["香港湿地公园",22.46955,114.00258],"8753A8442C2FFF53":["天逸邨逸潭楼",22.46847,113.99955],"8D56DB404D264D5A":["天富苑欣富阁",22.46435,113.99753],"D834EE67780F47CD":["天富总站",22.46241,113.99849],"D7E9208A2B3A457A":["皇岗口岸",22.52318,114.06743],"3ECEF3B735084236":["大榄隧道转车站",22.42068,114.06438],"D127A33746CCDB16":["大榄隧道转车站",22.41992,114.06436],"E45E7DB1786B6324":["青衣站",22.35992,114.10795],"376B94FDBA371A25":["葵芳(葵翠邨)总站",22.35648,114.1287],"20023758":["皇岗口岸",22.5238,114.06836],"20001406":["落马洲(新田)公共运输交汇处",22.50296,114.08196],"20001314":["屯门乡事会路, 屯门市中心巴士总站外",22.39128,113.97534],"20001385":["屯门乡事会路, 近安定邨",22.38756,113.97536],"20001386":["屯门乡事会路, 兆麟苑外",22.38487,113.97536],"20001387":["海珠路, 丰景园对面",22.38386,113.97235],"20002419":["龙门路, 富健花园外",22.3839,113.96469],"20001389":["龙门路, 新屯门中心外",22.38187,113.96373],"20001390":["龙门路, 兆山苑外",22.37709,113.96117],"20001391":["湖翠路, 蝴蝶邨蝶心楼外",22.37458,113.96182],"20001392":["湖翠路, 湖景邨湖碧楼外",22.37346,113.96482],"20001393":["湖翠路, 兆禧苑多层停车场外",22.37311,113.96651],"20001394":["湖翠路, 世界龙冈学校刘德容纪念小学外",22.37272,113.96842],"20001374":["湖翠路, 嘉智中学外",22.37288,113.9701],"20007287":["屯门码头 (公共小巴总站 - 湖山路)",22.37435,113.97011],"20005036":["青麟路, 兆康苑兆丽阁外",22.41372,113.97701],"20001332":["青麟路, 兆康苑兆贤阁外",22.4102,113.97657],"20001326":["震寰路, 寳怡花园第2座外",22.40839,113.96882],"20005039":["鸣琴路, 盈丰园外",22.4081,113.9673],"20011691":["田景路, 田景邨田乐楼外",22.40755,113.96505],"20001401":["田景路, 良景巴士总站外",22.40658,113.96395],"20001402":["田景路, 田景邨田裕楼外",22.40546,113.96464],"20001403":["鸣琴路, 轻铁石排站对面",22.4019,113.96807],"20001404":["石排头路, 德雅工业中心对面",22.40095,113.96918],"20001405":["石排头路, 翠林花园对面",22.4013,113.97234],"20001308":["震寰路, 大兴政府合署外",22.39944,113.97335],"20001309":["震寰路, 巴士厂对面",22.39725,113.97216],"20001310":["震寰路, 屯门区总部及分区警署外",22.39508,113.97158],"20001311":["屯门站公共运输交汇处",22.39455,113.97367],"20011704":["湖翠路, 湖景邨湖碧楼外",22.37371,113.96339],"20011705":["湖翠路, 兆禧苑多层停车场外",22.37319,113.96612],"20001287":["青山公路－元朗段, 近YOHO Midtown",22.44431,114.03435],"20004199":["青山公路－元朗段 60 号",22.44433,114.03066],"20015609":["青山公路－元朗段, 近国华大厦",22.44438,114.02786],"20015594":["元朗安宁路, 近香港盲人辅导会赛马会欣康楼",22.4459,114.02253],"20015593":["朗屏村巴士总站",22.45063,114.02322],"20002223":["天福路, 天耀邨耀富楼对面",22.4492,114.00545],"20001615":["天耀路, 近天盛苑盛丽阁",22.44968,114.00282],"20015610":["天耀路, 近天水围警署",22.45009,114.00255],"20015611":["天瑞路, 近嘉湖山庄赏湖居第六座",22.45441,114.00277],"20015612":["天瑞路, 天瑞商场外",22.45676,113.99902],"20020332":["天华路,近颂棋阁",22.46203,113.99982],"20015613":["天城路, 近十八乡乡事委员会公益社小学",22.4608,114.00241],"20015591":["嘉恩街, 近天水围公园",22.45819,114.0015],"20015455":["天龙路, 近龙园",22.45879,114.00511],"20015456":["天葵路, 近嘉湖山庄丽湖居第五座",22.4605,114.00454],"20015614":["天葵路, 近天晴村晴云楼",22.46325,114.00387],"20015615":["天秀路, 近天富苑能富阁",22.46525,114.00019],"20015446":["天瑞路, 近天泽村",22.46818,113.99921],"20015587":["天水围北(俊宏轩)小巴总站",22.46842,114.00098],"20012434":["窝打老道, 近涛苑",22.33349,114.17899],"20000469":["亚皆老街, 近太平道",22.31997,114.17357],"20000715":["奶路臣街, 麦花臣游乐场外",22.3188,114.17232],"20000717":["洗衣街, 建煌华厦外",22.32058,114.17139],"20012427":["西洋菜南街,近始创中心",22.32229,114.16919],"003714":["香园围口岸",22.55206,114.15382],"003715":["塘坑, 马会道",22.4911,114.14544],"003724":["粉岭站 - A2 出口, 粉岭车站路",22.4916,114.14029],"003717":["粉岭法院大楼, 马会道",22.49567,114.1397],"003718":["北区公园北门, 马会道",22.49964,114.13499],"003817":["顺欣花园, 马会道",22.50172,114.133],"003798":["符兴街, 马会道",22.50465,114.13],"003811":["凤溪第一中学, 马会道",22.51149,114.12622],"003720":["上水 (宝运路)",22.507,114.12359],"003797":["翠怡花园, 大埔太和路",22.4524,114.16308],"003726":["大埔旧墟游乐场, 大埔太和路",22.45133,114.16594],"002023":["宝乡街",22.4493,114.16698],"002024":["运头角里, 广福道",22.44724,114.17007],"002025":["广福邨, 大埔公路",22.44652,114.17353],"003079":["新界乡议局大楼, 大涌桥路",22.39143,114.20632],"001964":["沙田第一城第 13 座, 大涌桥路",22.38868,114.20203],"001965":["富豪花园, 大涌桥路",22.38482,114.19821],"001966":["丽豪酒店, 大涌桥路",22.38194,114.19543],"003727":["乙明邨, 大涌桥路",22.37732,114.19099],"003728":["曾大屋, 大涌桥路",22.37552,114.1891],"001911":["秦石邨, 车公庙路",22.37429,114.18675],"001912":["车公庙, 车公庙路",22.37439,114.18415],"003633":["大围站",22.37312,114.18057],"3ED28170B05A236E":["香园围 · 莲塘口岸",22.55159,114.15391],"591FA32FB4B53682":["形点 I",22.44506,114.03645],"DBD6820299653B4E":["屯门站总站",22.39495,113.97362],"AC935792C88AF135":["元朗又新街",22.4443,114.03081],"43E5D3A445382F82":["元朗大棠路",22.44434,114.02822],"822B02BAED2961FC":["元朗（西）总站",22.4455,114.02496]},"routes":[{"port":"深圳湾口岸","operator":"NLB","route":"B2P","stops":["152","170","171","172","167","166","173","174","175","162"]},{"port":"深圳湾口岸","operator":"NLB","route":"B2","stops":["152","196","153","154","147","146","145","144","143","155","156","157","158","159","160","134"]},{"port":"深圳湾口岸","operator":"NLB","route":"B2X","stops":["152","170","176"]},{"port":"深圳湾口岸","operator":"CTB","route":"B3X","stops":["003208","003193","002601","003198"]},{"port":"深圳湾口岸","operator":"CTB","route":"B3","stops":["003208","003193","003219","002602","003988","002041","002031","001923","003220","003848","001935","001936","001937","002008","002009","003221","003194"]},{"port":"深圳湾口岸","operator":"CTB","route":"B3A","stops":["003208","003262","003262","003351","003209","004004","003767","003752","003264","003265","003266","003267","003213","003214","003201"]},{"port":"皇岗口岸","operator":"NLB","route":"B12","stops":["372","370","373","374","375","376","377","378","379","380","381","382","383","384","385","386","387","388","389","390","391","392"]},{"port":"皇岗口岸","operator":"CTB","route":"B13","stops":["003939","003623","003624","003625","003626","003627","003628","003629","003630","003631","003632","001973","001629","001027","001029","001176","001256","001257","001258","001267","001268","001393","001270","001296","001297","001298","001299","001216","001218","001219","001220","001221","001222","001224","001225","001362","001369","001370","001382"]},{"port":"皇岗口岸","operator":"CTB","route":"B14","stops":["003939","001973","003911","003932","003933","003934"]},{"port":"皇岗口岸","operator":"CTB","route":"B15","stops":["003939","003977","003648","003649","003650","003651","003652","003653","003654","003655","003656","003218","003219","003973","003974","003220","003733","002034","001922","001885","003976"]},{"port":"皇岗口岸","operator":"KMB","route":"B11","stops":["0E38C53383FCAC6C","BBDE4A93A0A5D7D3","14157BA5C06B0B6B","F63C4B8B958E9830","78AD2432201EF5EE","1B0FD9C27F5FE0BE","A010FE2C473103A8","70FEB409760C77EE","1D202282C0A82F12","D813C93D9AD1C45B","7BB395B6FE66E102","6D4E7B9D5F9584E7","47AB1894215AECEE","42AEF6365E78DA56","8753A8442C2FFF53","8D56DB404D264D5A","D834EE67780F47CD"]},{"port":"皇岗口岸","operator":"KMB","route":"B10","stops":["D7E9208A2B3A457A","3ECEF3B735084236","D127A33746CCDB16","E45E7DB1786B6324","376B94FDBA371A25"]},{"port":"皇岗口岸","operator":"GMB","route":"44B1","stops":["20023758","20001406","20001314","20001385","20001386","20001387","20002419","20001389","20001390","20001391","20001392","20001393","20001394","20001374","20007287"]},{"port":"皇岗口岸","operator":"GMB","route":"N44B","stops":["20023758","20001406","20005036","20001332","20001326","20005039","20011691","20001401","20001402","20001403","20001404","20001405","20001308","20001309","20001310","20001311","20001385","20001386","20001387","20002419","20001389","20001390","20001391","20011704","20011705","20001394","20001374","20007287"]},{"port":"皇岗口岸","operator":"GMB","route":"79S","stops":["20023758","20001406","20001287","20004199","20015609","20015594","20015593","20002223","20001615","20015610","20015611","20015612","20020332","20015613","20015591","20015455","20015456","20015614","20015615","20015446","20015587"]},{"port":"皇岗口岸","operator":"GMB","route":"616S","stops":["20023758","20012434","20000469","20000715","20000717","20012427"]},{"port":"莲塘口岸","operator":"CTB","route":"B7","stops":["003714","003715","003724","003717","003718","003817","003798","003811","003720"]},{"port":"莲塘口岸","operator":"CTB","route":"B8","stops":["003714","003797","003726","002023","002024","002025","003079","001964","001965","001966","003727","003728","001911","001912","003633"]},{"port":"莲塘口岸","operator":"KMB","route":"B9","stops":["3ED28170B05A236E","14157BA5C06B0B6B","591FA32FB4B53682","DBD6820299653B4E"]},{"port":"莲塘口岸","operator":"KMB","route":"B9A","stops":["3ED28170B05A236E","14157BA5C06B0B6B","AC935792C88AF135","43E5D3A445382F82","822B02BAED2961FC"]}]}</script>
+<script id="route-data" type="application/json">{"source":"OSM Overpass 2026-12-02","sz":{"罗湖":[22.53331,114.11318],"国贸":[22.54242,114.11391],"老街":[22.54729,114.11086],"大剧院":[22.54401,114.10286],"科学馆":[22.54331,114.08976],"华强路":[22.54304,114.07994],"岗厦":[22.53759,114.06295],"会展中心":[22.5375,114.05625],"购物公园":[22.53628,114.0478],"香蜜湖":[22.54165,114.03361],"车公庙":[22.53884,114.02266],"竹子林":[22.53631,114.00904],"侨城东":[22.53542,113.99146],"华侨城":[22.53645,113.98049],"世界之窗":[22.53985,113.96931],"白石洲":[22.5425,113.96225],"高新园":[22.54323,113.94913],"深大":[22.5411,113.9389],"桃园":[22.53535,113.91981],"大新":[22.53525,113.91035],"鲤鱼门":[22.53507,113.8985],"前海湾":[22.54031,113.89277],"新安":[22.55075,113.88956],"宝安中心":[22.55764,113.88232],"宝体":[22.56324,113.87647],"坪洲":[22.57193,113.86575],"西乡":[22.57906,113.85698],"固戍":[22.60378,113.84201],"后瑞":[22.63178,113.83037],"机场东":[22.64998,113.8176],"赤湾":[22.48224,113.8925],"蛇口港":[22.47971,113.90739],"海上世界":[22.48813,113.91016],"水湾":[22.49147,113.91482],"东角头":[22.48916,113.92641],"湾厦":[22.49655,113.9337],"海月":[22.50313,113.93292],"登良":[22.5119,113.93278],"后海":[22.52128,113.9382],"科苑":[22.53015,113.94179],"红树湾":[22.52799,113.96334],"侨城北":[22.54711,113.98397],"深康":[22.54929,113.99369],"安托山":[22.55165,114.00126],"侨香":[22.55248,114.00933],"香蜜":[22.55573,114.01859],"香梅北":[22.55665,114.02782],"景田":[22.55619,114.03855],"莲花西":[22.54981,114.04492],"福田":[22.54275,114.04824],"市民中心":[22.54333,114.0567],"岗厦北":[22.54344,114.06427],"华强北":[22.54701,114.08025],"燕南":[22.54717,114.0869],"湖贝":[22.54723,114.12044],"黄贝岭":[22.5488,114.13138],"新秀":[22.55051,114.14406],"莲塘口岸":[22.55592,114.15023],"仙湖路":[22.5667,114.16135],"莲塘":[22.56685,114.16926],"福保":[22.51078,114.05107],"益田":[22.51881,114.0459],"石厦":[22.52644,114.04835],"少年宫":[22.5504,114.0551],"莲花村":[22.55137,114.06267],"华新":[22.552,114.0816],"通新岭":[22.55196,114.09108],"红岭":[22.55103,114.09945],"晒布":[22.55212,114.11769],"翠竹":[22.55892,114.12476],"田贝":[22.5698,114.1242],"水贝":[22.57689,114.11967],"草埔":[22.58703,114.11136],"布吉":[22.60442,114.11651],"木棉湾":[22.60973,114.12527],"大芬":[22.61691,114.13336],"丹竹头":[22.6225,114.14306],"六约":[22.63708,114.17573],"塘坑":[22.64238,114.1877],"横岗":[22.65127,114.20416],"永湖":[22.66184,114.21322],"荷坳":[22.67591,114.21949],"大运":[22.68854,114.22331],"爱联":[22.70032,114.22961],"吉祥":[22.71233,114.23953],"龙城广场":[22.71974,114.2498],"南联":[22.72482,114.26075],"双龙":[22.73162,114.27264],"梨园":[22.73735,114.27692],"新生":[22.75085,114.27819],"坪西":[22.76593,114.27727],"低碳城":[22.77396,114.28487],"白石塘":[22.77791,114.29782],"富坪":[22.78283,114.30587],"坪地六联":[22.7897,114.31719],"福田口岸":[22.51842,114.06406],"福民":[22.52785,114.06306],"莲花北":[22.56349,114.05433],"上梅林":[22.5711,114.05533],"民乐":[22.59696,114.04357],"白石龙":[22.60417,114.03738],"深圳北站":[22.61347,114.02568],"红山":[22.62449,114.01822],"上塘":[22.63979,114.00784],"龙胜":[22.6474,114.00708],"龙华":[22.65432,114.01736],"清湖":[22.66674,114.03144],"清湖北":[22.67501,114.03541],"竹村":[22.68957,114.03518],"茜坑":[22.7007,114.03618],"长湖":[22.71352,114.03958],"观澜":[22.71799,114.04987],"松元厦":[22.72377,114.05964],"观澜湖":[22.7244,114.0715],"牛湖":[22.7266,114.08251],"荔湾":[22.50117,113.88829],"铁路公园":[22.50535,113.88539],"妈湾":[22.5112,113.88097],"前湾公园":[22.5198,113.8854],"前湾":[22.52484,113.89067],"桂湾":[22.53443,113.89287],"临海":[22.54729,113.88431],"宝华":[22.55272,113.88021],"翻身":[22.56293,113.88846],"灵芝":[22.572,113.89923],"洪浪北":[22.57772,113.90578],"兴东":[22.58478,113.91402],"留仙洞":[22.58356,113.93908],"西丽":[22.5837,113.94941],"大学城":[22.58503,113.96024],"塘朗":[22.59286,113.99473],"长岭陂":[22.60221,114.00535],"民治":[22.62038,114.0361],"五和":[22.62894,114.05565],"坂田":[22.62999,114.0651],"杨美":[22.62925,114.07511],"上水径":[22.62476,114.1001],"下水径":[22.61751,114.10558],"长龙":[22.61101,114.1083],"百鸽笼":[22.59737,114.12533],"布心":[22.58357,114.13299],"太安":[22.57697,114.13221],"怡景":[22.5587,114.13496],"东门":[22.5456,114.11188],"松岗":[22.77519,113.82462],"溪头":[22.77738,113.83199],"松岗公园":[22.78129,113.84466],"薯田埔":[22.78405,113.86305],"合水口":[22.78467,113.8761],"公明广场":[22.7809,113.88611],"红花山":[22.78091,113.90188],"楼村":[22.77895,113.91854],"科学公园":[22.7805,113.92924],"光明":[22.77479,113.94031],"光明大街":[22.76504,113.93794],"凤凰城":[22.75046,113.92803],"长圳":[22.72932,113.92606],"上屋":[22.6921,113.93364],"官田":[22.68623,113.94482],"阳台山东":[22.67074,113.9866],"元芬":[22.65911,114.00017],"上芬":[22.64326,114.01156],"梅林关":[22.59706,114.04826],"翰岭":[22.57695,114.06379],"银湖":[22.57134,114.08428],"八卦岭":[22.56339,114.08882],"体育中心":[22.55734,114.09063],"深理工":[22.80974,113.96437],"中大":[22.79934,113.9485],"圳美":[22.7912,113.94432],"碧眼":[22.76169,113.94624],"虹桥公园":[22.75319,113.94526],"光明城":[22.73574,113.9487],"深大丽湖":[22.59584,113.98342],"北大":[22.59689,113.97353],"西丽湖":[22.5965,113.96054],"茶光":[22.5771,113.94944],"珠光":[22.5713,113.95578],"龙井":[22.56717,113.96978],"桃源村":[22.56285,113.97696],"深云":[22.55941,113.98886],"农林":[22.54328,114.0132],"上沙":[22.52736,114.0306],"沙尾":[22.52345,114.03755],"皇岗村":[22.52585,114.05395],"皇岗口岸":[22.52424,114.069],"赤尾":[22.53454,114.07879],"华强南":[22.53995,114.08166],"黄木岗":[22.55858,114.08219],"红岭北":[22.56469,114.09945],"笋岗":[22.56587,114.10586],"洪湖":[22.5685,114.1173],"梧桐山南":[22.56049,114.17831],"沙头角":[22.55721,114.2182],"海山":[22.55833,114.23282],"盐田港西":[22.56491,114.24168],"深外高中":[22.58656,114.23974],"盐田路":[22.59124,114.25034],"鸿安围":[22.59342,114.25931],"盐田墟":[22.59023,114.27092],"大梅沙":[22.59699,114.30303],"小梅沙":[22.60448,114.32109],"溪涌":[22.61469,114.35499],"梦海":[22.5221,113.8938],"怡海":[22.51864,113.89805],"荔林":[22.51482,113.90847],"南油西":[22.51235,113.9135],"南油":[22.51356,113.92123],"南山书城":[22.52148,113.92357],"深大南":[22.52905,113.93102],"粤海门":[22.53572,113.94175],"高新南":[22.53575,113.9465],"红树湾南":[22.5261,113.96646],"深湾":[22.52602,113.97367],"深圳湾公园":[22.52449,113.988],"下沙":[22.53165,114.01863],"香梅":[22.54828,114.03429],"梅景":[22.5636,114.03293],"下梅林":[22.56847,114.03688],"梅村":[22.57118,114.04717],"孖岭":[22.57003,114.06173],"泥岗":[22.57023,114.09205],"园岭":[22.55882,114.09947],"红岭南":[22.54232,114.09983],"鹿丹村":[22.53831,114.1038],"人民南":[22.5381,114.11313],"向西村":[22.54255,114.1206],"文锦":[22.54508,114.12591],"双拥街":[22.70117,114.1277],"平湖":[22.69645,114.12088],"禾花":[22.68912,114.11598],"华南城":[22.67856,114.11721],"木古":[22.67262,114.11734],"上李朗":[22.65668,114.12187],"凉帽山":[22.64896,114.11358],"甘坑":[22.65032,114.10095],"雪象":[22.65971,114.0736],"岗头":[22.65953,114.0666],"华为":[22.65313,114.06202],"贝尔路":[22.64429,114.06125],"坂田北":[22.63758,114.05823],"光雅园":[22.61914,114.05572],"南坑":[22.61399,114.05548],"雅宝":[22.60626,114.05513],"冬瓜岭":[22.56351,114.06247],"碧头":[22.78623,113.81499],"后亭":[22.75555,113.82178],"沙井":[22.73359,113.8194],"马安山":[22.71981,113.81195],"塘尾":[22.70493,113.81282],"桥头":[22.69101,113.80594],"福永":[22.67618,113.80094],"机场北":[22.6542,113.79324],"机场":[22.62639,113.80897],"碧海湾":[22.5788,113.85028],"宝安":[22.55773,113.8755],"南山":[22.52715,113.9187],"福星":[22.54019,114.0763],"左炮台东":[22.47341,113.89626],"太子湾":[22.47613,113.90686],"花果山":[22.49729,113.9141],"四海":[22.5033,113.91704],"南光":[22.51948,113.91965],"南头古城":[22.54035,113.91943],"中山公园":[22.54965,113.91846],"同乐南":[22.55933,113.91397],"新安公园":[22.56528,113.90596],"上川":[22.57976,113.89146],"流塘":[22.58669,113.88465],"宝安客运站":[22.59252,113.87867],"宝田一路":[22.59763,113.87355],"平峦山":[22.60645,113.86478],"西乡桃源":[22.61409,113.85734],"钟屋南":[22.62182,113.85409],"黄田":[22.63393,113.84016],"兴围":[22.64594,113.82949],"福围":[22.65985,113.81634],"怀德":[22.66938,113.81404],"桥头西":[22.68578,113.79234],"福海西":[22.69122,113.78433],"国展":[22.69827,113.77334],"国展北":[22.70803,113.77183],"海上田园南":[22.72146,113.76939],"海上田园东":[22.73399,113.77611],"蚝乡":[22.74346,113.78507],"沙蚝":[22.74252,113.79664],"沙井古墟":[22.74721,113.80342],"步涌":[22.76104,113.80744],"朗下":[22.77039,113.81303],"李松蓢":[22.80749,113.88941],"下村":[22.79636,113.88969],"上村":[22.78769,113.88946],"新庄":[22.76916,113.89785],"将围":[22.75978,113.90108],"月亮路":[22.7495,113.90605],"德雅路":[22.74166,113.94232],"红坳公园":[22.72641,113.94128],"石岩":[22.68316,113.93344],"罗租":[22.67096,113.9288],"应人石":[22.64706,113.9216],"百旺":[22.62524,113.93416],"石鼓":[22.57774,113.93916],"高新北":[22.55977,113.9406],"高新中":[22.54996,113.94044],"人才公园":[22.51488,113.9383],"深圳湾口岸":[22.50603,113.94535],"罗湖北":[22.58327,114.10792],"石芽岭":[22.63114,114.1328],"六约北":[22.64534,114.17074],"四联":[22.65131,114.18803],"坳背":[22.67183,114.20876],"嶂背":[22.69474,114.24532],"南约":[22.69076,114.27289],"宝龙":[22.69119,114.29299],"锦龙":[22.68291,114.32898],"坪山围":[22.69399,114.33874],"坪山广场":[22.70432,114.34371],"坪山中心":[22.71143,114.34722],"坑梓":[22.74796,114.36593],"沙田":[22.7587,114.39553],"园山西坑":[22.61888,114.22016],"安良":[22.63055,114.21494],"福坑":[22.63851,114.21728],"大康":[22.64201,114.22453],"园山":[22.64833,114.23319],"大安":[22.65773,114.23105],"吉溪":[22.66325,114.22775],"金源":[22.67598,114.22669],"大运中心":[22.69836,114.21565],"龙城公园":[22.70725,114.21357],"黄阁坑":[22.72206,114.21334],"愉园":[22.73111,114.21849],"回龙埔":[22.73199,114.23108],"尚景":[22.73217,114.23888],"盛平":[22.7344,114.24767],"龙园":[22.73385,114.26148],"新塘围":[22.72843,114.28119],"龙东":[22.72448,114.29152],"宝龙同乐":[22.71203,114.30742],"坪山":[22.70867,114.3227],"新和":[22.70602,114.33052],"六和":[22.69863,114.33283],"坪环":[22.68809,114.34166],"东纵纪念馆":[22.6888,114.35082],"沙壆":[22.68915,114.35986],"燕子湖":[22.6911,114.37009],"石井":[22.69455,114.37824],"技术大学":[22.70103,114.39549],"田心":[22.69637,114.40931],"国展南":[22.68671,113.77307],"会展城":[22.71504,113.76462]},"hk":{"金钟":[22.27863,114.16552],"会展":[22.28161,114.17569],"红磡":[22.3029,114.18225],"旺角东":[22.32219,114.17271],"九龙塘":[22.33687,114.17674],"大围":[22.37305,114.17845],"沙田":[22.383,114.18774],"火炭":[22.39529,114.19811],"马场":[22.40048,114.2029],"大学":[22.41357,114.2101],"大埔墟":[22.44465,114.17063],"太和":[22.45107,114.16106],"粉岭":[22.49199,114.13881],"上水":[22.50116,114.12803],"罗湖":[22.52818,114.11334],"落马洲":[22.51446,114.06568],"乌溪沙":[22.42913,114.2439],"马鞍山":[22.42482,114.23161],"恒安":[22.41751,114.22575],"大水坑":[22.4086,114.2228],"石门":[22.38766,114.20832],"第一城":[22.38288,114.20355],"沙田围":[22.37703,114.19499],"车公庙":[22.37477,114.18618],"显径":[22.36396,114.17081],"钻石山":[22.3397,114.20144],"启德":[22.3305,114.19937],"宋皇台":[22.3259,114.19133],"土瓜湾":[22.31662,114.18754],"何文田":[22.30952,114.18262],"尖东":[22.29556,114.17507],"柯士甸":[22.30424,114.1666],"南昌":[22.32643,114.15375],"美孚":[22.33889,114.13656],"荃湾西":[22.36835,114.10993],"锦上路":[22.4348,114.06342],"元朗":[22.44622,114.03529],"朗屏":[22.44767,114.02545],"天水围":[22.4477,114.00426],"兆康":[22.41186,113.97882],"屯门":[22.39495,113.97311],"香港":[22.28472,114.15807],"九龙":[22.30493,114.1616],"奥运":[22.3177,114.16028],"荔景":[22.34832,114.12606],"青衣":[22.3585,114.10675],"欣澳":[22.33198,114.02891],"东涌":[22.29028,113.93851],"机场":[22.31592,113.93655],"博览馆":[22.32199,113.94222],"坚尼地城":[22.2815,114.12847],"香港大学":[22.28398,114.13551],"西营盘":[22.28543,114.14264],"上环":[22.28684,114.15216],"中环":[22.2819,114.1592],"湾仔":[22.27758,114.17286],"铜锣湾":[22.27939,114.18374],"天后":[22.28228,114.1917],"炮台山":[22.28756,114.19331],"北角":[22.29091,114.20075],"鲗鱼涌":[22.28817,114.20899],"太古":[22.28464,114.21632],"西湾河":[22.28163,114.22229],"筲箕湾":[22.27907,114.22889],"杏花邨":[22.27667,114.23972],"柴湾":[22.26445,114.23704],"尖沙咀":[22.29726,114.1724],"佐敦":[22.30467,114.17175],"油麻地":[22.3128,114.17058],"旺角":[22.31931,114.16937],"太子":[22.32445,114.1683],"深水埗":[22.33073,114.16234],"长沙湾":[22.33551,114.15616],"荔枝角":[22.3374,114.14841],"葵芳":[22.35682,114.12779],"葵兴":[22.36317,114.1312],"大窝口":[22.37082,114.12501],"荃湾":[22.37374,114.11764],"黄埔":[22.30495,114.18954],"石硖尾":[22.33202,114.16885],"乐富":[22.33802,114.18723],"黄大仙":[22.34157,114.19401],"彩虹":[22.33499,114.20882],"九龙湾":[22.32347,114.21409],"牛头角":[22.31545,114.21896],"观塘":[22.31213,114.22651],"蓝田":[22.30689,114.23308],"油塘":[22.29779,114.23716],"调景岭":[22.30408,114.25237],"将军澳":[22.30736,114.25992],"坑口":[22.31459,114.26468],"宝琳":[22.32249,114.2579],"康城":[22.29556,114.26875],"海洋公园":[22.24858,114.17437],"黄竹坑":[22.24786,114.16751],"利东":[22.24219,114.15583],"海怡半岛":[22.24284,114.14875],"迪士尼":[22.31539,114.04514]}}</script>
+<script>
+(function(){
+  var ROUTE_DATA = JSON.parse(document.getElementById('route-data').textContent);
+  var BUS_DATA = JSON.parse(document.getElementById('bus-data').textContent);
+  var PORTS = [
+    { name:'文锦渡口岸', lat:22.5440, lon:114.1269, szStation:'文锦', szWalkMinutes:5, fixedLine:'文锦渡快线', hkStation:'上水', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:15 },
+    { name:'罗湖口岸', lat:22.5287, lon:114.1136, szStation:'罗湖', szWalkMinutes:8, hkStation:'罗湖', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
+    { name:'福田口岸/落马洲', lat:22.5254, lon:114.0704, szStation:'福田口岸', szWalkMinutes:3, hkStation:'落马洲', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
+    { name:'深圳湾口岸', lat:22.5028, lon:113.9472, szStation:'深圳湾口岸', szWalkMinutes:8, fixedLine:'B2P', hkStation:'天水围', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:32 },
+    { name:'皇岗口岸', lat:22.5248, lon:114.0717, szStation:'皇岗口岸', szWalkMinutes:5, fixedLine:'皇巴', hkStation:'落马洲', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:8 },
+    { name:'莲塘口岸', lat:22.5545, lon:114.1616, szStation:'莲塘口岸', szWalkMinutes:5, fixedLine:'B7', hkStation:'粉岭', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:20 }
+  ];
+  function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  function distKm(a,b){var R=6371,toR=Math.PI/180;var dLat=(b.lat-a.lat)*toR,dLon=(b.lon-a.lon)*toR;var la=a.lat*toR,lb=b.lat*toR;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la)*Math.cos(lb)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(h));}
+  function walkMin(km){return Math.max(1,Math.round(km*1.28/0.075));}
+  function parseCoord(s){if(!s)return null;var a=String(s).split(',').map(Number);return a.length===2&&a.every(Number.isFinite)?{lat:a[0],lon:a[1]}:null;}
+  function stationNode(region,line,zh){return region+'|'+line+'|'+zh;}
+  function addEdge(g,from,to,e){if(!g[from])g[from]=[];g[from].push(Object.assign({},e,{source:from,target:to}));}
+  function buildGraph(opts){
+    var g={},lineNodes={sz:{},hk:{}},EXCLUDE={'马场':1,'迪士尼':1};
+    ['sz','hk'].forEach(function(region){
+      // 线路顺序复用 SZ_METRO / MTR_DATA；ROUTE_DATA 只提供坐标
+      var lines=window.ROUTE_LINES[region], coords=ROUTE_DATA[region]||{};
+      Object.keys(lines).forEach(function(line){
+        var arr=(lines[line]||[]).map(function(zh){var c=coords[zh];return c?{zh:zh,lat:c[0],lon:c[1]}:null;}).filter(Boolean);
+        arr.forEach(function(st){ if(st.lat==null||st.lon==null||EXCLUDE[st.zh]) return; var id=stationNode(region,line,st.zh); (lineNodes[region][st.zh]=lineNodes[region][st.zh]||[]).push({id:id,line:line,zh:st.zh,lat:st.lat,lon:st.lon}); });
+        var use=arr.filter(function(st){return st.lat!=null&&st.lon!=null&&!EXCLUDE[st.zh];});
+        for(var i=0;i<use.length-1;i++){ var a=use[i],b=use[i+1]; var ia=stationNode(region,line,a.zh),ib=stationNode(region,line,b.zh); addEdge(g,ia,ib,{kind:'metro',region:region,line:line,from:a.zh,to:b.zh,minutes:2.5}); addEdge(g,ib,ia,{kind:'metro',region:region,line:line,from:b.zh,to:a.zh,minutes:2.5}); }
+      });
+    });
+    ['sz','hk'].forEach(function(region){ Object.keys(lineNodes[region]).forEach(function(zh){ var ns=lineNodes[region][zh]; if(ns.length<2)return; ns.forEach(function(a){ ns.forEach(function(b){ if(a.id!==b.id) addEdge(g,a.id,b.id,{kind:'transfer',region:region,station:zh,toStation:zh,fromLine:a.line,toLine:b.line,minutes:4}); }); }); }); });
+    // 香港异名换乘：中环/香港同付费区；尖沙咀/尖东出站步行
+    [['中环','香港',4],['尖沙咀','尖东',6]].forEach(function(pair){
+      var A=lineNodes.hk[pair[0]]||[], B=lineNodes.hk[pair[1]]||[];
+      A.forEach(function(a){ B.forEach(function(b){ if(a.line===b.line)return;
+        addEdge(g,a.id,b.id,{kind:'transfer',region:'hk',station:pair[0],toStation:pair[1],fromLine:a.line,toLine:b.line,minutes:pair[2]});
+        addEdge(g,b.id,a.id,{kind:'transfer',region:'hk',station:pair[0],toStation:pair[1],fromLine:b.line,toLine:a.line,minutes:pair[2]});
+      }); });
+    });
+    var home=opts.home,school=opts.school;
+    var hc=[]; Object.keys(lineNodes.sz).forEach(function(zh){ var ns=lineNodes.sz[zh], d=distKm(home,ns[0]), m=walkMin(d); if(m<=45)hc.push({zh:zh,nodes:ns,d:d,m:m}); }); hc.sort(function(a,b){return a.d-b.d;});
+    hc.slice(0,6).forEach(function(c){ c.nodes.forEach(function(n){ addEdge(g,'HOME',n.id,{kind:'walk',region:'sz',from:opts.originName,to:c.zh,minutes:c.m}); }); });
+    var sc=[]; Object.keys(lineNodes.hk).forEach(function(zh){ var ns=lineNodes.hk[zh], d=distKm(school,ns[0]), m=walkMin(d); if(m<=45)sc.push({zh:zh,nodes:ns,d:d,m:m}); }); sc.sort(function(a,b){return a.d-b.d;});
+    sc.slice(0,6).forEach(function(c){ c.nodes.forEach(function(n){ addEdge(g,n.id,'SCHOOL',{kind:'walk',region:'hk',from:c.zh,to:opts.destinationName,minutes:c.m}); }); });
+    PORTS.forEach(function(p){
+      var node='PORT|'+p.name;
+      // 去程起点在深圳；深圳端无禁区，允许家直接步行到口岸
+      var hm=walkMin(distKm(home,p));
+      if(hm<=40) addEdge(g,'HOME',node,{kind:'walk',region:'sz',from:opts.originName,to:p.name,minutes:hm});
+      var pns=lineNodes.sz[p.szStation]||[];
+      if(pns.length){ var pm=Number(p.szWalkMinutes)||5; pns.forEach(function(n){ addEdge(g,n.id,node,{kind:'walk',region:'sz',from:p.szStation,to:p.name,minutes:pm}); }); }
+      (lineNodes.hk[p.hkStation]||[]).forEach(function(n){ addEdge(g,node,n.id,{kind:'port',port:p.name,region:'hk',from:p.name,to:p.hkStation,crossMode:p.crossMode,crossMinutes:p.crossMinutes,afterMode:p.afterMode,afterMinutes:p.afterMinutes,line:p.fixedLine||'跨境巴士',minutes:p.crossMinutes+p.afterMinutes}); });
+      // 往香港方向巴士：口岸 -> 巴士站点 -> 附近港铁站
+      (BUS_DATA.routes||[]).forEach(function(br){
+        var srcStops=br.stops||[], stopMap=BUS_DATA.stops||{};
+        var stops=srcStops.map(function(id){var x=stopMap[String(id)];return x?{name:x[0],lat:x[1],lon:x[2]}:null;}).filter(Boolean);
+        if(br.port!==p.name || stops.length<2) return;
+        var cum=0, prev=stops[0];
+        for(var bi=1; bi<stops.length; bi++){
+          var st=stops[bi];
+          cum += distKm(prev,st)*1.35;
+          var busMin = cum/22*60 + bi*0.4;
+          prev=st;
+          var nearest=null;
+          Object.keys(lineNodes.hk).forEach(function(zh){
+            var ns=lineNodes.hk[zh]; if(!ns.length) return;
+            var d=distKm(st,ns[0]), w=walkMin(d);
+            if(w<=20 && (!nearest || d<nearest.d)) nearest={zh:zh,nodes:ns,d:d,w:w};
+          });
+          if(nearest){
+            var total=p.crossMinutes+6+busMin+nearest.w;
+            nearest.nodes.forEach(function(n){
+              addEdge(g,node,n.id,{kind:'busbridge',port:p.name,region:'hk',route:br.route,operator:br.operator,fromStop:stops[0].name,toStop:st.name,station:nearest.zh,crossMinutes:p.crossMinutes,busMinutes:busMin,walkMinutes:nearest.w,minutes:total});
+            });
+          }
+        }
+      });
+    });
+    return g;
+  }
+  function planOne(opts,portName){
+    var g=buildGraph(opts), dist={'HOME':0}, prev={}, pq=[{id:'HOME',d:0}];
+    while(pq.length){
+      pq.sort(function(a,b){return a.d-b.d;}); var cur=pq.shift(); if(cur.d!==dist[cur.id])continue; if(cur.id==='SCHOOL')break;
+      (g[cur.id]||[]).forEach(function(e){ if(String(e.target).indexOf('PORT|')===0 && e.target!=='PORT|'+portName)return; var nd=cur.d+e.minutes; if(nd<(dist[e.target]==null?Infinity:dist[e.target])){dist[e.target]=nd;prev[e.target]={from:cur.id,edge:e};pq.push({id:e.target,d:nd});} });
+    }
+    if(dist.SCHOOL==null)return {ok:false,port:portName,error:'没有可行路线'};
+    var edges=[],at='SCHOOL'; while(at!=='HOME'){var p=prev[at];if(!p)return {ok:false,port:portName,error:'路径回溯失败'};edges.push(p.edge);at=p.from;} edges.reverse();
+    var legs=[],arrived=false,crossed=false;
+    edges.forEach(function(e){
+      if(e.kind==='walk'&&String(e.target).indexOf('PORT|')===0){ var wf=e.from, wt=e.to; if(wf===wt) wf=wf+'站'; legs.push({type:'walk',region:e.region,from:wf,to:wt,plan:Math.round(e.minutes)}); if(!arrived){legs.push({type:'portArrive',region:'port',plan:null});arrived=true;} }
+      else if(e.kind==='port'){ legs.push({type:'port',region:'port',plan:Math.round(e.crossMinutes)}); if(e.afterMinutes>0){var al={type:e.afterMode,region:'hk',from:e.from,to:e.to,plan:Math.round(e.afterMinutes)};if(e.afterMode==='bus')al.line=e.line||'巴士';legs.push(al);} arrived=true; }
+      else if(e.kind==='busbridge'){ if(!crossed){legs.push({type:'port',region:'port',plan:Math.round(e.crossMinutes)});crossed=true;} legs.push({type:'bus',region:'hk',line:e.route,from:e.fromStop,to:e.toStop,plan:Math.round(e.busMinutes+6)}); if(e.walkMinutes>0)legs.push({type:'walk',region:'hk',from:e.toStop,to:e.station,plan:Math.round(e.walkMinutes)}); }
+      else if(e.kind==='walk')legs.push({type:'walk',region:e.region,from:e.from,to:e.to,plan:Math.round(e.minutes)});
+      else if(e.kind==='metro')legs.push({type:'metro',region:e.region,line:e.line,from:e.from,to:e.to,plan:Math.round(e.minutes)});
+      else if(e.kind==='transfer')legs.push({type:'transfer',region:e.region,station:e.station,toStation:e.toStation||e.station,fromLine:e.fromLine,toLine:e.toLine,plan:Math.round(e.minutes)});
+    });
+    var merged=[]; legs.forEach(function(l){var last=merged[merged.length-1]; if(l.type==='metro'&&last&&last.type==='metro'&&last.region===l.region&&last.line===l.line){last.to=l.to;last.plan+=l.plan;}else merged.push(Object.assign({},l));});
+    var total=merged.reduce(function(a,l){return a+(Number(l.plan)||0);},0);
+    return {ok:true,port:portName,total:total,legs:merged};
+  }
+  function planRoutes(cfg){
+    var home=cfg.originCoord?parseCoord(cfg.originCoord):null, school=cfg.destinationCoord?parseCoord(cfg.destinationCoord):null;
+    if(!home||!school)return {ok:false,error:'请先在设置中填写住宅和学校的经纬度'};
+    var opts={home:home,school:school,originName:cfg.origin||'家',destinationName:cfg.destination||'学校'};
+    var routes=[];
+    var ports=[];
+    [cfg.mainPort,cfg.backupPort].forEach(function(p){ if(p && ports.indexOf(p)<0) ports.push(p); });
+    ports.forEach(function(p){routes.push(planOne(opts,p));});
+    routes.sort(function(a,b){
+      if(a.ok!==b.ok)return a.ok?-1:1;
+      return (Number(a.total)||Infinity)-(Number(b.total)||Infinity);
+    });
+    return {ok:routes.some(function(r){return r.ok;}),routes:routes};
+  }
+  window.RoutePlanner={planRoutes:planRoutes};
+  // 手动添加行程：当前 ETA 口岸线优先使用内置站点，不请求 API
+  var LOCAL_BUS_STOPS={};
+  (BUS_DATA.routes||[]).forEach(function(r){
+    var opMap={KMB:'九巴',CTB:'城巴',NLB:'屿巴',GMB:'小巴'};
+    var op=opMap[r.operator]; if(!op||!r.route||!r.stops||!r.stops.length)return;
+    var names=[], stopMap=BUS_DATA.stops||{};
+    (r.stops||[]).forEach(function(id){var st=stopMap[String(id)];if(st&&st[0]&&names.indexOf(st[0])<0)names.push(st[0]);});
+    LOCAL_BUS_STOPS[op+':'+r.route]=names;
+  });
+  window.LOCAL_BUS_STOPS=LOCAL_BUS_STOPS;
+  var overlay=document.getElementById('planOverlay'),body=document.getElementById('planBody');
+  function close(){overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');}
+  function label(l){
+    if(l.type==='walk')return ['步行',l.from+' → '+l.to];
+    if(l.type==='metro')return ['地铁',l.line+' · '+l.from+' → '+l.to];
+    if(l.type==='transfer')return ['转乘',l.fromLine+' → '+l.toLine+' · '+(l.toStation&&l.toStation!==l.station?(l.station+' ↔ '+l.toStation):l.station)];
+    if(l.type==='bus')return ['巴士',(l.line||'巴士')+' · '+l.from+' → '+l.to];
+    if(l.type==='portArrive')return ['到口岸','到达口岸'];
+    if(l.type==='port')return ['过关','排队与查验'];
+    return [l.type,l.from||''];
+  }
+  function render(){
+    var cfg={};try{cfg=JSON.parse(localStorage.getItem('terminus_config_v1_2')||'{}');}catch(e){}
+    var result=planRoutes(cfg);
+    if(!result.ok){body.innerHTML='<div class="plan-empty">'+(result.error||'没有生成路线')+'</div>';return;}
+    var html='';
+    result.routes.forEach(function(r){
+      if(!r.ok){html+='<div class="plan-route"><div class="plan-route-head"><span class="plan-route-port">'+r.port+'</span></div><div class="plan-empty">没有可行路线</div></div>';return;}
+      html+='<div class="plan-route"><div class="plan-route-head"><span class="plan-route-port">'+esc(r.port)+'</span><span class="plan-route-time">'+Number(r.total||0)+' 分钟</span></div>';
+      r.legs.forEach(function(l){var x=label(l);html+='<div class="plan-leg"><span class="plan-leg-type">'+esc(x[0])+'</span><span class="plan-leg-body">'+esc(x[1])+'</span><span class="plan-leg-min">'+(l.plan==null?'':Number(l.plan)+' 分钟')+'</span></div>';});
+      html+='<button type="button" class="plan-apply" data-plan-port="'+esc(r.port)+'">应用这条路线</button></div>';
+    });
+    body.innerHTML=html;
+    body.querySelectorAll('[data-plan-port]').forEach(function(btn){btn.addEventListener('click',function(){var r=result.routes.find(function(x){return x.port===btn.getAttribute('data-plan-port');});if(r&&r.ok&&window.PathApp&&PathApp.applyPlan){PathApp.applyPlan(r.legs);close();}});});
+  }
+  document.getElementById('autoPlanBtn').addEventListener('click',function(){ var cfg={};try{cfg=JSON.parse(localStorage.getItem('terminus_config_v1_2')||'{}');}catch(e){} if(!cfg.originCoord||!cfg.destinationCoord){showToast('请先在设置中定位住宅和学校坐标');return;} render(); overlay.classList.add('show');overlay.setAttribute('aria-hidden','false'); });
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
 })();
 </script>
 
