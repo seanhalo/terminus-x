@@ -6164,10 +6164,13 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             (j.platform_list || []).forEach(function(pl){
                 (pl.route_list || []).forEach(function(tr){
                     if (String(tr.route_no) !== String(lrtState.line)) return;
-                    if (!LRT_CIRCULAR[lrtState.line] && tr.arrival_departure === 'A') return;
                     const mins = parseLrtMinutes(tr);
                     if (mins === null) return;
                     const destZh = lrtSimpDest(tr.dest_ch || tr.dest_en || '—');
+                    const curStation = lrtStationData(lrtState.station);
+                    const curZh = lrtSimpDest((curStation && curStation.zh) || '');
+                    // A 在中间站表示到站后继续载客；只有 A 且终到当前站才是到站车
+                    if (tr.arrival_departure === 'A' && destZh === curZh) return;
                     trains.push({
                         dest: destZh,
                         destEn: tr.dest_en || tr.dest_ch || '',
