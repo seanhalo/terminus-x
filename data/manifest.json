@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026.12.06",
+  "source": "KMB / CTB open data via data.gov.hk; existing app data",
+  "files": {
+    "busData": "data/bus-data.json",
+    "routeData": "data/route-data.json",
+    "transitNetwork": "data/transit-network-data.json",
+    "commonBus": "data/common-bus-data.json"
+  }
+}

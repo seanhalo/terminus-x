@@ -1,4 +1,4 @@
-const CACHE = 'terminus-shell-v106'; // bump when app shell changes
+const CACHE = 'terminus-shell-v130'; // bump when app shell changes
 const SHELL = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const SHELL = [
   './logo-a-purple.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon-180.png'
+  './icons/apple-touch-icon-180.png',
+  './icons/maskable-512.png'
 ];
 
 self.addEventListener('install', function (event) {
