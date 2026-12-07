@@ -1,11 +1,18 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026.12.06",
-  "source": "KMB / CTB open data via data.gov.hk; existing app data",
+  "dataVersion": "2026.12.07",
+  "source": "KMB / CTB / NLB / GMB open data; MTR / Shenzhen Metro official data; OSM",
   "files": {
     "busData": "data/bus-data.json",
     "routeData": "data/route-data.json",
     "transitNetwork": "data/transit-network-data.json",
-    "commonBus": "data/common-bus-data.json"
+    "commonBus": "data/common-bus-data.json",
+    "szFare": "data/sz-fare-data.json"
+  },
+  "sources": {
+    "bus": "KMB / CTB / NLB / GMB open data via data.gov.hk",
+    "mtr": "MTR open data",
+    "szMetroFare": "https://www.sz.gov.cn/szzt2010/zdlyzl/sfxx/bz/fw/content/post_12853619.html",
+    "szMetroFareFile": "https://www.sz.gov.cn/attachment/1/1723/1723434/12853619.xlsx"
   }
 }
