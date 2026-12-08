@@ -331,7 +331,30 @@ input[type="time"] {
             background: var(--action-primary-bg) !important;
             color: var(--action-primary-text) !important;
         }/* ===== 通勤档案历史卡片 ===== */
-        .history-card { padding: 16px; border-radius: 16px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); }.history-date { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text-main); }.history-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--text-sub); margin-bottom: 5px; }.history-row b { color: var(--text-main); font-weight: 600; font-size: 14px; }.history-duration { font-size: 15px; font-weight: 600; color: var(--text-main); margin-top: 8px; }.history-note { font-size: 11px; color: var(--text-sub); margin-top: 8px; line-height: 1.5; }/* ===== 天气二级页面 ===== */
+        .history-card { padding: 16px; border-radius: 16px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); }.history-date { font-size: 17px; font-weight: 600; line-height: 1.25; margin-bottom: 10px; color: var(--text-main); }.history-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--text-sub); margin-bottom: 5px; }.history-row b { color: var(--text-main); font-weight: 600; font-size: 14px; }.history-duration { font-size: 15px; font-weight: 600; color: var(--text-main); margin-top: 8px; }.history-note { font-size: 11px; color: var(--text-sub); margin-top: 8px; line-height: 1.5; }
+        /* ===== 通勤档案二级页面 ===== */
+        #view-history { gap: var(--sp-4); }
+        #view-history .history-mode-toggle { flex: 0 0 auto; margin-left: auto; }
+        #view-history .history-mode-toggle .day-btn { min-width: 50px; padding: 4px 12px; font-size: var(--fs-sm); }
+        #history-list { display: flex; flex-direction: column; gap: 12px; }
+        #view-history .history-empty { text-align: center; color: var(--text-sub); font-size: 13px; padding: 20px; }
+        /* ===== 近 7 个上学日条形图 ===== */
+        #view-history .history-week-card { padding: 16px 18px 14px; }
+        #view-history .history-week-title { font-size: 16px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+        #view-history .history-week-plot { position: relative; height: 132px; margin-top: 8px; }
+        #view-history .history-week-avg { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(120,120,128,.40); pointer-events: none; z-index: 0; }
+        #view-history .history-week-bars { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 5px; }
+        #view-history .history-week-col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+        #view-history .history-week-value { min-height: 14px; line-height: 14px; color: var(--text-main); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        #view-history .history-week-track { width: 100%; height: 112px; display: flex; align-items: flex-end; justify-content: center; }
+        #view-history .history-week-bar { width: min(22px,76%); min-height: 3px; border-radius: 7px 7px 3px 3px; background: var(--text-main); opacity: .9; }
+        #view-history .history-week-labels { display: flex; justify-content: space-between; gap: 5px; margin-top: 9px; }
+        #view-history .history-week-label { flex: 1 1 0; min-width: 0; text-align: center; color: var(--text-main); line-height: 1.2; }
+        #view-history .history-week-label .weekday { display: block; font-size: 11px; font-weight: 600; }
+        #view-history .history-week-label .date { display: block; margin-top: 3px; color: var(--text-main); font-size: 9px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        #view-history .history-week-empty { display: none; margin: 22px 0 8px; color: var(--text-sub); font-size: 12px; text-align: center; }
+        #view-history .history-week-empty.show { display: block; }
+        /* ===== 天气二级页面 ===== */
         .weather-metric { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--text-sub); margin-bottom: 6px; }.weather-metric b { color: var(--text-main); font-weight: 600; font-size: 15px; }.hourly-scroll {
             display: flex;
             gap: 10px;
@@ -1818,6 +1841,28 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <button class="btn primary path-start" id="startBtn">开始行程</button>
         <div class="cum">累积时间 <b id="cumNum">0</b> 分钟</div>
     </div>
+
+    <div id="view-history" class="view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" type="button" onclick="goBack()" aria-label="返回">&lt;</button>
+            <div class="subview-title">通勤档案</div>
+            <div class="day-toggle history-mode-toggle" id="historyModeToggle" role="tablist" aria-label="去程或回程">
+                <span class="seg-indicator" id="historyModeIndicator"></span>
+                <button type="button" class="day-btn history-mode-btn active" data-history-mode="morning" onclick="setHistoryMode('morning')" role="tab" aria-selected="true">去程</button>
+                <button type="button" class="day-btn history-mode-btn" data-history-mode="evening" onclick="setHistoryMode('evening')" role="tab" aria-selected="false">回程</button>
+            </div>
+        </div>
+        <div class="card history-week-card" id="historyWeekCard">
+            <div class="history-week-title">近 7 个上学日</div>
+            <div class="history-week-plot" id="historyWeekPlot">
+                <div class="history-week-avg" id="historyWeekAvg"></div>
+                <div class="history-week-bars" id="historyWeekBars"></div>
+            </div>
+            <div class="history-week-labels" id="historyWeekLabels"></div>
+            <div class="history-week-empty" id="historyWeekEmpty"></div>
+        </div>
+        <div id="history-list"></div>
+    </div>
 </div>
 
 
@@ -2284,14 +2329,6 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
     </div>
 </div>
 
-<div class="modal-overlay" id="history-modal">
-    <div class="modal-content">
-        <div class="modal-title">通勤档案</div>
-        <div id="history-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
-        <button class="btn-save" style="margin-top: 20px;" onclick="closeHistory()">关闭</button>
-    </div>
-</div>
-
 <div class="modal-overlay" id="mtr-station-modal" onclick="if(event.target===this)closeMtrStationModal()">
     <div class="modal-content">
         <div class="modal-title" id="mtr-modal-title">选择车站</div>
@@ -2427,6 +2464,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
 选择起点和终点后计算	Choose origin and destination
 通勤设置	Commute setup
 通勤档案	Commute log
+近 7 个上学日	Last 7 school days
 通勤路径规划	Commute route planning
 去程路径规划	Outbound route planning
 通勤路径	Commute path
@@ -6086,6 +6124,7 @@ JOIE 乐行	JOIE
             [document.getElementById('theme-seg'), document.getElementById('themeIndicator')],
             [document.getElementById('lang-seg'), document.getElementById('langIndicator')],
             [document.getElementById('pathModeToggle'), document.getElementById('pathModeIndicator')],
+            [document.getElementById('historyModeToggle'), document.getElementById('historyModeIndicator')],
             [document.getElementById('mtr-mode-seg'), document.getElementById('mtrModeIndicator')]
         ];
         pairs.forEach(function (p) {
@@ -6171,6 +6210,8 @@ JOIE 乐行	JOIE
             if (window.PathApp) window.PathApp.enter();
         } else if (targetId === 'view-fare') {
             if (window.FareCalc) window.FareCalc.enter();
+        } else if (targetId === 'view-history') {
+            renderHistory();
         }
 
         // 离开游戏页时暂停游戏循环，避免后台空转
@@ -6946,10 +6987,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (e.target === this) closeInfo();
     });
 
-    document.getElementById('history-modal').addEventListener('click', function(e) {
-        if (e.target === this) closeHistory();
-    });
-
 
 
     /* ================= 自绘轻量弹层：备注 / Toast（不使用任何原生弹窗） ================= */
@@ -7054,10 +7091,17 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (p.length !== 3) return String(ymd);
         const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         if (LANG === 'en') {
-            return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         }
-        const week = ['日','一','二','三','四','五','六'][d.getDay()];
-        return p[0] + '.' + p[1] + '.' + p[2] + ' 星期' + week;
+        return p[0] + '.' + p[1] + '.' + p[2];
+    }
+
+    function fmtWeekdayCN(ymd) {
+        const p = String(ymd).split('-');
+        if (p.length !== 3) return '';
+        const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        if (LANG === 'en') return d.toLocaleDateString('en-US', { weekday: 'long' });
+        return '星期' + ['日','一','二','三','四','五','六'][d.getDay()];
     }
 
     function fmtHHMM(ts) {
@@ -7069,53 +7113,159 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function openHistory() { renderHistory(); document.getElementById('history-modal').classList.add('active'); }
-    function closeHistory() { document.getElementById('history-modal').classList.remove('active'); }
+    let historyMode = 'morning';
+
+    function syncHistoryModeUI() {
+        document.querySelectorAll('.history-mode-btn').forEach(function (b) {
+            var on = b.getAttribute('data-history-mode') === historyMode;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (typeof placeSegIndicator === 'function') requestAnimationFrame(placeSegIndicator);
+    }
+
+    function setHistoryMode(mode) {
+        mode = mode === 'evening' ? 'evening' : 'morning';
+        if (mode === historyMode) return;
+        historyMode = mode;
+        renderHistory();
+        syncHistoryModeUI();
+    }
+    window.setHistoryMode = setHistoryMode;
+
+    function openHistory() {
+        switchView('view-history');
+        renderHistory();
+    }
 
     function historyCardHtml(item, kind, noteHtml) {
         const isMorning = (kind === 'morning');
         const out = isMorning ? (item.morningOut != null ? item.morningOut : item.outTime) : item.eveningOut;
         const inTs = isMorning ? (item.morningIn != null ? item.morningIn : item.inTime) : item.eveningIn;
         const dur = Math.max(1, Math.round((inTs - out) / 60000));
-        const title = isMorning ? '通勤档案 · 上学' : '通勤档案 · 放学';
         const outLabel = isMorning ? '出门时间' : '离校时间';
         const inLabel = isMorning ? '到校时间' : '到家时间';
-        const durLabel = isMorning ? '早间耗时' : '晚间耗时';
-        return '<div class="history-card" data-date="' + item.date + '"'
+        const durLabel = T('耗时','Duration');
+        const minLabel = T('分钟','min');
+        return '<div class="history-card" data-date="' + item.date + '" data-kind="' + kind + '"'
             + ' ontouchstart="startPress(event)" ontouchmove="movePress(event)"'
             + ' ontouchend="endPress()" ontouchcancel="endPress()"'
             + ' oncontextmenu="openNote(this.dataset.date); return false;">'
-            + '<div class="history-date">' + title + '</div>'
+            + '<div class="history-date">' + fmtWeekdayCN(item.date) + '</div>'
             + '<div class="history-row"><span>日期</span><b>' + fmtDateCN(item.date) + '</b></div>'
             + '<div class="history-row"><span>' + outLabel + '</span><b>' + fmtHHMM(out) + '</b></div>'
             + '<div class="history-row"><span>' + inLabel + '</span><b>' + fmtHHMM(inTs) + '</b></div>'
-            + '<div class="history-duration">' + durLabel + ' ' + dur + ' 分钟</div>'
+            + '<div class="history-duration">' + durLabel + ' ' + dur + ' ' + minLabel + '</div>'
             + noteHtml
             + '</div>';
     }
 
-    function renderHistory() {
-        const list = document.getElementById('history-list');
-        if (!list) return;
-        if (!historyData.length) {
-            list.innerHTML = '<div style="text-align:center; color:var(--text-sub); font-size:13px; padding:20px;">暂无历史记录</div>';
+    function historyLocalYMD(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function historyWeekDays() {
+        var anchor = new Date();
+        anchor.setHours(12, 0, 0, 0);
+        while (anchor.getDay() === 0 || anchor.getDay() === 6) anchor.setDate(anchor.getDate() - 1);
+        var days = [];
+        for (var i = 0; i < 7; i++) {
+            days.unshift(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate()));
+            anchor.setDate(anchor.getDate() - 1);
+            while (anchor.getDay() === 0 || anchor.getDay() === 6) anchor.setDate(anchor.getDate() - 1);
+        }
+        return days;
+    }
+
+    function historyWeekdayShort(d) {
+        if (LANG === 'en') return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+        return ['日','一','二','三','四','五','六'][d.getDay()];
+    }
+
+    function historyMonthDay(d) {
+        return (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function historyDurationFor(item, mode) {
+        if (!item) return null;
+        var out = mode === 'morning'
+            ? (item.morningOut != null ? item.morningOut : item.outTime)
+            : item.eveningOut;
+        var inTs = mode === 'morning'
+            ? (item.morningIn != null ? item.morningIn : item.inTime)
+            : item.eveningIn;
+        if (out == null || inTs == null) return null;
+        var mins = Math.round((inTs - out) / 60000);
+        return mins > 0 && mins < 600 ? mins : null;
+    }
+
+    function renderHistoryWeek() {
+        var card = document.getElementById('historyWeekCard');
+        if (!card) return;
+        var plot = document.getElementById('historyWeekPlot');
+        var bars = document.getElementById('historyWeekBars');
+        var labels = document.getElementById('historyWeekLabels');
+        var avgLine = document.getElementById('historyWeekAvg');
+        var empty = document.getElementById('historyWeekEmpty');
+        var days = historyWeekDays();
+        var byDate = {};
+        historyData.forEach(function (item) {
+            if (item && item.date) byDate[item.date] = item;
+        });
+        var data = days.map(function (d) {
+            var key = historyLocalYMD(d);
+            return { date: d, key: key, mins: historyDurationFor(byDate[key], historyMode) };
+        });
+        var valid = data.filter(function (x) { return x.mins != null; });
+        if (!valid.length) {
+            plot.style.display = 'none';
+            labels.style.display = 'none';
+            empty.classList.add('show');
+            empty.textContent = T('近 7 个上学日暂无记录','No records in the last 7 school days');
             return;
         }
+        plot.style.display = '';
+        labels.style.display = 'flex';
+        empty.classList.remove('show');
+        var max = Math.max.apply(null, valid.map(function (x) { return x.mins; }));
+        var scaleMax = Math.max(30, Math.ceil(max / 10) * 10);
+        var avg = Math.round(valid.reduce(function (a, x) { return a + x.mins; }, 0) / valid.length);
+        bars.innerHTML = data.map(function (x) {
+            var missing = x.mins == null;
+            return '<div class="history-week-col">'
+                + '<div class="history-week-value">' + (missing ? '' : x.mins) + '</div>'
+                + '<div class="history-week-track">'
+                + (missing ? '' : '<div class="history-week-bar" style="height:' + Math.max(2, (x.mins / scaleMax) * 100) + '%"></div>')
+                + '</div></div>';
+        }).join('');
+        labels.innerHTML = data.map(function (x) {
+            return '<div class="history-week-label"><span class="weekday">' + historyWeekdayShort(x.date) + '</span><span class="date">' + historyMonthDay(x.date) + '</span></div>';
+        }).join('');
+        // 柱形轨道固定 112px；保留平均虚线，但不显示平均数字。
+        avgLine.style.display = '';
+        avgLine.style.bottom = Math.max(0, Math.min(112, (avg / scaleMax) * 112)) + 'px';
+    }
+
+    function renderHistory() {
+        renderHistoryWeek();
+        const list = document.getElementById('history-list');
+        if (!list) return;
+        const isMorning = historyMode === 'morning';
         const cards = [];
-        historyData.forEach(item => {
+        historyData.forEach(function (item) {
             if (!item || !item.date) return;
-            const noteHtml = item.note ? '<div class="history-note">' + escapeHtml(item.note) + '</div>' : '';
-            // 上学卡片：新结构看 morningSaved，旧结构看 outTime/inTime
             const hasMorning = (item.morningSaved === true) ||
                 (item.morningOut != null && item.morningIn != null) ||
                 (item.morningOut === undefined && item.outTime != null && item.inTime != null);
-            // 放学卡片：仅当返程完整存在
             const hasEvening = (item.eveningSaved === true) ||
                 (item.eveningOut != null && item.eveningIn != null);
-            if (hasMorning) cards.push(historyCardHtml(item, 'morning', noteHtml));
-            if (hasEvening) cards.push(historyCardHtml(item, 'evening', hasMorning ? '' : noteHtml));
+            if (isMorning ? !hasMorning : !hasEvening) return;
+            const noteHtml = item.note ? '<div class="history-note">' + escapeHtml(item.note) + '</div>' : '';
+            cards.push(historyCardHtml(item, historyMode, noteHtml));
         });
-        list.innerHTML = cards.join('') || '<div style="text-align:center; color:var(--text-sub); font-size:13px; padding:20px;">暂无历史记录</div>';
+        const emptyText = isMorning ? T('暂无去程记录','No outbound records') : T('暂无回程记录','No return records');
+        list.innerHTML = cards.join('') || '<div class="history-empty">' + emptyText + '</div>';
+        syncHistoryModeUI();
     }
 
     let pressTimer = null, pressStartX = 0, pressStartY = 0;
