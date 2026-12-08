@@ -202,7 +202,7 @@ input[type="time"] {
         .view { display: flex; flex-direction: column; gap: 16px; }.view-enter { animation: view-in .32s var(--ease) both; }@keyframes view-in {
             from { opacity: 0; transform: translateY(10px) scale(.995); }
             to { opacity: 1; transform: none; }
-        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--surface-line); }.bus-line:last-child { border-bottom: none; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-dest { flex: 1; font-size: 13px; color: var(--text-sub); }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-etas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-remark { font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-gmb { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 500; line-height: 14px; color: var(--text-sub); vertical-align: 1px; }.bus-line.minibus-first { margin-top: 4px; padding-top: 12px; }.bus-port-title { cursor: pointer; }.bus-port-title::after { content: " ↗"; font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }#bus-cards { display: flex; flex-direction: column; gap: 16px; }.bus-note { font-size: 11px; color: var(--text-sub); text-align: center; opacity: 0.7; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
+        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--surface-line); }.bus-line:last-child { border-bottom: none; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-dest { flex: 1; font-size: 13px; color: var(--text-sub); }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-etas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-remark { font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-gmb { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 500; line-height: 14px; color: var(--text-sub); vertical-align: 1px; }.bus-line.minibus-first { margin-top: 4px; padding-top: 12px; }.bus-port-title { cursor: default; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }#bus-cards { display: flex; flex-direction: column; gap: 16px; }.bus-note { font-size: 11px; color: var(--text-sub); text-align: center; opacity: 0.7; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
         body.theme-chase .progress-container { background: #333333; }body.theme-chase .hero-time {
             color: #FFFFFF;
             text-shadow: 0 0 30px rgba(94, 156, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.2);
@@ -424,7 +424,7 @@ input[type="time"] {
             border: 1px solid transparent;
             background: transparent;
             transition: color var(--t-fast) var(--ease);
-        }.tab-btn svg { width: 19px; height: 19px; }.tab-inner span { font-size: var(--fs-xs); }.tab-indicator {
+        }.tab-btn svg { width: 20px; height: 20px; }.tab-inner span { font-size: var(--fs-xs); }.tab-indicator {
             position: absolute;
             top: 3px;
             left: 3px;
@@ -463,19 +463,7 @@ input[type="time"] {
             border-radius: var(--radius-pill) !important;
             background: transparent !important;
             box-shadow: none !important;
-        }.day-toggle, .theme-seg { position: relative; }.day-btn, .theme-seg button { position: relative; z-index: 1; }.seg-indicator {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            height: calc(100% - 6px);
-            border-radius: var(--radius-pill);
-            background: var(--seg-active-bg);
-            border: 1px solid var(--seg-active-border);
-            box-shadow: none;
-            transition: transform var(--t-norm) var(--ease), width var(--t-norm) var(--ease);
-            pointer-events: none;
-            z-index: 0;
-        }.day-btn.active, .theme-seg button.active {
+        }.day-toggle, .theme-seg { position: relative; }.day-btn, .theme-seg button { position: relative; z-index: 1; }.day-btn.active, .theme-seg button.active {
             background: transparent !important;
             border-color: transparent !important;
             color: var(--seg-active-text) !important;
@@ -493,7 +481,6 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
 
 #view-fleet .subview-title{font-size:clamp(14px,4.2vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view-fleet .fleet-seg{position:relative;flex:0 0 auto;display:flex;gap:2px;padding:3px;background:var(--seg-bg);border:1px solid var(--seg-border);border-radius:var(--radius-pill);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
-#view-fleet .fleet-pill{position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:var(--radius-pill);background:var(--seg-active-bg);border:1px solid var(--seg-active-border);transition:transform var(--t-norm) var(--ease),width var(--t-norm) var(--ease);pointer-events:none;z-index:0}
 #view-fleet .fleet-seg-btn{position:relative;z-index:1;border:1px solid transparent;background:transparent;border-radius:var(--radius-pill);padding:4px 12px;font-size:var(--fs-sm);font-weight:500;letter-spacing:.02em;color:var(--fleet-seg-inactive);cursor:pointer;transition:color .18s ease}
 #view-fleet .fleet-seg-btn.active{color:var(--seg-active-text)}
 #view-fleet .fleet-group+.fleet-group{margin-top:18px}
@@ -735,7 +722,7 @@ body.theme-chase .path-scope .chip{background:rgba(255,255,255,.06)}
 .path-scope.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 body.theme-chase .path-scope.toast{background:rgba(29,29,31,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* ===== 车费计算器 ===== */
-#view-fare .fare-title{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:4px 4px 0}
+#view-fare .fare-title{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:-6px 4px 0}
 #view-fare .fare-net-tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--seg-bg);border:1px solid var(--seg-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 #view-fare .fare-net-tabs button{flex:1;height:42px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-sub);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s,color .18s}
 #view-fare .fare-net-tabs button.on{background:var(--seg-active-bg);color:var(--seg-active-text);border-color:var(--seg-active-border);box-shadow:0 1px 4px rgba(0,0,0,.08),inset 0 1px 0 #fff}
@@ -968,17 +955,6 @@ body.theme-chase .lm-overlay.center-modal,
 body.theme-chase #overlay.center-modal,
 body.theme-chase #checklist-action-modal{
   background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--liquid-overlay) !important;
-}
-body:not(.theme-chase) .modal-content .history-card,
-body.theme-chase .modal-content .history-card{
-  background: rgba(255,255,255,.22) !important;
-  border: 1px solid rgba(255,255,255,.5) !important;
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-}
-body.theme-chase .modal-content .history-card{
-  background: rgba(255,255,255,.06) !important;
-  border-color: rgba(255,255,255,.12) !important;
 }
 body:not(.theme-chase) .modal-content .cl-chip{
   background: rgba(255,255,255,.26) !important;
@@ -1254,6 +1230,14 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
 .hero-time,.weather-temp,.fare-amount,.mtr-train-row .eta,.bus-eta,
 .path-scope .seg .main,.path-scope .cum b,.mtr-line-chip,.mtr-dir-btn,
 .fleet-card,.fare-amount small{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ===== UI 统一层：返回、分段、图标、玻璃选中态 ===== */
+.setting-chev, .chev { display: inline-flex; align-items: center; justify-content: center; color: var(--text-sub); }
+.setting-chev svg, .chev svg { width: 16px; height: 16px; display: block; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ui-seg { position: relative !important; display: flex !important; align-items: center !important; gap: 2px !important; height: 34px !important; min-height: 34px !important; padding: 3px !important; border-radius: var(--radius-pill) !important; background: var(--seg-bg) !important; border: 1px solid var(--seg-border) !important; box-shadow: var(--glass-shadow) !important; backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) !important; -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) !important; flex: 0 0 auto; }
+.ui-seg > button { position: relative; z-index: 1; min-height: 28px; height: 28px; padding: 0 10px !important; border: 1px solid transparent !important; border-radius: var(--radius-pill) !important; background: transparent !important; color: var(--text-sub) !important; font: inherit !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+.ui-seg > button.active, .ui-seg > button.on { background: var(--seg-active-bg) !important; color: var(--seg-active-text) !important; border-color: var(--seg-active-border) !important; box-shadow: 0 1px 4px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+.ui-seg > button:disabled { opacity: .45; cursor: default; }
 </style>
 </head>
 <body class="launching">
@@ -1323,8 +1307,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
 
     <div class="date-row">
         <div class="date-line" id="date-line">加载日期…</div>
-        <div class="day-toggle">
-            <span class="seg-indicator" id="dayIndicator"></span>
+        <div class="day-toggle ui-seg">
             <button type="button" class="day-btn" id="day-today" onclick="setDayMode('today')">今日</button>
             <button type="button" class="day-btn" id="day-tomorrow" onclick="setDayMode('tomorrow')">明日</button>
         </div>
@@ -1463,26 +1446,24 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="card settings-page-card">
             <div class="setting-row">
                 <span>主题</span>
-                <div class="theme-seg" id="theme-seg">
-                    <span class="seg-indicator" id="themeIndicator"></span>
+                <div class="theme-seg ui-seg" id="theme-seg">
                     <button type="button" data-theme="light" class="active">浅色</button>
                     <button type="button" data-theme="chase">逐光</button>
                 </div>
             </div>
             <div class="setting-row">
                 <span>语言</span>
-                <div class="theme-seg" id="lang-seg">
-                    <span class="seg-indicator" id="langIndicator"></span>
+                <div class="theme-seg ui-seg" id="lang-seg">
                     <button type="button" data-lang="zh" class="active">简体中文</button>
                     <button type="button" data-lang="en">English</button>
                 </div>
             </div>
-            <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径规划</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev">›</span></button>
-            <button type="button" class="setting-row" onclick="switchView('view-fare')"><span>车费计算器</span><span class="setting-chev">›</span></button>
+            <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径规划</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="switchView('view-fare')"><span>车费计算器</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
         </div>
     </div>
 
@@ -1505,7 +1486,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="card fare-options">
             <div class="fare-option-row">
                 <span class="fare-option-label">乘客类型</span>
-                <div class="fare-seg" id="farePassengerSeg"><button type="button" data-pass="adult" class="on">成人</button><button type="button" data-pass="student">学生</button></div>
+                <div class="fare-seg ui-seg" id="farePassengerSeg"><button type="button" data-pass="adult" class="on">成人</button><button type="button" data-pass="student">学生</button></div>
             </div>
             <div class="fare-option-row" id="fareFirstRow" style="display:none">
                 <span class="fare-option-label">东铁线头等车厢</span>
@@ -1525,8 +1506,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="subview-header">
             <button class="back-btn" onclick="goBack()">&lt;</button>
             <div class="subview-title">港铁时刻表</div>
-            <div class="mtr-mode-seg" id="mtr-mode-seg" role="tablist" aria-label="重铁或轻铁">
-                <span class="seg-indicator" id="mtrModeIndicator"></span>
+            <div class="mtr-mode-seg ui-seg" id="mtr-mode-seg" role="tablist" aria-label="重铁或轻铁">
                 <button type="button" class="mtr-mode-btn on" data-mtr-mode="heavy" onclick="mtrSetMode('heavy')" role="tab" aria-selected="true">重铁</button>
                 <button type="button" class="mtr-mode-btn" data-mtr-mode="light" onclick="mtrSetMode('light')" role="tab" aria-selected="false">轻铁</button>
             </div>
@@ -1544,7 +1524,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
                 <div class="st-name" id="mtr-station-name">—</div>
                 <div class="st-en" id="mtr-station-en">—</div>
             </div>
-            <div class="chev">›</div>
+            <div class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></div>
         </button>
         <div class="mtr-dir-seg" id="mtr-dir-seg"></div>
         <div id="mtr-cards"></div>
@@ -1586,8 +1566,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="subview-header">
             <button class="back-btn" type="button" onclick="goBack()">&lt;</button>
             <div class="subview-title">预约车队的士</div>
-            <div class="fleet-seg" id="fleetSeg">
-                <span class="fleet-pill" id="fleetPill"></span>
+            <div class="fleet-seg ui-seg" id="fleetSeg">
                 <button class="fleet-seg-btn active" type="button" data-cur="HKD" onclick="fleetSetCurrency('HKD')">HKD</button>
                 <button class="fleet-seg-btn" type="button" data-cur="CNY" onclick="fleetSetCurrency('CNY')">CNY</button>
                 <button class="fleet-seg-btn" type="button" data-cur="USD" onclick="fleetSetCurrency('USD')">USD</button>
@@ -1827,8 +1806,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="subview-header">
             <button class="back-btn" id="backBtn" aria-label="返回">&lt;</button>
             <div class="subview-title">通勤路径规划</div>
-            <div class="day-toggle path-mode-toggle" id="pathModeToggle" role="tablist" aria-label="去程或回程">
-                <span class="seg-indicator" id="pathModeIndicator"></span>
+            <div class="day-toggle path-mode-toggle ui-seg" id="pathModeToggle" role="tablist" aria-label="去程或回程">
                 <button type="button" class="day-btn path-mode-btn active" data-path-mode="outbound" onclick="setPathMode('outbound')" role="tab" aria-selected="true">去程</button>
                 <button type="button" class="day-btn path-mode-btn" data-path-mode="return" onclick="setPathMode('return')" role="tab" aria-selected="false">回程</button>
             </div>
@@ -1846,8 +1824,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="subview-header">
             <button class="back-btn" type="button" onclick="goBack()" aria-label="返回">&lt;</button>
             <div class="subview-title">通勤档案</div>
-            <div class="day-toggle history-mode-toggle" id="historyModeToggle" role="tablist" aria-label="去程或回程">
-                <span class="seg-indicator" id="historyModeIndicator"></span>
+            <div class="day-toggle history-mode-toggle ui-seg" id="historyModeToggle" role="tablist" aria-label="去程或回程">
                 <button type="button" class="day-btn history-mode-btn active" data-history-mode="morning" onclick="setHistoryMode('morning')" role="tab" aria-selected="true">去程</button>
                 <button type="button" class="day-btn history-mode-btn" data-history-mode="evening" onclick="setHistoryMode('evening')" role="tab" aria-selected="false">回程</button>
             </div>
@@ -1916,17 +1893,17 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
   <div class="field" id="lineField">
     <label>线路</label>
     <select id="lineSel"></select>
-    <button class="line-trigger" id="lineTrigger" aria-haspopup="dialog"><span id="lineTriggerText" class="ph">选择线路</span><span class="chev">›</span></button>
+    <button class="line-trigger" id="lineTrigger" aria-haspopup="dialog"><span id="lineTriggerText" class="ph">选择线路</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
   </div>
   <div class="field" id="fromField">
     <label id="fromLabel">始发站</label>
     <select id="fromSel"></select>
-    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="fromSel"><span class="trigger-text">始发站</span><span class="chev">›</span></button>
+    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="fromSel"><span class="trigger-text">始发站</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
   </div>
   <div class="field" id="toField">
     <label id="toLabel">到达站</label>
     <select id="toSel"></select>
-    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="toSel"><span class="trigger-text">到达站</span><span class="chev">›</span></button>
+    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="toSel"><span class="trigger-text">到达站</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
   </div>
   <div class="field" id="busFromField">
     <label>上车站</label>
@@ -1947,18 +1924,18 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
   <div class="field" id="transferField">
     <label>换乘站</label>
     <select id="transferStation"></select>
-    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="transferStation"><span class="trigger-text">换乘站</span><span class="chev">›</span></button>
+    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="transferStation"><span class="trigger-text">换乘站</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
   </div>
   <div class="field" id="transferToField">
     <label>换乘后站点</label>
     <select id="transferToStation"></select>
-    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="transferToStation"><span class="trigger-text">到达站</span><span class="chev">›</span></button>
+    <button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="transferToStation"><span class="trigger-text">到达站</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
   </div>
   <div class="field" id="transferLinesField">
     <label>线路变化</label>
     <div class="two">
-      <div class="picker-field"><select id="fromLineSel"></select><button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="fromLineSel"><span class="trigger-text">线路</span><span class="chev">›</span></button></div>
-      <div class="picker-field"><select id="toLineSel"></select><button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="toLineSel"><span class="trigger-text">线路</span><span class="chev">›</span></button></div>
+      <div class="picker-field"><select id="fromLineSel"></select><button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="fromLineSel"><span class="trigger-text">线路</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button></div>
+      <div class="picker-field"><select id="toLineSel"></select><button type="button" class="picker-trigger" aria-haspopup="dialog" data-select="toLineSel"><span class="trigger-text">线路</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button></div>
     </div>
   </div>
   <div class="field" id="planField">
@@ -2061,7 +2038,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="input-group">
             <label>上课时间</label>
             <input type="hidden" id="input-school-time">
-            <button type="button" class="time-trigger" id="schoolTimeTrigger" aria-haspopup="dialog"><span id="schoolTimeText">选择时间</span><span class="chev">›</span></button>
+            <button type="button" class="time-trigger" id="schoolTimeTrigger" aria-haspopup="dialog"><span id="schoolTimeText">选择时间</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <div class="input-error" id="err-school-time"></div>
         </div>
 
@@ -2102,17 +2079,24 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div style="text-align:center;margin-top:8px;">
             <button type="button" class="engine-reset" onclick="resetEngine()">重置推理引擎模型</button>
         </div>
-        <div class="version-text">Version 1.15</div>
+        <div class="version-text">Version 1.16</div>
     </div>
 </div>
 
 <div class="modal-overlay" id="info-modal">
     <div class="modal-content">
         <div class="info-title">更新日志</div>
-        <div class="info-version">Version 1.15</div>
+        <div class="info-version">Version 1.16</div>
         <div class="info-divider"></div>
 
         <div class="changelog">
+             <div class="changelog-entry">
+                <div class="changelog-version">Version 1.16 · 通勤档案与上学日图表｜2026.12.08</div>
+                <ul class="changelog-list">
+                    <li><b>通勤档案二级页</b><br>通勤档案从弹窗改为独立二级页面，顶部提供返回箭头、标题“通勤档案”和去程 / 回程切换；历史记录继续使用液态玻璃卡片。</li>
+                    <li><b>近 7 个上学日图表</b><br>新增通勤耗时条形图，按最近 7 个上学日统计并跳过周六日；图表随去程 / 回程切换，用柱形对比每天的通勤耗时。</li>
+                </ul>
+            </div>
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.15 稳定版｜2026.12.06</div>
                 <ul class="changelog-list">
@@ -2956,6 +2940,10 @@ JOIE 乐行	JOIE
 
 
     var EN_CHANGELOG = [
+        '<div class="changelog-entry"><div class="changelog-version">Version 1.16 · Commute log &amp; school-day chart｜Dec 8, 2026</div><ul class="changelog-list">',
+        '<li><b>Commute log page</b><br>The commute log is now a full secondary page with a back arrow, the title “Commute log” and the same outbound / return switch as route planning. History cards keep the liquid-glass style.</li>',
+        '<li><b>Last 7 school days chart</b><br>A new commute-duration bar chart covers the last 7 school days, skips Saturdays and Sundays, and follows the outbound / return switch to compare daily travel time.</li>',
+        '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.15 Stable｜Dec 6, 2026</div><ul class="changelog-list">',
         '<li><b>Futian port fix</b><br>Futian Port and Lok Ma Chau are treated as the same border point, so both main and backup ports can generate routes.</li>',
         '<li><b>18 more bus routes</b><br>Added 18 common Hong Kong bus routes including B1, 276B, 276P, 968, 969 and 960, with a B1 connection at Futian Port.</li>',
@@ -3143,7 +3131,6 @@ JOIE 乐行	JOIE
             b.classList.toggle('active', b.dataset.lang === LANG);
         });
         moveIndicator();
-        placeSegIndicator();
     }
 
     (function initI18n() {
@@ -3734,7 +3721,6 @@ JOIE 乐行	JOIE
         document.querySelectorAll('#theme-seg button').forEach(function (b) {
             b.classList.toggle('active', b.dataset.theme === theme);
         });
-        placeSegIndicator();
         applyChaseTint(true);
         if (fade) {
             void fade.offsetWidth;
@@ -6117,36 +6103,6 @@ JOIE 乐行	JOIE
         }
     }
 
-    /* 分段控件指示器：今日/明日、主题 */
-    function placeSegIndicator() {
-        var pairs = [
-            [document.querySelector('.day-toggle'), document.getElementById('dayIndicator')],
-            [document.getElementById('theme-seg'), document.getElementById('themeIndicator')],
-            [document.getElementById('lang-seg'), document.getElementById('langIndicator')],
-            [document.getElementById('pathModeToggle'), document.getElementById('pathModeIndicator')],
-            [document.getElementById('historyModeToggle'), document.getElementById('historyModeIndicator')],
-            [document.getElementById('mtr-mode-seg'), document.getElementById('mtrModeIndicator')]
-        ];
-        pairs.forEach(function (p) {
-            var track = p[0], ind = p[1];
-            if (!track || !ind) return;
-            if (track.offsetWidth === 0 || track.offsetHeight === 0) return;
-            var active = track.querySelector('.active');
-            if (!active) return;
-            var tr = track.getBoundingClientRect();
-            var br = active.getBoundingClientRect();
-            var first = !ind.dataset.placed;
-            if (first) ind.style.transition = 'none';
-            ind.style.width = br.width + 'px';
-            ind.style.transform = 'translateX(' + (br.left - tr.left - 3) + 'px)';
-            if (first) {
-                void ind.offsetWidth;
-                ind.style.transition = '';
-                ind.dataset.placed = '1';
-            }
-        });
-    }
-
     function switchTab(name) {
         switchView('view-' + name);
     }
@@ -6156,8 +6112,8 @@ JOIE 乐行	JOIE
         document.querySelectorAll('.tab-btn').forEach(function (b) {
             b.classList.toggle('active', b.dataset.tab === 'home');
         });
-        requestAnimationFrame(function () { moveIndicator(); placeSegIndicator(); });
-        window.addEventListener('resize', function () { moveIndicator(); placeSegIndicator(); });
+        requestAnimationFrame(moveIndicator);
+        window.addEventListener('resize', moveIndicator);
     })();
 
     var currentViewId = 'view-home';
@@ -6231,7 +6187,6 @@ JOIE 乐行	JOIE
             target.classList.add(enterClass);
         }
         navDirection = 'forward';
-        placeSegIndicator();
     }
 
     // ============ 港铁时刻表（多线，官方 Next Train） ============
@@ -6386,7 +6341,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         var light = document.querySelector('.mtr-mode-btn[data-mtr-mode="light"]');
         if (heavy) heavy.textContent = mtrT('重铁','Heavy Rail');
         if (light) light.textContent = mtrT('轻铁','Light Rail');
-        if (typeof placeSegIndicator === 'function') requestAnimationFrame(placeSegIndicator);
     }
     function renderMtr() {
         const titleEl = document.querySelector('#view-mtr .subview-title');
@@ -6836,12 +6790,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         </div>`;
     }
 
-    /* 口岸标题点击跳高德：用 data-port 传递，避免把名称拼进内联 JS */
-    document.getElementById('bus-cards').addEventListener('click', function (e) {
-        const t = e.target.closest('.bus-port-title');
-        if (t && t.dataset.port) openPortInAmap(t.dataset.port);
-    });
-
     function renderBusLine(line) {
         let etaHtml;
         if (line.error) {
@@ -6873,13 +6821,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             return '香港侧无专营巴士，请前往乘坐东铁线。';
         }
         return '暂无专营巴士预计到站时间。';
-    }
-
-    function openPortInAmap(port) {
-        const c = PORT_COORDS[port];
-        if (!c) return;
-        const url = `https://uri.amap.com/marker?position=${c.lng},${c.lat}&name=${encodeURIComponent(port)}`;
-        window.open(url, '_blank');
     }
 
     // ============ 工具函数 ============
@@ -6940,7 +6881,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const tomorrowBtn = document.getElementById('day-tomorrow');
         if (todayBtn) todayBtn.classList.toggle('active', effective === 'today');
         if (tomorrowBtn) tomorrowBtn.classList.toggle('active', effective === 'tomorrow');
-        placeSegIndicator();
     }
 
     function todayYMD() {
@@ -7121,7 +7061,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             b.classList.toggle('active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-        if (typeof placeSegIndicator === 'function') requestAnimationFrame(placeSegIndicator);
     }
 
     function setHistoryMode(mode) {
@@ -8560,16 +8499,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         }
     }
 
-    function placePill() {
-        var seg = document.getElementById('fleetSeg');
-        if (!seg) return;
-        var on = seg.querySelector('.fleet-seg-btn.active');
-        var pill = document.getElementById('fleetPill');
-        if (!on || !pill) return;
-        pill.style.width = on.offsetWidth + 'px';
-        pill.style.transform = 'translateX(' + (on.offsetLeft - 3) + 'px)';
-    }
-
     window.fleetSetCurrency = function (cur) {
         if (!(cur in FX)) return;
         CUR = cur;
@@ -8578,7 +8507,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             btns[i].classList.toggle('active', btns[i].getAttribute('data-cur') === cur);
         }
         renderMoney();
-        placePill();
     };
 
     window.fleetOnEnter = function () {
@@ -8589,8 +8517,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             btns[i].classList.toggle('active', btns[i].getAttribute('data-cur') === 'HKD');
         }
         renderMoney();
-        requestAnimationFrame(placePill);
-        setTimeout(placePill, 120);
     };
 
     function loadRates() {
@@ -8637,8 +8563,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     renderMoney();
     loadRates();
-    window.addEventListener('resize', placePill);
-    window.addEventListener('orientationchange', placePill);
 })();
 </script>
 <script>
@@ -9269,7 +9193,6 @@ function syncPathModeUI(){
     b.setAttribute('aria-selected', on ? 'true' : 'false');
     b.disabled = !!live;
   });
-  if(typeof placeSegIndicator === 'function') requestAnimationFrame(placeSegIndicator);
 }
 function setPathMode(mode){
   mode = mode === 'return' ? 'return' : 'outbound';
