@@ -402,7 +402,7 @@ input[type="time"] {
             paint-order: stroke; stroke: var(--m-label-stroke); stroke-width: 5; stroke-linejoin: round;
         }#omMap .rt.k { fill: var(--text-main); font-weight: 600; }#omHalo { fill: var(--m-accent); opacity: var(--m-halo-op); }#omRing { fill: none; stroke: var(--m-ring); stroke-width: 1.5; stroke-dasharray: 3.2 3.2; }#omDot { fill: var(--m-accent); stroke: #FFF; stroke-width: 1.6; }body.theme-chase #omDot { stroke: #12161D; }/* ===== 启程检查单（Checklist）===== */
         .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
-        .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--toggle-track); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--toggle-knob); transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--accent-color); }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
+        .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--toggle-track); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--toggle-knob); transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--text-main); }body.theme-chase .engine-switch.on::after { background:#1D1D1F; }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: var(--surface-chip); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--surface-subtle-border); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
         .tabbar {
@@ -514,8 +514,16 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         /* ===== 港铁时刻表（多线） ===== */
         .refresh-btn{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--text-sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:color .15s ease,background .15s ease}
         .refresh-btn:active,.refresh-btn.pressed{color:var(--text-main)}
-        .refresh-btn.spin svg{animation:spin 1s linear infinite}
-        @keyframes spin{to{transform:rotate(360deg)}}
+        .refresh-btn.spin svg,.refresh-btn.spin-once svg,.settings-icon.spin-once svg{animation:spin-once .72s cubic-bezier(.3,.8,.3,1) 1;transform-origin:50% 50%}
+        /* 行程指南针：与刷新按钮同尺寸 */
+        #view-map .header-actions { display:flex; align-items:center; gap:8px; }
+        .compass-wrap { display:none; align-items:center; gap:6px; }
+        .compass-wrap.show { display:flex; }
+        .compass-btn { padding:0; }
+        .compass-btn svg { width:25px; height:25px; }
+        .compass-needle { transform-box:fill-box; transform-origin:center; transition:transform .18s ease-out; }
+        @media (prefers-reduced-motion: reduce) { .compass-needle { transition:none; } }
+        @keyframes spin{to{transform:rotate(360deg)}}@keyframes spin-once{to{transform:rotate(360deg)}}
         #view-mtr .subview-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
         .mtr-mode-seg{display:flex;gap:4px;padding:2px;background:var(--seg-bg);border:1px solid var(--seg-border);border-radius:var(--radius-pill);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));flex:0 0 auto;position:relative}
         .mtr-mode-btn{min-width:50px;border:1px solid transparent;background:transparent;border-radius:var(--radius-pill);padding:4px 12px;font-size:var(--fs-sm);font-weight:400;color:#8A8A8F;cursor:pointer;font-family:inherit;white-space:nowrap;position:relative;z-index:1;transition:color var(--t-fast)}
@@ -743,7 +751,7 @@ body.theme-chase #view-fare .fare-field{background:rgba(255,255,255,.07);border-
 #view-fare .fare-switch{display:flex;align-items:center;gap:8px}
 #view-fare .fare-switch input{appearance:none;-webkit-appearance:none;width:36px;height:22px;border-radius:999px;background:rgba(128,128,128,.25);position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto;border:none;outline:none}
 #view-fare .fare-switch input:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-#view-fare .fare-switch input:checked{background:var(--text-main)}
+#view-fare .fare-switch input:checked{background:var(--text-main)}body.theme-chase #view-fare .fare-switch input:checked:after{background:#1D1D1F}
 #view-fare .fare-switch input:checked:after{transform:translateX(14px)}
 #view-fare .fare-switch input:disabled{opacity:.35;cursor:not-allowed}
 #view-fare .fare-result{padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
@@ -1295,7 +1303,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
             <span class="header-sub">Terminus X</span>
         </div>
         <div class="header-actions">
-            <div class="settings-icon" onclick="manualRefresh()" title="刷新">
+            <div class="settings-icon" data-spin-refresh onclick="manualRefresh()" title="刷新">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 4 23 10 17 10"></polyline>
                     <polyline points="1 20 1 14 7 14"></polyline>
@@ -1510,7 +1518,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
                 <button type="button" class="mtr-mode-btn on" data-mtr-mode="heavy" onclick="mtrSetMode('heavy')" role="tab" aria-selected="true">重铁</button>
                 <button type="button" class="mtr-mode-btn" data-mtr-mode="light" onclick="mtrSetMode('light')" role="tab" aria-selected="false">轻铁</button>
             </div>
-            <button class="refresh-btn" id="mtr-refresh" onclick="fetchMtrData()" title="刷新" aria-label="刷新">
+            <button class="refresh-btn" id="mtr-refresh" data-spin-refresh onclick="fetchMtrData()" title="刷新" aria-label="刷新">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 4 23 10 17 10"></polyline>
                     <polyline points="1 20 1 14 7 14"></polyline>
@@ -1534,7 +1542,7 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="subview-header">
             <button class="back-btn" onclick="goBack()">&lt;</button>
             <div class="subview-title">巴士时刻表</div>
-            <button class="refresh-btn" onclick="fetchBusData()" title="刷新" aria-label="刷新">
+            <button class="refresh-btn" data-spin-refresh onclick="fetchBusData()" title="刷新" aria-label="刷新">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 4 23 10 17 10"></polyline>
                     <polyline points="1 20 1 14 7 14"></polyline>
@@ -1623,6 +1631,18 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div id="view-map" class="view" style="display:none;">
         <div class="header">
             <div class="header-brand"><span class="header-title">离线地图</span></div>
+            <div class="header-actions">
+                <div class="compass-wrap" id="mapCompassWrap">
+                    <button class="refresh-btn compass-btn" id="mapCompassBtn" type="button" aria-label="下一个点方向" title="下一个点方向">
+                        <!-- Lucide navigation-2 (ISC) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g id="mapCompassNeedle" class="compass-needle">
+                                <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
 
         <div class="card map-card">
@@ -2091,6 +2111,15 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
         <div class="info-divider"></div>
 
         <div class="changelog">
+             <div class="changelog-entry">
+                <div class="changelog-version">Version 1.16 稳定版｜2026.12.10</div>
+                <ul class="changelog-list">
+                    <li><b>车费修复</b><br>机场快线接驳行程改为市区段 + 机场快线段分别计价，补上东铁头等附加费与正确线路，头等现在可选。</li>
+                    <li><b>地图修复</b><br>路径规划模式不再叠加实际足迹和当前位置；回程改按学校 → 家绘制。</li>
+                    <li><b>通勤方向箭头</b><br>离线地图右上角新增方向箭头，按当前行程指向口岸、学校或家，并随设备方向旋转。</li>
+                    <li><b>行程与交互修复</b><br>过滤 GPS 跳点；修正港铁箭头、开关颜色和刷新旋转。</li>
+                </ul>
+            </div>
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.16 · 通勤档案与上学日图表｜2026.12.08</div>
                 <ul class="changelog-list">
@@ -2941,6 +2970,12 @@ JOIE 乐行	JOIE
 
 
     var EN_CHANGELOG = [
+        '<div class="changelog-entry"><div class="changelog-version">Version 1.16 Stable｜Dec 10, 2026</div><ul class="changelog-list">',
+        '<li><b>Fare fixes</b><br>Airport Express transfer trips now price the domestic segment plus the Airport Express segment, with East Rail first-class supplements and correct line badges. First class is selectable.</li>',
+        '<li><b>Map fixes</b><br>Route planning mode no longer overlaps live footprints or current position; return routes are drawn school → home.</li>',
+        '<li><b>Commute direction arrow</b><br>The offline map header now shows a direction arrow toward the port, school or home for the current trip, rotating with device heading.</li>',
+        '<li><b>Trip &amp; interaction fixes</b><br>Filtered GPS jumps, and fixed the MTR chevron, switch colors and refresh rotation.</li>',
+        '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.16 · Commute log &amp; school-day chart｜Dec 8, 2026</div><ul class="changelog-list">',
         '<li><b>Commute log page</b><br>The commute log is now a full secondary page with a back arrow, the title “Commute log” and the same outbound / return switch as route planning. History cards keep the liquid-glass style.</li>',
         '<li><b>Last 7 school days chart</b><br>A new commute-duration bar chart covers the last 7 school days, skips Saturdays and Sundays, and follows the outbound / return switch to compare daily travel time.</li>',
@@ -4735,6 +4770,98 @@ JOIE 乐行	JOIE
             window.OmMap.footprintStop();
         }
     }
+
+    /* ===== 行程指南针：下一个点 = 口岸 / 学校 / 家 ===== */
+    var compassHeading = null;
+    var compassOrientationBound = false;
+
+    function compassPair(v) {
+        if (!v) return null;
+        var a = String(v).replace(/，/g, ',').split(',').map(Number);
+        return (a.length === 2 && a.every(Number.isFinite)) ? { lat: a[0], lon: a[1] } : null;
+    }
+
+    function compassNextPoint() {
+        if (!isCommuting()) return null;
+        var last = window.OmMap && window.OmMap.getLast ? window.OmMap.getLast() : null;
+        if (!last) return null;
+        var zone = window.OmMap && window.OmMap.zoneOf ? window.OmMap.zoneOf(last.lat, last.lon) : '';
+        var cfg = userConfig || {};
+        var port = PORT_COORDS[cfg.mainPort || '深圳湾口岸'];
+        var home = compassPair(cfg.originCoord);
+        var school = compassPair(cfg.destinationCoord);
+        var portPoint = port ? { lat: port.lat, lon: port.lng } : null;
+        var outbound = !!(checkInData.morningOut && !checkInData.morningIn);
+        var returning = !!(checkInData.eveningOut && !checkInData.eveningIn);
+        if (outbound) {
+            if (zone === '香港' && school) return { name: '学校', point: school };
+            return portPoint ? { name: '口岸', point: portPoint } : null;
+        }
+        if (returning) {
+            if (zone === '深圳' && home) return { name: '家', point: home };
+            return portPoint ? { name: '口岸', point: portPoint } : null;
+        }
+        return null;
+    }
+
+    function compassBearing(lat1, lon1, lat2, lon2) {
+        var rad = Math.PI / 180;
+        var p1 = lat1 * rad, p2 = lat2 * rad, dl = (lon2 - lon1) * rad;
+        var y = Math.sin(dl) * Math.cos(p2);
+        var x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    function compassRefresh() {
+        var wrap = document.getElementById('mapCompassWrap');
+        var btn = document.getElementById('mapCompassBtn');
+        var needle = document.getElementById('mapCompassNeedle');
+        if (!wrap || !btn || !needle) return;
+        var target = compassNextPoint();
+        var last = window.OmMap && window.OmMap.getLast ? window.OmMap.getLast() : null;
+        if (!target || !last) { wrap.classList.remove('show'); return; }
+        wrap.classList.add('show');
+        var bearing = compassBearing(last.lat, last.lon, target.point.lat, target.point.lon);
+        var heading = (compassHeading == null) ? 0 : compassHeading;
+        needle.style.transform = 'rotate(' + ((bearing - heading + 360) % 360).toFixed(1) + 'deg)';
+        btn.title = '下一个点：' + target.name;
+        btn.setAttribute('aria-label', '下一个点：' + target.name);
+    }
+
+    function compassApplyOrientation(e) {
+        var h = null;
+        if (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) {
+            h = e.webkitCompassHeading;
+        } else if (e.absolute && typeof e.alpha === 'number' && isFinite(e.alpha)) {
+            h = 360 - e.alpha;
+        }
+        if (h == null) return;
+        compassHeading = (h + 360) % 360;
+        compassRefresh();
+    }
+
+    function compassBindOrientation() {
+        if (compassOrientationBound) return;
+        compassOrientationBound = true;
+        window.addEventListener('deviceorientationabsolute', compassApplyOrientation, true);
+        window.addEventListener('deviceorientation', compassApplyOrientation, true);
+    }
+
+    function compassEnableOrientation() {
+        compassBindOrientation();
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            DeviceOrientationEvent.requestPermission().then(function (state) {
+                if (state === 'granted') {
+                    compassBindOrientation();
+                    compassRefresh();
+                }
+            }).catch(function () {});
+        }
+    }
+
+    compassBindOrientation();
+    document.getElementById('mapCompassBtn')?.addEventListener('click', compassEnableOrientation);
+    setInterval(compassRefresh, 1000);
 
     function manualRefresh() {
         weatherData.szHourly = null;
@@ -6605,6 +6732,17 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         }).join('') : `<div class="bus-no-service">${mtrT('没有找到','No results')}</div>`;
     }
     (function initRefreshPress(){
+        function spinRefreshOnce(el){
+            if(!el)return;
+            el.classList.remove('spin-once');
+            void el.offsetWidth;
+            el.classList.add('spin-once');
+            clearTimeout(el.__spinTimer);
+            el.__spinTimer=setTimeout(function(){el.classList.remove('spin-once');},760);
+        }
+        document.querySelectorAll('[data-spin-refresh]').forEach(function(el){
+            el.addEventListener('click',function(){spinRefreshOnce(el);});
+        });
         document.querySelectorAll('.refresh-btn').forEach(function(btn){
             var press = function(){ btn.classList.add('pressed'); };
             var release = function(){ btn.classList.remove('pressed'); };
@@ -7493,6 +7631,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         el.zone.textContent = z;
         updateDistance(z, lat, lon);
         placeLabels(p);
+        try { if (typeof compassRefresh === 'function') compassRefresh(); } catch (e) {}
     }
 
     /* ---------- 定位：仅页面在前台时读取 ---------- */
@@ -7612,6 +7751,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     var FP_COLOR = '#FF3B30';
     var fpGroup = null;
     var fpLast = null;
+    var fpLastTime = 0;
     var fpTimer = null;
 
     function fpGroupEl() {
@@ -7708,10 +7848,17 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
                 if (footprintPoints.length >= FP_MAX) { footprintStop(); return; }
                 var c = pos.coords;
                 var lat = c.latitude, lon = c.longitude;
-                if (fpLast && distM(fpLast.lat, fpLast.lon, lat, lon) < FP_MIN_DIST) return; // 节流：<200m 不记录
+                var dist = fpLast ? distM(fpLast.lat, fpLast.lon, lat, lon) : 0;
+                /* 相邻记录点移动速度上限 38.89 m/s（约 140km/h，AEL 135km/h 以内） */
+                if (fpLast && fpLastTime) {
+                    var dt = (pos.timestamp - fpLastTime) / 1000;
+                    if (dt > 0 && dist / dt > 38.89) return;
+                }
+                if (fpLast && dist < FP_MIN_DIST) return; // 节流：<200m 不记录
                 if (!fpAccept(lat, lon)) return;        // 超出视口/海里丢弃
                 var prevPoint = fpLast;
                 fpLast = { lat: lat, lon: lon };
+                fpLastTime = pos.timestamp || Date.now();
                 footprintPoints.push({ lat: lat, lon: lon });
                 fpRenderLine();
                 fpAnimateSegment(prevPoint, fpLast);
@@ -7734,6 +7881,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         footprintStop();
         footprintPoints.length = 0;
         fpLast = null;
+        fpLastTime = 0;
         try { localStorage.removeItem(FP_KEY); } catch (e) {}
         var g = fpGroupEl();
         if (g) { while (g.firstChild) g.removeChild(g.firstChild); }
@@ -7823,6 +7971,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     window.OmMap = {
         onShow: function () { syncConfig(); syncMapGpsState(); },
+        getLast: function () { return LAST ? { lat: LAST.lat, lon: LAST.lon, acc: LAST.acc } : null; },
         setPlanMode: setPlanMode,
         isPlanMode: isPlanMode,
         syncConfig: syncConfig,
@@ -10337,6 +10486,30 @@ window.PathApp = {
     var v=(FARE_DATA.mtrAelThrough||[])[i*2+epIdx];
     return v ? v/10 : null;
   }
+  function mtrAelParts(a,b){
+    var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
+    if(aEp === bEp) return null;
+    var endpoint=aEp?a:b, other=aEp?b:a;
+    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
+    var i=FARE_DATA.mtrNames.indexOf(other);
+    if(epIdx<0 || i<0 || i>=96) return null;
+    var k=i*2+epIdx;
+    return {
+      domestic:(FARE_DATA.mtrAelDomestic||[])[k]/10,
+      ael:(FARE_DATA.mtrAelSegment||[])[k]/10
+    };
+  }
+  function mtrAelFirst(a,b,type){
+    var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
+    if(aEp === bEp) return null;
+    var endpoint=aEp?a:b, other=aEp?b:a;
+    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
+    var i=FARE_DATA.mtrNames.indexOf(other);
+    if(epIdx<0 || i<0 || i>=96) return null;
+    var arr=(type==='student')?FARE_DATA.mtrAelFirstStudent:FARE_DATA.mtrAelFirstAdult;
+    var v=(arr||[])[i*2+epIdx];
+    return v ? v/10 : null;
+  }
   function mtrFare(a,b,type){
     if(a === b) return 0;
     /* 机场快线：机场/博览馆经 AEL；学生无 AEL 优惠 */
@@ -10414,14 +10587,28 @@ window.PathApp = {
       studentFare = mtrFare(state.from, state.to, 'student');
       if(adultFare == null){ renderEmpty(); return; }
       var firstExtraValue = null;
-      if(state.first && !ael){
-        firstExtraValue = mtrFirstExtra(state.from, state.to, state.passenger === 'student' ? 'student' : 'adult');
+      if(state.first){
+        if(ael && !(isAelExclusive(state.from) && isAelExclusive(state.to))){
+          firstExtraValue = mtrAelFirst(state.from, state.to, state.passenger === 'student' ? 'student' : 'adult');
+        } else if(!ael){
+          firstExtraValue = mtrFirstExtra(state.from, state.to, state.passenger === 'student' ? 'student' : 'adult');
+        }
       }
       first = firstExtraValue != null;
       total = state.passenger === 'student' ? studentFare : adultFare;
-      rows.push({k: ael ? T('机场快线票价','Airport Express fare') : T('普通车厢票价','Ordinary fare'), v: unit+fmt(adultFare)});
+      var aelOnly = ael && AEL_NAMES.indexOf(state.from) >= 0 && AEL_NAMES.indexOf(state.to) >= 0;
+      var aelParts = (ael && !aelOnly) ? mtrAelParts(state.from, state.to) : null;
+      if(aelParts && aelParts.domestic != null && aelParts.ael != null){
+        rows.push({k:T('单程票票价','Single-journey fare'),v:unit+fmt(aelParts.domestic)});
+        rows.push({k:T('机场快线票价','Airport Express fare'),v:unit+fmt(aelParts.ael)});
+      } else {
+        rows.push({k: ael ? T('机场快线票价','Airport Express fare') : T('单程票票价','Single-journey fare'), v: unit+fmt(adultFare)});
+      }
       if(state.passenger === 'student' && studentFare != null && studentFare !== adultFare){
         rows.push({k:T('学生优惠','Student concession'),v:'− '+unit+fmt(adultFare-studentFare)});
+      }
+      if(state.passenger === 'student'){
+        rows.push({k:T('港铁单程票无学生优惠','No student concession on MTR single tickets'),v:'—'});
       }
       if(first){
         var baseFare = state.passenger === 'student' ? studentFare : adultFare;
@@ -10433,13 +10620,11 @@ window.PathApp = {
     if(total == null){ renderEmpty(); return; }
     $('fareAmount').innerHTML = '<small>'+unit+'</small>'+fmt(total);
     var f = byName(state.from), t = byName(state.to);
-    if(ael){
-      var AL = mtrLine('AEL');
-      var ab = lineBadge(AL.name, AL.color);
-      $('fareRoute').innerHTML = '<span>'+stationDisplay(state.from)+'</span>'+ab+'<span class="arrow">→</span>'+ab+'<span>'+stationDisplay(state.to)+'</span>';
-    } else {
-      $('fareRoute').innerHTML = '<span>'+stationDisplay(state.from)+'</span>'+stationBadges(f)+'<span class="arrow">→</span>'+stationBadges(t)+'<span>'+stationDisplay(state.to)+'</span>';
-    }
+    var AL = mtrLine('AEL');
+    var ab = lineBadge(AL.name, AL.color);
+    var fromBadges = (ael && (isAelExclusive(state.from) || AEL_NAMES.indexOf(state.from) >= 0)) ? ab : stationBadges(f);
+    var toBadges = (ael && (isAelExclusive(state.to) || AEL_NAMES.indexOf(state.to) >= 0)) ? ab : stationBadges(t);
+    $('fareRoute').innerHTML = '<span>'+stationDisplay(state.from)+'</span>'+fromBadges+'<span class="arrow">→</span>'+toBadges+'<span>'+stationDisplay(state.to)+'</span>';
     rows.push({k:T('应付','Total'),v:unit+fmt(total),total:true});
     $('fareBreakdown').innerHTML = rows.map(function(r){
       return '<div class="fare-break-row'+(r.total?' total':'')+'"><span>'+r.k+'</span><b>'+r.v+'</b></div>';
@@ -10466,7 +10651,12 @@ window.PathApp = {
     $('fareToName').classList.toggle('placeholder', !t);
     $('fareFirstRow').style.display = (state.network === 'mtr') ? 'flex' : 'none';
     var aelRoute = isAelExclusive(state.from) || isAelExclusive(state.to);
-    var ealPair = state.network === 'mtr' && !aelRoute && state.from !== state.to && mtrFirstExtra(state.from, state.to, 'adult') != null;
+    var aelDirect = isAelExclusive(state.from) && isAelExclusive(state.to);
+    var ealPair = false;
+    if(state.network === 'mtr' && state.from !== state.to){
+      if(aelRoute && !aelDirect) ealPair = mtrAelFirst(state.from, state.to, 'adult') != null;
+      else if(!aelRoute) ealPair = mtrFirstExtra(state.from, state.to, 'adult') != null;
+    }
     $('fareFirstClass').disabled = !ealPair;
     if(!ealPair) state.first = false;
     $('fareFirstClass').checked = state.first;
