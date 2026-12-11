@@ -72,6 +72,8 @@
             --seg-active-bg: rgba(255, 255, 255, 0.75);
             --seg-active-border: rgba(255, 255, 255, 0.9);
             --seg-active-text: #1D1D1F;
+            --seg-glass-bg: linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.64));
+            --seg-glass-shadow: 0 1px 4px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.75);
             /* ===== 排版 ===== */
             --fs-xs: 10px; --fs-sm: 12px; --fs-md: 14px; --fs-lg: 16px;
             --fs-xl: 20px; --fs-2xl: 26px; --fs-3xl: 32px;
@@ -127,6 +129,8 @@
             --seg-active-bg: rgba(255, 255, 255, 0.14);
             --seg-active-border: rgba(255, 255, 255, 0.20);
             --seg-active-text: #E5E7EB;
+            --seg-glass-bg: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+            --seg-glass-shadow: 0 2px 8px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.10);
         }/* ===== 逐光主题：彩天（中性冷调玻璃，背景随时间变化）===== */
         body.theme-chase {
             --bg-color: #0B0F18;
@@ -141,10 +145,12 @@
             --glass-sat: 165%;
             --glass-border: transparent;
             --glass-border-soft: transparent;
-            --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+            --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             --seg-bg: rgba(30, 38, 52, 0.58);
             background: linear-gradient(180deg, var(--chase-a, #101726), var(--chase-b, #0A0E18));
-        }/* 逐光：卡片外文字加阴影，亮天下也能看清 */
+        }
+        body.theme-chase .ui-seg { border-color: transparent !important; }
+        /* 逐光：卡片外文字加阴影，亮天下也能看清 */
         body.theme-chase .header, body.theme-chase .date-row, body.theme-chase .hero-card, body.theme-chase .section-title, body.theme-chase .game-hint, body.theme-chase .subview-title {
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
         }
@@ -401,7 +407,7 @@ input[type="time"] {
             fill: var(--m-label); font-size: 19px; letter-spacing: 0.4px;
             paint-order: stroke; stroke: var(--m-label-stroke); stroke-width: 5; stroke-linejoin: round;
         }#omMap .rt.k { fill: var(--text-main); font-weight: 600; }#omHalo { fill: var(--m-accent); opacity: var(--m-halo-op); }#omRing { fill: none; stroke: var(--m-ring); stroke-width: 1.5; stroke-dasharray: 3.2 3.2; }#omDot { fill: var(--m-accent); stroke: #FFF; stroke-width: 1.6; }body.theme-chase #omDot { stroke: #12161D; }/* ===== 启程检查单（Checklist）===== */
-        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
+        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center;border-color:transparent!important;box-shadow:0 10px 24px rgba(0,0,0,0.16)!important}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
         .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--toggle-track); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--toggle-knob); transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--text-main); }body.theme-chase .engine-switch.on::after { background:#1D1D1F; }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: var(--surface-chip); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--surface-subtle-border); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
@@ -463,16 +469,13 @@ input[type="time"] {
             border-radius: var(--radius-pill) !important;
             background: transparent !important;
             box-shadow: none !important;
-        }.day-toggle, .theme-seg { position: relative; }.day-btn, .theme-seg button { position: relative; z-index: 1; }.day-btn.active, .theme-seg button.active {
-            background: transparent !important;
-            border-color: transparent !important;
+        }.day-toggle, .theme-seg { position: relative; }.day-btn, .theme-seg button { position: relative; z-index: 1; }.tab-indicator {
+            background: var(--seg-glass-bg) !important;
+            border: 1px solid transparent !important;
             color: var(--seg-active-text) !important;
-            box-shadow: none !important;
-        }.tab-indicator {
-            background: var(--seg-active-bg) !important;
-            border: 1px solid var(--seg-active-border) !important;
-            color: var(--seg-active-text) !important;
-            box-shadow: none !important;
+            box-shadow: var(--seg-glass-shadow) !important;
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
         }/* ===== 统一排版与组件（token 驱动） ===== */
         .header { min-height: var(--header-h); padding: var(--sp-2) 0; }.header-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.header-sub { font-size: var(--fs-xs); color: var(--text-sub); }.subview-header { min-height: var(--header-h); padding: var(--sp-2) 0; gap: var(--sp-2); }.subview-title { flex: 1; text-align: left; font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.section-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }.modal-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.info-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.card-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); }.setting-row { font-size: var(--fs-lg); padding: var(--sp-4) 0; }.hero-title { font-size: var(--fs-md); }.hero-sub { font-size: var(--fs-sm); }.chip { font-size: var(--fs-md); border-radius: var(--radius-sm); }.cl-chip { border-radius: var(--radius-pill); }.cl-add-btn { border-radius: var(--radius-md); }.day-btn { font-size: var(--fs-sm); }.btn-save { border-radius: var(--radius-md); font-size: var(--fs-md); }.action-card { border-radius: var(--radius-md); font-size: var(--fs-md); }.glass-btn { border-radius: var(--radius-md); }.input-group input { border-radius: var(--radius-sm); border-color: var(--line); }.engine-switch { border-radius: var(--radius-pill); }.port-name { font-size: var(--fs-md); }.port-status { font-size: var(--fs-lg); }.weather-city-name { font-size: var(--fs-md); }.weather-temp { font-size: var(--fs-3xl); }.weather-desc { font-size: var(--fs-sm); }.game-ov-title { font-size: var(--fs-2xl); }.game-ov-sub, .game-hint { font-size: var(--fs-sm); }
 #view-fleet{--fleet-ice:rgba(248,160,96,.18);--fleet-ice-press:rgba(248,160,96,.10);--fleet-ice-line:rgba(248,160,96,.34);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.90);--fleet-sheen-a:rgba(255,255,255,.55);--fleet-sheen-b:rgba(255,255,255,.26);--fleet-off-bg:rgba(29,29,31,.06);--fleet-off-text:rgba(29,29,31,.34);--fleet-seg-inactive:#8A8A8F;--fleet-mark:rgba(248,160,96,.82);--fleet-press-line:rgba(248,160,96,.22);font-variant-numeric:tabular-nums}
@@ -514,7 +517,7 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         /* ===== 港铁时刻表（多线） ===== */
         .refresh-btn{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--text-sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:color .15s ease,background .15s ease}
         .refresh-btn:active,.refresh-btn.pressed{color:var(--text-main)}
-        .refresh-btn.spin svg,.refresh-btn.spin-once svg,.settings-icon.spin-once svg{animation:spin-once .72s cubic-bezier(.3,.8,.3,1) 1;transform-origin:50% 50%}
+        .refresh-btn.spin-once svg,.settings-icon.spin-once svg{animation:spin-once .72s cubic-bezier(.3,.8,.3,1) 1;transform-origin:50% 50%}
         /* 行程指南针：与刷新按钮同尺寸 */
         #view-map .header-actions { display:flex; align-items:center; gap:8px; }
         .compass-wrap { display:none; align-items:center; gap:6px; }
@@ -523,7 +526,7 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         .compass-btn svg { width:25px; height:25px; }
         .compass-needle { transform-box:fill-box; transform-origin:center; transition:transform .18s ease-out; }
         @media (prefers-reduced-motion: reduce) { .compass-needle { transition:none; } }
-        @keyframes spin{to{transform:rotate(360deg)}}@keyframes spin-once{to{transform:rotate(360deg)}}
+        @keyframes spin-once{to{transform:rotate(360deg)}}
         #view-mtr .subview-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
         .mtr-mode-seg{display:flex;gap:4px;padding:2px;background:var(--seg-bg);border:1px solid var(--seg-border);border-radius:var(--radius-pill);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));flex:0 0 auto;position:relative}
         .mtr-mode-btn{min-width:50px;border:1px solid transparent;background:transparent;border-radius:var(--radius-pill);padding:4px 12px;font-size:var(--fs-sm);font-weight:400;color:#8A8A8F;cursor:pointer;font-family:inherit;white-space:nowrap;position:relative;z-index:1;transition:color var(--t-fast)}
@@ -1119,10 +1122,6 @@ body.theme-chase{
   --text-main:#EEF0F5;
   --text-sub:#A0A8B8;
   --glass-bg:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 28%,rgba(255,255,255,0) 58%),rgba(29,36,50,.46);
-  --glass-border:rgba(255,255,255,.12);
-  --glass-border-soft:rgba(255,255,255,.06);
-  --glass-shadow:0 20px 48px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.20);
-  --seg-bg:rgba(30,38,52,.58);
   --ui-overlay:rgba(0,0,0,.48);
   --glass-border:transparent;
   --glass-border-soft:transparent;
@@ -1244,8 +1243,59 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
 .setting-chev svg, .chev svg { width: 16px; height: 16px; display: block; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ui-seg { position: relative !important; display: flex !important; align-items: center !important; gap: 2px !important; height: 34px !important; min-height: 34px !important; padding: 3px !important; border-radius: var(--radius-pill) !important; background: var(--seg-bg) !important; border: 1px solid var(--seg-border) !important; box-shadow: var(--glass-shadow) !important; backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) !important; -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) !important; flex: 0 0 auto; }
 .ui-seg > button { position: relative; z-index: 1; min-height: 28px; height: 28px; padding: 0 10px !important; border: 1px solid transparent !important; border-radius: var(--radius-pill) !important; background: transparent !important; color: var(--text-sub) !important; font: inherit !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
-.ui-seg > button.active, .ui-seg > button.on { background: var(--seg-active-bg) !important; color: var(--seg-active-text) !important; border-color: var(--seg-active-border) !important; box-shadow: 0 1px 4px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+.ui-seg > button.active, .ui-seg > button.on { background: var(--seg-glass-bg) !important; color: var(--seg-active-text) !important; border-color: transparent !important; box-shadow: var(--seg-glass-shadow) !important; backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
 .ui-seg > button:disabled { opacity: .45; cursor: default; }
+/* 横向切换容器统一：不画外框，不用顶部 inset 高光 */
+.ui-seg, .mtr-mode-seg, .mtr-dir-seg, .fare-net-tabs {
+    border-color: transparent !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+}
+body.theme-chase .ui-seg,
+body.theme-chase .mtr-mode-seg,
+body.theme-chase .mtr-dir-seg,
+body.theme-chase .fare-net-tabs {
+    box-shadow: 0 12px 28px rgba(0,0,0,.32) !important;
+}
+/* 车费页横向切换有自己的 ID 级覆盖，单独对齐 */
+#view-fare .fare-net-tabs,
+body.theme-chase #view-fare .fare-net-tabs,
+body.theme-chase #view-fare .fare-seg {
+    border-color: transparent !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+}
+body.theme-chase #view-fare .fare-net-tabs {
+    box-shadow: 0 12px 28px rgba(0,0,0,.32) !important;
+}
+/* 横向切换：容器外框和选中项内框都去掉 */
+.ui-seg, .mtr-mode-seg, .mtr-dir-seg, .mtr-line-strip, .fare-net-tabs, .fare-seg {
+    border-color: transparent !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
+}
+.ui-seg > button.active, .ui-seg > button.on,
+.mtr-mode-btn.on, .mtr-dir-btn.on, .mtr-line-chip.on,
+#view-fare .fare-net-tabs button.on, #view-fare .fare-seg button.on {
+    border-color: transparent !important;
+    background: var(--seg-glass-bg) !important;
+    box-shadow: var(--seg-glass-shadow) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+body.theme-chase .ui-seg, body.theme-chase .mtr-mode-seg,
+body.theme-chase .mtr-dir-seg, body.theme-chase .mtr-line-strip,
+body.theme-chase .fare-net-tabs, body.theme-chase .fare-seg {
+    box-shadow: 0 12px 28px rgba(0,0,0,.32) !important;
+}
+body.theme-chase .ui-seg > button.active,
+body.theme-chase .ui-seg > button.on,
+body.theme-chase .mtr-mode-btn.on,
+body.theme-chase .mtr-dir-btn.on,
+body.theme-chase .mtr-line-chip.on,
+body.theme-chase #view-fare .fare-net-tabs button.on,
+body.theme-chase #view-fare .fare-seg button.on {
+    border-color: transparent !important;
+    background: var(--seg-glass-bg) !important;
+    box-shadow: var(--seg-glass-shadow) !important;
+}
 </style>
 </head>
 <body class="launching">
@@ -1492,9 +1542,13 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
             <button class="fare-field" id="fareToBtn" type="button"><span class="fare-field-label" id="fareToLabel">抵达</span><span class="fare-field-value placeholder" id="fareToName">选择车站</span></button>
         </div>
         <div class="card fare-options">
-            <div class="fare-option-row">
+            <div class="fare-option-row" id="farePassengerRow">
                 <span class="fare-option-label">乘客类型</span>
                 <div class="fare-seg ui-seg" id="farePassengerSeg"><button type="button" data-pass="adult" class="on">成人</button><button type="button" data-pass="student">学生</button></div>
+            </div>
+            <div class="fare-option-row" id="fareTicketRow" style="display:none">
+                <span class="fare-option-label">车票类型</span>
+                <div class="fare-seg ui-seg" id="fareTicketSeg"><button type="button" data-ticket="octopus" class="on">八达通</button><button type="button" data-ticket="single">单程票</button></div>
             </div>
             <div class="fare-option-row" id="fareFirstRow" style="display:none">
                 <span class="fare-option-label">东铁线头等车厢</span>
@@ -4005,6 +4059,7 @@ JOIE 乐行	JOIE
         holidayData.loading = false;
         renderHoliday();
         renderUI();
+        try { renderHistory(); } catch (e) {}
     }
 
     /* ===== 香港天文台警告：台风 / 暴雨 → 停课判断 ===== */
@@ -4494,10 +4549,13 @@ JOIE 乐行	JOIE
         return d.getTime();
     }
 
+    function isSchoolDay(dateObj) {
+        return !getRestStatus(dateObj || new Date(), holidayData.list).isRest;
+    }
+
     function isTodaySchoolDay() {
         if (holidayData.loading || warningData.loading || holidayData.stale) return false;
-        if (getRestStatus(new Date(), holidayData.list).isRest) return false;
-        return !warningData.suspended;
+        return isSchoolDay(new Date()) && !warningData.suspended;
     }
 
     /* ============ 校园围栏自动打卡 ============
@@ -6483,7 +6541,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (refresh) {
             refresh.title = mtrT('刷新','Refresh');
             refresh.setAttribute('aria-label', mtrT('刷新','Refresh'));
-            refresh.classList.toggle('spin', state.loading);
         }
         renderMtrMode();
         renderMtrLineStrip(); renderMtrStation(); renderMtrDirs();
@@ -7246,12 +7303,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     function historyWeekDays() {
         var anchor = new Date();
         anchor.setHours(12, 0, 0, 0);
-        while (anchor.getDay() === 0 || anchor.getDay() === 6) anchor.setDate(anchor.getDate() - 1);
+        while (!isSchoolDay(anchor)) anchor.setDate(anchor.getDate() - 1);
         var days = [];
         for (var i = 0; i < 7; i++) {
             days.unshift(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate()));
             anchor.setDate(anchor.getDate() - 1);
-            while (anchor.getDay() === 0 || anchor.getDay() === 6) anchor.setDate(anchor.getDate() - 1);
+            while (!isSchoolDay(anchor)) anchor.setDate(anchor.getDate() - 1);
         }
         return days;
     }
@@ -10416,6 +10473,8 @@ window.PathApp = {
   var MTR_FIRST_EXPECTED=Math.ceil(MTR_FIRST_PAIRS*6/8);
   var MTR_FIRST_ADULT_BYTES=mtrFareBytes(FARE_DATA.mtrFirstAdultPacked6,MTR_FIRST_EXPECTED);
   var MTR_FIRST_STUDENT_BYTES=mtrFareBytes(FARE_DATA.mtrFirstStudentPacked6,MTR_FIRST_EXPECTED);
+  var MTR_FIRST_OCTOPUS_ADULT_BYTES=mtrFareBytes(FARE_DATA.mtrFirstAdultOctopusPacked6,MTR_FIRST_EXPECTED);
+  var MTR_FIRST_OCTOPUS_STUDENT_BYTES=mtrFareBytes(FARE_DATA.mtrFirstStudentOctopusPacked6,MTR_FIRST_EXPECTED);
   function szStationLines(name){
     var st = SDB.sz.byName[name];
     return st && st.lines ? st.lines : [];
@@ -10427,7 +10486,7 @@ window.PathApp = {
     if (name === '机场' || name === '博览馆') return ['AEL'];
     return (st.lines || []).filter(function (l) { return l !== 'AEL'; });
   }
-  var state = { network:'sz', from:'车公庙', to:'后海', passenger:'adult', first:false, pickerSide:null };
+  var state = { network:'sz', from:'车公庙', to:'后海', passenger:'adult', ticket:'octopus', first:false, pickerSide:null };
   function $(id){ return document.getElementById(id); }
 
   function currentStations(){
@@ -10470,23 +10529,25 @@ window.PathApp = {
     return v;
   }
   function isAelExclusive(name){ return name === '机场' || name === '博览馆'; }
-  function aelFare(a,b){
+  function aelFare(a,b,ticket){
     var i = AEL_NAMES.indexOf(a), j = AEL_NAMES.indexOf(b);
     if(i<0 || j<0) return null;
-    var v = AEL_FARES[i*AEL_NAMES.length+j];
+    var fares = ticket === 'octopus' ? (FARE_DATA.aelFaresOctopus || AEL_FARES) : AEL_FARES;
+    var v = fares[i*AEL_NAMES.length+j];
     return v > 0 ? v/10 : null;
   }
-  function mtrAelThrough(a,b){
+  function mtrAelThrough(a,b,ticket){
     var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
     if(aEp === bEp) return null;
     var endpoint=aEp?a:b, other=aEp?b:a;
     var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
     var i=FARE_DATA.mtrNames.indexOf(other);
     if(epIdx<0 || i<0 || i>=96) return null;
-    var v=(FARE_DATA.mtrAelThrough||[])[i*2+epIdx];
+    var through = ticket === 'octopus' ? (FARE_DATA.mtrAelThroughOctopus || []) : (FARE_DATA.mtrAelThrough || []);
+    var v=through[i*2+epIdx];
     return v ? v/10 : null;
   }
-  function mtrAelParts(a,b){
+  function mtrAelParts(a,b,ticket){
     var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
     if(aEp === bEp) return null;
     var endpoint=aEp?a:b, other=aEp?b:a;
@@ -10494,51 +10555,56 @@ window.PathApp = {
     var i=FARE_DATA.mtrNames.indexOf(other);
     if(epIdx<0 || i<0 || i>=96) return null;
     var k=i*2+epIdx;
-    return {
-      domestic:(FARE_DATA.mtrAelDomestic||[])[k]/10,
-      ael:(FARE_DATA.mtrAelSegment||[])[k]/10
-    };
+    var dom = ticket === 'octopus' ? (FARE_DATA.mtrAelDomesticOctopus || []) : (FARE_DATA.mtrAelDomestic || []);
+    var seg = ticket === 'octopus' ? (FARE_DATA.mtrAelSegmentOctopus || []) : (FARE_DATA.mtrAelSegment || []);
+    return { domestic:dom[k]/10, ael:seg[k]/10 };
   }
-  function mtrAelFirst(a,b,type){
+  function mtrAelFirst(a,b,type,ticket){
     var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
     if(aEp === bEp) return null;
     var endpoint=aEp?a:b, other=aEp?b:a;
     var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
     var i=FARE_DATA.mtrNames.indexOf(other);
     if(epIdx<0 || i<0 || i>=96) return null;
-    var arr=(type==='student')?FARE_DATA.mtrAelFirstStudent:FARE_DATA.mtrAelFirstAdult;
+    var arr;
+    if(ticket === 'octopus') arr = type==='student' ? FARE_DATA.mtrAelFirstOctopusStudent : FARE_DATA.mtrAelFirstOctopusAdult;
+    else arr = type==='student' ? FARE_DATA.mtrAelFirstStudent : FARE_DATA.mtrAelFirstAdult;
     var v=(arr||[])[i*2+epIdx];
     return v ? v/10 : null;
   }
-  function mtrFare(a,b,type){
+  function mtrFare(a,b,type,ticket){
     if(a === b) return 0;
     /* 机场快线：机场/博览馆经 AEL；学生无 AEL 优惠 */
     if(isAelExclusive(a) || isAelExclusive(b)){
-      if(isAelExclusive(a) && isAelExclusive(b)) return aelFare(a,b);
-      return mtrAelThrough(a,b);
+      if(isAelExclusive(a) && isAelExclusive(b)) return aelFare(a,b,ticket);
+      return mtrAelThrough(a,b,ticket);
     }
     var i = FARE_DATA.mtrNames.indexOf(a);
     var j = FARE_DATA.mtrNames.indexOf(b);
     if(i<0 || j<0) return null;
     var n = 96; /* 普通港铁站数量；AEL 站追加在末尾 */
     if(i >= n || j >= n) return null;
-    var s = (type === 'student' ? FARE_DATA.mtrStudent : FARE_DATA.mtrAdult);
+    var oct = ticket === 'octopus';
+    var s = type === 'student'
+      ? (oct ? FARE_DATA.mtrStudentOctopus : FARE_DATA.mtrStudent)
+      : (oct ? FARE_DATA.mtrAdultOctopus : FARE_DATA.mtrAdult);
     var k = (i*n+j)*2;
     var v = ALPHA.indexOf(s[k])*36 + ALPHA.indexOf(s[k+1]);
     return v > 0 ? v/10 : null;
   }
-  function isEAL(name){
-    return !!(typeof MTR_DATA !== 'undefined' && MTR_DATA.lines && MTR_DATA.lines.EAL && MTR_DATA.lines.EAL.stations.some(function(s){ return s.zh===name; }));
-  }
-
-  function mtrFirstExtra(a,b,type){
+  function mtrFirstExtra(a,b,type,ticket){
     if(a === b) return null;
     var i=FARE_DATA.mtrNames.indexOf(a),j=FARE_DATA.mtrNames.indexOf(b);
     if(i<0 || j<0 || i>=96 || j>=96) return null;
     if(i>j){var t=i;i=j;j=t;}
     var k=i*96-i*(i+1)/2+(j-i-1);
-    var arr=(type==='student')?MTR_FIRST_STUDENT_BYTES:MTR_FIRST_ADULT_BYTES;
-    var list=(type==='student')?(FARE_DATA.mtrFirstStudentExtras||[]):(FARE_DATA.mtrFirstAdultExtras||[]);
+    var oct = ticket === 'octopus';
+    var arr=oct
+      ? (type==='student'?MTR_FIRST_OCTOPUS_STUDENT_BYTES:MTR_FIRST_OCTOPUS_ADULT_BYTES)
+      : (type==='student'?MTR_FIRST_STUDENT_BYTES:MTR_FIRST_ADULT_BYTES);
+    var list=oct
+      ? (type==='student'?(FARE_DATA.mtrFirstStudentOctopusExtras||[]):(FARE_DATA.mtrFirstAdultOctopusExtras||[]))
+      : (type==='student'?(FARE_DATA.mtrFirstStudentExtras||[]):(FARE_DATA.mtrFirstAdultExtras||[]));
     if(!arr||!arr.length) return null;
     var bit=k*6,byte=bit>>3,shift=bit&7;
     var raw=(arr[byte]>>shift) | (byte+1<arr.length ? (arr[byte+1]<<(8-shift)) : 0);
@@ -10583,31 +10649,34 @@ window.PathApp = {
       if(state.passenger === 'student') rows.push({k:T('学生半价优惠','Student half fare'),v:'− '+unit+fmt(adultFare-total)});
     } else {
       ael = isAelExclusive(state.from) || isAelExclusive(state.to);
-      adultFare = mtrFare(state.from, state.to, 'adult');
-      studentFare = mtrFare(state.from, state.to, 'student');
+      var ticket = state.ticket === 'octopus' ? 'octopus' : 'single';
+      adultFare = mtrFare(state.from, state.to, 'adult', ticket);
+      studentFare = mtrFare(state.from, state.to, 'student', ticket);
       if(adultFare == null){ renderEmpty(); return; }
+      var firstType = (state.passenger === 'student' && ticket === 'octopus') ? 'student' : 'adult';
       var firstExtraValue = null;
       if(state.first){
         if(ael && !(isAelExclusive(state.from) && isAelExclusive(state.to))){
-          firstExtraValue = mtrAelFirst(state.from, state.to, state.passenger === 'student' ? 'student' : 'adult');
+          firstExtraValue = mtrAelFirst(state.from, state.to, firstType, ticket);
         } else if(!ael){
-          firstExtraValue = mtrFirstExtra(state.from, state.to, state.passenger === 'student' ? 'student' : 'adult');
+          firstExtraValue = mtrFirstExtra(state.from, state.to, firstType, ticket);
         }
       }
       first = firstExtraValue != null;
       total = state.passenger === 'student' ? studentFare : adultFare;
       var aelOnly = ael && AEL_NAMES.indexOf(state.from) >= 0 && AEL_NAMES.indexOf(state.to) >= 0;
-      var aelParts = (ael && !aelOnly) ? mtrAelParts(state.from, state.to) : null;
+      var aelParts = (ael && !aelOnly) ? mtrAelParts(state.from, state.to, ticket) : null;
+      var ticketLabel = ticket === 'octopus' ? T('八达通票价','Octopus fare') : T('单程票票价','Single-journey fare');
       if(aelParts && aelParts.domestic != null && aelParts.ael != null){
-        rows.push({k:T('单程票票价','Single-journey fare'),v:unit+fmt(aelParts.domestic)});
+        rows.push({k:ticketLabel,v:unit+fmt(aelParts.domestic)});
         rows.push({k:T('机场快线票价','Airport Express fare'),v:unit+fmt(aelParts.ael)});
       } else {
-        rows.push({k: ael ? T('机场快线票价','Airport Express fare') : T('单程票票价','Single-journey fare'), v: unit+fmt(adultFare)});
+        rows.push({k: ael ? T('机场快线票价','Airport Express fare') : ticketLabel, v: unit+fmt(adultFare)});
       }
-      if(state.passenger === 'student' && studentFare != null && studentFare !== adultFare){
+      if(state.passenger === 'student' && ticket === 'octopus' && studentFare != null && studentFare !== adultFare){
         rows.push({k:T('学生优惠','Student concession'),v:'− '+unit+fmt(adultFare-studentFare)});
       }
-      if(state.passenger === 'student'){
+      if(state.passenger === 'student' && ticket === 'single'){
         rows.push({k:T('港铁单程票无学生优惠','No student concession on MTR single tickets'),v:'—'});
       }
       if(first){
@@ -10650,12 +10719,14 @@ window.PathApp = {
     $('fareToName').textContent = t ? stationDisplay(state.to) : T('选择车站','Choose station');
     $('fareToName').classList.toggle('placeholder', !t);
     $('fareFirstRow').style.display = (state.network === 'mtr') ? 'flex' : 'none';
+    $('fareTicketRow').style.display = (state.network === 'mtr') ? 'flex' : 'none';
+    document.querySelectorAll('#fareTicketSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.ticket === state.ticket); });
     var aelRoute = isAelExclusive(state.from) || isAelExclusive(state.to);
     var aelDirect = isAelExclusive(state.from) && isAelExclusive(state.to);
     var ealPair = false;
     if(state.network === 'mtr' && state.from !== state.to){
-      if(aelRoute && !aelDirect) ealPair = mtrAelFirst(state.from, state.to, 'adult') != null;
-      else if(!aelRoute) ealPair = mtrFirstExtra(state.from, state.to, 'adult') != null;
+      if(aelRoute && !aelDirect) ealPair = mtrAelFirst(state.from, state.to, 'adult', state.ticket) != null;
+      else if(!aelRoute) ealPair = mtrFirstExtra(state.from, state.to, 'adult', state.ticket) != null;
     }
     $('fareFirstClass').disabled = !ealPair;
     if(!ealPair) state.first = false;
@@ -10712,12 +10783,18 @@ window.PathApp = {
     if(tabs[1]) tabs[1].textContent = en ? 'MTR' : '香港地铁';
     if($('fareFromLabel')) $('fareFromLabel').textContent = en ? 'From' : '出发';
     if($('fareToLabel')) $('fareToLabel').textContent = en ? 'To' : '抵达';
-    var opts = document.querySelectorAll('#view-fare .fare-option-label');
-    if(opts[0]) opts[0].textContent = en ? 'Passenger' : '乘客类型';
-    if(opts[1]) opts[1].textContent = en ? 'East Rail first class' : '东铁线头等车厢';
+    var pLabel = document.querySelector('#farePassengerRow .fare-option-label');
+    if(pLabel) pLabel.textContent = en ? 'Passenger' : '乘客类型';
+    var tLabel = document.querySelector('#fareTicketRow .fare-option-label');
+    if(tLabel) tLabel.textContent = en ? 'Ticket type' : '车票类型';
+    var fLabel = document.querySelector('#fareFirstRow .fare-option-label');
+    if(fLabel) fLabel.textContent = en ? 'East Rail first class' : '东铁线头等车厢';
     var passBtns = document.querySelectorAll('#farePassengerSeg button');
     if(passBtns[0]) passBtns[0].textContent = en ? 'Adult' : '成人';
     if(passBtns[1]) passBtns[1].textContent = en ? 'Student' : '学生';
+    var ticketBtns = document.querySelectorAll('#fareTicketSeg button');
+    if(ticketBtns[0]) ticketBtns[0].textContent = en ? 'Octopus' : '八达通';
+    if(ticketBtns[1]) ticketBtns[1].textContent = en ? 'Single ticket' : '单程票';
     var resultLabel = document.querySelector('#view-fare .fare-result-label');
     if(resultLabel) resultLabel.textContent = en ? 'Estimated fare' : '预计车费';
     if($('fareSwapBtn')) $('fareSwapBtn').title = en ? 'Swap origin and destination' : '交换起终点';
@@ -10746,6 +10823,12 @@ window.PathApp = {
       state.passenger = b.dataset.pass;
       document.querySelectorAll('#farePassengerSeg button').forEach(function(x){ x.classList.toggle('on', x.dataset.pass === state.passenger); });
       calculate();
+    });
+    $('fareTicketSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-ticket]'); if(!b) return;
+      state.ticket = b.dataset.ticket === 'single' ? 'single' : 'octopus';
+      state.first = false;
+      renderFields();
     });
     $('fareFirstClass').addEventListener('change', function(e){ state.first = e.target.checked; calculate(); });
     $('farePickerOverlay').addEventListener('click', function(e){ if(e.target === e.currentTarget) closePicker(); });
