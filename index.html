@@ -1655,6 +1655,52 @@ body.theme-chase #view-home .weather-card.wc-home{
 body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
 
 </style>
+
+<style id="badge-view-style">
+.badges-view{gap:16px!important}
+.history-badge-entry{height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 17px;border:0;border-radius:999px;background:var(--glass-bg);color:var(--text-main);font:inherit;font-size:12px;font-weight:650;cursor:pointer;box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));white-space:nowrap;flex:0 0 auto}
+.history-badge-entry:active{transform:scale(.98)}
+#view-history .subview-header{gap:8px;padding-right:6px}
+#view-history .history-badge-entry{margin-right:2px}
+@media (max-width:360px){
+  #view-history .subview-header{gap:4px}
+  #view-history .subview-title{font-size:14px;white-space:nowrap}
+  #view-history .history-badge-entry{padding:0 9px;font-size:10.5px}
+  #view-history .history-mode-toggle .day-btn{min-width:0!important;padding:4px 7px!important;font-size:10.5px}
+}
+.badge-counter{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border-radius:999px;background:var(--glass-bg);box-shadow:var(--glass-shadow);font-size:12px;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.badge-counter b{font:inherit;font-weight:600}.badge-counter span{line-height:1}
+.badge-intro{border-radius:24px;padding:20px 19px 19px;background:var(--glass-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+.badge-intro h2{margin:0;font-size:23px;line-height:1.35;letter-spacing:-.04em;font-weight:730;color:var(--text-main)}
+.badge-section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+.badge-section-head h3{margin:0;font-size:14px;font-weight:700;color:var(--text-main)}.badge-section-head span{font-size:11px;color:var(--text-sub)}
+.badge-grid-main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge-tile{appearance:none;border:0;font:inherit;color:var(--text-main);position:relative;border-radius:20px;padding:15px 8px 13px;background:var(--glass-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:transform .18s ease}
+.badge-tile:active{transform:scale(.97)}.badge-tile .medal{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--badge-ink);background:radial-gradient(circle at 32% 23%,rgba(255,255,255,.92),transparent 36%),linear-gradient(145deg,var(--badge-a),var(--badge-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.78),inset 0 -8px 18px rgba(55,42,20,.10),0 8px 18px rgba(30,34,42,.12)}
+.badge-tile .medal svg{width:32px;height:32px;display:block}.badge-tile .medal::after{content:"";position:absolute;width:78%;height:32%;left:11%;top:8%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);pointer-events:none}
+.badge-tile.locked{opacity:.66}.badge-tile.locked .medal{filter:grayscale(1);opacity:.30;box-shadow:none}.badge-tile.locked .badge-tile-date{visibility:hidden}
+.badge-tile-name{font-size:12px;font-weight:650;line-height:1.2;text-align:center}.badge-tile-date{font-size:9px;color:var(--text-sub);font-variant-numeric:tabular-nums;line-height:1}
+body.theme-chase .badge-tile.locked{opacity:.72}
+.badge-detail-content{max-width:340px}
+.badge-detail-head{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:16px}
+.badge-detail-medal{width:78px;height:78px;flex:0 0 auto}.badge-detail-medal .medal{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:var(--badge-ink);background:radial-gradient(circle at 32% 23%,rgba(255,255,255,.92),transparent 36%),linear-gradient(145deg,var(--badge-a),var(--badge-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 18px rgba(30,34,42,.12)}.badge-detail-medal .medal svg{width:36px;height:36px}
+.badge-detail-name{font-size:20px;font-weight:730;letter-spacing:-.04em}.badge-detail-desc{margin-top:4px;font-size:12px;line-height:1.55;color:var(--text-sub)}
+.badge-detail-meta{border-radius:14px;background:var(--surface-subtle);padding:12px 13px;font-size:12px;line-height:1.7;color:var(--text-sub);margin-bottom:12px}
+.badge-detail-meta b{color:var(--text-main)}
+.badge-detail-content .btn-save{margin-top:0;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.16)!important}
+@media (max-width:360px){.badge-tile{padding-left:5px;padding-right:5px}.badge-counter{padding:0 12px;gap:5px}}
+</style>
+
+
+<style id="i18n-header-fix">
+/* English secondary pages: hide the title instead of shrinking any text */
+html[lang="en"] #view-history .subview-title,
+html[lang="en"] #view-mtr .subview-title{display:none}
+html[lang="en"] #view-history .history-badge-entry{margin-left:auto}
+html[lang="en"] #view-history .history-mode-toggle{margin-left:0}
+html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
+</style>
+
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -2280,6 +2326,7 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
         <div class="subview-header">
             <button class="back-btn" type="button" onclick="goBack()" aria-label="返回">&lt;</button>
             <div class="subview-title">通勤档案</div>
+            <button type="button" class="history-badge-entry" onclick="switchView('view-badges')">通勤徽章</button>
             <div class="day-toggle history-mode-toggle ui-seg" id="historyModeToggle" role="tablist" aria-label="去程或回程">
                 <button type="button" class="day-btn history-mode-btn active" data-history-mode="morning" onclick="setHistoryMode('morning')" role="tab" aria-selected="true">去程</button>
                 <button type="button" class="day-btn history-mode-btn" data-history-mode="evening" onclick="setHistoryMode('evening')" role="tab" aria-selected="false">回程</button>
@@ -2295,6 +2342,31 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
             <div class="history-week-empty" id="historyWeekEmpty"></div>
         </div>
         <div id="history-list"></div>
+    </div>
+
+    <div id="view-badges" class="view badges-view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" type="button" onclick="switchView('view-history')" aria-label="返回通勤档案">&lt;</button>
+            <div class="subview-title">通勤徽章</div>
+            <div class="badge-counter" aria-label="已获得徽章"><b id="badgeCount">0</b><span>/</span><span>6</span></div>
+        </div>
+        <section class="badge-intro">
+            <h2>走过的路，<br>会留下徽章。</h2>
+        </section>
+        <div class="badge-section-head"><h3>徽章</h3></div>
+        <div class="badge-grid-main" id="badgeGridMain"></div>
+    </div>
+</div>
+
+
+<div class="modal-overlay" id="badgeDetailModal">
+    <div class="modal-content badge-detail-content">
+        <div class="badge-detail-head">
+            <div class="badge-detail-medal" id="badgeDetailMedal"></div>
+            <div><div class="badge-detail-name" id="badgeDetailName"></div><div class="badge-detail-desc" id="badgeDetailDesc"></div></div>
+        </div>
+        <div class="badge-detail-meta" id="badgeDetailMeta"></div>
+        <button class="btn-save" type="button" onclick="closeBadgeDetail()">收起</button>
     </div>
 </div>
 
@@ -2535,17 +2607,26 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
         <div style="text-align:center;margin-top:8px;">
             <button type="button" class="engine-reset" onclick="resetEngine()">重置推理引擎模型</button>
         </div>
-        <div class="version-text">Version 1.16</div>
+        <div class="version-text">Version 1.17</div>
     </div>
 </div>
 
 <div class="modal-overlay" id="info-modal">
     <div class="modal-content">
         <div class="info-title">更新日志</div>
-        <div class="info-version">Version 1.16</div>
+        <div class="info-version">Version 1.17</div>
         <div class="info-divider"></div>
 
         <div class="changelog">
+             <div class="changelog-entry">
+                <div class="changelog-version">Version 1.17 · 沿途｜2026.12.13</div>
+                <ul class="changelog-list">
+                    <li><b>天气详情</b><br>重做天气二级页：加入天空状态、今日温度曲线和液态玻璃卡片；深圳 / 香港根据当前位置自动切换，香港天气改用 Open-Meteo 数据。</li>
+                    <li><b>车费</b><br>新增八达通 / 单程票切换，按真实票价计算。</li>
+                    <li><b>通勤徽章</b><br>新增 6 枚通勤徽章和三级徽章页，根据本地通勤、天气和口岸记录自动点亮。</li>
+                    <li><b>通勤档案</b><br>假期不再计入“近 7 个上学日”；通勤档案新增通勤徽章入口。</li>
+                </ul>
+            </div>
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.16 稳定版｜2026.12.10</div>
                 <ul class="changelog-list">
@@ -2913,6 +2994,8 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
 选择起点和终点后计算	Choose origin and destination
 通勤设置	Commute setup
 通勤档案	Commute log
+通勤徽章	Badges
+徽章	Badges
 近 7 个上学日	Last 7 school days
 通勤路径规划	Commute route planning
 去程路径规划	Outbound route planning
@@ -3035,6 +3118,15 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
 港铁东铁线	MTR East Rail Line
 口岸巴士	Cross-border buses
 今日天气详情	Weather details
+今日温度	Today's temperature
+体感	Feels like
+最高	High
+最低	Low
+降雨	Rain
+明日降雨	Tomorrow rain
+收起	Close
+走过的路，	The roads you take,
+会留下徽章。	leave a badge.
 住宅名称	Home name
 例如：XX花园	e.g. XX Garden
 住宅坐标（选填）	Home coordinates (optional)
@@ -3405,6 +3497,12 @@ JOIE 乐行	JOIE
 
 
     var EN_CHANGELOG = [
+        '<div class="changelog-entry"><div class="changelog-version">Version 1.17 · Along the Way｜Dec 13, 2026</div><ul class="changelog-list">',
+        '<li><b>Weather details</b><br>The weather detail page now shows sky conditions, today\'s temperature curve and liquid-glass cards. Shenzhen / Hong Kong switch automatically by location, and Hong Kong weather uses Open-Meteo.</li>',
+        '<li><b>Fares</b><br>Added an Octopus / single-journey ticket switch with real fares.</li>',
+        '<li><b>Commute badges</b><br>Added 6 commute badges and a third-level badge page, unlocked automatically from local commute, weather and port records.</li>',
+        '<li><b>Commute log</b><br>Public holidays no longer count as missed school days in the last 7 school days; the commute log now has a badge entry.</li>',
+        '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.16 Stable｜Dec 10, 2026</div><ul class="changelog-list">',
         '<li><b>Fare fixes</b><br>Airport Express transfer trips now price the domestic segment plus the Airport Express segment, with East Rail first-class supplements and correct line badges. First class is selectable.</li>',
         '<li><b>Map fixes</b><br>Route planning mode no longer overlaps live footprints or current position; return routes are drawn school → home.</li>',
@@ -5977,6 +6075,7 @@ JOIE 乐行	JOIE
         }
         if (speed != null) { portSpeedHist.push(speed); if (portSpeedHist.length > 3) portSpeedHist.shift(); }
         globalLastFix = { lat: lat, lon: lon, ts: now, acc: acc, speed: speed };
+        try { window.__lastGeoFix = { lat: lat, lon: lon, at: now }; } catch (e) {}
         checkSchoolFence(lat, lon, acc, now);
         checkPortGeofence(lat, lon, acc, speed, now);
         updatePortEta();
@@ -7644,6 +7743,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     function syncHistoryModeUI() {
         document.querySelectorAll('.history-mode-btn').forEach(function (b) {
             var on = b.getAttribute('data-history-mode') === historyMode;
+            var morning = b.getAttribute('data-history-mode') === 'morning';
+            b.textContent = LANG === 'en' ? (morning ? 'Outbound' : 'Return') : (morning ? '去程' : '回程');
             b.classList.toggle('active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
@@ -7792,6 +7893,109 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         list.innerHTML = cards.join('') || '<div class="history-empty">' + emptyText + '</div>';
         syncHistoryModeUI();
     }
+
+    window.__getBadgeSnapshot = function(){
+        try {
+            var segMap = {};
+            function addSeg(date, dir, outTs, inTs){
+                if (!date) return;
+                var key = date + '|' + dir;
+                var prev = segMap[key];
+                if (!prev) segMap[key] = {date:date, dir:dir, outTs:outTs == null ? null : outTs, inTs:inTs == null ? null : inTs};
+                else {
+                    if (prev.outTs == null && outTs != null) prev.outTs = outTs;
+                    if (prev.inTs == null && inTs != null) prev.inTs = inTs;
+                }
+            }
+            (historyData || []).forEach(function(item){
+                if (!item || !item.date) return;
+                var mo = item.morningOut != null ? item.morningOut : item.outTime;
+                var mi = item.morningIn != null ? item.morningIn : item.inTime;
+                var eo = item.eveningOut;
+                var ei = item.eveningIn;
+                if (mo != null || mi != null) addSeg(item.date, 'morning', mo, mi);
+                if (eo != null || ei != null) addSeg(item.date, 'evening', eo, ei);
+            });
+            (trips || []).forEach(function(t){
+                if (!t || !t.date) return;
+                if (t.outTs != null || t.inTs != null) addSeg(t.date, t.dir === 'evening' ? 'evening' : 'morning', t.outTs, t.inTs);
+            });
+            var segs = Object.keys(segMap).map(function(k){ return segMap[k]; }).sort(function(a,b){ return a.date.localeCompare(b.date); });
+            function dayOf(ymd){
+                var p = String(ymd || '').split('-');
+                if (p.length !== 3) return null;
+                var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
+                return isNaN(d.getTime()) ? null : d;
+            }
+            function label(ymd){
+                var p = String(ymd || '').split('-');
+                if (p.length !== 3) return '';
+                return Number(p[0]) + '.' + Number(p[1]) + '.' + Number(p[2]);
+            }
+            function firstDateWhere(fn){
+                for (var i = 0; i < segs.length; i++) if (fn(segs[i])) return label(segs[i].date);
+                return '';
+            }
+            var first = firstDateWhere(function(x){ return x.outTs != null || x.inTs != null; });
+            var sunrise = '';
+            var sunset = '';
+            for (var i = 0; i < segs.length; i++) {
+                var seg = segs[i], d = dayOf(seg.date); if (!d) continue;
+                var st = (typeof sunTimes === 'function') ? sunTimes(d) : {sunrise:6.5, sunset:18};
+                if (!sunrise && seg.dir === 'morning' && seg.outTs != null) {
+                    var dt = new Date(seg.outTs);
+                    var hm = dt.getHours() + dt.getMinutes() / 60;
+                    if (hm < st.sunrise) sunrise = label(seg.date);
+                }
+                if (!sunset && seg.dir === 'evening' && seg.inTs != null) {
+                    var et = new Date(seg.inTs);
+                    var eh = et.getHours() + et.getMinutes() / 60;
+                    if (eh >= st.sunset) sunset = label(seg.date);
+                }
+                if (sunrise && sunset) break;
+            }
+            var rainDate = '';
+            function noteWeather(date, tier){
+                if (!date || !(Number(tier) > 0)) return;
+                if (!rainDate || date < rainDate) rainDate = date;
+            }
+            (tripLogs || []).forEach(function(l){
+                if (!l) return;
+                var date = l.outTs ? tripDateFromTs(l.outTs) : (l.inTs ? tripDateFromTs(l.inTs) : null);
+                noteWeather(date, l.context && l.context.weatherTier);
+            });
+            (trips || []).forEach(function(t){
+                if (!t) return;
+                noteWeather(t.date, t.context && t.context.weatherTier);
+            });
+            var bayDate = '';
+            function noteBay(date, port){
+                if (!date || port !== '深圳湾口岸') return;
+                if (!bayDate || date < bayDate) bayDate = date;
+            }
+            (tripLogs || []).forEach(function(l){
+                if (!l) return;
+                var date = l.outTs ? tripDateFromTs(l.outTs) : (l.inTs ? tripDateFromTs(l.inTs) : null);
+                noteBay(date, l.port);
+            });
+            (trips || []).forEach(function(t){
+                if (!t) return;
+                noteBay(t.date, t.port && t.port.name);
+            });
+            var hundredDate = segs.length >= 100 ? label(segs[99].date) : '';
+            return {
+                first: {on: !!first, date: first},
+                rain: {on: !!rainDate, date: label(rainDate)},
+                sunrise: {on: !!sunrise, date: sunrise},
+                sunset: {on: !!sunset, date: sunset},
+                bay: {on: !!bayDate, date: label(bayDate)},
+                hundred: {on: !!hundredDate, date: hundredDate},
+                count: segs.length
+            };
+        } catch (e) {
+            return {};
+        }
+    };
 
     let pressTimer = null, pressStartX = 0, pressStartY = 0;
     function startPress(e) {
@@ -12008,23 +12212,67 @@ window.PathApp = {
     return null;
   }
   function wmoLabel(code){
-    if (code == null) return '多云';
-    if (code === 0) return '晴';
-    if (code === 1) return '大致晴朗';
-    if (code === 2) return '多云';
-    if (code === 3) return '阴';
-    if (code === 45 || code === 48) return '有雾';
-    if (code >= 51 && code <= 57) return '毛毛雨';
-    if (code >= 61 && code <= 67) return '小雨';
-    if (code >= 80 && code <= 82) return '阵雨';
-    if (code >= 95) return '雷雨';
-    return '多云';
+    var en = (typeof LANG !== 'undefined' && LANG === 'en') || document.documentElement.lang === 'en';
+    if (code == null) return en ? 'Cloudy' : '多云';
+    if (code === 0) return en ? 'Clear' : '晴';
+    if (code === 1) return en ? 'Mostly clear' : '大致晴朗';
+    if (code === 2) return en ? 'Partly cloudy' : '多云';
+    if (code === 3) return en ? 'Overcast' : '阴';
+    if (code === 45 || code === 48) return en ? 'Fog' : '有雾';
+    if (code >= 51 && code <= 57) return en ? 'Drizzle' : '毛毛雨';
+    if (code >= 61 && code <= 67) return en ? 'Light rain' : '小雨';
+    if (code >= 80 && code <= 82) return en ? 'Showers' : '阵雨';
+    if (code >= 95) return en ? 'Thunderstorm' : '雷雨';
+    return en ? 'Cloudy' : '多云';
   }
   function isRainCode(code){ return WMO_RAIN.indexOf(Number(code)) >= 0; }
   function isDayNow(cur){
     if (cur && typeof cur.is_day === 'number') return cur.is_day === 1;
     var h = new Date(); h = h.getHours() + h.getMinutes() / 60;
     return h >= 6 && h < 18;
+  }
+
+  function coordPair(value){
+    var a = String(value || '').split(',').map(function(x){ return Number(x); });
+    return a.length === 2 && isFinite(a[0]) && isFinite(a[1]) ? {lat:a[0], lon:a[1]} : null;
+  }
+  function dist2(a, b){
+    var dy = a.lat - b.lat, dx = (a.lon - b.lon) * Math.cos((a.lat + b.lat) / 2 * Math.PI / 180);
+    return dx * dx + dy * dy;
+  }
+  function cityFromFix(lat, lon){
+    var here = {lat: lat, lon: lon};
+    try {
+      var cfg = JSON.parse(localStorage.getItem('terminus_config_v1_2') || '{}');
+      var origin = coordPair(cfg.originCoord);
+      var dest = coordPair(cfg.destinationCoord);
+      if (origin && dest) return dist2(here, dest) < dist2(here, origin) ? 'hk' : 'sz';
+    } catch (e) {}
+    // Fallback near the Shenzhen/Hong Kong boundary.
+    return lat < 22.52 ? 'hk' : 'sz';
+  }
+  var autoLocating = false;
+  function setCity(city){
+    city = city === 'hk' ? 'hk' : 'sz';
+    if (city === currentCity) return;
+    currentCity = city;
+    syncCity();
+    if (currentCity === 'hk') loadHK();
+    render();
+  }
+  function autoSelectCity(){
+    var fix = window.__lastGeoFix;
+    if (fix && isFinite(fix.lat) && isFinite(fix.lon) && Date.now() - fix.at < 10 * 60 * 1000) {
+      setCity(cityFromFix(fix.lat, fix.lon));
+      return;
+    }
+    if (autoLocating || !navigator.geolocation) return;
+    autoLocating = true;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      autoLocating = false;
+      try { window.__lastGeoFix = { lat: pos.coords.latitude, lon: pos.coords.longitude, at: Date.now() }; } catch (e) {}
+      setCity(cityFromFix(pos.coords.latitude, pos.coords.longitude));
+    }, function(){ autoLocating = false; }, { enableHighAccuracy: false, timeout: 4000, maximumAge: 600000 });
   }
 
   function loadHK(){
@@ -12158,8 +12406,16 @@ window.PathApp = {
   }
 
   var lastScene = '';
+  var lastRenderKey = '';
   function render(){
     var d = readData();
+    var renderKey = [
+      currentCity, d.temp, d.feels, d.humidity, d.wind, d.code, d.prob, d.tomorrow,
+      d.high, d.low, d.isDay, d.loading, d.error,
+      d.hourly.map(function(x){ return x.hour + ':' + x.temp; }).join('|')
+    ].join(';');
+    if (renderKey === lastRenderKey) return;
+    lastRenderKey = renderKey;
     syncHomeHK();
     var scene = (!d.isDay && d.rainNow) ? 'night' : (!d.isDay ? 'night' : (d.rainNow ? 'rain' : ((d.code === 0 || d.code === 1) ? 'sunny' : (d.code === 3 ? 'overcast' : 'cloudy'))));
     var hero = $('wcHero');
@@ -12168,7 +12424,8 @@ window.PathApp = {
     var copy = $('wcCopy');
     copy.classList.add('switching');
     setTimeout(function(){
-      var status = d.loading ? '正在读取' : (d.error ? '数据暂不可用' : wmoLabel(d.code));
+      var en = (typeof LANG !== 'undefined' && LANG === 'en') || document.documentElement.lang === 'en';
+      var status = d.loading ? (en ? 'Loading…' : '正在读取') : (d.error ? (en ? 'Weather unavailable' : '数据暂不可用') : wmoLabel(d.code));
       $('wcTemp').textContent = d.temp == null ? '--' : d.temp;
       $('wcDesc').textContent = status;
       $('wcFeels').textContent = d.feels == null ? '--' : d.feels + '°';
@@ -12191,13 +12448,7 @@ window.PathApp = {
     });
   }
   document.querySelectorAll('#wcCitySeg .wc-city-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      if (b.dataset.city === currentCity) return;
-      currentCity = b.dataset.city;
-      syncCity();
-      if (currentCity === 'hk') loadHK();
-      render();
-    });
+    b.addEventListener('click', function(){ setCity(b.dataset.city); });
   });
 
   window.addEventListener('wx-data', function(){ setTimeout(render, 60); });
@@ -12209,13 +12460,83 @@ window.PathApp = {
     var originalSwitch = window.switchView;
     window.switchView = function(target){
       var r = originalSwitch.apply(this, arguments);
-      if (target === 'view-weather') { loadHK(); setTimeout(render, 80); }
+      if (target === 'view-weather') { autoSelectCity(); loadHK(); setTimeout(render, 80); }
       return r;
     };
   }
   syncCity();
   render();
-  setInterval(render, 5000);
+})();
+</script>
+
+<script>
+(function(){
+  var defs = [
+    {id:'first',name:'第一程',nameEn:'First trip',icon:'first',a:'#d9a45c',b:'#f3d9ac',ink:'#62431d',desc:'完成第一次通勤。',descEn:'Complete your first commute.'},
+    {id:'rain',name:'雨过境',nameEn:'Rain crossing',icon:'rain',a:'#6d93c4',b:'#c9ddf0',ink:'#243d5a',desc:'在雨天完成一次通关。',descEn:'Complete a crossing on a rainy day.'},
+    {id:'sunrise',name:'日出前',nameEn:'Before sunrise',icon:'sunrise',a:'#e49a68',b:'#f7ddc2',ink:'#5d321c',desc:'在日出前出门。',descEn:'Leave before sunrise.'},
+    {id:'sunset',name:'暮归',nameEn:'Home after sunset',icon:'moon',a:'#65769e',b:'#c8d1e6',ink:'#263552',desc:'在日落后到家。',descEn:'Get home after sunset.'},
+    {id:'bay',name:'深圳湾',nameEn:'Shenzhen Bay',icon:'bay',a:'#5a9f9b',b:'#c9e7e2',ink:'#1e4743',desc:'从深圳湾口岸通勤。',descEn:'Commute via Shenzhen Bay Port.'},
+    {id:'hundred',name:'百程',nameEn:'100 trips',icon:'hundred',a:'#b58e4e',b:'#efd8a8',ink:'#533a16',desc:'累计完成一百次通勤。',descEn:'Complete 100 commute legs.'}
+  ];
+  var data = [];
+  var icons = {
+    first:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V4"/><path d="M7 4.6c3.5-2.4 5.5 2.4 10 0v7.1c-4.5 2.4-6.5-2.4-10 0z"/><path d="M4.5 21h5"/></svg>',
+    rain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a3.5 3.5 0 0 0 .2-7 5.2 5.2 0 0 0-9.8-1.2A3.7 3.7 0 0 0 7 15.5z"/><path d="M8 18.5l-.8 1.6M12 18.5l-.8 1.6M16 18.5l-.8 1.6"/></svg>',
+    sunrise:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 18a5 5 0 0 1 10 0"/><path d="M12 3v3M5.6 6.2l2.1 2.1M18.4 6.2l-2.1 2.1M2 13h2M20 13h2"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15.7A7.8 7.8 0 0 1 8.3 5a7.9 7.9 0 1 0 10.7 10.7z"/><path d="M17.5 4.5v2M16.5 5.5h2"/></svg>',
+    bay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18M6 16V8M18 16V8M6 8h12"/><path d="M6 9.2c2.2 2.3 4 2.3 6 2.3s3.8 0 6-2.3M6 12c2.2 2.3 4 2.3 6 2.3s3.8 0 6-2.3"/><path d="M3 20h18"/></svg>',
+    hundred:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-family="SF Pro Display, PingFang SC, sans-serif" font-size="9.4" font-weight="750" letter-spacing="-.4">100</text></svg>'
+  };
+  function $(id){return document.getElementById(id)}
+  function medalStyle(b){return '--badge-a:'+b.a+';--badge-b:'+b.b+';--badge-ink:'+b.ink}
+  function isEn(){
+    return (typeof LANG !== 'undefined' && LANG === 'en') || document.documentElement.lang === 'en';
+  }
+  function shortDate(date){
+    var p = String(date || '').split('.');
+    return p.length === 3 ? (Number(p[1]) + '.' + Number(p[2])) : '';
+  }
+  function refreshData(){
+    var snap = (typeof window.__getBadgeSnapshot === 'function') ? (window.__getBadgeSnapshot() || {}) : {};
+    data = defs.map(function(d){
+      var r = snap[d.id] || {};
+      return Object.assign({}, d, {
+        name: isEn() ? d.nameEn : d.name,
+        desc: isEn() ? d.descEn : d.desc,
+        on: !!r.on,
+        date: r.date || '',
+        shelfDate: shortDate(r.date),
+        meta: r.date || ''
+      });
+    });
+    var n = data.filter(function(b){ return b.on; }).length;
+    var count = $('badgeCount'); if (count) count.textContent = n;
+  }
+  function render(){
+    refreshData();
+    var grid=$('badgeGridMain'); if(!grid) return;
+    grid.innerHTML=data.map(function(b){
+      return '<button type="button" class="badge-tile '+(b.on?'':'locked')+'" data-badge="'+b.id+'" style="'+medalStyle(b)+'">'
+        +'<span class="medal">'+icons[b.icon]+'</span><span class="badge-tile-name">'+b.name+'</span><span class="badge-tile-date">'+(b.on?b.shelfDate:'—')+'</span></button>';
+    }).join('');
+    grid.querySelectorAll('[data-badge]').forEach(function(el){el.addEventListener('click',function(){openDetail(el.getAttribute('data-badge'))})});
+  }
+  function openDetail(id){
+    var b=data.find(function(x){return x.id===id}); if(!b) return;
+    $('badgeDetailMedal').innerHTML='<span class="medal" style="'+medalStyle(b)+'">'+icons[b.icon]+'</span>';
+    $('badgeDetailName').textContent=b.name;
+    $('badgeDetailDesc').textContent=b.desc;
+    $('badgeDetailMeta').innerHTML=b.on
+      ? (isEn() ? 'Earned ' : '获得于 ') + b.meta
+      : (isEn() ? 'Unlocks automatically when the condition is met.' : '达成条件后自动点亮');
+    $('badgeDetailModal').classList.add('active');
+  }
+  window.closeBadgeDetail=function(){ $('badgeDetailModal').classList.remove('active'); };
+  $('badgeDetailModal').addEventListener('click',function(e){if(e.target===this)closeBadgeDetail()});
+  var badgeEntry = document.querySelector('.history-badge-entry');
+  if (badgeEntry) badgeEntry.addEventListener('click', function(){ setTimeout(render, 40); });
+  render();
 })();
 </script>
 
