@@ -1670,8 +1670,9 @@ body.scene-cloudy .wc-sun,body.scene-overcast .wc-sun{opacity:.22!important}
 }
 .badge-counter{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border-radius:999px;background:var(--glass-bg);box-shadow:var(--glass-shadow);font-size:12px;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 .badge-counter b{font:inherit;font-weight:600}.badge-counter span{line-height:1}
-.badge-intro{border-radius:24px;padding:20px 19px 19px;background:var(--glass-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
-.badge-intro h2{margin:0;font-size:23px;line-height:1.35;letter-spacing:-.04em;font-weight:730;color:var(--text-main)}
+.badge-promo{margin:-6px 4px 0}
+.badge-promo h2{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.03em;font-weight:700;color:var(--text-main)}
+@media (max-width:360px){.badge-promo h2{font-size:24px}}
 .badge-section-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
 .badge-section-head h3{margin:0;font-size:14px;font-weight:700;color:var(--text-main)}.badge-section-head span{font-size:11px;color:var(--text-sub)}
 .badge-grid-main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -1701,6 +1702,58 @@ html[lang="en"] #view-history .history-mode-toggle{margin-left:0}
 html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
 </style>
 
+<style id="onboarding-guide-style">
+#operationGuide .og-card::before{content:"";position:absolute;right:-55px;top:-62px;width:190px;height:150px;border-radius:50%;background:var(--og-glow,rgba(240,196,138,.30));filter:blur(24px);pointer-events:none;opacity:.75}
+#operationGuide .og-card[data-og-step="1"]{--og-glow:rgba(240,196,138,.34);--og-icon-bg:rgba(240,196,138,.20);--og-icon-ink:#9A6B2F}
+#operationGuide .og-card[data-og-step="2"]{--og-glow:rgba(232,164,118,.30);--og-icon-bg:rgba(232,164,118,.18);--og-icon-ink:#9C5D36}
+#operationGuide .og-card[data-og-step="3"]{--og-glow:rgba(109,147,196,.28);--og-icon-bg:rgba(109,147,196,.15);--og-icon-ink:#3F638A}
+#operationGuide .og-card[data-og-step="4"]{--og-glow:rgba(90,159,155,.25);--og-icon-bg:rgba(90,159,155,.16);--og-icon-ink:#386E69}
+#operationGuide .og-icon{position:relative;z-index:1;width:72px;height:72px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.62),var(--og-icon-bg));border:1px solid rgba(255,255,255,.58);box-shadow:0 8px 18px rgba(232,164,118,.10),inset 0 1px 0 rgba(255,255,255,.9);flex:0 0 auto;overflow:hidden}
+#operationGuide .og-icon svg{width:72px;height:72px;display:block}
+#operationGuide .og-title,#operationGuide .og-body,#operationGuide .og-btn{position:relative;z-index:1}
+
+body.og-lock{overflow:hidden!important}
+#operationGuide{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#FFF5EC 0%,#F4F5F8 60%,#F5F5F7 100%);background-attachment:fixed;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease),visibility .35s var(--ease);--text-main:#1D1D1F;--text-sub:#86868B;--bg-color:#F5F5F7;--glass-bg:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.85);--glass-border-soft:rgba(255,255,255,.35);--glass-shadow:0 12px 32px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.9);--glass-blur:40px;--glass-sat:180%;--seg-bg:rgba(255,255,255,.42);--seg-border:rgba(255,255,255,.85);--seg-active-bg:rgba(255,255,255,.75);--seg-active-border:rgba(255,255,255,.9);--seg-active-text:#1D1D1F;--seg-glass-bg:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.64));--seg-glass-shadow:0 1px 4px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.75)}
+
+#operationGuide.active{opacity:1;visibility:visible;pointer-events:auto}
+#operationGuide .og-brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:0 4px}
+#operationGuide .og-brand-title{display:flex;align-items:baseline;gap:9px;font-size:30px;line-height:1.12;letter-spacing:-.012em;font-weight:700;color:var(--text-main);white-space:nowrap}
+#operationGuide .og-brand-zh,#operationGuide .og-brand-en{display:inline-block}
+#operationGuide .og-brand-en{letter-spacing:-.018em}
+#operationGuide .og-lang{width:auto;align-self:flex-start}
+#operationGuide .og-shell{width:min(352px,100%);display:flex;flex-direction:column;gap:16px;transform:translateY(-20px)}
+#operationGuide .og-progress{display:flex;align-items:center;justify-content:center;gap:6px;height:6px}
+#operationGuide .og-dot{width:6px;height:6px;border-radius:999px;background:rgba(120,120,128,.28);transition:width .25s var(--ease),background .25s var(--ease)}
+#operationGuide .og-dot.active{width:22px;background:var(--text-main)}
+#operationGuide .og-card{position:relative;height:360px;min-height:360px;display:flex;flex-direction:column;border-radius:28px;padding:22px 24px 20px;overflow:hidden;background:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+#operationGuide .og-title{margin:11px 0 12px;font-size:30px;line-height:1.18;letter-spacing:0;font-weight:720;color:var(--text-main)}
+#operationGuide .og-body{margin:0;flex:1;font-size:15.5px;line-height:1.75;letter-spacing:0;color:var(--text-sub)}
+#operationGuide .og-btn{margin-top:18px;width:100%;height:50px;min-height:50px;flex:0 0 auto;border:0;border-radius:14px;background:var(--text-main);color:var(--bg-color);font:inherit;font-size:15px;font-weight:650;letter-spacing:0;cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease)}
+#operationGuide .og-btn:active{transform:scale(.985);opacity:.86}
+@media (max-height:620px){#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}}
+</style>
+<style id="guide-base-style">
+#view-guide{display:flex;flex-direction:column;gap:16px;padding-bottom:30px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:visible}
+</style>
+<style id="guide-v5-style">
+#view-guide .gw-title-en{display:none}
+#view-guide .gw-en{display:none}
+html[lang="en"] #view-guide .gw-title-zh{display:none}
+html[lang="en"] #view-guide .gw-title-en{display:inline}
+html[lang="en"] #view-guide .gw-zh{display:none}
+html[lang="en"] #view-guide .gw-en{display:block}
+#view-guide .gw-card{position:relative;width:100%;box-sizing:border-box;border-radius:24px;padding:18px 17px 16px;background:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+#view-guide .gw-card h2{margin:0 0 14px;font-size:20px;line-height:1.3;letter-spacing:-.025em;font-weight:730;color:var(--text-main)}
+#view-guide .gw-block + .gw-block{margin-top:15px}
+#view-guide .gw-label{font-size:11px;line-height:1.3;letter-spacing:.04em;font-weight:650;color:var(--text-sub);margin-bottom:5px}
+#view-guide .gw-what{margin:0;font-size:14px;line-height:1.7;color:var(--text-main)}
+#view-guide .gw-steps{list-style:none;margin:0;padding:0;counter-reset:gw-step}
+#view-guide .gw-steps li{counter-increment:gw-step;position:relative;padding-left:23px;font-size:14px;line-height:1.7;color:var(--text-main)}
+#view-guide .gw-steps li + li{margin-top:6px}
+#view-guide .gw-steps li::before{content:counter(gw-step) ".";position:absolute;left:0;top:0;width:17px;font-size:13px;line-height:1.83;font-weight:650;color:var(--text-sub);text-align:right}
+#view-guide .gw-note{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--text-main);text-align:left}
+#view-guide .gw-chip{display:inline-block;padding:0 8px;margin:0 2px;border-radius:var(--radius-pill);background:var(--seg-glass-bg);border:1px solid transparent;box-shadow:var(--seg-glass-shadow);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font-size:14px;line-height:1.55;font-weight:600;color:var(--seg-active-text);white-space:nowrap;vertical-align:baseline}
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -1926,7 +1979,196 @@ html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
             <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-fare')"><span>车费计算器</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="switchView('view-guide')"><span>使用指南</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
         </div>
+    </div>
+
+<div id="view-guide" class="view g-view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <div class="subview-title"><span class="gw-title-zh" lang="zh-CN">使用指南</span><span class="gw-title-en" lang="en">Using the app</span></div>
+            <span class="back-btn-spacer"></span>
+        </div>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>通勤设置</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">填一次 首页靠它算时间 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>填家和学校的名字 坐标可点定位自动带出 </li><li>填上课时间和保底通勤分钟数 </li><li>选主口岸和备口岸 点<span class="gw-chip">建立通勤协议</span> </li></ol></div><p class="gw-note">不设默认配置 填你自己的真实情况 建议时间才准 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Commute setup</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Set this once; Home uses it to suggest a leave time.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Enter home and school names; use location to fill coordinates.</li><li>Enter class time and fallback commute minutes.</li><li>Choose main and backup ports, then tap Save.</li></ol></div><p class="gw-note">No defaults. Use your real commute so the suggested time is accurate.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>首页建议</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看今天和明天几点出门 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>未出门时 看首页大数字 就是建议出门时间 </li><li>点<span class="gw-chip">今日 / 明日</span>切换日期 香港假期和停课日会直接显示 不用打卡 </li><li>点右上角刷新 获取最新数据 </li></ol></div><p class="gw-note">自学习引擎开启后 建议时间会随你的记录校准 关闭时按历史中位数或保底时间计算 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Home suggestion</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See when to leave today and tomorrow.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap Today / Tomorrow to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>首页打卡</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">记录每天出门和到校时间 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>出门点<span class="gw-chip">我已出门</span> 逐项点亮检查单 </li><li>到校点<span class="gw-chip">我已到校</span> 开着定位进入学校附近会自动记录 点错可撤销 </li><li>放学点<span class="gw-chip">我已放学</span> 到家点<span class="gw-chip">我已到家</span> 保存 保存后 18:00 后首页自动切到明日 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Check-in</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Record when you leave and when you arrive.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Tap “I’m out” and check off every checklist item.</li><li>At school, tap “Arrived”. With location on, arriving near school is recorded automatically; undo if you tap wrong.</li><li>After school, tap “School’s out”, then “Home”, then Save. After saving, Home switches to tomorrow after 18:00.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>天气</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看深港当前和全天天气 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>进<span class="gw-chip">通勤</span> 点<span class="gw-chip">今日天气</span>卡片 </li><li>点顶部<span class="gw-chip">深圳 / 香港</span>切换城市 </li><li>往下看今日温度曲线和明日降雨 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Weather</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Check Shenzhen and Hong Kong weather.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute and tap the Today’s weather card.</li><li>Tap Shenzhen / Hong Kong at the top.</li><li>Scroll to today’s temperature curve and tomorrow’s rain.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>口岸</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">查两个口岸的排队情况 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>进<span class="gw-chip">通勤</span> 看主备口岸的轮候 </li><li>点<span class="gw-chip">查询深圳口岸出境状态</span>看深圳侧 </li><li>过关后进<span class="gw-chip">通勤工具</span>查港铁 巴士 或预约的士 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Ports</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Check the queues at both ports.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute and check the main and backup queues.</li><li>Tap Shenzhen outbound status to check the Shenzhen side.</li><li>After crossing, open Commute tools for MTR or buses, or book a taxi.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>交通工具</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">查过关后的下一班车 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>进<span class="gw-chip">通勤 → 巴士 / 港铁时刻表</span> </li><li>选好线路 车站和方向 巴士按口岸看 </li><li>点<span class="gw-chip">预约车队的士</span>叫车 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Transit tools</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Find your next ride after crossing.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute → Bus / MTR timetables.</li><li>Choose the MTR line, station and direction; pick a port for buses.</li><li>Tap Book a taxi if you need one.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>地图</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看路线 位置和方向 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>点底部<span class="gw-chip">地图</span> 看口岸 家和学校 </li><li>点<span class="gw-chip">获取定位</span> 确认自己在哪一侧 </li><li>看右上角方向箭头 它指向口岸 学校或家 通勤中还会显示预计到达口岸 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Map</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See the route, your position and direction.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open the Map tab to see ports, home and school.</li><li>Tap Get location to confirm which side you’re on.</li><li>Check the direction arrow at the top right; it points to the port, school or home. During a commute, the map also shows the estimated port arrival.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>路径规划</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">演练路线 不做实时导航 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 通勤路径规划</span> </li><li>手动加每一段 或点<span class="gw-chip">自动规划</span> </li><li>点<span class="gw-chip">开始行程</span> 走过点<span class="gw-chip">到达</span> 没走点<span class="gw-chip">跳过</span> </li></ol></div><p class="gw-note">只用于演练和记录 不影响首页建议出门时间 也不读取实时排队 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Route planning</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Rehearse a route; it is not live navigation.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Commute route planning.</li><li>Add each leg, or tap Plan automatically.</li><li>Tap Start trip, then Arrive or Skip for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>车费</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">估算单程地铁票价 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 车费计算器</span> </li><li>选深圳或香港 填出发站和抵达站 </li><li>选<span class="gw-chip">成人 / 学生</span> 香港再选票种和头等 </li></ol></div><p class="gw-note">香港单程票没有学生优惠 学生价只按八达通计算 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Fares</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Estimate a one-way metro fare.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Fare calculator.</li><li>Choose Shenzhen or Hong Kong and your stations.</li><li>Choose <span class="gw-chip">Adult / Student</span>; for Hong Kong, also choose ticket type and first class.</li></ol></div><p class="gw-note">Hong Kong single-journey tickets have no student discount. Student fares use Octopus only.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>通勤档案</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">回看每天的通勤时间 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 通勤档案</span> </li><li>点<span class="gw-chip">去程 / 回程</span>切换方向 </li><li>长按一条记录 可以加备注 </li></ol></div><p class="gw-note">图表只统计最近 7 个上学日 周末和假期自动跳过 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Commute log</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Review your daily commute times.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Commute log.</li><li>Tap Outbound / Return to switch directions.</li><li>Long-press a record to add a note.</li></ol></div><p class="gw-note">The chart covers the last 7 school days and skips weekends and holidays.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>徽章</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看通勤留下的徽章 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤档案 → 通勤徽章</span> </li><li>点一枚徽章 看获得日期或条件 </li><li>按条件去经历对应的通勤 徽章会自动点亮 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Badges</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See the badges your commute has earned.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute log → Badges.</li><li>Tap a badge to see its date or condition.</li><li>Meet the condition through a real commute; the badge lights up automatically.</li></ol></div>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>设置与数据</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">改主题 语言和检查单 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>点底部<span class="gw-chip">设置</span> 改主题或语言 </li><li>点<span class="gw-chip">启程检查单</span> 增删要带的东西 </li><li>用浏览器分享 把应用添加到主屏幕 </li></ol></div>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Settings &amp; data</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Change the theme, language and checklist.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings to change the theme or language.</li><li>Tap Departure checklist to add or remove items.</li><li>Use your browser’s share menu to add the app to the home screen.</li></ol></div>
+                
+            </div>
+        </section>
     </div>
 
     <div id="view-fare" class="view" style="display:none;">
@@ -2350,7 +2592,7 @@ html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
             <div class="subview-title">通勤徽章</div>
             <div class="badge-counter" aria-label="已获得徽章"><b id="badgeCount">0</b><span>/</span><span>6</span></div>
         </div>
-        <section class="badge-intro">
+        <section class="badge-promo">
             <h2>走过的路，<br>会留下徽章。</h2>
         </section>
         <div class="badge-section-head"><h3>徽章</h3></div>
@@ -2625,6 +2867,8 @@ html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
                     <li><b>车费</b><br>新增八达通 / 单程票切换，按真实票价计算。</li>
                     <li><b>通勤徽章</b><br>新增 6 枚通勤徽章和三级徽章页，根据本地通勤、天气和口岸记录自动点亮。</li>
                     <li><b>通勤档案</b><br>假期不再计入“近 7 个上学日”；通勤档案新增通勤徽章入口。</li>
+                    <li><b>首次引导</b><br>新用户第一次打开时显示四屏引导，完成后不再出现。</li>
+                    <li><b>使用指南</b><br>设置新增使用指南，随时查看各功能怎么用。</li>
                 </ul>
             </div>
              <div class="changelog-entry">
@@ -2976,6 +3220,8 @@ html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
 逐光	Chase
 语言	Language
 车费计算器	Fare calculator
+使用指南	Using the app
+返回设置	Back to settings
 乘客类型	Passenger
 成人	Adult
 学生	Student
@@ -3502,6 +3748,8 @@ JOIE 乐行	JOIE
         '<li><b>Fares</b><br>Added an Octopus / single-journey ticket switch with real fares.</li>',
         '<li><b>Commute badges</b><br>Added 6 commute badges and a third-level badge page, unlocked automatically from local commute, weather and port records.</li>',
         '<li><b>Commute log</b><br>Public holidays no longer count as missed school days in the last 7 school days; the commute log now has a badge entry.</li>',
+        '<li><b>First-run guide</b><br>New users see a four-screen intro on first launch; it won\'t show again.</li>',
+        '<li><b>Using the app</b><br>Added to Settings for quick help with each feature.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.16 Stable｜Dec 10, 2026</div><ul class="changelog-list">',
         '<li><b>Fare fixes</b><br>Airport Express transfer trips now price the domestic segment plus the Airport Express segment, with East Rail first-class supplements and correct line badges. First class is selectable.</li>',
@@ -4097,7 +4345,7 @@ JOIE 乐行	JOIE
         fetchHoliday();
         fetchWarnings();
         fetchPortQueue(); // 非阻塞，异步填充口岸卡片
-        if (!hasSaved) { firstRunChecklistPending = true; openSettings(); }
+        if (!hasSaved) { firstRunChecklistPending = true; if (!window.__operationGuideFirstRun) openSettings(); }
         // 口岸数据每 5 分钟刷新一次（内部有 5 分钟缓存）
         setInterval(fetchPortQueue, 5 * 60 * 1000);
         // 打卡计时与跨日状态：30 秒一次轻量重算
@@ -11455,7 +11703,7 @@ window.PathApp = {
   var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!secure) return;
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
   });
 })();
 </script>
@@ -12540,5 +12788,156 @@ window.PathApp = {
 })();
 </script>
 
+<div id="operationGuide" aria-hidden="true">
+    <div class="og-shell">
+        <div class="og-brand">
+            <div class="og-brand-title" id="ogBrandTitle"><span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span></div>
+            <div class="og-lang ui-seg" role="group" aria-label="Language">
+                <button type="button" data-og-lang="zh" class="active">简体中文</button>
+                <button type="button" data-og-lang="en">English</button>
+            </div>
+        </div>
+        <div class="og-progress" aria-hidden="true">
+            <span class="og-dot active"></span><span class="og-dot"></span><span class="og-dot"></span><span class="og-dot"></span>
+        </div>
+        <div class="og-card" role="dialog" aria-modal="true" aria-labelledby="ogTitle" data-og-step="1">
+            <div class="og-icon" id="ogIcon"></div>
+            <h2 class="og-title" id="ogTitle">出发前</h2>
+            <p class="og-body" id="ogBody">填写家、学校、上课时间、保底时间和主备口岸。首页据此给出建议出门时间。设置与记录只存本机，不上传。</p>
+            <button class="og-btn" type="button" id="ogNext">继续</button>
+        </div>
+    </div>
+</div>
+<script>
+
+(function(){
+  var KEY = 'terminus_operation_guide_v1';
+  var COPY = {
+    zh: {
+      steps: [
+        {title:'出发前', body:'填写家、学校、上课时间、保底时间和主备口岸。首页据此给出建议出门时间。设置与记录只存本机，不上传。'},
+        {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
+        {title:'到校与学习', body:'点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
+        {title:'放学回家', body:'放学、到家分别打卡，记录写入通勤档案并参与徽章判定。点「开始设置」进入通勤设置。'}
+      ],
+      brand:'晨昏线 Terminus X',
+      next:'继续', start:'开始设置', done:'完成'
+    },
+    en: {
+      steps: [
+        {title:'Before you go', body:'Enter home, school, class time, fallback commute and main/backup ports. Home uses them to suggest a leave time. Settings and records stay on this device.'},
+        {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
+        {title:'At school', body:'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
+        {title:'Heading home', body:'Check out at school and check in at home. Records enter the commute log and count toward badges. Tap “Start setup” to open commute settings.'}
+      ],
+      brand:'Terminus X',
+      next:'Continue', start:'Start setup', done:'Done'
+    }
+  };
+  var ICONS = [
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 40c11 0 9-22 22-22 8 0 10 8 16 14" stroke="#E8A44C" stroke-width="2.6"/><path d="M9 40c8 0 12-7 17-12" stroke="#6D93C4" stroke-width="2.2" opacity=".9"/><circle cx="9" cy="40" r="3.2" fill="#E8A44C"/><circle cx="47" cy="32" r="3.2" fill="#6D93C4"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 29c0-10 8-18 18-18 11 0 17 8 16 17-.5 8-7 13-15 13-4 0-8-2-11-5" stroke="#4FAE8A" stroke-width="2.6"/><path d="M18 28c3 4 5 6 7 7 4-6 8-10 14-14" stroke="#6D93C4" stroke-width="2.4"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33c4-11 12-17 20-17s16 6 20 15" stroke="#6D93C4" stroke-width="2.4"/><path d="M8 40c5-10 12-15 20-15s15 5 20 12" stroke="#8B7FD6" stroke-width="2.4" opacity=".9"/><circle cx="29" cy="29" r="4.2" fill="#E8A44C"/><circle cx="29" cy="29" r="8.2" stroke="#E8A44C" stroke-width="1.2" opacity=".32"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40C14 40 16 33 21 26c4-6 8-8 11-6 4 2 5 7 9 10 3 3 6 4 9 4" stroke="#D884A8" stroke-width="2.6"/><path d="M7 45c9 0 13-7 18-14 3-4 6-6 9-5 5 2 7 10 14 12" stroke="#E8A44C" stroke-width="2.2" opacity=".9"/><circle cx="40" cy="18" r="4" fill="#8FB89F"/></svg>'
+  ];
+  var overlay = document.getElementById('operationGuide');
+  if (!overlay) return;
+  var dots = overlay.querySelectorAll('.og-dot');
+  var brandEl = document.getElementById('ogBrandTitle');
+  var cardEl = overlay.querySelector('.og-card');
+  var iconEl = document.getElementById('ogIcon');
+  var langBtns = overlay.querySelectorAll('[data-og-lang]');
+  var titleEl = document.getElementById('ogTitle');
+  var bodyEl = document.getElementById('ogBody');
+  var nextBtn = document.getElementById('ogNext');
+  var index = 0;
+  var lang = 'zh';
+  var review = false;
+  var active = false;
+  var previousOverflow = '';
+
+  var configured = false;
+  try { configured = !!localStorage.getItem('terminus_config_v1_2'); } catch (e) {}
+  window.__operationGuideFirstRun = !configured;
+
+  function readLang(){
+    try { if (localStorage.getItem('terminus_lang') === 'en') return 'en'; } catch (e) {}
+    try { if (document.documentElement.lang === 'en') return 'en'; } catch (e) {}
+    return 'zh';
+  }
+  function render(){
+    var copy = COPY[lang], s = copy.steps[index];
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    if (lang === 'en') {
+      brandEl.innerHTML = '<span class="og-brand-en">Terminus X</span>';
+    } else {
+      brandEl.innerHTML = '<span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span>';
+    }
+    brandEl.setAttribute('aria-label', copy.brand);
+    langBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.ogLang === lang); });
+    cardEl.setAttribute('data-og-step', String(index + 1));
+    iconEl.innerHTML = ICONS[index];
+    titleEl.textContent = s.title;
+    bodyEl.textContent = s.body;
+    dots.forEach(function(d,i){ d.classList.toggle('active', i === index); });
+    nextBtn.textContent = index === copy.steps.length - 1 ? (review ? copy.done : copy.start) : copy.next;
+    overlay.setAttribute('aria-hidden','false');
+  }
+  function setLang(next){
+    if (next !== 'en' && next !== 'zh') return;
+    lang = next;
+    try { if (typeof applyLang === 'function') applyLang(lang); } catch (e) {}
+    try { localStorage.setItem('terminus_lang', lang); } catch (e) {}
+    render();
+  }
+  function syncHistory(){
+    try { history.pushState({operationGuide:true}, '', location.href); } catch (e) {}
+  }
+  function onPop(){ if (active) syncHistory(); }
+  function onKey(e){ if (active && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } }
+  function open(isReview){
+    if (active) return;
+    review = !!isReview;
+    index = 0;
+    lang = readLang();
+    active = true;
+    previousOverflow = document.body.style.overflow;
+    document.body.classList.add('og-lock');
+    render();
+    overlay.classList.add('active');
+    syncHistory();
+    window.addEventListener('popstate', onPop);
+    document.addEventListener('keydown', onKey, true);
+  }
+  function finish(){
+    try { localStorage.setItem(KEY,'1'); } catch (e) {}
+    window.__operationGuideFirstRun = false;
+    active = false;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('og-lock');
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener('popstate', onPop);
+    document.removeEventListener('keydown', onKey, true);
+    if (review) { switchView('view-settings'); return; }
+    setTimeout(function(){
+      if (typeof openSettings === 'function') openSettings();
+      else switchView('view-settings');
+    }, 160);
+  }
+  langBtns.forEach(function(btn){ btn.addEventListener('click', function(){ setLang(btn.dataset.ogLang); }); });
+  nextBtn.addEventListener('click', function(){
+    if (index < COPY[lang].steps.length - 1) { index += 1; render(); }
+    else finish();
+  });
+  window.openOperationGuide = open;
+
+  if (window.__operationGuideFirstRun) {
+    // Open underneath the launch splash so the home screen never flashes between them.
+    requestAnimationFrame(function(){ open(false); });
+  }
+})();
+
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE = 'terminus-shell-v224'; // bump when app shell changes
+const CACHE = 'terminus-shell-v233'; // bump when app shell changes
 const SHELL = [
   './',
   './index.html',
@@ -51,7 +51,7 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         const copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
         return res;
