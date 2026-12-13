@@ -1009,21 +1009,25 @@ body{overflow-x:hidden}
   position:fixed;inset:0;z-index:99999;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:transparent;
-  opacity:1;visibility:visible;transition:opacity .42s var(--ease), visibility .42s var(--ease);
+  opacity:1;visibility:visible;transition:opacity .30s var(--ease), visibility .30s var(--ease);
 }
 body.launching{overflow:hidden}
 /* 启动时隐藏所有页面内容和弹窗，只留下启动 logo */
-body.launching > *:not(#launch-splash):not(#app-bg){visibility:hidden!important}
+body.launching > *:not(#launch-splash):not(#app-bg):not(#operationGuide){visibility:hidden!important}
+body.launching:not(.og-reveal) #operationGuide{visibility:hidden!important}
+@keyframes og-reveal-fade{from{opacity:0}to{opacity:1}}
+body.launching.og-reveal #operationGuide.active{visibility:visible!important;animation:og-reveal-fade .30s var(--ease) both}
 body.launching #launch-splash{visibility:visible!important}
+
 body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250px)}
 #launch-splash .ls-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .32s var(--ease),transform .38s var(--ease)}
-#launch-splash.ls-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s var(--ease) .16s,visibility .42s var(--ease) .16s}
+#launch-splash.ls-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .30s var(--ease) .10s,visibility .30s var(--ease) .10s}
 #launch-splash.ls-done .ls-stage{opacity:0;transform:translateY(-8px) scale(.98)}
 #launch-splash .ls-mark{width:min(40vw,236px);height:min(40vw,236px);overflow:visible;filter:drop-shadow(0 10px 34px rgba(0,0,0,.35))}
-#launch-splash .ls-line{fill:none;stroke-width:94;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ls-draw .85s cubic-bezier(.22,1,.36,1) forwards}
+#launch-splash .ls-line{fill:none;stroke-width:94;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ls-draw .50s cubic-bezier(.22,1,.36,1) forwards}
 #launch-splash .ls-warm{stroke:url(#lsWarm);animation-delay:.06s}
 #launch-splash .ls-cool{stroke:url(#lsCool);animation-delay:.16s}
-#launch-splash .ls-node{fill:#14162A;stroke:#FFECC8;stroke-width:7;transform-origin:512px 512px;animation:ls-node .45s cubic-bezier(.22,1,.36,1) .58s both}
+#launch-splash .ls-node{fill:#14162A;stroke:#FFECC8;stroke-width:7;transform-origin:512px 512px;animation:ls-node .30s cubic-bezier(.22,1,.36,1) .30s both}
 #launch-splash.ls-reduced .ls-line,#launch-splash.ls-reduced .ls-node,#launch-splash.ls-reduced .ls-word,#launch-splash.ls-reduced .ls-sub,#launch-splash.ls-reduced .ls-bar,#launch-splash.ls-reduced .ls-bar i{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;width:100%}
 @keyframes ls-draw{to{stroke-dashoffset:0}}
 @keyframes ls-node{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -1715,7 +1719,7 @@ html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
 body.og-lock{overflow:hidden!important}
 #operationGuide{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#FFF5EC 0%,#F4F5F8 60%,#F5F5F7 100%);background-attachment:fixed;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease),visibility .35s var(--ease);--text-main:#1D1D1F;--text-sub:#86868B;--bg-color:#F5F5F7;--glass-bg:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.85);--glass-border-soft:rgba(255,255,255,.35);--glass-shadow:0 12px 32px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.9);--glass-blur:40px;--glass-sat:180%;--seg-bg:rgba(255,255,255,.42);--seg-border:rgba(255,255,255,.85);--seg-active-bg:rgba(255,255,255,.75);--seg-active-border:rgba(255,255,255,.9);--seg-active-text:#1D1D1F;--seg-glass-bg:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.64));--seg-glass-shadow:0 1px 4px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.75)}
 
-#operationGuide.active{opacity:1;visibility:visible;pointer-events:auto}
+#operationGuide.active{opacity:1;visibility:visible;pointer-events:auto;transition:none}
 #operationGuide .og-brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:0 4px}
 #operationGuide .og-brand-title{display:flex;align-items:baseline;gap:9px;font-size:30px;line-height:1.12;letter-spacing:-.012em;font-weight:700;color:var(--text-main);white-space:nowrap}
 #operationGuide .og-brand-zh,#operationGuide .og-brand-en{display:inline-block}
@@ -11738,13 +11742,15 @@ window.PathApp = {
   try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (reduced) {
     el.classList.add('ls-reduced');
-    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
+    document.body.classList.add('og-reveal');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
     return;
   }
   setTimeout(function () {
     el.classList.add('ls-done');
-    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 420);
-  }, 1080);
+    document.body.classList.add('og-reveal');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
+  }, 650);
 })();
 </script>
 
