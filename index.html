@@ -7,6 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
+    <meta name="app-version" content="1.17">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -1759,19 +1760,36 @@ html[lang="en"] #view-guide .gw-en{display:block}
 #view-guide .gw-note{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--text-main);text-align:left}
 #view-guide .gw-chip{display:inline-block;padding:0 8px;margin:0 2px;border-radius:var(--radius-pill);background:var(--seg-glass-bg);border:1px solid transparent;box-shadow:var(--seg-glass-shadow);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font-size:14px;line-height:1.55;font-weight:600;color:var(--seg-active-text);white-space:nowrap;vertical-align:baseline}
 </style>
-<script id="first-run-boot">
+<script id="terminus-bootstrap">
+/* Single source of truth for persisted commuter config and first-run state. */
 (function(){
-  function validConfig(){
-    try {
-      var raw = localStorage.getItem('terminus_config_v1_2');
-      if (!raw) return false;
-      var c = JSON.parse(raw);
-      return !!(c && typeof c === 'object' && c.origin && c.destination && c.schoolTime && c.baseTime && c.mainPort && c.backupPort);
-    } catch (e) { return false; }
+  var CONFIG_KEY = 'terminus_config_v1_2';
+
+  function isValidConfig(value){
+    return !!(value && typeof value === 'object' &&
+      value.origin && value.destination && value.schoolTime &&
+      value.baseTime && value.mainPort && value.backupPort);
   }
-  var configured = validConfig();
-  window.__operationGuideFirstRun = !configured;
-  if (!configured) document.documentElement.classList.add('og-boot');
+
+  function readConfig(){
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return isValidConfig(parsed) ? parsed : null;
+    } catch (e) { return null; }
+  }
+
+  window.TerminusBootstrap = Object.freeze({
+    CONFIG_KEY: CONFIG_KEY,
+    isValidConfig: isValidConfig,
+    readConfig: readConfig,
+    isFirstRun: function(){ return !readConfig(); }
+  });
+
+  var firstRun = window.TerminusBootstrap.isFirstRun();
+  window.__operationGuideFirstRun = firstRun;
+  if (firstRun) document.documentElement.classList.add('og-boot');
 })();
 </script>
 <style id="foldable-layout">
@@ -4446,23 +4464,12 @@ JOIE 乐行	JOIE
     }
 
     function loadConfig() {
-        const saved = localStorage.getItem('terminus_config_v1_2');
-        if (saved) {
-            try {
-                const parsed = JSON.parse(saved);
-                if (!parsed || typeof parsed !== 'object' ||
-                    !parsed.origin || !parsed.destination || !parsed.schoolTime ||
-                    !parsed.baseTime || !parsed.mainPort || !parsed.backupPort) {
-                    userConfig = { ...defaultConfig };
-                    return false;
-                }
-                userConfig = { ...defaultConfig, ...parsed };
-                return true;
-            } catch (e) {
-                userConfig = { ...defaultConfig };
-                return false;
-            }
+        const parsed = window.TerminusBootstrap.readConfig();
+        if (parsed) {
+            userConfig = { ...defaultConfig, ...parsed };
+            return true;
         }
+        userConfig = { ...defaultConfig };
         return false;
     }
 
@@ -4718,7 +4725,7 @@ JOIE 乐行	JOIE
         }
 
         userConfig = { origin, destination, schoolTime, baseTime, mainPort, backupPort, originCoord, destinationCoord };
-        localStorage.setItem('terminus_config_v1_2', JSON.stringify(userConfig));
+        localStorage.setItem(window.TerminusBootstrap.CONFIG_KEY, JSON.stringify(userConfig));
         if (window.OmMap && window.OmMap.syncConfig) window.OmMap.syncConfig();
         closeSettings();
         renderUI();
@@ -12348,7 +12355,7 @@ window.PathApp = {
 
   /* ---------- 地图页路线模式：同一张地图，两种形态 ---------- */
   var RM={on:false,prev:'view-home',title:null,back:null,card:null,posCard:null};
-  function rmCfg(){try{return JSON.parse(localStorage.getItem('terminus_config_v1_2')||'{}');}catch(e){return {};}}
+  function rmCfg(){try{return window.TerminusBootstrap.readConfig()||{};}catch(e){return {};}}
   function rmHeader(){return document.querySelector('#view-map .header');}
   window.RouteMode={
     enter:function(route,direction){
@@ -12463,7 +12470,7 @@ window.PathApp = {
   }
   function render(direction){
     direction = direction === 'return' ? 'return' : 'outbound';
-    var cfg={};try{cfg=JSON.parse(localStorage.getItem('terminus_config_v1_2')||'{}');}catch(e){}
+    var cfg=window.TerminusBootstrap.readConfig()||{};
     var result=planRoutes(cfg,direction);
     if(!result.ok){body.innerHTML='<div class="plan-empty">'+(result.error||'没有生成路线')+'</div>';return;}
     var html='';
@@ -12480,7 +12487,7 @@ window.PathApp = {
   }
   document.getElementById('autoPlanBtn').addEventListener('click',function(){
     if(window.PathApp&&PathApp.isLive&&PathApp.isLive()){showToast('行程进行中，不能重新规划');return;}
-    var cfg={};try{cfg=JSON.parse(localStorage.getItem('terminus_config_v1_2')||'{}');}catch(e){}
+    var cfg=window.TerminusBootstrap.readConfig()||{};
     if(!cfg.originCoord||!cfg.destinationCoord){showToast('请先在设置中定位住宅和学校坐标');return;}
     var mode=(window.PathApp&&PathApp.getMode)?PathApp.getMode():'outbound';
     render(mode); overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');
@@ -12565,7 +12572,7 @@ window.PathApp = {
   function cityFromFix(lat, lon){
     var here = {lat: lat, lon: lon};
     try {
-      var cfg = JSON.parse(localStorage.getItem('terminus_config_v1_2') || '{}');
+      var cfg = window.TerminusBootstrap.readConfig() || {};
       var origin = coordPair(cfg.originCoord);
       var dest = coordPair(cfg.destinationCoord);
       if (origin && dest) return dist2(here, dest) < dist2(here, origin) ? 'hk' : 'sz';
@@ -12930,10 +12937,8 @@ window.PathApp = {
   var active = false;
   var previousOverflow = '';
 
-  /* The head boot script has already validated the stored config. */
-  if (typeof window.__operationGuideFirstRun !== 'boolean') {
-    window.__operationGuideFirstRun = true;
-  }
+  /* The head boot script is the single source of truth for first-run state. */
+  var firstRun = window.__operationGuideFirstRun === true;
 
   function readLang(){
     try { if (localStorage.getItem('terminus_lang') === 'en') return 'en'; } catch (e) {}
@@ -13008,7 +13013,7 @@ window.PathApp = {
   });
   window.openOperationGuide = open;
 
-  if (window.__operationGuideFirstRun) {
+  if (firstRun) {
     // Open underneath the launch splash so the home screen never flashes between them.
     requestAnimationFrame(function(){ open(false); });
   }
