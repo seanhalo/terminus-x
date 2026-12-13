@@ -1761,16 +1761,29 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </style>
 <script id="first-run-boot">
 (function(){
-  try {
-    var configured = !!localStorage.getItem('terminus_config_v1_2');
-    window.__operationGuideFirstRun = !configured;
-    if (!configured) document.documentElement.classList.add('og-boot');
-  } catch (e) {
-    window.__operationGuideFirstRun = true;
-    document.documentElement.classList.add('og-boot');
+  function validConfig(){
+    try {
+      var raw = localStorage.getItem('terminus_config_v1_2');
+      if (!raw) return false;
+      var c = JSON.parse(raw);
+      return !!(c && typeof c === 'object' && c.origin && c.destination && c.schoolTime && c.baseTime && c.mainPort && c.backupPort);
+    } catch (e) { return false; }
   }
+  var configured = validConfig();
+  window.__operationGuideFirstRun = !configured;
+  if (!configured) document.documentElement.classList.add('og-boot');
 })();
 </script>
+<style id="foldable-layout">
+/* Foldable / iPad: keep the same mobile column, but use the inner display width. */
+@media (min-width: 600px) {
+  body { padding-left: 24px; padding-right: 24px; }
+  .app-container { max-width: 560px; }
+  .tabbar { width: min(560px, calc(100vw - 48px)); }
+  #operationGuide .og-shell { width: min(460px, calc(100vw - 48px)); }
+  .modal-content { max-width: 400px; }
+}
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -4437,6 +4450,12 @@ JOIE 乐行	JOIE
         if (saved) {
             try {
                 const parsed = JSON.parse(saved);
+                if (!parsed || typeof parsed !== 'object' ||
+                    !parsed.origin || !parsed.destination || !parsed.schoolTime ||
+                    !parsed.baseTime || !parsed.mainPort || !parsed.backupPort) {
+                    userConfig = { ...defaultConfig };
+                    return false;
+                }
                 userConfig = { ...defaultConfig, ...parsed };
                 return true;
             } catch (e) {
@@ -4873,8 +4892,13 @@ JOIE 乐行	JOIE
     function renderHoliday() {
         const text = document.getElementById('holiday-text');
         const dot = document.getElementById('holiday-dot');
+        const targetDate = getTargetDate();
+        const isTomorrow = isTomorrowDate(targetDate);
+        const prefix = isTomorrow ? '明日' : '今日';
 
-        if (warningData.suspended) {
+        // A suspension warning applies to today; when previewing tomorrow,
+        // the card should follow tomorrow's calendar status instead.
+        if (warningData.suspended && !isTomorrow) {
             text.textContent = '停课 · ' + (warningData.label || '恶劣天气');
             setDot(dot, 'red');
             return;
@@ -4891,17 +4915,16 @@ JOIE 乐行	JOIE
             return;
         }
 
-        const status = getRestStatus(new Date(), holidayData.list);
-        let label;
+        const status = getRestStatus(targetDate, holidayData.list);
         if (status.isRest) {
-            label = (status.restType === 'weekend') ? '今日周末，无需上学' : '今日香港：红日放假';
+            text.textContent = (status.restType === 'weekend')
+                ? prefix + '周末，无需上学'
+                : prefix + '香港：红日放假';
             setDot(dot, 'red');
         } else {
-            label = '正常上课';
+            text.textContent = isTomorrow ? '明日正常上课' : '正常上课';
             setDot(dot, 'green');
         }
-
-        text.textContent = label;
     }
 
     // ============ 口岸：仅此一处使用公共代理（非阻塞 + 并行竞速 + 5 秒预算） ============
@@ -7853,6 +7876,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         dayMode = mode;
         renderDayToggle();
         renderDate();
+        renderHoliday();
         renderUI();
     }
 
@@ -12906,9 +12930,10 @@ window.PathApp = {
   var active = false;
   var previousOverflow = '';
 
-  var configured = false;
-  try { configured = !!localStorage.getItem('terminus_config_v1_2'); } catch (e) {}
-  window.__operationGuideFirstRun = !configured;
+  /* The head boot script has already validated the stored config. */
+  if (typeof window.__operationGuideFirstRun !== 'boolean') {
+    window.__operationGuideFirstRun = true;
+  }
 
   function readLang(){
     try { if (localStorage.getItem('terminus_lang') === 'en') return 'en'; } catch (e) {}
