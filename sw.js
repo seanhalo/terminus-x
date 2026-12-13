@@ -1,4 +1,4 @@
-const CACHE = 'terminus-shell-v238'; // bump when app shell changes
+const CACHE = 'terminus-shell-v240'; // bump when app shell changes
 const SHELL = [
   './',
   './index.html',

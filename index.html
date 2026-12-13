@@ -1012,6 +1012,7 @@ body{overflow-x:hidden}
   opacity:1;visibility:visible;transition:opacity .30s var(--ease), visibility .30s var(--ease);
 }
 body.launching{overflow:hidden}
+html.og-boot body > *:not(#app-bg):not(#launch-splash){visibility:hidden!important}
 /* 启动时隐藏所有页面内容和弹窗，只留下启动 logo */
 body.launching > *:not(#launch-splash):not(#app-bg):not(#operationGuide){visibility:hidden!important}
 body.launching:not(.og-reveal) #operationGuide{visibility:hidden!important}
@@ -1758,6 +1759,18 @@ html[lang="en"] #view-guide .gw-en{display:block}
 #view-guide .gw-note{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--text-main);text-align:left}
 #view-guide .gw-chip{display:inline-block;padding:0 8px;margin:0 2px;border-radius:var(--radius-pill);background:var(--seg-glass-bg);border:1px solid transparent;box-shadow:var(--seg-glass-shadow);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font-size:14px;line-height:1.55;font-weight:600;color:var(--seg-active-text);white-space:nowrap;vertical-align:baseline}
 </style>
+<script id="first-run-boot">
+(function(){
+  try {
+    var configured = !!localStorage.getItem('terminus_config_v1_2');
+    window.__operationGuideFirstRun = !configured;
+    if (!configured) document.documentElement.classList.add('og-boot');
+  } catch (e) {
+    window.__operationGuideFirstRun = true;
+    document.documentElement.classList.add('og-boot');
+  }
+})();
+</script>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -4334,42 +4347,77 @@ JOIE 乐行	JOIE
 
     // ============ 初始化 ============
     let firstRunChecklistPending = false; // 首次启动：设置保存后接着打开检查单
-    window.onload = function() {
-        const hasSaved = loadConfig();
-        if (window.OmMap && window.OmMap.syncConfig) window.OmMap.syncConfig();
-        const savedTheme = localStorage.getItem('terminus_theme');
-        applyTheme(savedTheme === 'chase' || savedTheme === 'dark' ? 'chase' : 'light');
+    let appStarted = false;
+
+    function renderLocalState() {
+        // Local data first: date, suggestion, holiday list, ports and theme can paint
+        // without waiting for any network request.
         renderUI();
         renderDate();
         renderDayToggle();
         updateEngineToggle();
-        if (typeof migrateTrips === 'function') migrateTrips();
-        warmStartEngine();
+        try { renderHoliday(); } catch (e) {}
+        try { renderPorts(); } catch (e) {}
+    }
+
+    function refreshRemoteData() {
         fetchWeather();
         fetchHoliday();
         fetchWarnings();
-        fetchPortQueue(); // 非阻塞，异步填充口岸卡片
-        if (!hasSaved) { firstRunChecklistPending = true; if (!window.__operationGuideFirstRun) openSettings(); }
+        fetchPortQueue();
+    }
+
+    function resumeApp() {
+        if (document.hidden) return;
+        renderLocalState();
+        if (!weatherData.shenzhen || weatherData.shenzhen.error) {
+            weatherRetryCount = 0;
+            fetchWeather();
+        }
+        if (holidayData.loading || holidayData.stale) fetchHoliday();
+        fetchPortQueue();
+        autoCheckinTick();
+    }
+
+    function startApp() {
+        if (appStarted) return;
+        appStarted = true;
+
+        const hasSaved = loadConfig();
+        if (window.OmMap && window.OmMap.syncConfig) window.OmMap.syncConfig();
+        const savedTheme = localStorage.getItem('terminus_theme');
+        applyTheme(savedTheme === 'chase' || savedTheme === 'dark' ? 'chase' : 'light');
+        renderLocalState();
+        if (typeof migrateTrips === 'function') migrateTrips();
+        warmStartEngine();
+        refreshRemoteData();
+        if (!hasSaved) {
+            firstRunChecklistPending = true;
+            if (!window.__operationGuideFirstRun) openSettings();
+        }
+
         // 口岸数据每 5 分钟刷新一次（内部有 5 分钟缓存）
         setInterval(fetchPortQueue, 5 * 60 * 1000);
         // 打卡计时与跨日状态：30 秒一次轻量重算
         setInterval(tickHome, 30 * 1000);
 
-        // 启动时网络可能尚未就绪：恢复联网/回到前台时补拉数据
         window.addEventListener('online', function () {
             weatherRetryCount = 0;
-            fetchWeather();
-            fetchPortQueue();
-            fetchHoliday();
+            refreshRemoteData();
         });
         document.addEventListener('visibilitychange', function () {
-            if (document.hidden) return;
-            if (!weatherData.shenzhen || weatherData.shenzhen.error) {
-                weatherRetryCount = 0;
-                fetchWeather();
-            }
+            if (!document.hidden) resumeApp();
         });
-    };
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) resumeApp();
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startApp, { once: true });
+    } else {
+        startApp();
+    }
 
     /* 只在必要时重绘：打卡进行中重算已用时；其余情况只对齐日期与分段控件 */
     function tickHome() {
@@ -4383,10 +4431,6 @@ JOIE 乐行	JOIE
         renderDate();
         renderDayToggle();
     }
-
-    document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) autoCheckinTick();
-    });
 
     function loadConfig() {
         const saved = localStorage.getItem('terminus_config_v1_2');
@@ -12911,6 +12955,7 @@ window.PathApp = {
     document.body.classList.add('og-lock');
     render();
     overlay.classList.add('active');
+    document.documentElement.classList.remove('og-boot');
     syncHistory();
     window.addEventListener('popstate', onPop);
     document.addEventListener('keydown', onKey, true);
