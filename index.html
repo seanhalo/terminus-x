@@ -774,6 +774,11 @@ body.theme-chase #view-fare .fare-line,body.theme-chase #farePickerOverlay .fare
 #view-fare .fare-break-row b{font-size:13px;color:var(--text-main);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #view-fare .fare-break-row.total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;color:var(--text-main);font-weight:600}
 #view-fare .fare-break-row.total b{font-size:15px}
+#view-fare .fare-break-route{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#view-fare .fare-break-route .fare-line{flex:0 0 auto}
+#view-fare .fare-break-route-name{font-size:12px;color:var(--text-sub)}
+#view-fare .fare-unavailable{color:var(--text-sub);font-weight:500}
+#view-fare .fare-note{font-size:11px;line-height:1.5;color:var(--text-sub);margin-top:2px}
 /* picker */
 .path-scope #fareSearch{width:100%;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:var(--surface-subtle);padding:0 14px;font-size:16px;color:var(--text-main);font-family:inherit;outline:none}
 body.theme-chase .path-scope #fareSearch{background:rgba(255,255,255,.06)}
@@ -1914,16 +1919,16 @@ html[lang="en"] #view-guide .gw-en{display:block}
         <div class="header">
             <div class="header-brand"><span class="header-title">通勤工具</span></div>
         </div>
-    <div class="section-title">深圳端 · 出境状态</div>
+    <div class="section-title" id="port-sz-direction">深圳端 · 出境状态</div>
 <a class="sz-port-link" href="https://ka.sz.gov.cn/" target="_blank" rel="noopener">
     <span class="sz-port-link-row">
 
-        <span>查询深圳口岸出境状态</span>
+        <span id="port-sz-link-text">查询深圳口岸出境状态</span>
     </span>
     <span class="sz-port-link-sub">或使用微信「i口岸」小程序</span>
 </a >
 
-    <div class="section-title">香港端 · 入境轮候</div>
+    <div class="section-title" id="port-hk-direction">香港端 · 入境轮候</div>
     <div class="port-grid">
         <div class="card port-card">
             <div class="port-name" id="main-port-name">主口岸</div>
@@ -2162,13 +2167,13 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-zh" lang="zh-CN">
                 <h2>车费</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">估算单程地铁票价 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 车费计算器</span> </li><li>选深圳或香港 填出发站和抵达站 </li><li>选<span class="gw-chip">成人 / 学生</span> 香港再选票种和头等 </li></ol></div><p class="gw-note">香港单程票没有学生优惠 学生价只按八达通计算 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 车费计算器</span> </li><li>选<span class="gw-chip">深圳地铁 / 香港地铁 / 新大屿山巴士</span> 填出发站和抵达站 </li><li>地铁选<span class="gw-chip">成人 / 学生</span> 新大屿山巴士选<span class="gw-chip">成人 / 儿童</span> 香港再选<span class="gw-chip">票种 / 头等</span> </li></ol></div>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Fares</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Estimate a one-way metro fare.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Fare calculator.</li><li>Choose Shenzhen or Hong Kong and your stations.</li><li>Choose <span class="gw-chip">Adult / Student</span>; for Hong Kong, also choose ticket type and first class.</li></ol></div><p class="gw-note">Hong Kong single-journey tickets have no student discount. Student fares use Octopus only.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Fare calculator.</li><li>Choose <span class="gw-chip">Shenzhen Metro / MTR / NLB</span> and your origin and destination.</li><li>Choose <span class="gw-chip">Adult / Student</span> for metro or <span class="gw-chip">Adult / Child</span> for NLB; for Hong Kong, also choose <span class="gw-chip">ticket type / first class</span>.</li></ol></div>
                 
             </div>
         </section>
@@ -2229,6 +2234,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
         <div class="fare-net-tabs" id="fareNetTabs">
             <button type="button" data-network="sz" class="on">深圳地铁</button>
             <button type="button" data-network="mtr">香港地铁</button>
+            <button type="button" data-network="nlb">新大屿山巴士</button>
         </div>
         <div class="card fare-route-card">
             <button class="fare-field" id="fareFromBtn" type="button"><span class="fare-field-label" id="fareFromLabel">出发</span><span class="fare-field-value placeholder" id="fareFromName">选择车站</span></button>
@@ -3249,9 +3255,12 @@ html[lang="en"] #view-guide .gw-en{display:block}
 撤销离校	Undo school
 撤销到家	Undo home
 深圳端 · 出境状态	Shenzhen · Departure
+深圳端 · 入境状态	Shenzhen · Arrival
 香港端 · 入境轮候	Hong Kong · Arrival queues
+香港端 · 出境轮候	Hong Kong · Departure queues
 今日天气	Today's weather
 查询深圳口岸出境状态	Check Shenzhen port status
+查询深圳口岸入境状态	Check Shenzhen port arrival status
 或使用微信「i口岸」小程序	Or use the “iPort” WeChat mini app
 主口岸	Main port
 备选口岸	Backup port
@@ -3275,7 +3284,6 @@ html[lang="en"] #view-guide .gw-en{display:block}
 学生	Student
 东铁线头等车厢	East Rail first class
 预计车费	Estimated fare
-普通车厢票价	Ordinary fare
 学生半价优惠	Student half fare
 学生优惠	Student concession
 机场快线票价	Airport Express fare
@@ -3727,7 +3735,7 @@ JOIE 乐行	JOIE
     var STATIC_TEXT_NODES = [];
     var STATIC_ATTRS = [];
     var STATIC_MAP = new WeakMap();
-    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-fare,#farePickerOverlay';
+    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-fare,#farePickerOverlay,#port-sz-direction,#port-hk-direction,#port-sz-link-text';
     function captureStaticI18n() {
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {
@@ -4108,7 +4116,7 @@ JOIE 乐行	JOIE
 
     let weatherData = { loading: true, szHourly: null, shenzhen: { temp: null, error: false, feelsLike: null, humidity: null, windSpeed: null }, hongkong: { temp: null, error: false }, szRain: false, hkRain: false, szTomorrowRainProb: null };
     let holidayData = { loading: true, list: [], source: 'fallback', stale: false, coverageMax: 2027 };
-    let portData = { loading: true, main: null, backup: null, raw: null };
+    let portData = { loading: true, main: null, backup: null, mainDep: null, backupDep: null, raw: null };
     let busData = { loading: true, cards: null };
     let dayMode = 'auto'; // 'auto' | 'today' | 'tomorrow'
     let footprintPoints = [];      // 赛博足迹采样点
@@ -4995,8 +5003,14 @@ JOIE 乐行	JOIE
             const src = portData.raw;
             const mainKey = (PORT_MAP[userConfig.mainPort] || {}).apiKey;
             const backupKey = (PORT_MAP[userConfig.backupPort] || {}).apiKey;
-            portData.main = (mainKey && src && src[mainKey] && typeof src[mainKey].arrQueue === 'number') ? src[mainKey].arrQueue : null;
-            portData.backup = (backupKey && src && src[backupKey] && typeof src[backupKey].arrQueue === 'number') ? src[backupKey].arrQueue : null;
+            const queueValue = function (key, field) {
+                const entry = key && src && src[key];
+                return (entry && typeof entry[field] === 'number') ? entry[field] : null;
+            };
+            portData.main = queueValue(mainKey, 'arrQueue');
+            portData.backup = queueValue(backupKey, 'arrQueue');
+            portData.mainDep = queueValue(mainKey, 'depQueue');
+            portData.backupDep = queueValue(backupKey, 'depQueue');
             portData.loading = false;
             renderPorts();
             renderUI();
@@ -5028,8 +5042,32 @@ JOIE 乐行	JOIE
         document.getElementById('backup-port-name').textContent = portDisplayName(userConfig.backupPort) || '备选口岸';
     }
 
+    function isReturnPortMode() {
+        // Return semantics stay active through "return pending save" too,
+        // so labels and depQueue data do not flip before the record is saved.
+        return !!(checkInData.eveningOut && !checkInData.eveningSaved);
+    }
+
+    function renderPortDirectionLabels() {
+        const isReturn = isReturnPortMode();
+        const useEn = LANG === 'en';
+        const setText = function (id, zhOut, zhBack, enOut, enBack) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = useEn ? (isReturn ? enBack : enOut) : (isReturn ? zhBack : zhOut);
+        };
+        setText('port-sz-direction', '深圳端 · 出境状态', '深圳端 · 入境状态',
+                'Shenzhen · Departure', 'Shenzhen · Arrival');
+        setText('port-sz-link-text', '查询深圳口岸出境状态', '查询深圳口岸入境状态',
+                'Check Shenzhen port status', 'Check Shenzhen port arrival status');
+        setText('port-hk-direction', '香港端 · 入境轮候', '香港端 · 出境轮候',
+                'Hong Kong · Arrival queues', 'Hong Kong · Departure queues');
+    }
+
     function renderPorts() {
         renderPortCards();
+        // Return mode changes semantics only; the main/backup cards keep their order.
+        renderPortDirectionLabels();
+        const isReturn = isReturnPortMode();
         const mainDot = document.getElementById('main-dot');
         const mainStatus = document.getElementById('main-status');
         const backupDot = document.getElementById('backup-dot');
@@ -5041,8 +5079,8 @@ JOIE 乐行	JOIE
             return;
         }
 
-        renderPortOne(mainDot, mainStatus, portData.main);
-        renderPortOne(backupDot, backupStatus, portData.backup);
+        renderPortOne(mainDot, mainStatus, isReturn ? portData.mainDep : portData.main);
+        renderPortOne(backupDot, backupStatus, isReturn ? portData.backupDep : portData.backup);
     }
 
     function renderPortOne(dot, status, code) {
@@ -6156,10 +6194,12 @@ JOIE 乐行	JOIE
     }
 
     // ============ MLP-B：口岸分段模型 + GPS 围栏（与 MLP-A 完全独立） ============
-    const PORT_WEIGHTS_KEY = 'terminus_mlp_port_weights_v2';
+    const PORT_WEIGHTS_KEY = 'terminus_mlp_port_weights_v3';
     const PORT_SAMPLES_KEY = 'terminus_mlp_port_samples_v2';
     const PORT_COUNT_KEY = 'terminus_mlp_port_count';
-    const PORT_IN = 7, PORT_HIDDEN = 6;
+    // Plan C: one shared net, explicit direction interactions instead of two models.
+    const PORT_IN = 11, PORT_HIDDEN = 6;
+    const PORT_W_MAX_PER_DIR = 100;
     // 原 0.01 相对 20–30 分钟的目标尺度过小，b2 每步只增约 0.5，几十条样本都追不上
     const PORT_LR = 0.05;
     const PORT_TRIGGER_M = 300;
@@ -6188,7 +6228,7 @@ JOIE 乐行	JOIE
         loadWeights() {
             try {
                 const raw = JSON.parse(localStorage.getItem(PORT_WEIGHTS_KEY) || 'null');
-                if (!raw || raw.version !== '1.0') return false;
+                if (!raw || raw.version !== '2.0') return false;
                 if (!Array.isArray(raw.W1) || raw.W1.length !== PORT_IN * PORT_HIDDEN) return false;
                 if (!Array.isArray(raw.b1) || raw.b1.length !== PORT_HIDDEN) return false;
                 if (!Array.isArray(raw.W2) || raw.W2.length !== PORT_HIDDEN) return false;
@@ -6203,7 +6243,7 @@ JOIE 乐行	JOIE
         saveWeights() {
             try {
                 localStorage.setItem(PORT_WEIGHTS_KEY, JSON.stringify({
-                    version: '1.0',
+                    version: '2.0',
                     W1: Array.from(this.W1), b1: Array.from(this.b1),
                     W2: Array.from(this.W2), b2: Array.from(this.b2)
                 }));
@@ -6249,6 +6289,29 @@ JOIE 乐行	JOIE
 
     const portEngine = new PortInferenceEngine();
     portEngine.loadWeights();
+
+    function portSampleCount(dir) {
+        return portSamples.reduce(function (n, s) {
+            return n + (s && (!dir || s.dir === dir) ? 1 : 0);
+        }, 0);
+    }
+    function portAlphaFor(dir) {
+        const n = portSampleCount(dir);
+        return n > 0
+            ? Math.min(PORT_BLEND_MAX, PORT_BLEND_MAX * (1 - Math.exp(-n / PORT_BLEND_STEP)))
+            : 0;
+    }
+    function trimPortSamples() {
+        const byDir = { morning: [], evening: [] };
+        portSamples.forEach(function (s) {
+            if (s && s.dir === 'evening') byDir.evening.push(s);
+            else byDir.morning.push(s);
+        });
+        portSamples = byDir.morning.slice(-PORT_W_MAX_PER_DIR)
+            .concat(byDir.evening.slice(-PORT_W_MAX_PER_DIR))
+            .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+        portCount = portSamples.length;
+    }
 
     let portSamples = (function () {
         try {
@@ -6366,20 +6429,30 @@ JOIE 乐行	JOIE
         const sum = rows.reduce(function (a, s) { return a + (typeof s.congestion === 'number' ? s.congestion : 0); }, 0);
         return sum / rows.length;
     }
+    // For MLP-B, "origin = Hong Kong" and "queue = departure" are both the
+    // evening direction. Encode direction once, then give the net explicit
+    // evening × context interactions instead of duplicating three identical bits.
     function portFeatureVec(port, congestionCode, dir, dateObj) {
         const d = dateObj || new Date();
         const hour = d.getHours() + d.getMinutes() / 60;
+        const hourNorm = hour / 24;
         const dow = d.getDay();
         const rain = (weatherData.szRain || weatherData.hkRain) ? 1 : 0;
         const weekend = (dow === 0 || dow === 6) ? 1 : 0;
+        const evening = dir === 'evening' ? 1 : 0;
+        const congestion = portCongestionFeature(congestionCode);
         return [
-            hour / 24,
+            hourNorm,
             dow / 7,
             portIndex(port) / 7,
-            portCongestionFeature(congestionCode),
+            congestion,
             rain,
             weekend,
-            dir === 'evening' ? 1 : 0
+            evening,
+            evening * congestion,   // return-trip queue pressure
+            evening * hourNorm,     // return-trip departure-time profile
+            evening * rain,         // return-trip weather response
+            evening * weekend       // return-trip weekend response
         ];
     }
 
@@ -6454,18 +6527,17 @@ JOIE 乐行	JOIE
         let baseline = baseObj ? baseObj.value : portColdEstimate(dir);
         const features = portFeatureVec(port, cong, dir, new Date(start));
         const predicted = portEngine.predict(features);
-        const alpha = alphaFor(portSamples.length);
+        const alpha = portAlphaFor(dir);
         const final = (baseline == null) ? null : baseline + alpha * predicted;
         portSamples.push({
-            version: 2, ts: now, port: port, dir: dir, duration: duration,
+            version: 3, ts: now, port: port, dir: dir, duration: duration,
             congestion: cong, accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
             tripId: tripId, baseline: baseline,
             baselineLevel: baseObj ? baseObj.level : -1,
             baselineSamples: baseObj ? baseObj.sampleCount : 0,
             queueSide: (dir === 'evening') ? 'dep' : 'arr'
         });
-        if (portSamples.length > 200) portSamples = portSamples.slice(-200);
-        portCount = portSamples.length;
+        trimPortSamples();
         try { localStorage.setItem(PORT_SAMPLES_KEY, JSON.stringify(portSamples)); } catch (e) {}
         portReachedTrip = tripId;
         let trained = false;
@@ -6482,7 +6554,7 @@ JOIE 乐行	JOIE
             baselineLevel: baseObj ? baseObj.level : -1,
             baselineSamples: baseObj ? baseObj.sampleCount : 0,
             mlpResidual: predicted, alpha: alpha,
-            final: final, modelVersion: 2,
+            final: final, modelVersion: 3,
             port: port, queue: cong, accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
             trained: trained, createdAt: now
         });
@@ -6569,7 +6641,7 @@ JOIE 乐行	JOIE
         const baseObj = conditionalMedian('port', ctx);
         const baseline = baseObj ? baseObj.value : portColdEstimate(dir);
         if (baseline == null) return null;
-        return baseline + alphaFor(portSamples.length) * portEngine.predict(portFeatureVec(port, cong, dir, dateObj));
+        return baseline + portAlphaFor(dir) * portEngine.predict(portFeatureVec(port, cong, dir, dateObj));
     }
     // 冷启动估值：只取「同口岸 + 同方向」的样本中位数，不足则返回 null
     function portColdEstimate(dir) {
@@ -6623,7 +6695,7 @@ JOIE 乐行	JOIE
         const baseObj = conditionalMedian('port', ctx);
         const baseline = baseObj ? baseObj.value : portColdEstimate(dir);
         if (baseline == null) return null;
-        const alpha = alphaFor(portSamples.length);
+        const alpha = portAlphaFor(dir);
         let totalMin = baseline + alpha * portEngine.predict(portFeatureVec(port, queue, dir, new Date()));
         if (!isFinite(totalMin) || totalMin <= 0) totalMin = null;
 
@@ -6748,6 +6820,14 @@ JOIE 乐行	JOIE
                 engine: engineEnabled,
                 count: portCount,
                 samples: portSamples.length,
+                samplesByDir: {
+                    morning: portSampleCount('morning'),
+                    evening: portSampleCount('evening')
+                },
+                alphaByDir: {
+                    morning: portAlphaFor('morning'),
+                    evening: portAlphaFor('evening')
+                },
                 last: last ? { port: last.port, dir: last.dir, duration: last.duration, ts: last.ts, tripId: last.tripId || null } : null,
                 trip: !!activePortTrip(),
                 tripId: (activePortTrip() || {}).id || null,
@@ -6762,6 +6842,7 @@ JOIE 乐行	JOIE
             try { localStorage.setItem(PORT_SAMPLES_KEY, '[]'); } catch (e) {}
             try { localStorage.setItem(PORT_COUNT_KEY, '0'); } catch (e) {}
             try { localStorage.removeItem(PORT_WEIGHTS_KEY); } catch (e) {}
+            try { localStorage.removeItem('terminus_mlp_port_weights_v2'); } catch (e) {}
             try { portEngine.initWeights(); portEngine.saveWeights(); } catch (e) {}
             updatePortEta();
             return window.__portEta.state();
@@ -6884,6 +6965,8 @@ JOIE 乐行	JOIE
         engine.saveWeights();
         engineSamples = 0;
         try { localStorage.setItem(EDGE_META_KEY, JSON.stringify({ samples: 0 })); } catch (e) {}
+        // MLP-B is a sub-engine: the single reset must clear both models.
+        try { if (window.__portEta && window.__portEta.clear) window.__portEta.clear(); } catch (e) {}
         renderUI();
         showToast('推理引擎已重置');
     }
@@ -6894,6 +6977,8 @@ JOIE 乐行	JOIE
 
     // ============ 时间倒推 & 渲染 ============
     function renderUI() {
+        // Direction changes with check-in state: repaint labels and card data together.
+        try { renderPorts(); } catch (e) {}
         const timeEl = document.getElementById('suggested-time');
         const statusEl = document.getElementById('status-text');
         const titleEl = document.getElementById('hero-title-text');
@@ -11343,6 +11428,7 @@ window.PathApp = {
 
 })();
 </script>
+<script id="nlb-fare-data" type="application/json">{"v":3,"source":"Transport Department ROUTE_BUS / RSTOP_BUS / FARE_BUS (data.gov.hk); NLB official fare-table PDFs for holiday matrices","generated":"2026-12-14","fareNote":"Weekday adult OD fares. Fixed routes, 34/36/B2 and selected PDF-backed routes apply holiday fares; other section routes show holiday fare as unavailable.","fares":[28,31,32,37,38,39,42,44,46,50,51,52,54,56,63,65,66,67,71,72,73,75,76,79,80,90,92,94,96,97,98,101,102,107,109,113,115,119,125,127,133,134,136,138,140,154,157,158,168,175,178,179,192,200,204,210,248,251,299,342,371,439,565],"faresH":[56,61,65,74,76,93,126,130,142,169,170,192,196,205,253,370],"stops":[["三缘精舍","Sam Yuen Ching Shea"],["上岭皮","Sheung Lang Pei"],["上横垄","Upper Wan Lung"],["上长沙泳滩","Upper Cheung Sha Beach"],["下岭皮","Ha Lang Pei"],["下横垄","Lower Wan Lung"],["东涌世茂喜来登酒店","Sheraton Hong Kong Tung Chung Hotel"],["东涌乡事委员会","Tung Chung Rural Committee Office"],["东涌发展码头","Tung Chung Development Ferry Pier"],["东涌坳管理站","Tung Chung Au Management Office"],["东涌小区联络中心","Tung Chung Community Liaison Centre"],["东涌消防局","Tung Chung Fire Station"],["东涌港铁站","Tung Chung MTR Station"],["东涌站巴士总站","Tung Chung Station Bus Terminus"],["东涌缆车站","Tung Chung Cable Car Terminal"],["东涌达东路巴士总站","Tung Chung Tat Tung Road Bus Terminus"],["东涌道","Tung Chung Road"],["东环","Century Link"],["东荟城","Citygate"],["丽滨别墅","Leyburn Villas"],["九龙公园","Kowloon Park"],["二号检查闸","Gate House No. 2"],["亚洲空运中心","Asia Airfreight Terminal"],["亦园村","YICK YUEN TSUEN"],["伯公坳","Pak Kung Au"],["佛教筏可纪念中学","Buddhist Fat Ho Memorial College"],["健东路","Kin Tung Road"],["元朗公园","Yuen Long Park"],["元朗港铁站","Yuen Long MTR Station"],["元朗警署","Yuen Long Police Station"],["北大屿山医院(主座大楼)","North Lantau Hospital (Main Block)"],["北大屿山医院(北行), 逸东邨美逸楼","North Lantau Hospital (North Bound), Mei Yat House Yat Tung Estate"],["北大屿山医院(南行)","North Lantau Hospital (South Bound)"],["十八区坟场","Cemetery Area No. 18"],["南大屿山海底电缆站","South Lantau Submarine Cable Station"],["南山三屋村","Nam Shan Sam Uk Tsuen"],["南山营地","Nam Shan Camp Site"],["又新街","Yau San Street"],["同乐街","Tung Lok Street"],["喜利径","Hi Lee Path"],["嘉湖山庄丽湖居","Lynwood Court, Kingswood Villas"],["嘉湖山庄景湖居","Kenswood Court, Kingswood Villas"],["嘉湖山庄翠湖居","Chestwood Court, Kingswood Villas"],["嘉湖山庄赏湖居","Sherwood Court, Kingswood Villas"],["嘉湖海逸酒店","Harbour Plaza Resort City"],["四眼马","Four-Eye Ma"],["国泰城","Cathay City"],["坑尾","Hang Mei"],["塘坊村轻铁站","Tong Fong Tsuen LRT Station"],["塘福惩教所","Tong Fuk Correctional Institution"],["塘福村","Tong Fuk Village"],["塘福海滩","Tong Fuk Beach"],["大桥香港口岸","HZMB Hong Kong Port"],["大桥香港口岸旅检大楼","HZMB Hong Kong Port Passenger Clearance Building"],["大棠路","Tai Tong Road"],["大澳","Tai O"],["大道村","Tai Tao Tsuen"],["天水围 (天慈邨)","Tin Shui Wai (Tin Tsz Estate)"],["天水围 (天耀邨)","Tin Shui Wai (Tin Yiu Estate)"],["天水围公园","Tin Shui Wai Park"],["天水围市中心","Tin Shui Wai Town Centre"],["天水围警署","Tin Shui Wai Police Station"],["天瑞邨","Tin Shui Estate"],["天盛苑","Tin Shing Court"],["天耀邨耀民楼","Yiu Man House, Tin Yiu Estate"],["天耀邨耀盛楼","Yiu Shing House, Tin Yiu Estate"],["天颂苑","Tin Chung Court"],["太古职员宿舍","Swire Staff Holiday House"],["太子港铁站","Prince Edward MTR Station"],["女青年会梁绍荣度假村","YWCA Sydney Leong Holiday Lodge"],["奶路臣街","Nelson Street"],["妙法寺","Miu Fat Buddhist Monastery"],["富东广场","Fu Tung Plaza"],["富豪机场酒店","Regal Airport Hotel"],["小蚝湾","Siu Ho Wan"],["小蚝湾滤水厂","Siu Ho Wan Water Treatment Works"],["尖东港铁站","East Tsim Sha Tsui MTR Station"],["尚城","Uptown"],["屏山","Ping Shan"],["屏山轻铁站","Ping Shan Tsuen LRT Station"],["山海亭","San Hoi Ting"],["怡东路","Yi Tung Road"],["怡文中学","E Wun Secondary School"],["怡阁苑","Yee Kok Court"],["愉景湾隧道","Discovery Bay Tunnel"],["成辉果园","Shing Fai Orchard"],["政府维修厂","Government Maintenance Depot"],["散石湾中芦","San Shek Wan 3 1/4 Milestone"],["散石湾回旋处","San Shek Wan Roundabout"],["散石湾村","San Shek Wan Village"],["新凤村","Sun Fung Tsuen"],["新围村","San Wai Tsuen"],["新起村","San Hei Tsuen"],["昂坪","Ngong Ping"],["昂坪市集","Ngong Ping Village"],["昇荟(北行)","The Visionary (North Bound)"],["昇荟(南行)","The Visionary (South Bound)"],["映湾园","Caribbean Coast"],["映湾园一期","Caribbean Coast Phase 1"],["映湾园三期","Caribbean Coast Phase 3"],["映湾园二期","Caribbean Coast Phase 2"],["朗庭园","Villa By The Park"],["朗边","Long Bin"],["机场(客运大楼)","Airport (Passenger Terminal Building)"],["机场空运中心","Airport Freight Forwarding Centre"],["松满路","Chung Mun Road"],["松逸街","Chung Yat Street"],["梅窝熟食市场","Mui Wo Cooked Food Market"],["梅窝码头","Mui Wo Ferry Pier"],["梅窝街市","Mui Wo Market"],["梅窝警署","Mui Wo Police Station"],["欣澳站","Sunny Bay Station"],["水口村","Shui Hau Village"],["水口村(东)","Shui Hau Village (East)"],["水口直升机场","Shui Hau Helicopter Landing Field"],["水边村","Shui Pin Tsuen"],["汇东街","Wui Tung Street"],["沙咀","Sha Tsui"],["沙咀惩教所","Sha Tsui Correctional Institution"],["法华苑","Fat Hwa Yuen"],["泥围","Nai Wai"],["泥围轻铁站","Nai Wai LRT Station"],["洪水桥轻铁站","Hung Shui Kiu LRT Station"],["海堤湾畔","Seaview Crescent"],["深圳湾口岸","Shenzhen Bay Port"],["深屈道","Sham Wat Road"],["深屈道口","Sham Wat Road Junction"],["满东邨","Mun Tung Estate"],["灰沙围","Fui Sha Wai"],["灵隐寺","Ling Yan Monastery"],["牛坳园","Ngau Au Yuen"],["畅达路","Cheong Tat Road"],["白芒","Pak Mong"],["石壁坳引水道通道","Shek Pik Au W.W.O. Access Road"],["石壁警岗","Shek Pik Police Stand"],["石门甲","Shek Mun Kap"],["石门甲村","Shek Mun Kap Village"],["石门甲道","Shek Mun Kap Road"],["礼智园坟场","Lai Chi Yuen Cemetery"],["福亨村","Fuk Hang Tsuen"],["红磡 (红鸾道)","Hung Hom (Hung Luen Road)"],["罗屋村","Lo Uk Tsuen"],["羌山管理站","Keung Shan Management Centre"],["翔东邨","Cheung Tung Estate"],["翔东邨翔月楼","Cheung Yuet House, Cheung Tung Estate"],["老围村","Lo Wai Tsuen"],["航天城交通总汇","SKYCITY Transport Terminal"],["荔枝园","Lai Chi Yuen"],["蓝地轻铁站","Lam Tei LRT Station"],["蓝天海岸","Coastal Skyline"],["蝶岗","Butterfly Crest"],["裕东苑","Yu Tung Court"],["裕泰苑","Yu Tai Court"],["裕泰苑(松仁路)","Yu Tai Court (Chung Yan Road)"],["裕雅商场","Yu Nga Shopping Centre"],["裕雅苑","Yu Nga Court"],["观音寺","Kwun Yam Monastery"],["谷亭街","Kuk Ting Street"],["贝澳油站","Pui O Petrol Station"],["赤立角新村","Chek Lap Kok New Village"],["赤鱲角南路","Chek Lap Kok South Road"],["迎东邨","Ying Tung Estate"],["迎禧路","Ying Hei Road"],["迪士尼乐园","Disneyland"],["逸东邨","Yat Tung Estate"],["逸东邨居逸楼","Kui Yat House , Yat Tung Estate"],["逸东邨福逸楼","Fuk Yat House, Yat Tung Estate"],["逸东邨雍逸楼","Yung Yat House, Yat Tung Estate"],["钦州街","Yen Chow Street"],["银景中心","Ngan King Centre"],["银湾邨","Ngan Wan Estate"],["银鑛湾滤水厂","Silver Mine Bay Water Treatment Works"],["锺屋村轻铁站","Chung Uk Tsuen LRT Station"],["长沙上村","Cheung Sha Sheung Tsuen"],["长沙下村","Cheung Sha Ha Tsuen"],["长沙大桥","Cheung Sha Bridge"],["长沙引水道","Cheung Sha Catchwater"],["长沙消防局","Cheung Sha Fire Station"],["长沙警署","Cheung Sha Police Headquarters"],["青砖围","Tsing Chuen Wai"],["飞机燃料库","Aviation Fuel Tank Farm"],["香港空运货站","HACTL"],["马湾新村","Ma Wan Sun Tsuen"],["骏运南路","Chun Wan Road South"],["麻埔坪村","Ma Po Ping Village"],["麻埔坪道口","Ma Po Ping Road Junction"],["黄家围","Wong Ka Wai"],["龙井头","Lung Tseng Tau"],["龙仔","Lung Chai"],["龙田邨","Lung Tin Estate"]],"routes":[{"no":"1","hs":0,"dirs":[{"s":"304R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393P3H3B002D4C583Y2I3L1B0P591J","f":"AAAADDDDDDJJJJJJJJJJQQQQQQQQQQQQbbbllllnnnnnnnnnAAADDDDDDJJJJJJJJJJQQQQQQQQQQQQbbbllllnnnnnnnnnAADDDDDDJJJJJJJJJJQQQQQQQQQQQQbbbllllnnnnnnnnnAAAAAAAAAAAAAAAAAJJJJJJQQQQQQbbbbbbblllllnnnnAAAAAAAAAAAAAAAAJJJJJJQQQQQQbbbbbbblllllnnnnAAAAAAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAADDJJJJQQQQQQQQQbbbbbbbbbllllAAAAAAAAAAADDDDJJJJJJQQQQQQQbbbbbbbbbAAAAAAAAAADDDDJJJJJJQQQQQQQbbbbbbbbbAAAAAAAAADDDDJJJJJJQQQQQQQbbbbbbbbbAAAAAAAADDDDJJJJJJQQQQQQQbbbbbbbbbAAAAAAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAADDDDDDQQQQQQQQQQQQbbbbAAAAAAAAAAAJJJQQQQQQQQQbbbbAAAAAAAAAAJJJQQQQQQQQQbbbbAAAAAAAAADDDJJJJQQQQQQQQQAAAAAAAADDDJJJJQQQQQQQQQAAAAAAADDDJJJJQQQQQQQQQAAAAAADDDJJJJQQQQQQQQQAAAAAAAADDDDJJJJJQQQQAAAAAAADDDDJJJJJQQQQAAAAAADDDDJJJJJQQQQAAAAADDDDJJJJJQQQQAAAADDDDJJJJJQQQQAAADDDDJJJJJQQQQAAAAAADDDDDJJJJAAAAADDDDDJJJJAAAADDDDDJJJJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"s":"1J591B3L2I3Y582D003B3H3P393Q3619343505020Y551E1F034V460J4X4U4Y4T2G1X2H2F3X2J414E1V100Z3U433230","f":"AAAAAAAAAAJJJQQQQQQQQQQbbbbbbbbbbbblllllnnnnnnAAAAAAAAAJJJQQQQQQQQQQbbbbbbbbbbbblllllnnnnnnAAAAAAAAJJJQQQQQQQQQQbbbbbbbbbbbblllllnnnnnnAAAAAAADDDJJJJJJQQQQQQQQQQQQbbbbbbbbbllnnnnAAAAAADDDJJJJJJQQQQQQQQQQQQbbbbbbbbbllnnnnAAAAADDDJJJJJJQQQQQQQQQQQQbbbbbbbbbllnnnnAAAADDDJJJJJJQQQQQQQQQQQQbbbbbbbbbllnnnnAAAAAADDDDDDJJJJQQQQQQQQQQQQbbbbbbbllllAAAAADDDDDDJJJJQQQQQQQQQQQQbbbbbbbllllAAAADDDDDDJJJJQQQQQQQQQQQQbbbbbbbllllAAADDDDDDJJJJQQQQQQQQQQQQbbbbbbbllllAAAAAAAADDDDJJQQQQQQQQQQQQQQQbbbbbbAAAAAAADDDDJJQQQQQQQQQQQQQQQbbbbbbAAAAAADDDDJJQQQQQQQQQQQQQQQbbbbbbAAAAAAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAADDDDDDJJJJQQQQQQQQQQQAAAAAAAAAAADDDDJJJJJJJQQQQAAAAAAAAAADDDDJJJJJJJQQQQAAAAAAAAADDDDJJJJJJJQQQQAAAAAAAADDDDJJJJJJJQQQQAAAAAAAAAAADDDDDJJQQQQAAAAAAAAAADDDDDJJQQQQAAAAAAAAAAAAAAAAJJJJAAAAAAAAAAAAAAAJJJJAAAAAAAAAAAAAAJJJJAAAAAAAAAAAAAJJJJAAAAAAAAAAAAJJJJAAAAAAAAAAAJJJJAAAAAAAAAAJJJJAAAAAAAAAJJJJAAAAAAAAJJJJAAAAAAAJJJJAAAAAADDDDAAAAADDDDAAAADDDDAAADDDDAAAAAAAAAAAAAAAAAAAAA"}]},{"no":"2","hs":2,"dirs":[{"s":"304R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393P3I282L","f":"222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooaaaaaaaaaaaaNNN","h":"EEEEEEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEEPPPPPPPPPPPPPPPPEEEEEEEPPPPPPPPPPPPPPPPEEEEEEPPPPPPPPPPPPPPPPEEEEEPPPPPPPPPPPPPPPPEEEEPPPPPPPPPPPPPPPPEEEPPPPPPPPPPPPPPPPEEPPPPPPPPPPPPPPPPEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEEEOOOOOOEEEEEEEEOOOOOOEEEEEEEOOOOOOEEEEEEOOOOOOEEEEEOOOOOOEEEEOOOOOOEEEOOOOOOEEOOOOOOEOOOOOOOOOOOOEELLLELLLLLLEGG"},{"s":"2L283I3P393Q3619343505020Y551E1F034V460J4X4U4Y4T2G1X2H2F3X2J414E1V100Z3U433230","f":"NN222222222222222222222222222222222222N222222222222222222222222222222222222ooooooooooooooooooooooooooooooooooooiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH","h":"EGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOEENNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNENNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNEEEEEEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEEKKKKKKKKKKKKKKKKKKKKKEEEEKKKKKKKKKKKKKKKKKKKKKEEEKKKKKKKKKKKKKKKKKKKKKEEKKKKKKKKKKKKKKKKKKKKKEKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKEEEEEEEEEFFFFFFFFFFFEEEEEEEEFFFFFFFFFFFEEEEEEEFFFFFFFFFFFEEEEEEFFFFFFFFFFFEEEEEFFFFFFFFFFFEEEEFFFFFFFFFFFEEEFFFFFFFFFFFEEFFFFFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"}]},{"no":"4","hs":2,"dirs":[{"s":"302Z4Q314P4R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E1D54550Y020535","f":"DDDDDDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDDJJJJJJJJJJJJRRRRRRRRRDDDDDDJJJJJJJJJJJJRRRRRRRRRAAAAAAAAAAAAAAAAARRRRRRRRRAAAAAAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAAJJJJJJJJJAAAAAAAAAAJJJJJJJJJAAAAAAAAAJJJJJJJJJAAAAAAAAJJJJJJJJJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","h":"AAAAAAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAAAAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAAAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAAABBBBBBBBBDDDDDDDDDDDDDDDDHAAABBBBBBBBBDDDDDDDDDDDDDDDDHAABBBBBBBBBDDDDDDDDDDDDDDDDHABBBBBBBBBDDDDDDDDDDDDDDDDHBBBBBBBBBDDDDDDDDDDDDDDDDHAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"s":"3505020Y551E1F034V460J4X4U4Y4T2G1X2H2F3X2J414E1V100Z3U433230","f":"AAAAAAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAJJJJJJJJJRRRRRRAAAAAAAAAAAAAAAARRRRRRAAAAAAAAAAAAAAARRRRRRAAAAAAAAAAAAAAJJJJJJAAAAAAAAAAAAAJJJJJJAAAAAAAAAAAAJJJJJJAAAAAAAAAAAJJJJJJAAAAAAAAAAJJJJJJAAAAAAAAAJJJJJJAAAAAAAAJJJJJJAAAAAAAJJJJJJAAAAAAJJJJJJAAAAAJJJJJJAAAADDDDDDAAADDDDDDAADDDDDDADDDDDDDDDDDDDDDDDDDDDDDDDDD","h":"AAAAAAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAADDDDDDDDDDHAAAAAAAAAADDDDDDDDDDHAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAAAAAAAAAAAAADAAAAAAAAAAAAADAAAAAAAAAAAADAAAAAAAAAAADAAAAAAAAAADAAAAAAAAABAAAAAAAABAAAAAAABAAAAAABAAAAABAAAABAAABAABABB"}]},{"no":"11","hs":0,"dirs":[{"s":"0D20474907010456573T0X090O4W2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393P3H3B002D4C583Y2I3L1B0P591J","f":"sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"s":"1J591B3L2I3Y582D003B3H3P393Q3619343505020Y551E1F034V460J4X4U4Y4T2G0G4W0O090X3T5756040107520B0E0D","f":"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}]},{"no":"21","hs":0,"dirs":[{"s":"1J591B3L2I3Y582D003B3H282M2L","f":"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXNNNNNN"},{"s":"2L283I3B002D4C583Y2I3L1B0P591J","f":"XXXXXXXXXXXXXXXXXXXXXXXXXXXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}]},{"no":"23","hs":2,"dirs":[{"s":"0F4707010456573T0X090O4W2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393P3I282M2L","f":"2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooYYYYYYYYYYYYYYYNNNNNN","h":"CCCCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCCPPPPPPPPPPPPPPPPPPPPPPPPPCCPPPPPPPPPPPPPPPPPPPPPPPPPCPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPCCCCCCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCCOOOOOOOCCCCCCCCCCCOOOOOOOCCCCCCCCCCOOOOOOOCCCCCCCCCOOOOOOOCCCCCCCCOOOOOOOCCCCCCCOOOOOOOCCCCCCOOOOOOOCCCCCOOOOOOOCCCCOOOOOOOCCCOOOOOOOCCOOOOOOOCOOOOOOOOOOOOOOCCLLLLCLLLLLLLLCCGCGG"},{"s":"2L283I3P393Q3619343505020Y551E1F034V460J4X4U4Y4T2G0G4W0O090X3T5756040107520B0E0F","f":"NNYYY2222222222222222222222222222222222NYYY2222222222222222222222222222222222YYYooooooooooooooooooooooooooooooooooYYiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiYiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","h":"CGLLLPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPGLLLPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPLLLOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOCCNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNCNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNCCCCCCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCCKKKKKKKKKKCCCCCCCCCCKKKKKKKKKKCCCCCCCCCKKKKKKKKKKCCCCCCCCKKKKKKKKKKCCCCCCCKKKKKKKKKKCCCCCCKKKKKKKKKKCCCCCKKKKKKKKKKCCCCKKKKKKKKKKCCCKKKKKKKKKKCCKKKKKKKKKKCKKKKKKKKKKKKKKKKKKKKCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"}]},{"no":"34","hs":1,"dirs":[{"s":"0F20470V4K0W484F07010456573S3R","f":"KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"},{"s":"3R3S3T57560401074F520V4K0W0B0E0F","f":"KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKDDDDDDDDDD"}]},{"no":"36","hs":1,"dirs":[{"s":"0F0I3O2E224J","f":"hhhhhhhhhhhhhhh"},{"s":"4J22232C2E3O200E0F","f":"hhhhhhhhKKKKKKKKKKKKKKKKKKKKKKKKKKKK"}]},{"no":"37","hs":1,"flat":5,"dirs":[{"s":"4K0W3J2Y2X4M4N0B0E0D3F452R2S0Q2N4H"},{"s":"4H2O0Q2S292A3F3J2Y2X4M4N0V4L4K"},{"s":"4K0W3F452R2S0Q2N4H"}]},{"no":"38","hs":1,"flat":4,"dirs":[{"s":"4K0W0B0E0C470V4L4K"}]},{"no":"11A","hs":0,"dirs":[{"s":"0D204707010456573T0X090O4W2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393A","f":"fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"},{"s":"3A393Q3619343505020Y551E1F034V460J4X4U4Y4T2G0G4W0O090X3T5756040107520B0E0D","f":"fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}]},{"no":"1R","hs":0,"dirs":[{"s":"3W240K1Y1W4O2B0F1E2L","f":"++++++++++++++++++++++++++++++++++++++++++888"}]},{"no":"36M","hs":1,"flat":33,"dirs":[{"s":"3Z40384B4A33"}]},{"no":"36X","hs":1,"flat":33,"dirs":[{"s":"3J4N0B4J"}]},{"no":"37A","hs":1,"flat":5,"dirs":[{"s":"3Z40384B4A0B0E0D474B383Z"}]},{"no":"37H","hs":1,"flat":5,"dirs":[{"s":"4H2O2S292A3F080E0D470V0U49523J4M4N0V4K0W0B0E0D083F452R2S2Q2N4H"},{"s":"3J4M4N0V4K0W0B0E0D083F452R2S2Q2N4H"}]},{"no":"37M","hs":1,"flat":5,"dirs":[{"s":"4H2O4I0E0D0A4B0H2N4H"},{"s":"4H2O4I4B4A0E0D0A4B0H2N4H"}]},{"no":"37P","hs":1,"flat":5,"dirs":[{"s":"4N2A2P"}]},{"no":"37S","hs":1,"flat":5,"dirs":[{"s":"080E0C"}]},{"no":"38X","hs":1,"flat":4,"dirs":[{"s":"4N0V0W0B0E0C20472Y2X4M4N"}]},{"no":"39M","hs":1,"flat":5,"dirs":[{"s":"0D473J4M4N0B0E0D"},{"s":"3J4M4N0B0E0D"}]},{"no":"3M","hs":2,"dirs":[{"s":"302Z4Q314P4R430Z101V4E412J3X3M2F2H1X0G4W0O090X3T5756040107520B0E0D","f":"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","h":"AAAAAAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAAAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAAMMMMMMMMMMMMMMMMMMMMMMMAAAMMMMMMMMMMMMMMMMMMMMMMMAAMMMMMMMMMMMMMMMMMMMMMMMAMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMAAAAJJJJJJJJJJJJJJJJJJAAAJJJJJJJJJJJJJJJJJJAAJJJJJJJJJJJJJJJJJJAJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJAAAAAAAIIIIIIIIIIAAAAAAIIIIIIIIIIAAAAAIIIIIIIIIIAAAAIIIIIIIIIIAAAIIIIIIIIIIAAIIIIIIIIIIAIIIIIIIIIIIIIIIIIIIIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"s":"0D20474907010456573T0X090O4W1X2H2F3X2J414E1V100Z3U43322Z4Q314P30","f":"SSSSSSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSSmmmmmmmmmmmmmmmmmmSSSSSSmmmmmmmmmmmmmmmmmmSSSSSmmmmmmmmmmmmmmmmmmSSSSmmmmmmmmmmmmmmmmmmSSSmmmmmmmmmmmmmmmmmmSSmmmmmmmmmmmmmmmmmmSmmmmmmmmmmmmmmmmmmQQQQQQQQQQQQQQQQQQJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD","h":"AAAAAAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAAIMMMMMMMMMMMMMMMMMMAAAAAIMMMMMMMMMMMMMMMMMMAAAAIMMMMMMMMMMMMMMMMMMAAAIMMMMMMMMMMMMMMMMMMAAIMMMMMMMMMMMMMMMMMMAIMMMMMMMMMMMMMMMMMMIMMMMMMMMMMMMMMMMMMHHHHHHHHHHHHHHHHHHAADDDDDDDDDDDDDDDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAABAAAAAAAAAAAABAAAAAAAAAAABAAAAAAAAAABAAAAAAAAABAAAAAAAABAAAAAAABAAAAAABAAAAABAAAABAAABAABABB"}]},{"no":"A35","hs":0,"dirs":[{"s":"304R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E1F034V460J4X4U4Y4T2G0G4W0O090X3T5756040107520B501A0L2V421H1G","f":"pppppppppppppppppppppppppppppppppppppppppppppppyyyy111ppppppppppppppppppppppppppppppppppppppppppppppyyyy111pppppppppppppppppppppppppppppppppppppppppppppyyyy111ppppppppppppppppppppppppppppppppppppppppppppyyyy111pppppppppppppppppppppppppppppppppppppppppppyyyy111ppppppppppppppppppppppppppppppppppppppppppyyyy111iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiiittttxxxiiiiiiiiiiiiiiiiiiiiiiiittttxxxSSSSSSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSSkkkkqqqSSSSSSSSSSSkkkkqqqSSSSSSSSSSkkkkqqqSSSSSSSSSkkkkqqqSSSSSSSSkkkkqqqBBBBBBBWWWWdddBBBBBBWWWWdddBBBBBWWWWdddBBBBWWWWdddBBBWWWWdddBBWWWWdddBWWWWdddHHHHPPPHHHPPPHHPPPHPPPPPPPPP"},{"s":"1G2V3N21421A500E0D20474807010456573T0X090O4W2G4T4Y4U4X0J464V031F1E1F034V460J4X4U4Y4T2G1X2H2F3X2J414E1V100Z3U433230","f":"11111111111111111111111111111111111111111111111111111111yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyypppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"}]},{"no":"B2","hs":1,"dirs":[{"s":"0S111I0T370R2U262K3K1K253E4S0N3C3V1Z443G","f":"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvjjjjjjjjjjjjjjjjjjjjjjjjjjjj"},{"s":"3G444Z3D0N4S3E1K3K1C272T13124D0S","f":"jjjjjjvvvvvvvvvjjjjjvvvvvvvvvjjjjvvvvvvvvvjjjvvvvvvvvvjjvvvvvvvvvjvvvvvvvvvIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"}]},{"no":"B2P","hs":1,"dirs":[{"s":"1L181O161Q1N1T1S1R3G","f":"jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"},{"s":"3G1R1P171N1Q1U14151L","f":"jjjjjjjjjIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"}]},{"no":"B2X","hs":1,"dirs":[{"s":"1M1S1R3G","f":"jjjjjj"},{"s":"3G1R1M","f":"jjI"}]},{"no":"B4","hs":1,"flat":30,"dirs":[{"s":"1G2V3N21421H1G"}]},{"no":"B6S","hs":1,"flat":30,"dirs":[{"s":"3J4M4N0B0C1H1G"}]},{"no":"N1","hs":0,"dirs":[{"s":"304R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E550Y0205353419363Q393P3H3B002D4C583Y2I3L1B0P591J","f":"CCCCNNNNNNTTTTTTTTTTccccccccccccrrrwwww000000000CCCNNNNNNTTTTTTTTTTccccccccccccrrrwwww000000000CCNNNNNNTTTTTTTTTTccccccccccccrrrwwww000000000CCCCCCCCCCCTTTTTTTTccccccccccrrrrrrrwwwww0000CCCCCCCCCCTTTTTTTTccccccccccrrrrrrrwwwww0000CCCCCCCCCCCCCCCNNTTTTcccccccccrrrrrrrrr0000CCCCCCCCCCCCCCNNTTTTcccccccccrrrrrrrrrwwwwCCCCCCCCCCCCCNNTTTTcccccccccrrrrrrrrrwwwwCCCCCCCCCCCCNNTTTTcccccccccrrrrrrrrrwwwwCCCCCCCCCCCNNTTTTcccccccccrrrrrrrrrwwwwCCCCCCCCCCNNTTTTcccccccccrrrrrrrrrwwwwCCCCCCCCCCCNNNNTTTTTTcccccccrrrrrrrrrCCCCCCCCCCNNNNTTTTTTcccccccrrrrrrrrrCCCCCCCCCNNNNTTTTTTcccccccrrrrrrrrrCCCCCCCCNNNNTTTTTTcccccccrrrrrrrrrCCCCCCCCCCCNNNNNNccccccccccccrrrrCCCCCCCCCCNNNNNNccccccccccccrrrrCCCCCCCCCNNNNNNccccccccccccrrrrCCCCCCCCNNNNNNccccccccccccrrrrCCCCCCCNNNNNNccccccccccccrrrrCCCCCCNNNNNNccccccccccccrrrrCCCCCCCCCCCTTTcccccccccrrrrCCCCCCCCCCTTTcccccccccrrrrCCCCCCCCCNNNTTTTcccccccccCCCCCCCCNNNTTTTcccccccccCCCCCCCNNNTTTTcccccccccCCCCCCNNNTTTTcccccccccCCCCCCCCNNNNTTTTTccccCCCCCCCNNNNTTTTTccccCCCCCCNNNNTTTTTccccCCCCCNNNNTTTTTccccCCCCNNNNTTTTTccccCCCNNNNTTTTTccccCCCCCCNNNNNTTTTCCCCCNNNNNTTTTCCCCNNNNNTTTTCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"}]},{"no":"N35","hs":0,"dirs":[{"s":"304R430Z101V4E412J3X3M2F2H1X2G4T4Y4U4X0J464V031F1E1F034V460J4X4U4Y4T2G0G4W0O090X3T5756040107520V0W0B4G0M2W511A0L2V1H1G","f":"555555555555555555555555555555555555555555555555555555557755555555555555555555555555555555555555555555555555555557755555555555555555555555555555555555555555555555555555577555555555555555555555555555555555555555555555555555557755555555555555555555555555555555555555555555555555557755555555555555555555555555555555555555555555555555577333333333333333333333333333333333333333333333333336633333333333333333333333333333333333333333333333336633333333333333333333333333333333333333333333333366333333333333333333333333333333333333333333333336633333333333333333333333333333333333333333333336633333333333333333333333333333333333333333333366333333333333333333333333333333333333333333336633333333333333333333333333333333333333333336633333333333333333333333333333333333333333366333333333333333333333333333333333333333336633333333333333333333333333333333333333336633333333333333333333333333333333333333366333333333333333333333333333333333333336633333333333333333333333333333333333336633333333333333333333333333333333333366333333333333333333333333333333333336633333333333333333333333333333333336633333333333333333333333333333333366uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuuu44uuuuuuuuuuuuuuuuu44ffffffffffffffff00fffffffffffffff00ffffffffffffff00fffffffffffff00ffffffffffff00fffffffffff00ffffffffff00VVVVVVVVVZZVVVVVVVVZZVVVVVVVZZVVVVVVZZVVVVVZZVVVVZZVVVZZVVZZVZZZZZ"},{"s":"1G2V3N211A532W0M4G0E0D20470V0W4807010456573T0X090O4W2G4T4Y4U4X0J464V031F1E1F034V460J4X4U4Y4T2G1X2H2F3X2J414E1V100Z3U433230","f":"777777777777777777777777777777777777777777777777777777777777VVVVVVVV555555555555555555555555555555555555555555555555555VVVVVVV555555555555555555555555555555555555555555555555555VVVVVV555555555555555555555555555555555555555555555555555VVVVV555555555555555555555555555555555555555555555555555VVVV555555555555555555555555555555555555555555555555555VVV555555555555555555555555555555555555555555555555555VV555555555555555555555555555555555555555555555555555V555555555555555555555555555555555555555555555555555zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"}]},{"no":"N37","hs":1,"flat":12,"dirs":[{"s":"4H2O2S292A3F0E0C3F452R2S2Q2N4H"}]},{"no":"N38","hs":1,"flat":12,"dirs":[{"s":"4K0W0B0E0C"},{"s":"0C470V4L4K"}]},{"no":"X11R","hs":1,"flat":61,"dirs":[{"s":"060B0O03391J"},{"s":"1J39030O0B0E06"}]},{"no":"XB2","hs":1,"flat":47,"dirs":[{"s":"0S111I0T370R3G"},{"s":"3G2T13124D0S"}]}]}</script>
 <script>
 /* ===== 车费计算器（独立作用域） ===== */
 (function () {
@@ -11409,7 +11495,129 @@ window.PathApp = {
   var state = { network:'sz', from:'车公庙', to:'后海', passenger:'adult', ticket:'octopus', first:false, pickerSide:null };
   function $(id){ return document.getElementById(id); }
 
+  // ===== NLB station-to-station fares (route-independent) =====
+  var NLB_COLOR = '#00875A';
+  var NLB_READY = false;
+  var NLB_PAIRS = {};
+  var NLB_STATIONS = [];
+  var NLB_STOP_EN = {};
+  var NLB_ROUTE_SET = {};
+  var NLB_FARES = [];
+  var NLB_B36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var NLB_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+  function nlbRouteOrder(a, b){
+    var na = /^\d+$/.test(a), nb = /^\d+$/.test(b);
+    if (na && nb) return Number(a) - Number(b);
+    if (na !== nb) return na ? -1 : 1;
+    return String(a).localeCompare(String(b));
+  }
+  function nlbDecodeStops(str){
+    var out = [];
+    if (typeof str !== 'string' || str.length % 2) return out;
+    for (var i = 0; i < str.length; i += 2) {
+      var a = NLB_B36.indexOf(str[i]), b = NLB_B36.indexOf(str[i + 1]);
+      if (a < 0 || b < 0) return [];
+      out.push(a * 36 + b);
+    }
+    return out;
+  }
+  function nlbBuildData(){
+    try {
+      var el = $('nlb-fare-data');
+      var raw = JSON.parse(el ? el.textContent : 'null');
+      if (!raw || (raw.v !== 2 && raw.v !== 3) || !Array.isArray(raw.fares) || !Array.isArray(raw.stops) || !Array.isArray(raw.routes)) {
+        throw new Error('invalid NLB fare data');
+      }
+      var stopEn = {};
+      raw.stops.forEach(function(st){ stopEn[st[0]] = st[1] || ''; });
+      var pairMap = {}, pairSeen = {}, stopRoutes = {};
+      function addPair(from, to, routeNo, toward, fare, holidayFare){
+        if (!from || !to || from === to || !isFinite(fare) || fare <= 0) return;
+        var key = from + '|' + to;
+        var h = (holidayFare != null && isFinite(holidayFare) && holidayFare > 0) ? holidayFare : null;
+        var sig = routeNo + '|' + toward + '|' + fare + '|' + h;
+        if (pairSeen[key + '|' + sig]) return;
+        pairSeen[key + '|' + sig] = 1;
+        (pairMap[key] || (pairMap[key] = [])).push([routeNo, toward, fare, h]);
+        (stopRoutes[from] || (stopRoutes[from] = {}))[routeNo] = 1;
+        (stopRoutes[to] || (stopRoutes[to] = {}))[routeNo] = 1;
+      }
+      raw.routes.forEach(function(route){
+        var no = route.no;
+        var sameHoliday = route.hs === 1 || route.hs === true;
+        var matrixHoliday = route.hs === 2;
+        var flat = route.flat;
+        NLB_ROUTE_SET[no] = route;
+        (route.dirs || []).forEach(function(dir){
+          var ids = nlbDecodeStops(dir.s);
+          var names = ids.map(function(i){ return raw.stops[i] ? raw.stops[i][0] : ''; });
+          if (names.length < 2) return;
+          var toward = names[names.length - 1];
+          if (flat != null) {
+            var flatFare = raw.fares[flat] / 10;
+            if (!isFinite(flatFare)) return;
+            for (var i = 0; i < names.length; i++) {
+              for (var j = i + 1; j < names.length; j++) addPair(names[i], names[j], no, toward, flatFare, flatFare);
+            }
+            return;
+          }
+          if (typeof dir.f !== 'string') return;
+          var idx = 0;
+          var idxH = 0;
+          var hasHolidayMatrix = matrixHoliday && typeof dir.h === 'string' && Array.isArray(raw.faresH);
+          for (var a = 0; a < names.length; a++) {
+            for (var b = a + 1; b < names.length; b++) {
+              var fi = NLB_B64.indexOf(dir.f.charAt(idx++));
+              if (fi < 0 || raw.fares[fi] == null) continue;
+              var fare = raw.fares[fi] / 10;
+              var h = null;
+              if (sameHoliday) {
+                h = fare;
+              } else if (hasHolidayMatrix) {
+                var hi = NLB_B64.indexOf(dir.h.charAt(idxH++));
+                if (hi >= 0 && raw.faresH[hi] != null) h = raw.faresH[hi] / 10;
+              }
+              addPair(names[a], names[b], no, toward, fare, h);
+            }
+          }
+        });
+      });
+      var stations = [];
+      Object.keys(stopRoutes).forEach(function(name){
+        var rs = Object.keys(stopRoutes[name]).filter(function(r){ return !!NLB_ROUTE_SET[r]; }).sort(nlbRouteOrder);
+        stations.push({ name: name, en: stopEn[name] || '', routes: rs });
+      });
+      stations.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'); });
+      NLB_FARES = raw.fares;
+      NLB_STOP_EN = stopEn;
+      NLB_STATIONS = stations;
+      NLB_PAIRS = pairMap;
+      NLB_READY = true;
+    } catch (e) {
+      NLB_READY = false;
+      try { console.error('[FareCalc] NLB fare data error:', e); } catch (_) {}
+    }
+  }
+  function nlbStopEn(name){ return NLB_STOP_EN[name] || ''; }
+  function nlbStopDisplay(name){
+    return (isEn() && nlbStopEn(name)) ? nlbStopEn(name) : name;
+  }
+  function isNlbHolidayNow(){
+    var now = new Date();
+    if (now.getDay() === 0) return true;
+    try {
+      if (typeof getRestStatus === 'function' && typeof holidayData === 'object') {
+        var st = getRestStatus(now, holidayData.list || []);
+        if (st && st.restType === 'publicHoliday') return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function nlbChildFare(adult){ return Math.ceil(adult * 5 - 1e-9) / 10; }
+
   function currentStations(){
+    if (state.network === 'nlb') return NLB_STATIONS;
     if (state.network === 'sz') {
       return FARE_DATA.szNames.map(function(name){ return { name:name, en:'', lines:szStationLines(name) }; });
     }
@@ -11428,6 +11636,12 @@ window.PathApp = {
   }
   function stationBadges(st){
     if(!st) return '';
+    if(state.network === 'nlb'){
+      var rs = st.routes || [];
+      var html = rs.slice(0, 8).map(function(no){ return lineBadge(no, NLB_COLOR); }).join('');
+      if (rs.length > 8) html += '<span class="fare-line"><span class="fare-line-dot" style="--c:' + NLB_COLOR + '"></span>+' + (rs.length - 8) + '</span>';
+      return html;
+    }
     if(state.network === 'sz'){
       return st.lines.map(function(l){ return lineBadge(szLineName(l), SZ_COLORS[l]||'#888'); }).join('');
     }
@@ -11554,7 +11768,69 @@ window.PathApp = {
       ? 'How much will<br>this trip cost?'
       : (state.network === 'mtr' ? '今日呢一程，<br>大概幾多錢？' : '今天这一程，<br>大概多少钱？');
   }
+  function configurePassengerOptions(){
+    var nlb = state.network === 'nlb';
+    var btns = document.querySelectorAll('#farePassengerSeg button');
+    if (btns[0]) {
+      btns[0].dataset.pass = 'adult';
+      btns[0].textContent = isEn() ? 'Adult' : '成人';
+    }
+    if (btns[1]) {
+      btns[1].dataset.pass = nlb ? 'child' : 'student';
+      btns[1].textContent = isEn() ? (nlb ? 'Child' : 'Student') : (nlb ? '儿童' : '学生');
+    }
+    if (nlb && state.passenger === 'student') state.passenger = 'adult';
+    if (!nlb && state.passenger === 'child') state.passenger = 'adult';
+    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.pass === state.passenger); });
+  }
+  function setResultLabel(){
+    var el = document.querySelector('#view-fare .fare-result-label');
+    if (!el) return;
+    el.textContent = T('预计车费', 'Estimated fare');
+  }
+  function calculateNlb(){
+    if (!NLB_READY) { renderDataError(); return; }
+    if (!state.from || !state.to || state.from === state.to) { renderEmpty(); return; }
+    var entries = NLB_PAIRS[state.from + '|' + state.to] || [];
+    if (!entries.length) { renderEmpty('没有找到可乘路线', 'No matching route found'); return; }
+    var holiday = isNlbHolidayNow();
+    var isChild = state.passenger === 'child';
+    var rows = entries.map(function(e){
+      var adultFare = holiday ? e[3] : e[2];
+      var fare = (adultFare == null) ? null : (isChild ? nlbChildFare(adultFare) : adultFare);
+      return { route: e[0], toward: e[1], adult: adultFare, fare: fare, unavailable: fare == null };
+    });
+    rows.sort(function(a, b){
+      if (a.unavailable !== b.unavailable) return a.unavailable ? 1 : -1;
+      if (!a.unavailable && a.fare !== b.fare) return a.fare - b.fare;
+      return nlbRouteOrder(a.route, b.route) || String(a.toward).localeCompare(String(b.toward));
+    });
+    var available = rows.filter(function(r){ return !r.unavailable; });
+    var lowest = available.length ? available[0].fare : null;
+    var lowestAdult = available.length ? available[0].adult : null;
+    $('fareAmount').innerHTML = '<small>HK $</small>' + (lowest == null ? '—' : fmt(lowest));
+    var routeNos = [];
+    rows.forEach(function(r){ if (routeNos.indexOf(r.route) < 0) routeNos.push(r.route); });
+    routeNos.sort(nlbRouteOrder);
+    var routeBadges = routeNos.map(function(no){ return lineBadge(no, NLB_COLOR); }).join('');
+    $('fareRoute').innerHTML = '<span>' + stationDisplay(state.from) + '</span>' + routeBadges +
+      '<span class="arrow">→</span><span>' + stationDisplay(state.to) + '</span>' + routeBadges;
+    var html = '';
+    html += '<div class="fare-break-row"><span>' + T('票价类型', 'Fare type') + '</span><b>' +
+      (holiday ? T('星期日及公众假期', 'Sundays & public holidays') : T('平日', 'Weekday')) + '</b></div>';
+    var baseFare = isChild ? lowestAdult : lowest;
+    html += '<div class="fare-break-row"><span>' + T('单程票票价', 'Single-journey fare') + '</span><b>' +
+      (baseFare == null ? '—' : 'HK $' + fmt(baseFare)) + '</b></div>';
+    if (isChild && lowest != null && lowestAdult != null) {
+      html += '<div class="fare-break-row"><span>' + T('儿童半价优惠', 'Child half fare') + '</span><b>− HK $' + fmt(lowestAdult - lowest) + '</b></div>';
+    }
+    html += '<div class="fare-break-row total"><span>' + T('应付', 'Total') + '</span><b>' +
+      (lowest == null ? '—' : 'HK $' + fmt(lowest)) + '</b></div>';
+    $('fareBreakdown').innerHTML = html;
+    setResultLabel();
+  }
   function calculate(){
+    if(state.network === 'nlb'){ calculateNlb(); return; }
     if(FARE_DATA_ERROR){ renderDataError(); return; }
     if(!state.from || !state.to || state.from === state.to){ renderEmpty(); return; }
     var total=0, rows=[], adultFare=0, studentFare=0, firstExtra=0, first=false;
@@ -11565,7 +11841,7 @@ window.PathApp = {
       if(adultFare == null){ renderEmpty(); return; }
       studentFare = adultFare * 0.5;
       total = state.passenger === 'student' ? studentFare : adultFare;
-      rows.push({k:T('普通车厢票价','Ordinary fare'),v:unit+fmt(adultFare)});
+      rows.push({k:T('单程票票价','Single-journey fare'),v:unit+fmt(adultFare)});
       if(state.passenger === 'student') rows.push({k:T('学生半价优惠','Student half fare'),v:'− '+unit+fmt(adultFare-total)});
     } else {
       ael = isAelExclusive(state.from) || isAelExclusive(state.to);
@@ -11619,20 +11895,26 @@ window.PathApp = {
       return '<div class="fare-break-row'+(r.total?' total':'')+'"><span>'+r.k+'</span><b>'+r.v+'</b></div>';
     }).join('');
   }
-  function renderEmpty(){
-    if(FARE_DATA_ERROR){ renderDataError(); return; }
+  function renderEmpty(msgZh, msgEn){
+    if(state.network === 'nlb' && !NLB_READY){ renderDataError(); return; }
+    if(state.network !== 'nlb' && FARE_DATA_ERROR){ renderDataError(); return; }
     var unit = state.network === 'sz' ? 'CN ¥' : 'HK $';
     $('fareAmount').innerHTML = '<small>'+unit+'</small>—';
-    $('fareRoute').textContent = T('选择起点和终点后计算','Choose origin and destination');
+    $('fareRoute').textContent = msgZh ? T(msgZh, msgEn) : T('选择起点和终点后计算','Choose origin and destination');
     $('fareBreakdown').innerHTML = '';
+    setResultLabel();
   }
   function renderDataError(){
     var unit = state.network === 'sz' ? 'CN ¥' : 'HK $';
     $('fareAmount').innerHTML = '<small>'+unit+'</small>—';
-    $('fareRoute').textContent = T('票价数据不可用，请刷新页面','Fare data unavailable. Please refresh.');
+    $('fareRoute').textContent = state.network === 'nlb'
+      ? T('NLB 车费数据不可用，请刷新页面','NLB fare data unavailable. Please refresh.')
+      : T('票价数据不可用，请刷新页面','Fare data unavailable. Please refresh.');
     $('fareBreakdown').innerHTML = '';
+    setResultLabel();
   }
   function renderFields(){
+    configurePassengerOptions();
     var f = byName(state.from), t = byName(state.to);
     $('fareFromName').textContent = f ? stationDisplay(state.from) : T('选择车站','Choose station');
     $('fareFromName').classList.toggle('placeholder', !f);
@@ -11656,16 +11938,25 @@ window.PathApp = {
   function switchNetwork(net){
     state.network = net;
     state.first = false;
-    var defaults = net === 'sz' ? ['车公庙','后海'] : ['罗湖','大围'];
+    state.passenger = 'adult';
+    state.ticket = 'octopus';
+    var defaults = net === 'sz' ? ['车公庙','后海']
+      : net === 'mtr' ? ['罗湖','大围']
+      : ['梅窝码头','东涌站巴士总站'];
     state.from = defaults[0]; state.to = defaults[1];
     document.querySelectorAll('#fareNetTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.network === net); });
     setTitle();
+    configurePassengerOptions();
+    setResultLabel();
     renderFields();
   }
   function openPicker(side){
     state.pickerSide = side;
     $('farePickerTitle').textContent = side === 'from' ? T('选择起点','Choose origin') : T('选择终点','Choose destination');
     $('fareSearch').value = '';
+    if ($('fareSearch')) $('fareSearch').placeholder = state.network === 'nlb'
+      ? (isEn() ? 'Search stops' : '搜索站点')
+      : (isEn() ? 'Search stations' : '搜索车站');
     renderPickerList('');
     $('farePickerOverlay').classList.add('show');
   }
@@ -11701,6 +11992,7 @@ window.PathApp = {
     var tabs = document.querySelectorAll('#fareNetTabs button');
     if(tabs[0]) tabs[0].textContent = en ? 'Shenzhen Metro' : '深圳地铁';
     if(tabs[1]) tabs[1].textContent = en ? 'MTR' : '香港地铁';
+    if(tabs[2]) tabs[2].textContent = en ? 'NLB' : '新大屿山巴士';
     if($('fareFromLabel')) $('fareFromLabel').textContent = en ? 'From' : '出发';
     if($('fareToLabel')) $('fareToLabel').textContent = en ? 'To' : '抵达';
     var pLabel = document.querySelector('#farePassengerRow .fare-option-label');
@@ -11709,16 +12001,15 @@ window.PathApp = {
     if(tLabel) tLabel.textContent = en ? 'Ticket type' : '车票类型';
     var fLabel = document.querySelector('#fareFirstRow .fare-option-label');
     if(fLabel) fLabel.textContent = en ? 'East Rail first class' : '东铁线头等车厢';
-    var passBtns = document.querySelectorAll('#farePassengerSeg button');
-    if(passBtns[0]) passBtns[0].textContent = en ? 'Adult' : '成人';
-    if(passBtns[1]) passBtns[1].textContent = en ? 'Student' : '学生';
+    configurePassengerOptions();
     var ticketBtns = document.querySelectorAll('#fareTicketSeg button');
     if(ticketBtns[0]) ticketBtns[0].textContent = en ? 'Octopus' : '八达通';
     if(ticketBtns[1]) ticketBtns[1].textContent = en ? 'Single ticket' : '单程票';
-    var resultLabel = document.querySelector('#view-fare .fare-result-label');
-    if(resultLabel) resultLabel.textContent = en ? 'Estimated fare' : '预计车费';
+    setResultLabel();
     if($('fareSwapBtn')) $('fareSwapBtn').title = en ? 'Swap origin and destination' : '交换起终点';
-    if($('fareSearch')) $('fareSearch').placeholder = en ? 'Search stations' : '搜索车站';
+    if($('fareSearch')) $('fareSearch').placeholder = state.network === 'nlb'
+      ? (en ? 'Search stops' : '搜索站点')
+      : (en ? 'Search stations' : '搜索车站');
     if($('farePickerTitle')) {
       $('farePickerTitle').textContent = state.pickerSide === 'to'
         ? (en ? 'Choose destination' : '选择终点')
@@ -11753,6 +12044,7 @@ window.PathApp = {
     $('fareFirstClass').addEventListener('change', function(e){ state.first = e.target.checked; calculate(); });
     $('farePickerOverlay').addEventListener('click', function(e){ if(e.target === e.currentTarget) closePicker(); });
     $('fareSearch').addEventListener('input', function(e){ renderPickerList(e.target.value); });
+    nlbBuildData();
     switchNetwork('sz');
     applyFareLang();
     window.FareCalc = {
