@@ -1350,11 +1350,12 @@ body.theme-chase .wc-view{
 .wc-hero.scene-rain .wc-cloud,.wc-hero.scene-night .wc-cloud{opacity:.48}
 @keyframes wc-drift{from{transform:translateX(-7px)}to{transform:translateX(11px)}}
 .wc-rain{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;overflow:hidden}
-.wc-hero.scene-rain .wc-rain,.wc-hero.scene-night .wc-rain{opacity:1}
+.wc-hero.scene-rain .wc-rain,.wc-hero.is-raining .wc-rain{opacity:1}
 .wc-rain i{position:absolute;top:-20%;width:1px;height:14px;background:linear-gradient(180deg,transparent,rgba(225,240,255,.72));border-radius:2px;animation:wc-fall linear infinite}
 @keyframes wc-fall{from{transform:translate3d(0,-30px,0)}to{transform:translate3d(-22px,360px,0)}}
 .wc-stars{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
 .wc-hero.scene-night .wc-stars{opacity:1}
+.wc-hero.scene-night.is-raining .wc-moon,.wc-hero.scene-night.is-raining .wc-stars{opacity:0}
 .wc-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.8);animation:wc-twinkle 3.4s ease-in-out infinite}
 @keyframes wc-twinkle{0%,100%{opacity:.3}50%{opacity:.9}}
 .wc-copy{position:absolute;left:22px;right:22px;bottom:20px;z-index:5;transition:opacity .25s ease,transform .25s ease}
@@ -1807,6 +1808,142 @@ html[lang="en"] #view-guide .gw-en{display:block}
   .modal-content { max-width: 400px; }
 }
 </style>
+<style id="pwa-surface-unification">
+/* ===== PWA 统一材质：主按钮 / 去白边 / 逐光平面分段 ===== */
+/* 浅色主按钮：白色液态玻璃；逐光主按钮：深色玻璃 */
+body:not(.theme-chase) .btn-save,
+body:not(.theme-chase) .cl-add-btn,
+#operationGuide .og-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.52) 45%, rgba(255,255,255,.68)) !important;
+    color: #1D1D1F !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.76) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+    backdrop-filter: blur(28px) saturate(170%) !important;
+}
+body.theme-chase .btn-save,
+body.theme-chase .cl-add-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 45%, rgba(255,255,255,.06)), rgba(29,36,50,.62) !important;
+    color: #EEF0F5 !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+    backdrop-filter: blur(28px) saturate(160%) !important;
+}
+/* 四屏、通勤设置、检查单及所有弹窗：去掉白色外框，保留玻璃和投影 */
+#operationGuide .og-card,
+#operationGuide .og-icon { border-color: transparent !important; }
+body .modal-content,
+body #sheet.center-modal,
+body .lm-card,
+body .sheet,
+body .plan-card { border-color: transparent !important; }
+body .modal-content .input-group input,
+body .modal-content .checklist-row-inner input,
+body .modal-content .coord-input-wrap input,
+body .modal-content .time-trigger,
+body .modal-content .picker-trigger,
+body .modal-content .line-trigger,
+body .modal-content .locate-btn { border-color: transparent !important; }
+body .modal-content .chip,
+body .modal-content .cl-chip { border-color: transparent !important; }
+/* 逐光分段控件：去掉顶部内高光和立体内框，改成浅色同款平面 */
+body.theme-chase {
+    --seg-glass-shadow: 0 1px 4px rgba(0,0,0,.20) !important;
+    --seg-active-border: transparent !important;
+    --seg-glass-bg: rgba(255,255,255,.14) !important;
+}
+/* 英文车费网络胶囊：按文字长度分配宽度，MTR/NLB 不再和 Shenzhen Metro 等宽 */
+html[lang="en"] #view-fare .fare-net-tabs button {
+    flex: 1 1 auto !important;
+    padding: 0 12px !important;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+/* 提高优先级：匹配原有高优先级白边规则 */
+body:not(.theme-chase) .modal-content,
+body.theme-chase .modal-content,
+body:not(.theme-chase) #sheet.center-modal,
+body.theme-chase #sheet.center-modal,
+body:not(.theme-chase) .lm-card,
+body.theme-chase .lm-card,
+body:not(.theme-chase) .sheet,
+body.theme-chase .sheet,
+body:not(.theme-chase) .plan-card,
+body.theme-chase .plan-card { border-color: transparent !important; }
+body:not(.theme-chase) .modal-content .input-group input,
+body.theme-chase .modal-content .input-group input,
+body:not(.theme-chase) .modal-content .checklist-row-inner input,
+body.theme-chase .modal-content .checklist-row-inner input,
+body:not(.theme-chase) .modal-content .coord-input-wrap input,
+body.theme-chase .modal-content .coord-input-wrap input,
+body:not(.theme-chase) .modal-content .time-trigger,
+body.theme-chase .modal-content .time-trigger,
+body:not(.theme-chase) .modal-content .locate-btn,
+body.theme-chase .modal-content .locate-btn,
+body:not(.theme-chase) .modal-content .line-trigger,
+body.theme-chase .modal-content .line-trigger,
+body:not(.theme-chase) .modal-content .picker-trigger,
+body.theme-chase .modal-content .picker-trigger { border-color: transparent !important; }
+body:not(.theme-chase) .modal-content .chip:not(.selected),
+body.theme-chase .modal-content .chip:not(.selected),
+body:not(.theme-chase) .modal-content .cl-chip:not(.selected),
+body.theme-chase .modal-content .cl-chip:not(.selected) { border-color: transparent !important; }
+
+/* 去掉卡片/弹窗顶部的白色内高光，避免视觉上仍像白边 */
+#operationGuide .og-card { box-shadow: 0 12px 32px rgba(0,0,0,.10) !important; }
+body:not(.theme-chase) .modal-content,
+body:not(.theme-chase) #sheet.center-modal,
+body:not(.theme-chase) .lm-card,
+body:not(.theme-chase) .sheet,
+body:not(.theme-chase) .plan-card { box-shadow: 0 24px 70px rgba(0,0,0,.16) !important; }
+body.theme-chase .modal-content,
+body.theme-chase #sheet.center-modal,
+body.theme-chase .lm-card,
+body.theme-chase .sheet,
+body.theme-chase .plan-card { box-shadow: 0 24px 70px rgba(0,0,0,.55) !important; }
+#checklist-modal .btn-save { box-shadow: 0 10px 26px rgba(0,0,0,.10) !important; }
+body.theme-chase #checklist-modal .btn-save { box-shadow: 0 12px 30px rgba(0,0,0,.38) !important; }
+
+/* 英文指南：胶囊与前后词之间不再叠加额外水平间距 */
+html[lang="en"] #view-guide .gw-en .gw-chip { margin-left: 0; margin-right: 0; }
+
+/* 预约的士：去掉卡片橙色选中/按压特效；点击后只出现黑色预约按钮 */
+#view-fleet .fleet-card::before,
+#view-fleet .fleet-card::after { display: none !important; }
+body:not(.theme-chase) #view-fleet .fleet-card,
+body:not(.theme-chase) #view-fleet .fleet-card.is-on,
+body:not(.theme-chase) #view-fleet .fleet-card:active,
+body:not(.theme-chase) #view-fleet .fleet-card.is-on:active {
+    background-color: rgba(255,255,255,.42) !important;
+    border-color: var(--glass-border) !important;
+    border-bottom-color: var(--glass-border-soft) !important;
+    box-shadow: var(--glass-shadow) !important;
+}
+body.theme-chase #view-fleet .fleet-card,
+body.theme-chase #view-fleet .fleet-card.is-on,
+body.theme-chase #view-fleet .fleet-card:active,
+body.theme-chase #view-fleet .fleet-card.is-on:active {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: var(--glass-shadow) !important;
+}
+#view-fleet .fleet-go.is-live {
+    background: #1D1D1F !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+#view-fleet .fleet-go.is-live:active { background: #000000 !important; }
+body.theme-chase #view-fleet .fleet-go.is-live {
+    background: #EEF0F5 !important;
+    color: #0B0F18 !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !important; }
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -2053,7 +2190,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Commute setup</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Set this once; Home uses it to suggest a leave time.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Enter home and school names; use location to fill coordinates.</li><li>Enter class time and fallback commute minutes.</li><li>Choose main and backup ports, then tap Save.</li></ol></div><p class="gw-note">No defaults. Use your real commute so the suggested time is accurate.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Enter home and school names; use location to fill coordinates.</li><li>Enter class time and fallback commute minutes.</li><li>Choose main and backup ports and tap <span class="gw-chip">Save</span> to finish.</li></ol></div><p class="gw-note">No defaults. Use your real commute so the suggested time is accurate.</p>
                 
             </div>
         </section>
@@ -2068,7 +2205,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Home suggestion</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See when to leave today and tomorrow.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap Today / Tomorrow to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap <span class="gw-chip">Today / Tomorrow</span> to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time.</p>
                 
             </div>
         </section>
@@ -2083,7 +2220,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Check-in</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Record when you leave and when you arrive.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Tap “I’m out” and check off every checklist item.</li><li>At school, tap “Arrived”. With location on, arriving near school is recorded automatically; undo if you tap wrong.</li><li>After school, tap “School’s out”, then “Home”, then Save. After saving, Home switches to tomorrow after 18:00.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Tap <span class="gw-chip">I'm out</span> and check off every checklist item.</li><li>At school, tap <span class="gw-chip">Arrived</span> to record it. With location on, arriving near school is recorded automatically; undo if you tap wrong.</li><li>After school, tap <span class="gw-chip">School's out</span> and <span class="gw-chip">Home</span> in order, then save. After saving, Home switches to tomorrow after 18:00.</li></ol></div>
                 
             </div>
         </section>
@@ -2098,7 +2235,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Weather</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Check Shenzhen and Hong Kong weather.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute and tap the Today’s weather card.</li><li>Tap Shenzhen / Hong Kong at the top.</li><li>Scroll to today’s temperature curve and tomorrow’s rain.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> and tap the <span class="gw-chip">Today's weather</span> card.</li><li>Tap <span class="gw-chip">Shenzhen / Hong Kong</span> at the top.</li><li>Scroll to today’s temperature curve and tomorrow’s rain.</li></ol></div>
                 
             </div>
         </section>
@@ -2113,7 +2250,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Ports</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Check the queues at both ports.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute and check the main and backup queues.</li><li>Tap Shenzhen outbound status to check the Shenzhen side.</li><li>After crossing, open Commute tools for MTR or buses, or book a taxi.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> and check the main and backup queues.</li><li>Tap <span class="gw-chip">Check Shenzhen port status</span> to check the Shenzhen side.</li><li>After crossing, open <span class="gw-chip">Commute</span> for MTR or buses, or book a taxi.</li></ol></div>
                 
             </div>
         </section>
@@ -2128,7 +2265,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Transit tools</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Find your next ride after crossing.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute → Bus / MTR timetables.</li><li>Choose the MTR line, station and direction; pick a port for buses.</li><li>Tap Book a taxi if you need one.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> → <span class="gw-chip">Bus timetable</span> / <span class="gw-chip">MTR timetable</span> to find your next ride.</li><li>Choose the MTR line, station and direction; pick a port for buses.</li><li>Tap <span class="gw-chip">Book a taxi</span> if you need one.</li></ol></div>
                 
             </div>
         </section>
@@ -2143,7 +2280,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Map</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See the route, your position and direction.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open the Map tab to see ports, home and school.</li><li>Tap Get location to confirm which side you’re on.</li><li>Check the direction arrow at the top right; it points to the port, school or home. During a commute, the map also shows the estimated port arrival.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open the <span class="gw-chip">Map</span> tab to see ports, home and school.</li><li>Tap <span class="gw-chip">Get location</span> to confirm which side you’re on.</li><li>Check the direction arrow at the top right; it points to the port, school or home. During a commute, the map also shows the estimated port arrival.</li></ol></div>
                 
             </div>
         </section>
@@ -2158,7 +2295,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Route planning</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Rehearse a route; it is not live navigation.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Commute route planning.</li><li>Add each leg, or tap Plan automatically.</li><li>Tap Start trip, then Arrive or Skip for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings</span> → <span class="gw-chip">Commute route planning</span> first.</li><li>Add each leg, or tap <span class="gw-chip">Plan automatically</span> to build one.</li><li>Tap <span class="gw-chip">Start trip</span> and then use <span class="gw-chip">Arrive</span> or <span class="gw-chip">Skip</span> for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
                 
             </div>
         </section>
@@ -2166,14 +2303,14 @@ html[lang="en"] #view-guide .gw-en{display:block}
         <section class="gw-card">
             <div class="gw-zh" lang="zh-CN">
                 <h2>车费</h2>
-                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">估算单程地铁票价 </p></div>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">估算单程车费 </p></div>
                 <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 车费计算器</span> </li><li>选<span class="gw-chip">深圳地铁 / 香港地铁 / 新大屿山巴士</span> 填出发站和抵达站 </li><li>地铁选<span class="gw-chip">成人 / 学生</span> 新大屿山巴士选<span class="gw-chip">成人 / 儿童</span> 香港再选<span class="gw-chip">票种 / 头等</span> </li></ol></div>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Fares</h2>
-                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Estimate a one-way metro fare.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Fare calculator.</li><li>Choose <span class="gw-chip">Shenzhen Metro / MTR / NLB</span> and your origin and destination.</li><li>Choose <span class="gw-chip">Adult / Student</span> for metro or <span class="gw-chip">Adult / Child</span> for NLB; for Hong Kong, also choose <span class="gw-chip">ticket type / first class</span>.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Estimate a one-way fare.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Fare calculator</span> to estimate a fare.</li><li>Choose <span class="gw-chip">Shenzhen Metro / MTR / NLB</span> and your origin and destination.</li><li>Choose <span class="gw-chip">Adult / Student</span> for metro or <span class="gw-chip">Adult / Child</span> for NLB; for Hong Kong, also choose <span class="gw-chip">ticket type / first class</span> before calculating.</li></ol></div>
                 
             </div>
         </section>
@@ -2188,7 +2325,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Commute log</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Review your daily commute times.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings → Commute log.</li><li>Tap Outbound / Return to switch directions.</li><li>Long-press a record to add a note.</li></ol></div><p class="gw-note">The chart covers the last 7 school days and skips weekends and holidays.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Commute log</span> to review.</li><li>Tap <span class="gw-chip">Outbound / Return</span> to switch directions.</li><li>Long-press a record to add a note.</li></ol></div><p class="gw-note">The chart covers the last 7 school days and skips weekends and holidays.</p>
                 
             </div>
         </section>
@@ -2203,7 +2340,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Badges</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See the badges your commute has earned.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Commute log → Badges.</li><li>Tap a badge to see its date or condition.</li><li>Meet the condition through a real commute; the badge lights up automatically.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute log → Badges</span> to see your badges.</li><li>Tap a badge to see its date or condition.</li><li>Meet the condition through a real commute; the badge lights up automatically.</li></ol></div>
                 
             </div>
         </section>
@@ -2218,7 +2355,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
             <div class="gw-en" lang="en">
                 <h2>Settings &amp; data</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Change the theme, language and checklist.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open Settings to change the theme or language.</li><li>Tap Departure checklist to add or remove items.</li><li>Use your browser’s share menu to add the app to the home screen.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings</span> to change the theme or language.</li><li>Tap <span class="gw-chip">Departure checklist</span> to add or remove items.</li><li>Use your browser’s share menu to add the app to the home screen.</li></ol></div>
                 
             </div>
         </section>
@@ -3408,7 +3545,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 待定位	Not located
 定位精度	Accuracy
 直线距离	Straight-line distance
-预计到达口岸	Port ETA
+预计到达口岸	Estimated port arrival
 获取定位	Get location
 关闭定位	Turn off location
 尚未获取定位	Not located yet
@@ -3846,7 +3983,7 @@ JOIE 乐行	JOIE
         '<li><b>English coverage</b><br>Fare calculator, MTR stations and the global language switch are fully bilingual; MTR station names lead in English with Chinese subtitles, while Shenzhen station names stay in Chinese.</li>',
         '<li><b>Fare stability</b><br>Fare data now validates unpacking and 4-bit limits, shows a clear error when data is invalid, and removes duplicate English keys and stale i18n caches.</li>',
         '<li><b>Keyboard &amp; sheets</b><br>Station and line pickers stay in place when the keyboard opens instead of lifting the whole sheet; search fields, row height and spacing are enlarged.</li>',
-        '<li><b>Port ETA</b><br>Hides immediately after port arrival instead of drifting later; return trips no longer show a port ETA and switch to home distance once in Shenzhen.</li>',
+        '<li><b>Estimated port arrival</b><br>Hides immediately after port arrival instead of drifting later; return trips no longer show an estimated port arrival and switch to home distance once in Shenzhen.</li>',
         '<li><b>Location state</b><br>The map button now reflects the real GPS state; closing location stops everything; permission denial is not retried automatically, transient failures use exponential backoff, and map/commute watches no longer run together.</li>',
         '<li><b>Motion</b><br>Subtle motion for time changes, page direction, check-in state, press feedback and map footprints, with reduced-motion support.</li>',
         '</ul></div>',
@@ -4127,7 +4264,9 @@ JOIE 乐行	JOIE
         return {
             date: todayYMD(),
             morningOut: null, morningIn: null, morningSaved: false,
+            morningPort: null, morningPortRole: null,
             eveningOut: null, eveningIn: null, eveningSaved: false,
+            eveningPort: null, eveningPortRole: null,
             autoIn: false, autoInAt: null, autoDue: null, autoLate: false, autoCanceled: false,
             geoInFence: false, geoFixAt: null, autoGeo: false
         };
@@ -4144,7 +4283,9 @@ JOIE 乐行	JOIE
                 return {
                     date: todayYMD(),
                     morningOut: raw.outTime, morningIn: raw.inTime, morningSaved: true,
+                    morningPort: raw.morningPort || null, morningPortRole: raw.morningPortRole || null,
                     eveningOut: null, eveningIn: null, eveningSaved: false,
+                    eveningPort: null, eveningPortRole: null,
                     autoIn: false, autoInAt: null, autoDue: null, autoLate: false, autoCanceled: false,
                     geoInFence: false, geoFixAt: null, autoGeo: false
                 };
@@ -4154,7 +4295,9 @@ JOIE 乐行	JOIE
         return {
             date: todayYMD(),
             morningOut: raw.morningOut || null, morningIn: raw.morningIn || null, morningSaved: raw.morningSaved === true,
+            morningPort: raw.morningPort || null, morningPortRole: raw.morningPortRole || null,
             eveningOut: raw.eveningOut || null, eveningIn: raw.eveningIn || null, eveningSaved: raw.eveningSaved === true,
+            eveningPort: raw.eveningPort || null, eveningPortRole: raw.eveningPortRole || null,
             autoIn: raw.autoIn === true, autoInAt: raw.autoInAt || null, autoDue: raw.autoDue || null,
             autoLate: raw.autoLate === true, autoCanceled: raw.autoCanceled === true,
             geoInFence: raw.geoInFence === true, geoFixAt: raw.geoFixAt || null, autoGeo: raw.autoGeo === true
@@ -5359,7 +5502,9 @@ JOIE 乐行	JOIE
         const record = {
             date: checkInData.date,
             morningOut: checkInData.morningOut, morningIn: checkInData.morningIn, morningSaved: checkInData.morningSaved,
+            morningPort: checkInData.morningPort || null, morningPortRole: checkInData.morningPortRole || null,
             eveningOut: checkInData.eveningOut, eveningIn: checkInData.eveningIn, eveningSaved: checkInData.eveningSaved,
+            eveningPort: checkInData.eveningPort || null, eveningPortRole: checkInData.eveningPortRole || null,
             note: ''
         };
         const idx = historyData.findIndex(item => item.date === record.date);
@@ -5613,6 +5758,8 @@ JOIE 乐行	JOIE
             checkInData.morningOut = null;
             checkInData.morningIn = null;
             checkInData.morningSaved = false;
+            checkInData.morningPort = null;
+            checkInData.morningPortRole = null;
             checkInData.autoIn = false;
             checkInData.autoInAt = null;
             checkInData.autoDue = null;
@@ -5635,6 +5782,8 @@ JOIE 乐行	JOIE
             checkInData.eveningOut = Date.now();
             checkInData.eveningIn = null;
             checkInData.eveningSaved = false;
+            checkInData.eveningPort = userConfig.mainPort || '';
+            checkInData.eveningPortRole = 'entry';
             departurePort = portData.main;   // 离校时刻快照口岸
             if (typeof resetPortTripTracking === 'function') resetPortTripTracking();
             if (typeof captureCommuteDeparture === 'function') captureCommuteDeparture('evening');
@@ -5655,6 +5804,8 @@ JOIE 乐行	JOIE
             checkInData.eveningOut = null;
             checkInData.eveningIn = null;
             checkInData.eveningSaved = false;
+            checkInData.eveningPort = null;
+            checkInData.eveningPortRole = null;
             if (window.OmMap && window.OmMap.footprintClear) window.OmMap.footprintClear();
         } else if (action === 'resetEveningIn') {
             checkInData.eveningIn = null;
@@ -5910,6 +6061,8 @@ JOIE 乐行	JOIE
         checkInData.morningOut = Date.now();
         checkInData.morningIn = null;
         checkInData.morningSaved = false;
+        checkInData.morningPort = userConfig.mainPort || '';
+        checkInData.morningPortRole = 'exit';
         checkInData.autoIn = false;
         checkInData.autoInAt = null;
         checkInData.autoDue = null;
@@ -8185,6 +8338,21 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const inLabel = isMorning ? '到校时间' : '到家时间';
         const durLabel = T('耗时','Duration');
         const minLabel = T('分钟','min');
+        // Port display: prefer the port actually detected by MLP-B for this trip
+        // (nearest of main/backup within 300 m), then the protocol snapshot taken
+        // when the trip started. The role is stored on the record so future modes
+        // are not hard-wired to "morning = exit / evening = entry".
+        const trip = (typeof findTrip === 'function') ? findTrip(item.date, kind) : null;
+        const detectedPort = trip && trip.port && trip.port.name ? trip.port.name : '';
+        const snapshotPort = isMorning ? item.morningPort : item.eveningPort;
+        const storedRole = isMorning ? item.morningPortRole : item.eveningPortRole;
+        const role = storedRole || (trip && trip.portRole) || (isMorning ? 'exit' : 'entry');
+        const roleLabel = role === 'exit' ? T('出境口岸','Exit port')
+            : role === 'entry' ? T('入境口岸','Entry port') : '';
+        const portName = detectedPort || snapshotPort || '';
+        const portRow = roleLabel
+            ? '<div class="history-row"><span>' + roleLabel + '</span><b>' + (portName ? escapeHtml(portName) : T('未记录','Not recorded')) + '</b></div>'
+            : '';
         return '<div class="history-card" data-date="' + item.date + '" data-kind="' + kind + '"'
             + ' ontouchstart="startPress(event)" ontouchmove="movePress(event)"'
             + ' ontouchend="endPress()" ontouchcancel="endPress()"'
@@ -8193,6 +8361,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             + '<div class="history-row"><span>日期</span><b>' + fmtDateCN(item.date) + '</b></div>'
             + '<div class="history-row"><span>' + outLabel + '</span><b>' + fmtHHMM(out) + '</b></div>'
             + '<div class="history-row"><span>' + inLabel + '</span><b>' + fmtHHMM(inTs) + '</b></div>'
+            + portRow
             + '<div class="history-duration">' + durLabel + ' ' + dur + ' ' + minLabel + '</div>'
             + noteHtml
             + '</div>';
@@ -12074,6 +12243,11 @@ window.PathApp = {
   var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!secure) return;
   window.addEventListener('load', function () {
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+    } catch (e) {}
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
   });
 })();
@@ -13041,6 +13215,9 @@ window.PathApp = {
     var scene = (!d.isDay && d.rainNow) ? 'night' : (!d.isDay ? 'night' : (d.rainNow ? 'rain' : ((d.code === 0 || d.code === 1) ? 'sunny' : (d.code === 3 ? 'overcast' : 'cloudy'))));
     var hero = $('wcHero');
     if (scene !== lastScene) { hero.className = 'wc-hero scene-' + scene; lastScene = scene; }
+    // Rain streaks only when the current weather code is actually wet; clear
+    // nights keep the stars/moon without rain.
+    hero.classList.toggle('is-raining', !!d.rainNow);
     hero.setAttribute('aria-label', (currentCity === 'hk' ? '香港' : '深圳') + '当前天气');
     var copy = $('wcCopy');
     copy.classList.add('switching');

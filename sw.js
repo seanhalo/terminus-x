@@ -1,7 +1,7 @@
-const CACHE = 'terminus-shell-v264'; // bump when app shell changes
-const SHELL = [
-  './',
-  './index.html',
+const CACHE = 'terminus-shell-v269'; // bump when app shell changes
+const INDEX = './index.html';
+const APP_MARK = 'name="app-version"';
+const ASSETS = [
   './manifest.webmanifest',
   './logo-a-purple.svg',
   './icons/icon-192.png',
@@ -10,68 +10,138 @@ const SHELL = [
   './icons/maskable-512.png'
 ];
 
+const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
+
+function fetchWithTimeout(input, init, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, ms);
+  const options = Object.assign({}, init || {}, { signal: ctrl.signal });
+  return fetch(input, options).finally(function () { clearTimeout(timer); });
+}
+
+function isAppHtml(res) {
+  if (!res || !res.ok) return Promise.resolve(false);
+  const ct = String(res.headers.get('content-type') || '').toLowerCase();
+  if (ct && ct.indexOf('text/html') < 0) return Promise.resolve(false);
+  return res.clone().text().then(function (text) {
+    return text.indexOf(APP_MARK) >= 0;
+  }).catch(function () { return false; });
+}
+
+function offlinePage() {
+  return new Response(OFFLINE_HTML, {
+    status: 200,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+  });
+}
+
+// The app shell is mandatory: if index.html cannot be fetched, let install fail so an
+// existing good cache / service worker stays in place instead of being replaced by an
+// empty cache. Icons and manifest are optional so a partial deployment still works.
 self.addEventListener('install', function (event) {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE).then(function (cache) {
-      return cache.addAll(SHELL).catch(function () {});
-    })
-  );
+  event.waitUntil((async function () {
+    const cache = await caches.open(CACHE);
+    const req = new Request(INDEX, { cache: 'reload' });
+    const res = await fetchWithTimeout(req, null, 15000);
+    if (!(await isAppHtml(res))) throw new Error('app shell fetch failed');
+    await cache.put(INDEX, res);
+    await Promise.all(ASSETS.map(async function (url) {
+      try {
+        const r = await fetchWithTimeout(new Request(url, { cache: 'reload' }), null, 10000);
+        if (r && r.ok) await cache.put(url, r);
+      } catch (_) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
-  );
+  event.waitUntil((async function () {
+    const cache = await caches.open(CACHE);
+    const hasIndex = await cache.match(INDEX, { ignoreSearch: true });
+    if (hasIndex) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }
+    await self.clients.claim();
+  })());
 });
+
+async function revalidateNavigation(req) {
+  try {
+    const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 12000);
+    if (await isAppHtml(res)) {
+      const cache = await caches.open(CACHE);
+      await cache.put(INDEX, res);
+    }
+  } catch (_) {}
+}
+
+async function revalidateAsset(req) {
+  try {
+    const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 8000);
+    if (res && res.ok) {
+      const cache = await caches.open(CACHE);
+      await cache.put(req, res.clone());
+    }
+  } catch (_) {}
+}
 
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Let the browser handle service-worker script updates itself.
+  if (url.pathname.endsWith('/sw.js')) return;
 
-  // 图标 / manifest / SVG 走网络优先，更新后不必只依赖缓存版本号
-  if (url.pathname.indexOf('/icons/') !== -1 || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('.svg')) {
-    event.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.match(req);
-      })
-    );
-    return;
-  }
-
+  // Navigation: cache-first. This is the critical path at the border / on weak
+  // networks: the cached app opens immediately, while a background request refreshes
+  // it if the network eventually answers with a real app page.
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (res) {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
-        return res;
-      }).catch(function () {
-        return caches.match('./index.html');
-      })
-    );
+    const cachePromise = caches.open(CACHE);
+    const hitPromise = cachePromise.then(function (cache) {
+      return cache.match(INDEX, { ignoreSearch: true });
+    });
+    event.waitUntil(hitPromise.then(function (hit) {
+      return hit ? revalidateNavigation(req) : null;
+    }).catch(function () {}));
+    event.respondWith((async function () {
+      const cache = await cachePromise;
+      const hit = await hitPromise;
+      if (hit) return hit;
+      try {
+        const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 9000);
+        if (await isAppHtml(res)) {
+          await cache.put(INDEX, res.clone());
+          return res;
+        }
+        return offlinePage();
+      } catch (_) {
+        return offlinePage();
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      });
-    })
-  );
+  // Same-origin assets: cache-first, background refresh. ignoreSearch lets the
+  // `?v=4` cache-busting URLs in index.html match the precached copies.
+  const hitPromise = caches.match(req, { ignoreSearch: true });
+  event.waitUntil(hitPromise.then(function (cached) {
+    return cached ? revalidateAsset(req) : null;
+  }).catch(function () {}));
+  event.respondWith((async function () {
+    const cached = await hitPromise;
+    if (cached) return cached;
+    try {
+      const res = await fetchWithTimeout(req, null, 8000);
+      if (res && res.ok) {
+        const cache = await caches.open(CACHE);
+        await cache.put(req, res.clone());
+      }
+      return res;
+    } catch (_) {
+      return new Response('', { status: 504, statusText: 'Offline' });
+    }
+  })());
 });
