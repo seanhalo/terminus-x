@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.17">
-    <meta name="shell-version" content="v288">
+    <meta name="shell-version" content="v289">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -1692,7 +1692,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </style>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v288';
+window.TERMINUS_SHELL_VERSION = 'v289';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = 'terminus_config_v1_2';
@@ -1907,15 +1907,13 @@ html:not([lang="en"]) .weather-credit-en { display: none; }
 #view-ferry .direction-switch{width:100%;display:grid;grid-template-columns:1fr 1fr}
 #view-ferry .direction-switch .mtr-dir-btn{min-width:0;padding-inline:10px}
 #view-ferry .next-card{padding:20px 24px}
-#view-ferry .next-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text-sub);font-size:13px}
-#view-ferry .next-countdown{text-align:right;font-variant-numeric:tabular-nums}
-#view-ferry .next-main{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px}
+#view-ferry .next-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
 #view-ferry .next-destination{min-width:0}
 #view-ferry .next-destination strong{display:block;font-size:16px;font-weight:600;line-height:1.4}
 #view-ferry .next-destination-en{display:block;margin-top:2px;font-size:11px;font-weight:400;line-height:1.35;color:var(--text-sub)}
-#view-ferry .next-time{flex:0 0 auto;text-align:right;font-size:24px;font-weight:650;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#view-ferry .next-time{flex:0 0 auto;display:flex;align-items:baseline;justify-content:flex-end;height:32px;text-align:right;font-size:24px;font-weight:650;line-height:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #view-ferry .next-time.frequency{font-size:24px;letter-spacing:-.02em}
-#view-ferry .next-time.is-due{font-size:16px;font-weight:600;letter-spacing:0}
+#view-ferry .next-time.is-due,#view-ferry .next-time.is-start{font-size:16px;font-weight:600;line-height:32px;height:32px;letter-spacing:0;white-space:nowrap}
 #view-ferry .eta-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px}
 #view-ferry .eta-card[hidden]{display:none}
 #view-ferry .eta-label{display:flex;align-items:center;gap:8px;color:var(--text-sub);font-size:14px}
@@ -2493,8 +2491,7 @@ html:not([lang="en"]) .weather-credit-en { display: none; }
             </section>
             <section class="ferry-panel" id="ferry-route-detail-view" aria-labelledby="ferry-title" hidden>
                 <div class="mtr-dir-seg direction-switch" id="ferry-direction-switch" role="group" aria-label="航行方向"></div>
-                <article class="card next-card" aria-label="下一班">
-                    <div class="next-heading"><span id="ferry-detail-next-label">下一班</span><span class="next-countdown" id="ferry-detail-countdown"></span></div>
+                <article class="card next-card" aria-label="班次">
                     <div class="next-main">
                         <div class="next-destination"><strong id="ferry-detail-destination"></strong></div>
                         <div class="next-time" id="ferry-detail-departure"></div>
@@ -14042,7 +14039,6 @@ window.FerryTimetable = (() => {
       const piersEn = (route.piersEn && route.piersEn[direction]) || [];
       const destinationEl = document.getElementById("ferry-detail-destination");
       const departure = document.getElementById("ferry-detail-departure");
-      const countdown = document.getElementById("ferry-detail-countdown");
       const scheduleList = document.getElementById("ferry-schedule-list");
       const detailTitle = document.getElementById("ferry-title");
       const timetableTitle = document.getElementById("ferry-timetable-title");
@@ -14064,18 +14060,25 @@ window.FerryTimetable = (() => {
 
       if (route.kind === "frequency") {
         const view = frequencyView(route, direction, now);
-        countdown.hidden = false;
+        const todayKey = hkYmd(now);
         timetableTitle.hidden = false;
         departure.classList.remove("is-due");
-        document.getElementById("ferry-detail-next-label").textContent = view.current
-          ? t("当前班距", "Current headway")
-          : t("下一服务时段", "Next service period");
-        countdown.textContent = view.current
-          ? t("服务中", "In service")
-          : view.next ? t(`${view.next.start} 开始`, `Starts ${view.next.start}`) : t("今日服务已结束", "No more service today");
-        departure.innerHTML = durationMarkup(view.next
-          ? t(`${view.next.frequency} 分钟/班`, `${view.next.frequency} min`)
-          : "--");
+        if (view.current) {
+          // In service: only the headway, no status label.
+          departure.classList.remove("is-start");
+          departure.innerHTML = durationMarkup(t(`${view.next.frequency} 分钟/班`, `${view.next.frequency} min`));
+        } else {
+          // Out of service: show first sailing / tomorrow's first sailing in the value slot.
+          departure.classList.add("is-start");
+          if (view.next) {
+            const tomorrow = view.ymd !== todayKey;
+            departure.textContent = isEn()
+              ? (tomorrow ? `Tomorrow ${view.next.start}` : `Starts ${view.next.start}`)
+              : (tomorrow ? `明日 ${view.next.start} 开始` : `${view.next.start} 开始`);
+          } else {
+            departure.textContent = t("今日服务已结束", "No more service today");
+          }
+        }
         timetableTitle.textContent = t("服务时段", "Service periods");
         scheduleList.innerHTML = view.periods.length ? view.periods.map(period => `
           <div class="schedule-row">
@@ -14087,10 +14090,9 @@ window.FerryTimetable = (() => {
         const next = upcoming[0] || null;
         const following = upcoming.slice(1, 6);
         const due = !!next && Math.ceil((next.timestamp - now.getTime()) / 60000) <= 0;
-        document.getElementById("ferry-detail-next-label").textContent = t("下一班", "Next ferry");
-        countdown.hidden = true;
         timetableTitle.hidden = true;
         timetableTitle.textContent = "";
+        departure.classList.remove("is-start");
         departure.classList.toggle("is-due", due);
         departure.innerHTML = durationMarkup(next ? countdownText(next.timestamp, now) : t("暂无班次", "No service"));
         const zhDest = piersZh[1] || "";
@@ -14126,6 +14128,8 @@ window.FerryTimetable = (() => {
           ? t("返回航线列表", "Back to routes")
           : t("返回通勤", "Back to Commute"));
       }
+      const nextCard = document.querySelector("#ferry-route-detail-view .next-card");
+      if (nextCard) nextCard.setAttribute("aria-label", t("班次", "Service"));
       const refresh = document.querySelector("[data-ferry-refresh]");
       if (refresh) {
         refresh.title = t("刷新", "Refresh");
