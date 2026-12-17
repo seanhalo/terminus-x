@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.17">
-    <meta name="shell-version" content="v286">
+    <meta name="shell-version" content="v288">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -1626,9 +1626,13 @@ body.theme-chase .badge-tile.locked{opacity:.72}
 
 
 <style id="i18n-header-fix">
-/* English secondary pages: hide the title instead of shrinking any text */
-html[lang="en"] #view-history .subview-title,
-html[lang="en"] #view-mtr .subview-title{display:none}
+/* Secondary titles stay visible when they fit; JS adds .hide-title only when
+   the title would wrap/truncate/overflow its header. */
+#view-history .subview-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#view-history .subview-header.hide-title .subview-title,
+#view-mtr .subview-header.hide-title .subview-title{display:none}
+#view-history .subview-header.hide-title .history-badge-entry,
+#view-mtr .subview-header.hide-title .mtr-mode-seg{margin-left:auto}
 html[lang="en"] #view-history .history-badge-entry{margin-left:auto}
 html[lang="en"] #view-history .history-mode-toggle{margin-left:0}
 html[lang="en"] #view-mtr .mtr-mode-seg{margin-left:auto}
@@ -1688,7 +1692,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </style>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v286';
+window.TERMINUS_SHELL_VERSION = 'v288';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = 'terminus_config_v1_2';
@@ -1889,6 +1893,8 @@ html:not([lang="en"]) .weather-credit-en { display: none; }
 #view-ferry .operator-group .section-title{margin-bottom:-4px}
 #view-ferry .route-list{display:flex;flex-direction:column;gap:8px}
 #view-ferry .route-card{width:100%;min-height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 16px;text-align:left;cursor:pointer;transition:transform 180ms var(--ease)}
+#view-ferry .route-card.is-name-wrapped{grid-template-columns:minmax(0,1fr)}
+#view-ferry .route-card.is-name-wrapped .route-next{display:none}
 #view-ferry .route-card:active{transform:scale(.985)}
 #view-ferry .route-main{min-width:0}
 #view-ferry .route-name{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.4}
@@ -1906,20 +1912,22 @@ html:not([lang="en"]) .weather-credit-en { display: none; }
 #view-ferry .next-main{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px}
 #view-ferry .next-destination{min-width:0}
 #view-ferry .next-destination strong{display:block;font-size:16px;font-weight:600;line-height:1.4}
+#view-ferry .next-destination-en{display:block;margin-top:2px;font-size:11px;font-weight:400;line-height:1.35;color:var(--text-sub)}
 #view-ferry .next-time{flex:0 0 auto;text-align:right;font-size:24px;font-weight:650;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #view-ferry .next-time.frequency{font-size:24px;letter-spacing:-.02em}
 #view-ferry .next-time.is-due{font-size:16px;font-weight:600;letter-spacing:0}
 #view-ferry .eta-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px}
 #view-ferry .eta-card[hidden]{display:none}
 #view-ferry .eta-label{display:flex;align-items:center;gap:8px;color:var(--text-sub);font-size:14px}
-#view-ferry .eta-value{text-align:right;font-size:16px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-#view-ferry .eta-value.is-empty{font-size:14px;font-weight:500;color:var(--text-sub)}
+#view-ferry .eta-value{text-align:right;font-size:16px;font-weight:600;line-height:20.8px;font-variant-numeric:tabular-nums}
+#view-ferry .eta-value.is-empty{font-size:14px;font-weight:500;line-height:20.8px;color:var(--text-sub)}
 #view-ferry .timetable-card{padding:20px 24px 12px}
 #view-ferry .card-title{margin-bottom:8px;font-size:14px;font-weight:600}
 #view-ferry .schedule-row{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 #view-ferry .schedule-row:last-child{border-bottom:0}
 #view-ferry .schedule-destination{min-width:0;font-size:13px;font-weight:600}
 #view-ferry .schedule-destination small{display:block;margin-top:2px;color:var(--text-sub);font-size:11px;font-weight:400}
+#view-ferry .schedule-destination-en,#view-ferry .schedule-destination-note{line-height:1.35}
 #view-ferry .schedule-time,#view-ferry .schedule-meta{flex:0 0 auto;text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 #view-ferry .schedule-time .time-unit,#view-ferry .schedule-meta .time-unit{font-size:10px;font-weight:400}
 #view-ferry .empty-state{padding:20px 0;color:var(--text-sub);font-size:13px;text-align:center}
@@ -4202,6 +4210,7 @@ JOIE 乐行	JOIE
             try { if (window.syncPickerTriggers) window.syncPickerTriggers(); } catch (e) {}
         }
         applyStaticI18n();
+        scheduleAdaptiveHeaderTitles();
         try { if (window.FareCalc && window.FareCalc.applyLang) window.FareCalc.applyLang(); } catch (e) {}
         try { if (window.FerryTimetable && window.FerryTimetable.applyLang) window.FerryTimetable.applyLang(); } catch (e) {}
         swapChangelog(LANG === 'en');
@@ -4218,6 +4227,7 @@ JOIE 乐行	JOIE
         });
     })();
     window.addEventListener('load', function () { applyStaticI18n(); setTimeout(applyStaticI18n, 300); });
+    window.addEventListener('resize', function () { scheduleAdaptiveHeaderTitles(); });
     var i18nDirty = false;
     var i18nObs = new MutationObserver(function () {
         if (LANG !== 'en') return;
@@ -7416,6 +7426,34 @@ JOIE 乐行	JOIE
         switchView('view-' + lastMainTab);
     }
 
+    /* Secondary headers: keep the page title when it fits completely; hide it
+       only when measurement shows it would wrap, truncate or push controls out. */
+    var adaptiveHeaderRaf = 0;
+    function syncAdaptiveHeaderTitles() {
+        ['view-mtr', 'view-history'].forEach(function(id) {
+            var view = document.getElementById(id);
+            if (!view || view.style.display === 'none') return;
+            var header = view.querySelector('.subview-header');
+            var title = header && header.querySelector('.subview-title');
+            if (!header || !title) return;
+            header.classList.remove('hide-title');
+            var cs = getComputedStyle(title);
+            var lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2 || 20;
+            var rect = title.getBoundingClientRect();
+            var truncated = title.scrollWidth > title.clientWidth + 1;
+            var wrapped = rect.height > lineHeight * 1.5;
+            var overflow = header.scrollWidth > header.clientWidth + 1;
+            if (truncated || wrapped || overflow) header.classList.add('hide-title');
+        });
+    }
+    function scheduleAdaptiveHeaderTitles() {
+        if (adaptiveHeaderRaf) cancelAnimationFrame(adaptiveHeaderRaf);
+        adaptiveHeaderRaf = requestAnimationFrame(function() {
+            adaptiveHeaderRaf = 0;
+            syncAdaptiveHeaderTitles();
+        });
+    }
+
     function switchView(targetId) {
         if (targetId === currentViewId) { navDirection = 'forward'; return; }
         if (targetId !== 'view-fare' && window.FareCalc && window.FareCalc.close) window.FareCalc.close();
@@ -7480,6 +7518,7 @@ JOIE 乐行	JOIE
             target.classList.add(enterClass);
         }
         navDirection = 'forward';
+        scheduleAdaptiveHeaderTitles();
     }
 
     // ============ 港铁时刻表（多线，官方 Next Train） ============
@@ -7681,6 +7720,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
                 <div class="right"><div class="eta">${mins}${unit}</div></div>
             </div>`;
         }).join('')}</div>`;
+        scheduleAdaptiveHeaderTitles();
     }
     async function fetchMtrData() {
         if (mtrMode === 'light') return fetchLrtData();
@@ -8527,6 +8567,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const emptyText = isMorning ? T('暂无去程记录','No outbound records') : T('暂无回程记录','No return records');
         list.innerHTML = cards.join('') || '<div class="history-empty">' + emptyText + '</div>';
         syncHistoryModeUI();
+        scheduleAdaptiveHeaderTitles();
     }
 
     window.__getBadgeSnapshot = function(){
@@ -13840,6 +13881,26 @@ window.FerryTimetable = (() => {
         </button>`;
     }
 
+    let routeWrapRaf = 0;
+    function syncRouteCardWrap() {
+      if (!ferryVisible() || listView.hidden) return;
+      routeList.querySelectorAll(".route-card").forEach(card => {
+        card.classList.remove("is-name-wrapped");
+        const name = card.querySelector(".route-name");
+        if (!name) return;
+        const lineHeight = parseFloat(getComputedStyle(name).lineHeight) || 21;
+        const wrapped = name.getBoundingClientRect().height > lineHeight * 1.5;
+        card.classList.toggle("is-name-wrapped", wrapped);
+      });
+    }
+    function scheduleRouteCardWrap() {
+      if (routeWrapRaf) cancelAnimationFrame(routeWrapRaf);
+      routeWrapRaf = requestAnimationFrame(() => {
+        routeWrapRaf = 0;
+        syncRouteCardWrap();
+      });
+    }
+
     function renderRouteList() {
       const focusedId = document.activeElement && document.activeElement.dataset
         ? document.activeElement.dataset.routeId : null;
@@ -13856,6 +13917,7 @@ window.FerryTimetable = (() => {
         const focused = routeList.querySelector(`[data-route-id="${focusedId}"]`);
         if (focused) focused.focus({ preventScroll: true });
       }
+      scheduleRouteCardWrap();
     }
 
     function renderDirectionSwitch(route) {
@@ -13976,6 +14038,9 @@ window.FerryTimetable = (() => {
       const now = new Date();
       const direction = state.directions[route.id];
       const piers = routePiers(route, direction);
+      const piersZh = (route.piers && route.piers[direction]) || piers;
+      const piersEn = (route.piersEn && route.piersEn[direction]) || [];
+      const destinationEl = document.getElementById("ferry-detail-destination");
       const departure = document.getElementById("ferry-detail-departure");
       const countdown = document.getElementById("ferry-detail-countdown");
       const scheduleList = document.getElementById("ferry-schedule-list");
@@ -13984,7 +14049,16 @@ window.FerryTimetable = (() => {
 
       detailTitle.innerHTML = routeNameMarkup(route);
       detailTitle.setAttribute("aria-label", routeName(route));
-      document.getElementById("ferry-detail-destination").textContent = `${t("往", "To ")}${piers[1] || ""}`;
+      if (route.kind === "frequency") {
+        // Star Ferry keeps the existing single-language destination/rows.
+        destinationEl.textContent = `${t("往", "To ")}${piers[1] || ""}`;
+      } else {
+        // Scheduled ferry routes mirror the MTR station/row style:
+        // Chinese primary line with English underneath.
+        const zhDest = `往${piersZh[1] || ""}`;
+        const enDest = piersEn[1] ? `To ${piersEn[1]}` : "";
+        destinationEl.innerHTML = `<span class="next-destination-zh">${zhDest}</span>${enDest ? `<span class="next-destination-en">${enDest}</span>` : ""}`;
+      }
       departure.classList.toggle("frequency", route.kind === "frequency");
       renderDirectionSwitch(route);
 
@@ -14019,9 +14093,11 @@ window.FerryTimetable = (() => {
         timetableTitle.textContent = "";
         departure.classList.toggle("is-due", due);
         departure.innerHTML = durationMarkup(next ? countdownText(next.timestamp, now) : t("暂无班次", "No service"));
+        const zhDest = piersZh[1] || "";
+        const enDest = piersEn[1] || "";
         scheduleList.innerHTML = following.length ? following.map(entry => `
           <div class="schedule-row">
-            <span class="schedule-destination">${piers[1] || ""}${entry.optional ? `<small>${t("必要时加班", "Additional service if required")}</small>` : ""}</span>
+            <span class="schedule-destination"><span class="schedule-destination-zh">${zhDest}</span>${enDest ? `<small class="schedule-destination-en">${enDest}</small>` : ""}${entry.optional ? `<small class="schedule-destination-note">${t("必要时加班", "Additional service if required")}</small>` : ""}</span>
             <span class="schedule-time">${durationMarkup(countdownText(entry.timestamp, now))}</span>
           </div>`).join("") : `<div class="empty-state">${t("暂无班次", "No service")}</div>`;
       }
@@ -14293,6 +14369,11 @@ window.FerryTimetable = (() => {
       }
       renderDetail();
     }
+
+    window.addEventListener("resize", () => {
+      if (!ferryVisible() || listView.hidden) return;
+      scheduleRouteCardWrap();
+    });
 
     routeList.addEventListener("click", event => {
       const card = event.target.closest("[data-route-id]");
