@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.17">
-    <meta name="shell-version" content="v294">
+    <meta name="shell-version" content="v300">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -577,8 +577,9 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         #view-bus .mtr-station-card:disabled .chev{opacity:.25}
         #view-bus .mtr-station-card .st-name,#view-bus .mtr-station-card .st-en{overflow-wrap:anywhere}
         html[lang="en"] #view-bus .mtr-dir-btn{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;padding:7px 8px}
+        #view-bus .mtr-dir-btn.off{color:var(--faint);opacity:.62;cursor:pointer}
         #view-bus .mtr-dir-btn.off:not(.on){color:var(--faint)}
-        #view-bus .mtr-dir-btn.off.on{color:var(--text-sub)}
+        #view-bus .mtr-dir-btn.off.on{color:var(--seg-active-text);opacity:1}
         #view-bus .mtr-train-row .remark{font-size:var(--fs-xs);color:var(--text-sub);margin-top:3px;line-height:1.35}
         #view-bus #bus-eta-box .card{padding:24px}
         #bus-station-modal .modal-content{max-height:88vh}
@@ -1718,7 +1719,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </style>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v294';
+window.TERMINUS_SHELL_VERSION = 'v300';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = 'terminus_config_v1_2';
@@ -1838,6 +1839,8 @@ body:not(.theme-chase) .modal-content .line-trigger,
 body.theme-chase .modal-content .line-trigger,
 body:not(.theme-chase) .modal-content .picker-trigger,
 body.theme-chase .modal-content .picker-trigger { border-color: transparent !important; }
+/* 输入框聚焦态：只在用户主动点入后出现（逐光主题同样给可见焦点） */
+body.theme-chase .modal-content .input-group input:focus { border-color: var(--accent-color) !important; }
 body:not(.theme-chase) .modal-content .chip:not(.selected),
 body.theme-chase .modal-content .chip:not(.selected),
 body:not(.theme-chase) .modal-content .cl-chip:not(.selected),
@@ -7942,20 +7945,116 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     renderMtr();
 
     // ============ 巴士时刻表（线路 → 站点 → 双向 ETA） ============
+    /*
+     * 时刻表架构：城市 → 运营商 → 适配器
+     * - TIMETABLE_CITIES：城市的数据键、运营商顺序、默认线路；UI 不再写死某个城市或线路。
+     * - TIMETABLE_OPERATORS：运营商元数据（中英文名/配色/所属城市）+ 目录构建 + ETA 请求 + ETA 字段解析。
+     * - 线路选择器、默认线路、上次线路、运营商配色全部从注册表派生；新增城市时只需：
+     *   1) 在 data/bus-view-data.json 增加 {cityKey: {运营商名: [线路...]}}
+     *   2) 在 TIMETABLE_OPERATORS 注册运营商（build / fetchEta / eta 解析）
+     *   3) 在 TIMETABLE_CITIES 登记城市（dataKey / operators / defaultRoute）
+     *   路线页、选择器、方向与 ETA 状态机无需改动。
+     */
     const BUS_CATALOG_KEY = 'terminus_bus_catalog_v3';
     const BUS_LAST_KEY = 'terminus_bus_last_route_v1';
     const BUS_KMB_META_KEY = 'terminus_bus_kmb_meta_v1';
     const BUS_NLB_META_KEY = 'terminus_bus_nlb_meta_v1';
     const BUS_CATALOG_TTL = 24 * 60 * 60 * 1000;
     const BUS_META_TTL = 24 * 60 * 60 * 1000;
-    const BUS_OP_LABEL = { KMB: '九巴', CTB: '城巴', NLB: '屿巴' };
-    const BUS_OP_KEY = { '九巴': 'KMB', '城巴': 'CTB', '屿巴': 'NLB' };
-    const BUS_OP_COLOR = { KMB: '#D9272E', CTB: '#E9B10E', NLB: '#1E9E63' };
-    const BUS_OP_LABEL_EN = { KMB: 'KMB', CTB: 'Citybus', NLB: 'NLB' };
-    const busViewData = (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.busViewData) || { hk: {} };
+    const DEFAULT_OPERATOR_COLOR = '#86868B';
+    const busViewData = (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.busViewData) || {};
+    const TIMETABLE_CITIES = {
+        hk: {
+            id: 'hk', dataKey: 'hk',
+            label: { zh: '香港', en: 'Hong Kong' },
+            operators: ['KMB', 'CTB', 'NLB'],
+            defaultOperator: 'KMB',
+            defaultRoute: '968'
+        }
+    };
+    const TIMETABLE_OPERATORS = {
+        KMB: {
+            id: 'KMB', city: 'hk', routeKey: '九巴', label: { zh: '九巴', en: 'KMB' }, color: '#D9272E',
+            build: busBuildKmb, fetchEta: busFetchKmbEta,
+            eta: {
+                matches: (x, dirKey, route) => x.route === route && x.dir === dirKey,
+                time: x => Date.parse(String(x.eta || '')),
+                dest: x => ({ zh: x.dest_sc || x.dest_tc || '', en: x.dest_en || '' }),
+                remark: x => ({ zh: x.rmk_sc || x.rmk_tc || '', en: x.rmk_en || '' })
+            }
+        },
+        CTB: {
+            id: 'CTB', city: 'hk', routeKey: '城巴', label: { zh: '城巴', en: 'Citybus' }, color: '#E9B10E',
+            build: busBuildCtb, fetchEta: busFetchCtbEta,
+            eta: {
+                matches: (x, dirKey) => x.dir === dirKey,
+                time: x => Date.parse(String(x.eta || '')),
+                dest: x => ({ zh: x.dest_sc || x.dest_tc || '', en: x.dest_en || '' }),
+                remark: x => ({ zh: x.rmk_sc || x.rmk_tc || '', en: x.rmk_en || '' })
+            }
+        },
+        NLB: {
+            id: 'NLB', city: 'hk', routeKey: '屿巴', label: { zh: '屿巴', en: 'NLB' }, color: '#1E9E63',
+            build: busBuildNlb, fetchEta: busFetchNlbEta,
+            eta: {
+                matches: () => true,
+                time: x => {
+                    const raw = String(x.estimatedArrivalTime || '').trim();
+                    return /[zZ]|[+-]\d\d:\d\d$/.test(raw) ? Date.parse(raw) : Date.parse(raw.replace(' ', 'T') + '+08:00');
+                },
+                dest: () => ({}),
+                remark: x => (String(x.noGPS) === '1' ? { zh: '原定班次', en: 'Scheduled Bus' } : {})
+            }
+        }
+    };
+    function timetableOperator(key) {
+        if (!key) return null;
+        const k = String(key);
+        if (TIMETABLE_OPERATORS[k]) return TIMETABLE_OPERATORS[k];
+        return Object.keys(TIMETABLE_OPERATORS).map(id => TIMETABLE_OPERATORS[id]).find(o => o.routeKey === k || o.label.zh === k || o.label.en === k) || null;
+    }
+    function timetableOperatorLabel(op, isEn) {
+        const meta = timetableOperator(op);
+        if (!meta) return '';
+        return isEn ? meta.label.en : meta.label.zh;
+    }
+    function timetableOperatorColor(op) {
+        const meta = timetableOperator(op);
+        return meta ? meta.color : DEFAULT_OPERATOR_COLOR;
+    }
+    function timetableCity(cityId) { return TIMETABLE_CITIES[cityId] || null; }
+    function timetableCityData(cityId) {
+        const city = timetableCity(cityId);
+        return city && busViewData ? (busViewData[city.dataKey] || {}) : {};
+    }
+    function timetableCityRouteGroups(cityId) {
+        const city = timetableCity(cityId);
+        const data = timetableCityData(cityId);
+        const ops = city ? city.operators.map(timetableOperator).filter(Boolean) : [];
+        const keys = ops.length ? ops.map(o => o.routeKey) : Object.keys(data);
+        return keys.filter(k => Array.isArray(data[k])).map(label => {
+            const meta = timetableOperator(label);
+            return { title: label, op: label, opId: meta ? meta.id : '', nums: data[label] };
+        });
+    }
+    function timetableCityDefaultRoute(cityId) {
+        const city = timetableCity(cityId);
+        if (!city) return null;
+        const data = timetableCityData(cityId);
+        const ops = city.operators.map(timetableOperator).filter(o => o && Array.isArray(data[o.routeKey]) && data[o.routeKey].length);
+        if (!ops.length) return null;
+        const op = (city.defaultOperator && ops.find(o => o.id === city.defaultOperator)) || ops[0];
+        const list = data[op.routeKey];
+        const route = (city.defaultRoute && list.includes(String(city.defaultRoute))) ? String(city.defaultRoute) : String(list[0]);
+        return { city: cityId, op: op.id, route };
+    }
+    function timetableDefaultCity() {
+        const ids = Object.keys(TIMETABLE_CITIES);
+        return ids.find(id => !!timetableCityDefaultRoute(id)) || ids[0] || '';
+    }
     function busIsEn() { return LANG === 'en'; }
     function busT(zh, en) { return busIsEn() ? en : zh; }
-    function busOpDisplay(op) { return busIsEn() ? (BUS_OP_LABEL_EN[op] || BUS_OP_LABEL[op] || '') : (BUS_OP_LABEL[op] || ''); }
+    function busOpDisplay(op) { return timetableOperatorLabel(op, busIsEn()); }
     function busStopDisplay(st) {
         if (!st) return { main: '—', sub: '' };
         return busIsEn()
@@ -7988,7 +8087,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     let busNlbMetaMem = null;
     let busLastFocus = null;
     const busState = {
-        op: 'KMB', route: '968', catalog: null, stationId: null, dir: 'O', dirTouched: false,
+        city: '', op: '', route: '', catalog: null, stationId: null, dir: 'O', dirTouched: false,
         stage: 'idle', dirData: { O: { status: 'idle', rows: [] }, I: { status: 'idle', rows: [] } },
         routeReq: 0, etaReq: 0, etaBusy: false, autoTimer: null
     };
@@ -8093,19 +8192,39 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         });
         const aligned = busAlignStations(dirs.O.stops, dirs.I.stops);
         if (!aligned.length) throw new Error('no stations');
-        // 同名站合并（例如同一转车站的两个相邻站位），避免站点列表出现重复站名。
+        // 同名站合并：只合并同一物理站（同 stop ID、互补方向，或双向成对且相距 ≤140m）。
+        // 循环线/单边线可能在不同位置出现同名站（如 5D 的“启德(德朗邨)”），不能按名字硬合并而丢站。
         const mergedList = [];
         const byName = Object.create(null);
+        function canMergeSameName(target, s) {
+            const dirs = ['O', 'I'];
+            const conflicts = dirs.filter(d => target.raw[d] && s[d] && target.raw[d].id !== s[d].id);
+            if (!conflicts.length) return true;
+            const targetPaired = !!(target.raw.O && target.raw.I);
+            const sPaired = !!(s.O && s.I);
+            if (!targetPaired || !sPaired) return false;
+            return conflicts.every(d => {
+                const dist = busDistance(target.raw[d], s[d]);
+                return isFinite(dist) && dist <= 140;
+            });
+        }
         aligned.forEach(s => {
             const key = busNormName(s.zh);
-            let target = byName[key];
+            const list = byName[key] || (byName[key] = []);
+            let target = list.find(t => canMergeSameName(t, s));
             if (!target) {
-                target = { zh: s.zh || '', en: s.en || '', stops: { O: s.O ? s.O.id : null, I: s.I ? s.I.id : null } };
-                byName[key] = target;
+                target = {
+                    zh: s.zh || '', en: s.en || '',
+                    stops: { O: s.O ? s.O.id : null, I: s.I ? s.I.id : null },
+                    raw: { O: s.O || null, I: s.I || null }
+                };
+                list.push(target);
                 mergedList.push(target);
             } else {
                 if (!target.stops.O && s.O) target.stops.O = s.O.id;
                 if (!target.stops.I && s.I) target.stops.I = s.I.id;
+                if (!target.raw.O && s.O) target.raw.O = s.O;
+                if (!target.raw.I && s.I) target.raw.I = s.I;
                 if (!target.en && s.en) target.en = s.en;
             }
         });
@@ -8143,8 +8262,9 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             pool.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
             def = stations[pool[0]];
         }
+        const opMeta = timetableOperator(op);
         return {
-            op: op, route: String(route),
+            op: op, city: opMeta ? opMeta.city : '', route: String(route),
             dirs: {
                 O: { dest: dirs.O.dest, serviceType: dirs.O.serviceType || null, routeId: dirs.O.routeId || null, terminusStation: termO },
                 I: { dest: dirs.I.dest, serviceType: dirs.I.serviceType || null, routeId: dirs.I.routeId || null, terminusStation: termI }
@@ -8220,10 +8340,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
                     if (j && Array.isArray(j.data) && j.data.length) return { data: j.data, svc: svc };
                 } catch (e) {}
             }
-            throw new Error('KMB route-stop empty');
+            return null;
         };
+        /* 九巴有大量循环线/单边线只有 O 方向（或只有 I），按实际存在的方向建目录，不能要求双向齐全。 */
         const [oRes, iRes] = await Promise.all([loadBound('O', 'outbound'), loadBound('I', 'inbound')]);
-        const ids = [...new Set([...oRes.data.map(x => x.stop), ...iRes.data.map(x => x.stop)])];
+        if (!oRes && !iRes) throw new Error('KMB route-stop empty');
+        const ids = [...new Set([...(oRes ? oRes.data.map(x => x.stop) : []), ...(iRes ? iRes.data.map(x => x.stop) : [])])];
         const stopMap = {};
         const details = await busMapLimit(ids, 20, async id => {
             const j = await busGetJSON(`https://data.etabus.gov.hk/v1/transport/kmb/stop/${encodeURIComponent(id)}`, 9000);
@@ -8237,21 +8359,23 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             if (!d) throw new Error('KMB stop detail missing');
             return d;
         });
-        const mO = pickMeta('O', oRes.svc), mI = pickMeta('I', iRes.svc);
+        const mO = oRes ? pickMeta('O', oRes.svc) : null, mI = iRes ? pickMeta('I', iRes.svc) : null;
         return busFinalizeCatalog('KMB', route, {
-            O: { dest: { zh: mO ? mO.dest : '', en: mO ? mO.destEn : '' }, stops: buildStops(oRes.data), serviceType: oRes.svc },
-            I: { dest: { zh: mI ? mI.dest : '', en: mI ? mI.destEn : '' }, stops: buildStops(iRes.data), serviceType: iRes.svc }
+            O: { dest: { zh: mO ? mO.dest : '', en: mO ? mO.destEn : '' }, stops: oRes ? buildStops(oRes.data) : [], serviceType: oRes ? oRes.svc : null },
+            I: { dest: { zh: mI ? mI.dest : '', en: mI ? mI.destEn : '' }, stops: iRes ? buildStops(iRes.data) : [], serviceType: iRes ? iRes.svc : null }
         });
     }
 
     async function busBuildCtb(route) {
         const [metaRes, oRes, iRes] = await Promise.all([
             busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/route/CTB/${encodeURIComponent(route)}`, 9000).catch(() => null),
-            busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/route-stop/CTB/${encodeURIComponent(route)}/outbound`, 10000),
-            busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/route-stop/CTB/${encodeURIComponent(route)}/inbound`, 10000)
+            busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/route-stop/CTB/${encodeURIComponent(route)}/outbound`, 10000).catch(() => null),
+            busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/route-stop/CTB/${encodeURIComponent(route)}/inbound`, 10000).catch(() => null)
         ]);
-        if (!oRes.data || !oRes.data.length || !iRes.data || !iRes.data.length) throw new Error('CTB route-stop empty');
-        const ids = [...new Set([...oRes.data.map(x => x.stop), ...iRes.data.map(x => x.stop)])];
+        const oData = (oRes && Array.isArray(oRes.data)) ? oRes.data : [];
+        const iData = (iRes && Array.isArray(iRes.data)) ? iRes.data : [];
+        if (!oData.length && !iData.length) throw new Error('CTB route-stop empty');
+        const ids = [...new Set([...oData.map(x => x.stop), ...iData.map(x => x.stop)])];
         const stopMap = {};
         const details = await busMapLimit(ids, 20, async id => {
             const j = await busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/stop/${encodeURIComponent(id)}`, 9000);
@@ -8267,8 +8391,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         });
         const meta = metaRes && metaRes.data;
         return busFinalizeCatalog('CTB', route, {
-            O: { dest: { zh: meta ? (meta.dest_sc || meta.dest_tc || '') : '', en: meta ? meta.dest_en : '' }, stops: buildStops(oRes.data), serviceType: null },
-            I: { dest: { zh: meta ? (meta.orig_sc || meta.orig_tc || '') : '', en: meta ? meta.orig_en : '' }, stops: buildStops(iRes.data), serviceType: null }
+            O: { dest: { zh: meta ? (meta.dest_sc || meta.dest_tc || '') : '', en: meta ? meta.dest_en : '' }, stops: oData.length ? buildStops(oData) : [], serviceType: null },
+            I: { dest: { zh: meta ? (meta.orig_sc || meta.orig_tc || '') : '', en: meta ? meta.orig_en : '' }, stops: iData.length ? buildStops(iData) : [], serviceType: null }
         });
     }
 
@@ -8276,35 +8400,49 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const all = await busLoadNlbMeta();
         const entries = all.filter(x => x.no === String(route));
         if (!entries.length) throw new Error('NLB route empty');
+        const baseName = v => String(v || '').replace(/\s*[（(][^）)]*[）)]\s*/g, '').trim();
         const parsed = entries.map(x => {
             const parts = String(x.nameS || x.nameE || '').split('>').map(v => v.trim());
             const partsEn = String(x.nameE || '').split('>').map(v => v.trim());
-            return Object.assign({}, x, { from: parts[0] || '', to: parts[1] || '', fromEn: partsEn[0] || '', toEn: partsEn[1] || '' });
+            const from = parts[0] || '', to = parts[1] || '';
+            return Object.assign({}, x, {
+                from, to, fromEn: partsEn[0] || '', toEn: partsEn[1] || '',
+                fromBase: baseName(from), toBase: baseName(to),
+                canonical: from === baseName(from) && to === baseName(to)
+            });
         });
         const normal = parsed.filter(x => !x.special);
         const pool = normal.length ? normal : parsed;
-        const primary = pool.find(x => !x.overnight) || pool[0];
-        const reverse = pool.find(x => x !== primary && x.from === primary.to && x.to === primary.from)
-            || parsed.find(x => x !== primary && x.from === primary.to && x.to === primary.from)
+        /* 优先选两端都是标准站名的班次，避免“大澳(沙咀开)”这类分支抢到主方向；
+           配对时按去掉括号后的端点比较。 */
+        const primary = pool.find(x => !x.overnight && x.canonical)
+            || pool.find(x => !x.overnight)
+            || pool.find(x => x.canonical)
+            || pool[0];
+        const revCands = pool.filter(x => x !== primary
+            && x.fromBase === primary.toBase && x.toBase === primary.fromBase);
+        const reverse = revCands.find(x => !x.overnight && x.canonical && x.from === primary.to && x.to === primary.from)
+            || revCands.find(x => !x.overnight && x.canonical)
+            || revCands.find(x => !x.overnight)
+            || revCands[0]
+            || parsed.find(x => x !== primary && x.fromBase === primary.toBase && x.toBase === primary.fromBase)
             || pool.find(x => x !== primary)
             || parsed.find(x => x !== primary);
-        if (!reverse) throw new Error('NLB single direction');
         const fetchStops = async entry => {
             const j = await busGetJSON(`https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=list&routeId=${encodeURIComponent(entry.id)}`, 10000);
             return (j.stops || []).map(s => busStopObj(s.stopId, s.stopName_s || s.stopName_c || s.stopName_e, s.stopName_e, s.latitude, s.longitude));
         };
-        const [oStops, iStops] = await Promise.all([fetchStops(primary), fetchStops(reverse)]);
+        const [oStops, iStops] = await Promise.all([fetchStops(primary), reverse ? fetchStops(reverse) : Promise.resolve([])]);
         return busFinalizeCatalog('NLB', route, {
             O: { dest: { zh: primary.to, en: primary.toEn || primary.to }, stops: oStops, routeId: primary.id },
-            I: { dest: { zh: reverse.to, en: reverse.toEn || reverse.to }, stops: iStops, routeId: reverse.id }
+            I: reverse ? { dest: { zh: reverse.to, en: reverse.toEn || reverse.to }, stops: iStops, routeId: reverse.id } : { dest: { zh: '', en: '' }, stops: [], routeId: null }
         });
     }
 
     function busFetchCatalog(op, route) {
-        if (op === 'KMB') return busBuildKmb(route);
-        if (op === 'CTB') return busBuildCtb(route);
-        if (op === 'NLB') return busBuildNlb(route);
-        return Promise.reject(new Error('operator'));
+        const meta = timetableOperator(op);
+        if (!meta || typeof meta.build !== 'function') return Promise.reject(new Error('operator'));
+        return meta.build(route);
     }
     function busGetCachedCatalog(op, route) {
         const all = busReadStore(BUS_CATALOG_KEY);
@@ -8325,39 +8463,45 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     }
 
     function busParseEtaRows(raw, dirKey, fallback, op, route) {
+        const meta = timetableOperator(op);
+        const cfg = meta && meta.eta;
+        if (!cfg) return [];
         const now = Date.now();
         const rows = [];
         (raw || []).forEach(x => {
             if (!x || typeof x !== 'object') return;
-            if (op === 'KMB') { if (x.route !== route || x.dir !== dirKey) return; }
-            else if (op === 'CTB') { if (x.dir !== dirKey) return; }
-            let when;
-            if (op === 'NLB') {
-                const rawTime = String(x.estimatedArrivalTime || '').trim();
-                when = /[zZ]|[+-]\d\d:\d\d$/.test(rawTime) ? Date.parse(rawTime) : Date.parse(rawTime.replace(' ', 'T') + '+08:00');
-            } else {
-                when = Date.parse(String(x.eta || ''));
-            }
+            if (!cfg.matches(x, dirKey, route)) return;
+            const when = cfg.time(x);
             if (!isFinite(when)) return;
             const mins = Math.ceil((when - now) / 60000);
             if (mins < -1) return;
-            let zh, en, remarkZh = '', remarkEn = '';
-            if (op === 'NLB') {
-                zh = fallback.zh || ''; en = fallback.en || '';
-                if (String(x.noGPS) === '1') { remarkZh = '原定班次'; remarkEn = 'Scheduled Bus'; }
-            } else {
-                zh = x.dest_sc || x.dest_tc || fallback.zh || '';
-                en = x.dest_en || fallback.en || '';
-                // 搬运官方备注：中文用 rmk_sc，英文用 rmk_en，不自行改写。
-                remarkZh = String(x.rmk_sc || x.rmk_tc || '').trim();
-                remarkEn = String(x.rmk_en || '').trim();
-                if (!remarkZh) remarkZh = remarkEn;
-                if (!remarkEn) remarkEn = remarkZh;
-            }
+            const dest = cfg.dest(x, fallback) || {};
+            const remark = cfg.remark(x) || {};
+            let zh = dest.zh || fallback.zh || '';
+            let en = dest.en || fallback.en || '';
+            let remarkZh = String(remark.zh || '').trim();
+            let remarkEn = String(remark.en || '').trim();
+            // 搬运官方备注：中文用官方中文字段，英文用官方英文字段，不自行改写。
+            if (!remarkZh) remarkZh = remarkEn;
+            if (!remarkEn) remarkEn = remarkZh;
             rows.push({ minutes: Math.max(0, mins), zh: zh, en: en, remarkZh: remarkZh, remarkEn: remarkEn });
         });
         rows.sort((a, b) => a.minutes - b.minutes);
         return rows.slice(0, 3);
+    }
+
+    /* ===== 运营商 ETA 适配器：只负责各自 API 的 URL/字段，状态机与 UI 不感知运营商 ===== */
+    async function busFetchKmbEta(cat, dir, stop, dirKey, fallback) {
+        const j = await busGetJSON(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${encodeURIComponent(stop.id)}/${encodeURIComponent(cat.route)}/${encodeURIComponent(dir.serviceType || '1')}`, 9000);
+        return { rows: busParseEtaRows(j.data || [], dirKey, fallback, 'KMB', cat.route) };
+    }
+    async function busFetchCtbEta(cat, dir, stop, dirKey, fallback) {
+        const j = await busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/eta/CTB/${encodeURIComponent(stop.id)}/${encodeURIComponent(cat.route)}`, 9000);
+        return { rows: busParseEtaRows(j.data || [], dirKey, fallback, 'CTB', cat.route) };
+    }
+    async function busFetchNlbEta(cat, dir, stop, dirKey, fallback) {
+        const j = await busGetJSON(`https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=estimatedArrivals&routeId=${encodeURIComponent(dir.routeId)}&stopId=${encodeURIComponent(stop.id)}&language=cn`, 9000);
+        return { rows: busParseEtaRows(j.estimatedArrivals || [], dirKey, fallback, 'NLB', cat.route) };
     }
 
     async function busFetchEtaDirection(cat, station, dirKey) {
@@ -8365,20 +8509,10 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const stop = station.stops[dirKey];
         if (!stop) return { rows: [], noStop: true };
         const fallback = dir.dest || { zh: '', en: '' };
+        const meta = timetableOperator(cat.op);
+        if (!meta || typeof meta.fetchEta !== 'function') return { rows: [] };
         try {
-            if (cat.op === 'KMB') {
-                const j = await busGetJSON(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${encodeURIComponent(stop.id)}/${encodeURIComponent(cat.route)}/${encodeURIComponent(dir.serviceType || '1')}`, 9000);
-                return { rows: busParseEtaRows(j.data || [], dirKey, fallback, 'KMB', cat.route) };
-            }
-            if (cat.op === 'CTB') {
-                const j = await busGetJSON(`https://rt.data.gov.hk/v1/transport/citybus-nwfb/eta/CTB/${encodeURIComponent(stop.id)}/${encodeURIComponent(cat.route)}`, 9000);
-                return { rows: busParseEtaRows(j.data || [], dirKey, fallback, 'CTB', cat.route) };
-            }
-            if (cat.op === 'NLB') {
-                const j = await busGetJSON(`https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=estimatedArrivals&routeId=${encodeURIComponent(dir.routeId)}&stopId=${encodeURIComponent(stop.id)}&language=cn`, 9000);
-                return { rows: busParseEtaRows(j.estimatedArrivals || [], dirKey, fallback, 'NLB', cat.route) };
-            }
-            return { rows: [] };
+            return await meta.fetchEta(cat, dir, stop, dirKey, fallback);
         } catch (e) {
             return { error: true, rows: [] };
         }
@@ -8391,6 +8525,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     function busDirOff(dir) {
         const st = busCurrentStation();
         if (!st || !st.stops[dir]) return true;
+        /* 终点站的抵达方向只显示“暂无班次”，不展示抵达 ETA。 */
+        if (busDirArrivalOnly(dir)) return true;
         if (busState.stage !== 'ready') return false;
         const d = busState.dirData[dir];
         return !!(d && d.status === 'ready' && !d.rows.length);
@@ -8411,15 +8547,15 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     function busFetchDirs() {
         const st = busCurrentStation();
         if (!st) return [];
-        const dirs = ['O', 'I'].filter(d => st.stops[d] && !busDirArrivalOnly(d));
-        return dirs.length ? dirs : ['O', 'I'].filter(d => st.stops[d]);
+        /* 双向线路的终点站抵达方向不取 ETA；单方向/循环线仍正常取数。 */
+        return ['O', 'I'].filter(d => st.stops[d] && !busDirArrivalOnly(d));
     }
 
     function renderBusRoute() {
         const el = document.getElementById('bus-route-select');
         if (!el) return;
         const opLabel = busOpDisplay(busState.op);
-        el.innerHTML = `<span class="bus-route-op-dot" style="--c:${BUS_OP_COLOR[busState.op] || '#86868B'}"></span><span class="bus-route-no">${escapeHtml(busState.route)}</span><span class="bus-route-op">${escapeHtml(opLabel)}</span><span class="bus-route-chev" aria-hidden="true">&gt;</span>`;
+        el.innerHTML = `<span class="bus-route-op-dot" style="--c:${timetableOperatorColor(busState.op)}"></span><span class="bus-route-no">${escapeHtml(busState.route)}</span><span class="bus-route-op">${escapeHtml(opLabel)}</span><span class="bus-route-chev" aria-hidden="true">&gt;</span>`;
         el.setAttribute('aria-label', busIsEn() ? `Select route, current ${opLabel} ${busState.route}` : `选择线路，当前 ${opLabel} ${busState.route}`);
     }
     function renderBusStation() {
@@ -8444,11 +8580,16 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             el.innerHTML = ''; el.style.display = 'none'; return;
         }
         el.style.display = '';
-        el.innerHTML = ['O', 'I'].filter(dir => !busDirArrivalOnly(dir)).map(dir => {
+        const stations = busState.catalog.stations || [];
+        const routeDirs = ['O', 'I'].filter(dir => stations.some(s => !!(s.stops && s.stops[dir])));
+        const dirsToRender = routeDirs.length ? routeDirs : ['O', 'I'];
+        el.innerHTML = dirsToRender.map(dir => {
             const off = busDirOff(dir);
+            /* 无数据方向默认置灰、不自动选中；但始终可点选查看（收车/暂无班次也能切方向）。 */
+            const active = busState.dir === dir && (!off || busState.dirTouched);
             const dest = busState.catalog.dirs[dir].dest || { zh: '', en: '' };
             const label = busT('往 ', 'To ') + (busDestDisplay(dest) || busT('终点', 'Terminus'));
-            return `<button class="mtr-dir-btn${busState.dir === dir ? ' on' : ''}${off ? ' off' : ''}" type="button" data-bus-dir="${dir}" aria-pressed="${busState.dir === dir}">${escapeHtml(label)}</button>`;
+            return `<button class="mtr-dir-btn${active ? ' on' : ''}${off ? ' off' : ''}" type="button" data-bus-dir="${dir}" aria-pressed="${active}">${escapeHtml(label)}</button>`;
         }).join('');
     }
     function busEtaRowHtml(row) {
@@ -8497,15 +8638,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const st = busCurrentStation();
         if (!st || busState.dirTouched) return;
         const dir = busState.dir, other = dir === 'O' ? 'I' : 'O';
-        if (!st.stops[dir] || busDirArrivalOnly(dir)) {
-            if (st.stops[other]) busState.dir = other;
-            return;
-        }
         const d = busState.dirData[dir];
         const od = busState.dirData[other];
-        if (d && d.status === 'ready' && !d.rows.length && st.stops[other] && od && od.status === 'ready' && od.rows.length) {
-            busState.dir = other;
-        }
+        /* 自动选中只发生在用户没有手动选方向时：当前方向无数据/不停靠，另一方向有班次则切过去。 */
+        const curEmpty = !st.stops[dir] || busDirArrivalOnly(dir) || (d && d.status === 'ready' && !d.rows.length);
+        const otherHas = !!st.stops[other] && !busDirArrivalOnly(other) && od && od.status === 'ready' && od.rows.length > 0;
+        if (curEmpty && otherHas) busState.dir = other;
     }
 
     async function busLoadEta(options) {
@@ -8539,6 +8677,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     function busUseCatalog(cat) {
         busState.catalog = cat;
+        if (cat.city) busState.city = cat.city;
         busState.stationId = cat.defaultStation;
         busState.dir = 'O';
         busState.dirTouched = false;
@@ -8552,9 +8691,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     async function busLoadRoute(op, route, options) {
         const opts = options || {};
-        if (!BUS_OP_LABEL[op]) return;
-        busState.op = op;
-        busState.route = String(route);
+        const meta = timetableOperator(op);
+        if (!meta) return;
+        const routeStr = String(route);
+        busState.city = meta.city;
+        busState.op = meta.id;
+        busState.route = routeStr;
         busState.catalog = null;
         busState.stationId = null;
         busState.dir = 'O';
@@ -8565,15 +8707,15 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         busState.etaReq += 1;
         busState.routeReq += 1;
         const req = busState.routeReq;
-        busWriteStore(BUS_LAST_KEY, { op: op, route: String(route) });
+        busWriteStore(BUS_LAST_KEY, { city: meta.city, op: meta.id, route: routeStr });
         renderBusAll();
-        const cached = busGetCachedCatalog(op, String(route));
+        const cached = busGetCachedCatalog(meta.id, routeStr);
         if (!opts.force && cached && Date.now() - (cached.ts || 0) < BUS_CATALOG_TTL) {
             busUseCatalog(cached.data);
             return;
         }
         try {
-            const cat = await busFetchCatalog(op, String(route));
+            const cat = await busFetchCatalog(meta.id, routeStr);
             if (req !== busState.routeReq) return;
             busPutCachedCatalog(cat);
             busUseCatalog(cat);
@@ -8588,7 +8730,9 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     function busSetDir(dir) {
         if (dir !== 'O' && dir !== 'I') return;
-        if (busState.dir === dir && busState.dirData[dir] && busState.dirData[dir].status === 'ready') return;
+        /* 已是当前方向且已手动选中、有数据时才直接返回；
+           当前方向无数据（如收车/终点站抵达方向）时点击它也必须进入选中态。 */
+        if (busState.dir === dir && busState.dirTouched && busState.dirData[dir] && busState.dirData[dir].status === 'ready') return;
         busState.dir = dir;
         busState.dirTouched = true;
         const d = busState.dirData[dir];
@@ -8636,27 +8780,31 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         busLastFocus = document.activeElement;
         busApplyChrome();
         const input = document.getElementById('bus-station-search');
-        if (input) input.value = '';
+        if (input) { input.value = ''; input.blur(); }
         busRenderStationList('');
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
-        window.setTimeout(() => { if (input) input.focus(); }, 180);
+        /* 不自动聚焦搜索框：避免一打开就出现黑色焦点框；用户点输入框后才聚焦。 */
     }
     function busCloseStationPicker() {
         const modal = document.getElementById('bus-station-modal');
         if (!modal || !modal.classList.contains('active')) return;
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
+        const input = document.getElementById('bus-station-search');
+        if (input) input.blur();
         if (busLastFocus && busLastFocus.focus) busLastFocus.focus();
     }
     function busOpenRoutePicker() {
         if (typeof window.openBusRoutePicker === 'function') window.openBusRoutePicker();
     }
-    function busPickRoute(opLabel, routeNo) {
-        const op = BUS_OP_KEY[String(opLabel || '')];
-        const group = busViewData && busViewData.hk ? busViewData.hk[String(opLabel || '')] : null;
-        if (!op || !Array.isArray(group) || !group.includes(String(routeNo))) return;
-        busLoadRoute(op, String(routeNo));
+    function busPickRoute(opKey, routeNo) {
+        const meta = timetableOperator(opKey);
+        if (!meta) return;
+        const data = timetableCityData(meta.city);
+        const list = data[meta.routeKey];
+        if (!Array.isArray(list) || !list.includes(String(routeNo))) return;
+        busLoadRoute(meta.id, String(routeNo));
     }
     function busRefresh() {
         if (busState.stage === 'loadingStops' || busState.stage === 'loadingEta' || busState.etaBusy) return;
@@ -8735,20 +8883,37 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     }
 
     (function initBusTimetable() {
-        let initOp = 'KMB', initRoute = '968';
-        const kmbList = (busViewData && busViewData.hk && busViewData.hk['九巴']) || [];
-        if (!kmbList.includes('968') && kmbList.length) initRoute = String(kmbList[0]);
+        /* 默认线路从注册表和数据里推导，不写死 KMB/968；优先恢复上次有效线路。 */
+        let init = null;
         const last = busReadStore(BUS_LAST_KEY);
-        if (last && BUS_OP_KEY[BUS_OP_LABEL[last.op]] === last.op) {
-            const label = BUS_OP_LABEL[last.op];
-            const list = (busViewData && busViewData.hk && busViewData.hk[label]) || [];
-            if (list.includes(String(last.route))) { initOp = last.op; initRoute = String(last.route); }
+        if (last) {
+            const meta = timetableOperator(last.op);
+            const cityId = last.city || (meta && meta.city);
+            if (meta && cityId && meta.city === cityId) {
+                const list = timetableCityData(cityId)[meta.routeKey];
+                if (Array.isArray(list) && list.includes(String(last.route))) init = { city: cityId, op: meta.id, route: String(last.route) };
+            }
         }
-        busState.op = initOp;
-        busState.route = initRoute;
+        if (!init) init = timetableCityDefaultRoute(timetableDefaultCity());
+        if (init) { busState.city = init.city; busState.op = init.op; busState.route = init.route; }
         busBindUi();
         renderBusAll();
     })();
+
+    /* 共享时刻表注册表：后续城市模块、其他时刻表页面可直接复用，不必复制运营商/分组/默认线路逻辑。 */
+    window.TerminusTimetable = {
+        data: busViewData,
+        cities: TIMETABLE_CITIES,
+        operators: TIMETABLE_OPERATORS,
+        city: timetableCity,
+        cityData: timetableCityData,
+        cityRouteGroups: timetableCityRouteGroups,
+        cityDefaultRoute: timetableCityDefaultRoute,
+        defaultCity: timetableDefaultCity,
+        operator: timetableOperator,
+        operatorLabel: timetableOperatorLabel,
+        operatorColor: timetableOperatorColor
+    };
 
     window.BusTimetable = {
         onShow: busOnShow,
@@ -8758,8 +8923,10 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         openStationPicker: busOpenStationPicker,
         closeStationPicker: busCloseStationPicker,
         pickRoute: busPickRoute,
-        pickerState: function () { return { op: BUS_OP_LABEL[busState.op] || '', route: busState.route }; },
-        selectRouteForTest: function (op, route) { busLoadRoute(op === 'KMB' || op === 'CTB' || op === 'NLB' ? op : (BUS_OP_KEY[op] || 'KMB'), String(route)); },
+        city: function () { return busState.city; },
+        pickerState: function () { return { city: busState.city, op: timetableOperatorLabel(busState.op, false), opId: busState.op, route: busState.route }; },
+        selectRouteForTest: function (op, route) { const meta = timetableOperator(op); if (meta) busLoadRoute(meta.id, String(route)); },
+        registry: { cities: TIMETABLE_CITIES, operators: TIMETABLE_OPERATORS },
         state: function () { return busState; },
         applyLang: busApplyLang
     };
@@ -11844,7 +12011,7 @@ function renderLineTrigger(){
   if(type === 'bus'){
     if(!sheetLine){ el.textContent = pt('选择线路','Choose line'); el.classList.add('ph'); }
     else {
-      const opShow = (typeof LANG !== 'undefined' && LANG === 'en' && LINE_OP_EN[sheetOp]) ? LINE_OP_EN[sheetOp] : sheetOp;
+      const opShow = (typeof LANG !== 'undefined' && LANG === 'en') ? (timetableOperatorLabel(sheetOp, true) || sheetOp) : sheetOp;
       el.textContent = opShow ? sheetLine + ' ' + opShow : sheetLine;
       el.classList.remove('ph');
     }
@@ -11857,16 +12024,20 @@ function renderLineTrigger(){
 }
 function currentRegion(){ return document.querySelector('#regionChips .chip.on')?.dataset.region || 'sz'; }
 let lineModalContext = 'path';
-const LINE_OP_COLORS = { '九巴': '#D9272E', '城巴': '#E9B10E', '屿巴': '#1E9E63' };
-function lineGroups(forceHk){
-  const region = forceHk ? 'hk' : currentRegion();
-  if(region === 'hk'){
-    return Object.keys(BUS_DATA.hk).map(op => ({ title: op, op: op, nums: BUS_DATA.hk[op] }));
-  }
-  return Object.keys(BUS_DATA.sz).map(cat => ({ title: cat, op: '', nums: BUS_DATA.sz[cat] }));
+let lineModalCity = '';
+/* 线路选择器分组：巴士时刻表按城市注册表；通勤路径规划按当前区域（香港运营商 / 深圳线路分类）。 */
+function lineGroups(busCity){
+  if (busCity) return timetableCityRouteGroups(busCity);
+  const region = currentRegion();
+  if (region === 'hk') return timetableCityRouteGroups('hk');
+  return Object.keys(BUS_DATA.sz || {}).map(cat => ({ title: cat, op: '', opId: '', nums: BUS_DATA.sz[cat] }));
 }
-function openLineModal(context){
+function openLineModal(context, city){
   lineModalContext = context === 'bus' ? 'bus' : 'path';
+  if (lineModalContext === 'bus') {
+    const cur = (window.BusTimetable && typeof window.BusTimetable.pickerState === 'function') ? window.BusTimetable.pickerState() : null;
+    lineModalCity = city || (cur && cur.city) || timetableDefaultCity();
+  }
   const head = document.querySelector('#lineModal .lm-head span');
   if (head) head.textContent = pt('选择线路', 'Select route');
   document.getElementById('lineModal').classList.add('show');
@@ -11877,7 +12048,6 @@ function openLineModal(context){
   renderLineResults('');
 }
 function closeLineModal(){ document.getElementById('lineModal').classList.remove('show'); }
-const LINE_OP_EN = { '九巴': 'KMB', '城巴': 'Citybus', '屿巴': 'NLB' };
 function renderLineResults(q){
   const box = document.getElementById('lmList');
   const query = String(q || '').trim().toLowerCase();
@@ -11885,22 +12055,24 @@ function renderLineResults(q){
   const isEn = (typeof LANG !== 'undefined' && LANG === 'en') || document.documentElement.lang === 'en';
   const cur = busCtx && window.BusTimetable && typeof window.BusTimetable.pickerState === 'function' ? window.BusTimetable.pickerState() : null;
   let html = '', found = 0;
-  lineGroups(busCtx).forEach(g => {
+  lineGroups(busCtx ? lineModalCity : null).forEach(g => {
     const hits = query ? g.nums.filter(n => n.toLowerCase().includes(query)) : g.nums;
     if(!hits.length) return;
     found += hits.length;
-    const title = isEn ? (LINE_OP_EN[g.title] || g.title) : g.title;
-    const opLabel = g.op ? (isEn ? (LINE_OP_EN[g.op] || g.op) : g.op) : '';
+    const meta = g.opId ? timetableOperator(g.opId) : (g.op ? timetableOperator(g.op) : null);
+    const title = meta ? (isEn ? meta.label.en : meta.label.zh) : g.title;
+    const opLabel = g.op ? (meta ? (isEn ? meta.label.en : meta.label.zh) : g.op) : '';
     html += `<div class="lm-group">${esc(title)}</div>`;
     html += hits.map(n => {
-      const isCur = busCtx && cur && cur.op === g.op && String(cur.route) === String(n);
-      const dot = LINE_OP_COLORS[g.op] ? `<span class="op-dot" style="--c:${LINE_OP_COLORS[g.op]}"></span>` : '';
-      return `<button class="lm-row" data-line="${esc(n)}" data-op="${esc(g.op)}">${dot}<span>${esc(n)}</span>${opLabel ? `<span class="op">${esc(opLabel)}</span>` : ''}${isCur ? '<span class="picker-check">✓</span>' : ''}</button>`;
+      const isCur = busCtx && cur && (g.opId ? cur.opId === g.opId : cur.op === g.op) && String(cur.route) === String(n);
+      const dot = meta ? `<span class="op-dot" style="--c:${meta.color}"></span>` : '';
+      const opIdAttr = g.opId ? ` data-op-id="${esc(g.opId)}"` : '';
+      return `<button class="lm-row" data-line="${esc(n)}" data-op="${esc(g.op)}"${opIdAttr}>${dot}<span>${esc(n)}</span>${opLabel ? `<span class="op">${esc(opLabel)}</span>` : ''}${isCur ? '<span class="picker-check">✓</span>' : ''}</button>`;
     }).join('');
   });
   box.innerHTML = found ? html : '<div class="lm-empty">' + pt('没有找到','No results') + '</div>';
 }
-window.openBusRoutePicker = function(){ openLineModal('bus'); };
+window.openBusRoutePicker = function(city){ openLineModal('bus', city); };
 window.refreshLinePicker = function(){
   if (!document.getElementById('lineModal').classList.contains('show')) return;
   const head = document.querySelector('#lineModal .lm-head span');
@@ -12066,7 +12238,7 @@ document.getElementById('lmList').addEventListener('click', e => {
   const row = e.target.closest('.lm-row'); if(!row) return;
   if(lineModalContext === 'bus'){
     closeLineModal();
-    if(window.BusTimetable && typeof window.BusTimetable.pickRoute === 'function') window.BusTimetable.pickRoute(row.dataset.op, row.dataset.line);
+    if(window.BusTimetable && typeof window.BusTimetable.pickRoute === 'function') window.BusTimetable.pickRoute(row.dataset.opId || row.dataset.op, row.dataset.line);
     return;
   }
   sheetLine = row.dataset.line;
@@ -15100,5 +15272,6 @@ window.FerryTimetable = (() => {
   
 })();
 </script>
+
 </body>
 </html>
