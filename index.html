@@ -7,8 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
-    <meta name="app-version" content="1.17">
-    <meta name="shell-version" content="v300">
+    <meta name="app-version" content="1.18">
+    <meta name="shell-version" content="v304">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -1693,7 +1693,7 @@ body.og-lock{overflow:hidden!important}
 #operationGuide .og-body{margin:0;flex:1;font-size:15.5px;line-height:1.75;letter-spacing:0;color:var(--text-sub)}
 #operationGuide .og-btn{margin-top:18px;width:100%;height:50px;min-height:50px;flex:0 0 auto;border:0;border-radius:14px;background:var(--text-main);color:var(--bg-color);font:inherit;font-size:15px;font-weight:650;letter-spacing:0;cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease)}
 #operationGuide .og-btn:active{transform:scale(.985);opacity:.86}
-@media (max-height:620px){#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}}
+@media (max-width:380px), (max-height:620px){#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}}
 </style>
 <style id="guide-base-style">
 #view-guide{display:flex;flex-direction:column;gap:16px;padding-bottom:30px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:visible}
@@ -1719,7 +1719,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </style>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v300';
+window.TERMINUS_SHELL_VERSION = 'v304';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = 'terminus_config_v1_2';
@@ -1961,6 +1961,94 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
 #view-ferry .next-time{font-size:24px}
 }
 </style>
+<style id="calendar-view-style">
+/* ===== 通勤日历：个人上学日 / 备注 / 颜色 ===== */
+#view-calendar .subview-header{gap:8px;padding-right:6px}
+#view-calendar .history-badge-entry{margin-left:auto}
+#view-calendar .cal-card{position:relative;width:100%;box-sizing:border-box;border-radius:24px;padding:18px 14px 14px;background:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+#view-calendar .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 10px}
+#view-calendar .cal-month{display:flex;align-items:baseline;gap:7px;min-width:0}
+#view-calendar .cal-month b{font-size:23px;font-weight:650;line-height:1.05;letter-spacing:-.045em;color:var(--text-main);white-space:nowrap}
+#view-calendar .cal-month span{font-size:12px;font-weight:500;color:var(--text-sub);letter-spacing:.03em}
+#view-calendar .cal-actions{display:flex;align-items:center;gap:2px}
+#view-calendar .cal-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--text-main);font-size:18px;line-height:1;background:transparent;border:0;cursor:pointer;transition:background .18s var(--ease),transform .12s var(--ease)}
+#view-calendar .cal-icon:active{background:var(--surface-subtle);transform:scale(.94)}
+#view-calendar .cal-weekdays,#view-calendar .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#view-calendar .cal-weekdays{margin-bottom:2px;color:var(--text-sub);font-size:10px;font-weight:500;text-align:center;letter-spacing:.04em}
+#view-calendar .cal-weekdays span{padding:4px 0}
+#view-calendar .cal-grid{gap:2px 0}
+#view-calendar .cal-day{position:relative;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--text-main);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .16s var(--ease)}
+#view-calendar .cal-day .num{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:14px;font-weight:500;line-height:1;transition:background .16s var(--ease),color .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease)}
+#view-calendar .cal-day:active .num{transform:scale(.93)}
+#view-calendar .cal-day:hover .num{background:var(--surface-subtle)}
+#view-calendar .cal-day.other .num{opacity:.25}
+#view-calendar .cal-day.rest .num{color:var(--text-sub)}
+/* 选中/区间统一白色胶囊：直接复用首页“今日/明日”选中态（.ui-seg active）的玻璃胶囊变量；不用蓝色底/蓝阴影 */
+#view-calendar .cal-day.selected .num,
+#view-calendar .cal-day.in-range .num,
+#view-calendar .cal-day.range-start .num,
+#view-calendar .cal-day.range-end .num{width:38px;height:34px;border-radius:999px;background:var(--seg-glass-bg);color:var(--seg-active-text);font-weight:600;opacity:1;box-shadow:var(--seg-glass-shadow);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+#view-calendar .cal-day.selected:hover .num,
+#view-calendar .cal-day.in-range:hover .num,
+#view-calendar .cal-day.range-start:hover .num,
+#view-calendar .cal-day.range-end:hover .num{background:var(--seg-glass-bg)}
+/* 无课日即使被选中/落在批量区间里，胶囊里的字仍保持原来的浅灰色 */
+#view-calendar .cal-day.rest.selected .num,
+#view-calendar .cal-day.rest.in-range .num,
+#view-calendar .cal-day.rest.range-start .num,
+#view-calendar .cal-day.rest.range-end .num{color:var(--text-sub);font-weight:500}
+#view-calendar .cal-markers{height:5px;display:flex;align-items:center;justify-content:center;gap:3px}
+#view-calendar .cal-dot{display:block;width:5px;height:5px;border-radius:50%}
+#view-calendar .cal-ed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:42px}
+#view-calendar .cal-date{font-size:20px;font-weight:650;line-height:1.25;letter-spacing:-.035em;color:var(--text-main)}
+#view-calendar .cal-status{margin-top:4px;color:var(--text-sub);font-size:12px;line-height:1.4}
+#view-calendar .cal-reset{height:32px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:650;color:var(--text-main);background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);visibility:hidden;cursor:pointer;transition:transform .12s var(--ease),opacity .16s var(--ease)}
+#view-calendar .cal-reset:active{transform:scale(.97);opacity:1}
+#view-calendar .cal-seg{margin-top:13px;width:100%}
+#view-calendar .cal-seg > button{flex:1}
+#view-calendar textarea.cal-note{display:block;width:100%;height:64px;min-height:64px;margin-top:13px;box-sizing:border-box;resize:none;border:1px solid var(--surface-subtle-border);border-radius:14px;padding:11px 13px;background:var(--surface-subtle);color:var(--text-main);caret-color:var(--text-main);font:inherit;font-size:14px;line-height:1.55;outline:none;box-shadow:none;transition:none}
+#view-calendar textarea.cal-note::placeholder{color:var(--text-sub);opacity:.7}
+/* 输入备注时外框保持不变：无蓝色边框、无蓝色 outline、无聚焦阴影 */
+#view-calendar textarea.cal-note:focus,
+#view-calendar textarea.cal-note:focus-visible{outline:none;border-color:var(--surface-subtle-border);background:var(--surface-subtle);box-shadow:none}
+#view-calendar .cal-marks{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+#view-calendar .cal-colors{display:flex;align-items:center;justify-content:center;gap:7px}
+#view-calendar .cal-color{position:relative;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10);cursor:pointer;transition:transform .12s var(--ease)}
+#view-calendar .cal-color:active{transform:scale(.9)}
+@keyframes cal-color-pop{0%{transform:scale(1)}38%{transform:scale(1.3)}100%{transform:scale(1)}}
+#view-calendar .cal-color.pop{animation:cal-color-pop .34s var(--ease)}
+#view-calendar .cal-color.none{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--surface-subtle-border);background:var(--surface-subtle);color:var(--text-sub);font-size:15px;line-height:1}
+#view-calendar .cal-color.none[aria-pressed="true"]{color:var(--text-main)}
+#view-calendar .cal-batch-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+#view-calendar .cal-batch-actions button{height:40px;padding:0 8px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);font:inherit;font-size:12px;font-weight:650;color:var(--text-main);white-space:nowrap;cursor:pointer;transition:opacity .16s var(--ease),transform .12s var(--ease)}
+#view-calendar .cal-batch-actions button:active{transform:scale(.97)}
+#view-calendar .cal-batch-actions button:disabled{opacity:.42;pointer-events:none}
+#view-calendar .cal-msg{min-height:16px;margin-top:9px;font-size:11px;line-height:1.45;color:var(--text-sub)}
+#view-calendar .cal-msg.warn{color:var(--warning-color)}
+#view-calendar [hidden]{display:none!important}
+@media (max-width:360px){
+  #view-calendar .subview-header{gap:4px}
+  #view-calendar .subview-title{font-size:14px;white-space:nowrap}
+  #view-calendar .history-badge-entry{padding:0 9px;font-size:10.5px}
+  #view-calendar .cal-card{padding:16px 10px 12px}
+  #view-calendar .cal-head{padding:0 6px 9px}
+  #view-calendar .cal-month b{font-size:20px}
+  #view-calendar .cal-day{height:44px}
+  #view-calendar .cal-day .num{width:30px;height:30px}
+  #view-calendar .cal-day.selected .num,#view-calendar .cal-day.in-range .num,#view-calendar .cal-day.range-start .num,#view-calendar .cal-day.range-end .num{width:34px;height:32px}
+  #view-calendar .cal-date{font-size:19px}
+  #view-calendar .cal-colors{gap:6px}
+  #view-calendar .cal-color{width:21px;height:21px}
+  #view-calendar .cal-color.none{width:23px;height:23px;font-size:14px}
+  #view-calendar .cal-reset{height:30px;padding:0 10px;font-size:11px}
+  #view-calendar .cal-batch-actions{gap:6px}
+  #view-calendar .cal-batch-actions button{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  #view-calendar .cal-color.pop{animation:none}
+  #view-calendar .cal-day .num{transition:none}
+}
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -2186,6 +2274,7 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
             <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径规划</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" onclick="switchView('view-calendar')"><span>通勤日历</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-fare')"><span>车费计算器</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
@@ -2219,13 +2308,13 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
             <div class="gw-zh" lang="zh-CN">
                 <h2>首页建议</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看今天和明天几点出门 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>未出门时 看首页大数字 就是建议出门时间 </li><li>点<span class="gw-chip">今日 / 明日</span>切换日期 香港假期和停课日会直接显示 不用打卡 </li><li>点右上角刷新 获取最新数据 </li></ol></div><p class="gw-note">自学习引擎开启后 建议时间会随你的记录校准 关闭时按历史中位数或保底时间计算 详见下一张卡 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>未出门时 看首页大数字 就是建议出门时间 </li><li>点<span class="gw-chip">今日 / 明日</span>切换日期 香港假期和停课日会直接显示 不用打卡 </li><li>在<span class="gw-chip">通勤日历</span>里按天调整上学安排 今日/明日状态和圆点会跟着变 </li><li>点右上角刷新 获取最新数据 </li></ol></div><p class="gw-note">自学习引擎开启后 建议时间会随你的记录校准 关闭时按历史中位数或保底时间计算 详见下一张卡 </p>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Home suggestion</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See when to leave today and tomorrow.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap <span class="gw-chip">Today / Tomorrow</span> to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time. See the next card.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap <span class="gw-chip">Today / Tomorrow</span> to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Adjust school days in the <span class="gw-chip">Commute calendar</span>; Today / Tomorrow status and the dot follow your changes.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time. See the next card.</p>
                 
             </div>
         </section>
@@ -2253,13 +2342,13 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
             <div class="gw-zh" lang="zh-CN">
                 <h2>首页打卡</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">记录每天出门和到校时间 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>出门点<span class="gw-chip">我已出门</span> 逐项点亮检查单 </li><li>到校点<span class="gw-chip">我已到校</span> 开着定位进入学校附近会自动记录 点错可撤销 </li><li>放学点<span class="gw-chip">我已放学</span> 到家点<span class="gw-chip">我已到家</span> 保存 保存后 18:00 后首页自动切到明日 </li></ol></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>出门点<span class="gw-chip">我已出门</span> 逐项点亮检查单 </li><li>到校点<span class="gw-chip">我已到校</span> 开着定位进入学校附近会自动记录 点错可撤销 </li><li>放学点<span class="gw-chip">我已放学</span> 到家点<span class="gw-chip">我已到家</span> 保存 保存后 18:00 后首页自动切到明日 </li></ol></div><p class="gw-note">通勤日历里设为无需上学的日子按休息日处理 不显示打卡；设为正常上学的周末或假期可以照常打卡 </p>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Check-in</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Record when you leave and when you arrive.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Tap <span class="gw-chip">I'm out</span> and check off every checklist item.</li><li>At school, tap <span class="gw-chip">Arrived</span> to record it. With location on, arriving near school is recorded automatically; undo if you tap wrong.</li><li>After school, tap <span class="gw-chip">School's out</span> and <span class="gw-chip">Home</span> in order, then save. After saving, Home switches to tomorrow after 18:00.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Tap <span class="gw-chip">I'm out</span> and check off every checklist item.</li><li>At school, tap <span class="gw-chip">Arrived</span> to record it. With location on, arriving near school is recorded automatically; undo if you tap wrong.</li><li>After school, tap <span class="gw-chip">School's out</span> and <span class="gw-chip">Home</span> in order, then save. After saving, Home switches to tomorrow after 18:00.</li></ol></div><p class="gw-note">Days set to No school in the commute calendar are treated as days off, with no check-in; weekends or holidays set to School can check in as usual.</p>
                 
             </div>
         </section>
@@ -2373,13 +2462,30 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
             <div class="gw-zh" lang="zh-CN">
                 <h2>通勤档案</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">回看每天的通勤时间 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 通勤档案</span> </li><li>点<span class="gw-chip">去程 / 回程</span>切换方向 </li><li>长按一条记录 可以加备注 </li></ol></div><p class="gw-note">图表只统计最近 7 个上学日 周末和假期自动跳过 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 通勤档案</span> </li><li>点<span class="gw-chip">去程 / 回程</span>切换方向 </li><li>长按一条记录 可以加备注 </li></ol></div><p class="gw-note">图表只统计最近 7 个上学日 周末、假期和日历里设为无需上学的日子自动跳过 </p>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Commute log</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Review your daily commute times.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Commute log</span> to review.</li><li>Tap <span class="gw-chip">Outbound / Return</span> to switch directions.</li><li>Long-press a record to add a note.</li></ol></div><p class="gw-note">The chart covers the last 7 school days and skips weekends and holidays.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Commute log</span> to review.</li><li>Tap <span class="gw-chip">Outbound / Return</span> to switch directions.</li><li>Long-press a record to add a note.</li></ol></div><p class="gw-note">The chart covers the last 7 school days and skips weekends, holidays and days set to No school in the commute calendar.</p>
+                
+            </div>
+        </section>
+
+        <section class="gw-card">
+            <div class="gw-zh" lang="zh-CN">
+                <h2>通勤日历</h2>
+                <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">按天调整是否上学 加备注和颜色 首页和通勤档案会跟着变 </p></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤日历</span> 点某一天 </li><li>点<span class="gw-chip">正常上学</span>或<span class="gw-chip">无需上学</span> 想回到官方安排点<span class="gw-chip">恢复默认</span> </li><li>批量改多天 点右上角<span class="gw-chip">批量管理</span> 选起止日期再点操作 立即保存 点<span class="gw-chip">完成设置</span>退出 </li></ol></div>
+                <p class="gw-note">个人设置优先于周末和公众假期 停课仍按官方最高优先 </p>
+                
+            </div>
+            <div class="gw-en" lang="en">
+                <h2>Commute calendar</h2>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Set school days, notes and colours day by day; Home and the commute log follow your changes.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute calendar</span> and tap a day.</li><li>Tap <span class="gw-chip">School</span> or <span class="gw-chip">No school</span> for that day; to go back to the official calendar, tap <span class="gw-chip">Restore default</span> and the day follows the official schedule.</li><li>To edit several days, tap <span class="gw-chip">Batch</span> at the top right, pick a start and end date and choose an action; it saves immediately. Tap <span class="gw-chip">Done</span> to exit.</li></ol></div>
+                <p class="gw-note">Personal settings override weekends and public holidays; school suspension still takes priority.</p>
                 
             </div>
         </section>
@@ -2403,15 +2509,68 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
             <div class="gw-zh" lang="zh-CN">
                 <h2>设置与数据</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">改主题 语言和检查单 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>点底部<span class="gw-chip">设置</span> 改主题或语言 </li><li>点<span class="gw-chip">启程检查单</span> 增删要带的东西 </li><li>用浏览器分享 把应用添加到主屏幕 </li></ol></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>点底部<span class="gw-chip">设置</span> 改主题或语言 </li><li>点<span class="gw-chip">启程检查单</span> 增删要带的东西 </li><li>点<span class="gw-chip">通勤日历</span> 按天调整上学安排 </li><li>用浏览器分享 把应用添加到主屏幕 </li></ol></div>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Settings &amp; data</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Change the theme, language and checklist.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings</span> to change the theme or language.</li><li>Tap <span class="gw-chip">Departure checklist</span> to add or remove items.</li><li>Use your browser’s share menu to add the app to the home screen.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings</span> to change the theme or language.</li><li>Tap <span class="gw-chip">Departure checklist</span> to add or remove items.</li><li>Tap <span class="gw-chip">Commute calendar</span> to adjust school days.</li><li>Use your browser’s share menu to add the app to the home screen.</li></ol></div>
                 
             </div>
+        </section>
+    </div>
+
+    <div id="view-calendar" class="view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <div class="subview-title" id="calTitle">通勤日历</div>
+            <button type="button" class="history-badge-entry" id="calBatchBtn" aria-expanded="false" aria-controls="calBatchPanel">批量管理</button>
+        </div>
+
+        <section class="cal-card" aria-label="通勤月历">
+            <div class="cal-head">
+                <div class="cal-month"><b id="calMonthNum"></b><span id="calMonthYear"></span></div>
+                <div class="cal-actions">
+                    <button class="cal-icon" id="calPrevBtn" type="button" aria-label="上个月">‹</button>
+                    <button class="cal-icon" id="calNextBtn" type="button" aria-label="下个月">›</button>
+                </div>
+            </div>
+            <div class="cal-weekdays" id="calWeekdays" aria-hidden="true"></div>
+            <div class="cal-grid" id="calGrid"></div>
+        </section>
+
+        <section class="cal-card" id="calEditor" aria-label="日期详情">
+            <div class="cal-ed-head">
+                <div>
+                    <div class="cal-date" id="calSelectedDate"></div>
+                    <div class="cal-status" id="calSelectedStatus"></div>
+                </div>
+                <button class="cal-reset" id="calResetBtn" type="button" title="恢复官方上学状态，保留备注和标记">恢复默认</button>
+            </div>
+            <div class="ui-seg cal-seg" role="group" id="calStateSeg" aria-label="上学安排">
+                <button type="button" data-cal-state="school">正常上学</button>
+                <button type="button" data-cal-state="rest">无需上学</button>
+            </div>
+            <textarea id="calNote" class="cal-note" rows="2" maxlength="120" aria-label="备注" placeholder="添加备注"></textarea>
+            <div class="cal-marks">
+                <div class="cal-colors" id="calColors"></div>
+            </div>
+        </section>
+
+        <section class="cal-card" id="calBatchPanel" aria-label="批量设置" hidden>
+            <div class="cal-ed-head">
+                <div>
+                    <div class="cal-date" id="calBatchTitle">批量设置</div>
+                    <div class="cal-status" id="calBatchRange"></div>
+                </div>
+            </div>
+            <div class="cal-batch-actions">
+                <button id="calRangeSchool" type="button">正常上学</button>
+                <button id="calRangeRest" type="button">无需上学</button>
+                <button id="calRangeReset" type="button">恢复默认</button>
+            </div>
+            <div class="cal-msg" id="calBatchMsg" role="status"></div>
         </section>
     </div>
 
@@ -3139,17 +3298,26 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
         <div style="text-align:center;margin-top:8px;">
             <button type="button" class="engine-reset" onclick="resetEngine()">重置推理引擎模型</button>
         </div>
-        <div class="version-text">Version 1.17</div>
+        <div class="version-text">Version 1.18</div>
     </div>
 </div>
 
 <div class="modal-overlay" id="info-modal">
     <div class="modal-content">
         <div class="info-title">更新日志</div>
-        <div class="info-version">Version 1.17</div>
+        <div class="info-version">Version 1.18</div>
         <div class="info-divider"></div>
 
         <div class="changelog">
+             <div class="changelog-entry">
+                <div class="changelog-version">Version 1.18 · 日子与班次｜2026.12.19</div>
+                <ul class="changelog-list">
+                    <li><b>通勤日历</b><br>新增通勤日历：按月查看，按天设置正常上学 / 无需上学，或恢复默认；支持备注、多色标记和批量设置，批量点击即保存；首页的今日/明日状态、休息日与打卡联动。</li>
+                    <li><b>渡轮时刻表</b><br>新增渡轮时刻表：港九小轮 4 条、新渡轮 5 条、天星小轮 2 条，共 11 条航线；支持航线卡、双向时刻表、实时到岸 ETA、天星班距和离线查看。</li>
+                    <li><b>巴士时刻表</b><br>升级为九巴、城巴、屿巴实时到站时刻表，共 1207 条线路；支持线路/站点搜索、方向切换、循环线与单边线，以及终点站和无班次状态。</li>
+                    <li><b>首页与通勤档案</b><br>首页与通勤日历联动；通勤档案记录出境/入境口岸。</li>
+                </ul>
+            </div>
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.17 · 沿途｜2026.12.13</div>
                 <ul class="changelog-list">
@@ -3543,6 +3711,7 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
 选择起点和终点后计算	Choose origin and destination
 通勤设置	Commute setup
 通勤档案	Commute log
+通勤日历	Commute calendar
 通勤徽章	Badges
 徽章	Badges
 近 7 个上学日	Last 7 school days
@@ -3937,6 +4106,8 @@ JOIE 乐行	JOIE
         [/^已定位 · 精度 (\d+) m$/, 'Located · ±$1 m'],
         [/^物品 (\d+)$/, 'Item $1'],
         [/^停课 · (.+)$/, 'Suspended · $1'],
+        [/^(今日|明日) · 已设为正常上学$/, function (m) { return (m[1] === '今日' ? 'Today' : 'Tomorrow') + ' · set to school'; }],
+        [/^(今日|明日) · 已设为无需上学$/, function (m) { return (m[1] === '今日' ? 'Today' : 'Tomorrow') + ' · set to no school'; }],
         [/^(\d+) 分钟$/, '$1 min'],
         [/^往 (.+)$/, function (m) { return 'To ' + translateDest(m[1]); }],
         [/^(.+) 站出发$/, function (m) { return 'From ' + (EN[m[1]] || m[1]); }],
@@ -3982,7 +4153,7 @@ JOIE 乐行	JOIE
     var STATIC_TEXT_NODES = [];
     var STATIC_ATTRS = [];
     var STATIC_MAP = new WeakMap();
-    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-bus,#bus-station-modal,#lineModal,#view-fare,#farePickerOverlay,#port-sz-direction,#port-hk-direction,#port-sz-link-text';
+    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-bus,#bus-station-modal,#lineModal,#view-fare,#farePickerOverlay,#port-sz-direction,#port-hk-direction,#port-sz-link-text,#view-calendar';
     function captureStaticI18n() {
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {
@@ -4046,6 +4217,12 @@ JOIE 乐行	JOIE
 
 
     var EN_CHANGELOG = [
+        '<div class="changelog-entry"><div class="changelog-version">Version 1.18 · Days &amp; Departures｜Dec 19, 2026</div><ul class="changelog-list">',
+        '<li><b>Commute calendar</b><br>New commute calendar: set School or No school per day and restore the official schedule; add notes, multi-colour markers and batch range edits that save immediately; Home\'s Today / Tomorrow status, day-off state and check-in follow.</li>',
+        '<li><b>Ferry timetable</b><br>New ferry timetable: 11 routes across HKKF (4), Sun Ferry (5) and Star Ferry (2), with route cards, both-direction schedules, live arrival ETA, Star Ferry frequencies and offline use.</li>',
+        '<li><b>Bus timetable</b><br>Upgraded to live KMB, Citybus and NLB arrivals with 1,207 routes; route and stop search, direction switching, circular and single-bound routes, terminus and no-service states.</li>',
+        '<li><b>Home &amp; commute log</b><br>Home follows the commute calendar; the commute log records exit and entry ports.</li>',
+        '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.17 · Along the Way｜Dec 13, 2026</div><ul class="changelog-list">',
         '<li><b>Weather details</b><br>The weather detail page now shows sky conditions, today\'s temperature curve and liquid-glass cards. Shenzhen / Hong Kong switch automatically by location, and Hong Kong weather uses Open-Meteo.</li>',
         '<li><b>Fares</b><br>Added an Octopus / single-journey ticket switch with real fares.</li>',
@@ -4249,6 +4426,7 @@ JOIE 乐行	JOIE
         try { if (window.FareCalc && window.FareCalc.applyLang) window.FareCalc.applyLang(); } catch (e) {}
         try { if (window.FerryTimetable && window.FerryTimetable.applyLang) window.FerryTimetable.applyLang(); } catch (e) {}
         try { if (window.BusTimetable && window.BusTimetable.applyLang) window.BusTimetable.applyLang(); } catch (e) {}
+        try { if (window.CommuteCalendar && window.CommuteCalendar.applyLang) window.CommuteCalendar.applyLang(); } catch (e) {}
         try { if (window.refreshLinePicker) window.refreshLinePicker(); } catch (e) {}
         swapChangelog(LANG === 'en');
         document.querySelectorAll('#lang-seg button').forEach(function (b) {
@@ -5113,6 +5291,11 @@ JOIE 乐行	JOIE
         autoCheckinTick();
     }
 
+    function setHolidayDot(dot, cls, targetDate) {
+        setDot(dot, cls);
+        if (dot) dot.style.background = calendarNoteColorFor(targetDate) || '';
+    }
+
     function renderHoliday() {
         const text = document.getElementById('holiday-text');
         const dot = document.getElementById('holiday-dot');
@@ -5124,30 +5307,38 @@ JOIE 乐行	JOIE
         // the card should follow tomorrow's calendar status instead.
         if (warningData.suspended && !isTomorrow) {
             text.textContent = '停课 · ' + (warningData.label || '恶劣天气');
-            setDot(dot, 'red');
+            setHolidayDot(dot, 'red', targetDate);
             return;
         }
 
         if (holidayData.loading) {
             text.textContent = '查询香港假期中…';
-            setDot(dot, 'gray');
-            return;
-        }
-        if (holidayData.stale) {
-            text.textContent = '假期数据待更新';
-            setDot(dot, 'yellow');
+            setHolidayDot(dot, 'gray', targetDate);
             return;
         }
 
-        const status = getRestStatus(targetDate, holidayData.list);
+        // 个人日历设置优先于周末/官方假期；个人设置与官方默认一致时按官方默认显示。
+        const status = effectiveRestStatus(targetDate);
+        if (status.personal) {
+            text.textContent = prefix + (status.restType === 'customSchool' ? ' · 已设为正常上学' : ' · 已设为无需上学');
+            setHolidayDot(dot, status.restType === 'customSchool' ? 'green' : 'red', targetDate);
+            return;
+        }
+
+        if (holidayData.stale) {
+            text.textContent = '假期数据待更新';
+            setHolidayDot(dot, 'yellow', targetDate);
+            return;
+        }
+
         if (status.isRest) {
             text.textContent = (status.restType === 'weekend')
                 ? prefix + '周末，无需上学'
                 : prefix + '香港：红日放假';
-            setDot(dot, 'red');
+            setHolidayDot(dot, 'red', targetDate);
         } else {
             text.textContent = isTomorrow ? '明日正常上课' : '正常上课';
-            setDot(dot, 'green');
+            setHolidayDot(dot, 'green', targetDate);
         }
     }
 
@@ -5612,12 +5803,15 @@ JOIE 乐行	JOIE
     }
 
     function isSchoolDay(dateObj) {
-        return !getRestStatus(dateObj || new Date(), holidayData.list).isRest;
+        return !effectiveRestStatus(dateObj || new Date()).isRest;
     }
 
     function isTodaySchoolDay() {
-        if (holidayData.loading || warningData.loading || holidayData.stale) return false;
-        return isSchoolDay(new Date()) && !warningData.suspended;
+        if (holidayData.loading || warningData.loading) return false;
+        const today = new Date();
+        // 假期数据过期时，只有个人明确覆盖为“正常上学”才允许判定上学。
+        if (holidayData.stale && !calendarHasDifferentSchool(today)) return false;
+        return isSchoolDay(today) && !warningData.suspended;
     }
 
     /* ============ 校园围栏自动打卡 ============
@@ -6286,7 +6480,7 @@ JOIE 乐行	JOIE
     }
     function dayTypeFor(d){
         try {
-            if (getRestStatus(d, holidayData.list).isRest) return 1;
+            if (effectiveRestStatus(d).isRest) return 1;
             if (warningData.suspended) return 1;
         } catch(e) {}
         return (d.getDay() === 0 || d.getDay() === 6) ? 2 : 0;
@@ -7215,7 +7409,7 @@ JOIE 乐行	JOIE
 
         const targetDate = getTargetDate();
         const targetIsTomorrow = isTomorrowDate(targetDate);
-        const restStatus = getRestStatus(targetDate, holidayData.list);
+        const restStatus = effectiveRestStatus(targetDate);
 
         // 【最高优】休息日 / 停课：强制隐藏打卡，大数字 --:--
         const suspendedToday = warningData.suspended && !targetIsTomorrow;
@@ -7487,6 +7681,8 @@ JOIE 乐行	JOIE
             if (window.FareCalc) window.FareCalc.enter();
         } else if (targetId === 'view-history') {
             renderHistory();
+        } else if (targetId === 'view-calendar') {
+            if (window.CommuteCalendar) window.CommuteCalendar.onShow();
         }
 
         // 离开游戏页时暂停游戏循环，避免后台空转
@@ -9027,6 +9223,98 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (isDateInHolidayList(dateToYMD(dateObj), holidayArr)) return { isRest: true, restType: 'publicHoliday' };
         return { isRest: false, restType: 'none' };
     }
+
+    /* ============ 通勤日历：个人上学日覆盖 ============
+       存 { "YYYY-MM-DD": { school?: true|false, note?: string, color?: string } }
+       个人设置与官方默认一致时按官方默认处理；停课（警告）优先级最高。 */
+    const CALENDAR_OVERRIDES_KEY = 'terminus_calendar_overrides_v1';
+    const CALENDAR_COLORS = ['#8E7CC3', '#5E8CE6', '#E5B84F', '#E58A62', '#D97888', '#63A98C'];
+    let calendarOverrides = (function () {
+        try {
+            const v = JSON.parse(localStorage.getItem(CALENDAR_OVERRIDES_KEY) || '{}');
+            return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+        } catch (e) { return {}; }
+    })();
+    function saveCalendarOverrides() {
+        try { localStorage.setItem(CALENDAR_OVERRIDES_KEY, JSON.stringify(calendarOverrides)); } catch (e) {}
+    }
+    function calendarOverrideGet(key) {
+        const e = calendarOverrides[key];
+        return (e && typeof e === 'object') ? e : null;
+    }
+    function calendarEntryPatch(key, patch) {
+        const next = Object.assign({}, calendarOverrideGet(key) || {});
+        if (patch && Object.prototype.hasOwnProperty.call(patch, 'school')) {
+            if (patch.school === null || patch.school === undefined) delete next.school;
+            else next.school = !!patch.school;
+        }
+        if (patch && Object.prototype.hasOwnProperty.call(patch, 'note')) {
+            const note = String(patch.note == null ? '' : patch.note).trim().slice(0, 120);
+            if (note) next.note = note; else delete next.note;
+        }
+        if (patch && Object.prototype.hasOwnProperty.call(patch, 'color')) {
+            const color = (CALENDAR_COLORS.indexOf(patch.color) > -1) ? patch.color : '';
+            if (color) next.color = color; else delete next.color;
+        }
+        if (Object.keys(next).length) calendarOverrides[key] = next;
+        else delete calendarOverrides[key];
+    }
+    function calendarOverrideSet(key, patch) { calendarEntryPatch(key, patch); saveCalendarOverrides(); }
+    function calendarOverrideSetMany(pairs) {
+        (pairs || []).forEach(function (pair) { if (pair && pair[0]) calendarEntryPatch(pair[0], pair[1]); });
+        saveCalendarOverrides();
+    }
+    function calendarOverrideClear(key) {
+        if (calendarOverrides[key]) { delete calendarOverrides[key]; saveCalendarOverrides(); }
+    }
+    function calendarOfficialStatus(dateObj, holidayArr) {
+        return getRestStatus(dateObj || new Date(), holidayArr || holidayData.list);
+    }
+    function calendarHasDifferentSchool(dateObj, holidayArr) {
+        const d = dateObj || new Date();
+        const e = calendarOverrideGet(dateToYMD(d));
+        if (!e || typeof e.school !== 'boolean') return false;
+        return e.school !== !calendarOfficialStatus(d, holidayArr).isRest;
+    }
+    function calendarSchoolOverrideFor(dateObj, holidayArr) {
+        const d = dateObj || new Date();
+        const e = calendarOverrideGet(dateToYMD(d));
+        if (!e || typeof e.school !== 'boolean') return null;
+        return e.school !== !calendarOfficialStatus(d, holidayArr).isRest ? e.school : null;
+    }
+    function effectiveRestStatus(dateObj, holidayArr) {
+        const d = dateObj || new Date();
+        const official = calendarOfficialStatus(d, holidayArr);
+        const e = calendarOverrideGet(dateToYMD(d));
+        if (e && typeof e.school === 'boolean' && e.school !== !official.isRest) {
+            return e.school
+                ? { isRest: false, restType: 'customSchool', personal: true }
+                : { isRest: true, restType: 'customRest', personal: true };
+        }
+        return { isRest: official.isRest, restType: official.restType, personal: false };
+    }
+    function calendarNoteColorFor(dateObj) {
+        const e = calendarOverrideGet(dateToYMD(dateObj || new Date()));
+        return e && CALENDAR_COLORS.indexOf(e.color) > -1 ? e.color : '';
+    }
+    window.CommuteCalendarCore = {
+        key: CALENDAR_OVERRIDES_KEY,
+        colors: CALENDAR_COLORS,
+        get: calendarOverrideGet,
+        set: calendarOverrideSet,
+        setMany: calendarOverrideSetMany,
+        clear: calendarOverrideClear,
+        official: calendarOfficialStatus,
+        hasDifferentSchool: calendarHasDifferentSchool,
+        schoolOverrideFor: calendarSchoolOverrideFor,
+        effective: effectiveRestStatus,
+        noteColorFor: calendarNoteColorFor,
+        snapshot: function () { return JSON.parse(JSON.stringify(calendarOverrides)); },
+        restore: function (obj) {
+            calendarOverrides = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+            saveCalendarOverrides();
+        }
+    };
 
     document.getElementById('settings-modal').addEventListener('click', function(e) {
         if (e.target === this) closeSettings();
@@ -14249,7 +14537,7 @@ window.PathApp = {
         <div class="og-card" role="dialog" aria-modal="true" aria-labelledby="ogTitle" data-og-step="1">
             <div class="og-icon" id="ogIcon"></div>
             <h2 class="og-title" id="ogTitle">出发前</h2>
-            <p class="og-body" id="ogBody">填写家、学校、上课时间、保底时间和主备口岸。首页据此给出建议出门时间。设置与记录只存本机，不上传。</p>
+            <p class="og-body" id="ogBody">填写家、学校、上课时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。</p>
             <button class="og-btn" type="button" id="ogNext">继续</button>
         </div>
     </div>
@@ -14261,20 +14549,20 @@ window.PathApp = {
   var COPY = {
     zh: {
       steps: [
-        {title:'出发前', body:'填写家、学校、上课时间、保底时间和主备口岸。首页据此给出建议出门时间。设置与记录只存本机，不上传。'},
+        {title:'出发前', body:'填写家、学校、上课时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。'},
         {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
         {title:'到校与学习', body:'点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
-        {title:'放学回家', body:'放学、到家分别打卡，记录写入通勤档案并参与徽章判定。点「开始设置」进入通勤设置。'}
+        {title:'放学回家', body:'放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。'}
       ],
       brand:'晨昏线 Terminus X',
       next:'继续', start:'开始设置', done:'完成'
     },
     en: {
       steps: [
-        {title:'Before you go', body:'Enter home, school, class time, fallback commute and main/backup ports. Home uses them to suggest a leave time. Settings and records stay on this device.'},
+        {title:'Before you go', body:'Enter home, school, class time, fallback commute and ports. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.'},
         {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
         {title:'At school', body:'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
-        {title:'Heading home', body:'Check out at school and check in at home. Records enter the commute log and count toward badges. Tap “Start setup” to open commute settings.'}
+        {title:'Heading home', body:'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.'}
       ],
       brand:'Terminus X',
       next:'Continue', start:'Start setup', done:'Done'
@@ -15273,5 +15561,423 @@ window.FerryTimetable = (() => {
 })();
 </script>
 
+<script>
+/* ====== 通勤日历（个人上学日 / 备注 / 颜色） ====== */
+(function () {
+    'use strict';
+    var Core = window.CommuteCalendarCore;
+    if (!Core) return;
+    var COLORS = Core.colors;
+    var $ = function (id) { return document.getElementById(id); };
+    var WEEK_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    var WEEK_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var COLOR_NAMES = [['紫色', 'Purple'], ['蓝色', 'Blue'], ['黄色', 'Yellow'], ['橙色', 'Orange'], ['粉色', 'Pink'], ['青绿', 'Teal']];
+    var MAX_RANGE = 366;
+
+    var selectedKey = '';
+    var cursor = null;
+    var draftColor = '';
+    var batchMode = false;
+    var rangeStart = null;
+    var rangeEnd = null;
+    var noteTimer = 0;
+    var noteEl = null;
+
+    function isEn() { return (typeof LANG !== 'undefined' && LANG === 'en') || document.documentElement.lang === 'en'; }
+    function L(zh, en) { return isEn() ? en : zh; }
+    function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function parse(s) { var p = String(s).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12); }
+    function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1, 12); }
+    function entryOf(key) { return Core.get(key) || {}; }
+    function officialOf(key) { return Core.official(parse(key)); }
+    function statusOf(key) { return Core.effective(parse(key)); }
+    function hasDifferentSchool(key) { return Core.hasDifferentSchool(parse(key)); }
+
+    function labelOf(key) {
+        var st = statusOf(key);
+        var official = officialOf(key);
+        if (st.personal) {
+            return st.restType === 'customSchool'
+                ? L('个人设置 · 正常上学', 'Personal · School')
+                : L('个人设置 · 无需上学', 'Personal · No school');
+        }
+        if (official.restType === 'weekend') return L('周末 · 无需上学', 'Weekend · No school');
+        if (official.restType === 'publicHoliday') return L('公众假期 · 无需上学', 'Public holiday · No school');
+        if (typeof holidayData !== 'undefined' && holidayData && holidayData.stale) {
+            return L('官方默认 · 正常上学（假期数据待更新）', 'Official · School (holiday data out of date)');
+        }
+        return L('官方默认 · 正常上学', 'Official · School');
+    }
+    function dayLabel(key) {
+        var d = parse(key);
+        return L((d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · 周' + WEEK_ZH[d.getDay()],
+                 MON_EN[d.getMonth()] + ' ' + d.getDate() + ' · ' + WEEK_EN[d.getDay()]);
+    }
+    function shortLabel(key) {
+        var d = parse(key);
+        return L((d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日', MON_EN[d.getMonth()] + ' ' + d.getDate());
+    }
+    function markersHtml(e) {
+        // 只有主动选择颜色才显示日期圆点；正常上学/无需上学、备注都不生成标记。
+        return e && COLORS.indexOf(e.color) > -1 ? '<i class="cal-dot" style="background:' + e.color + '"></i>' : '';
+    }
+    function ariaFor(key) {
+        var v = key + L('，', ', ') + labelOf(key);
+        var e = entryOf(key);
+        if (e.note) v += L('，有备注', ', has note');
+        if (COLORS.indexOf(e.color) > -1) v += L('，有颜色标记', ', has colour');
+        return v;
+    }
+    function rangeInfo() {
+        if (!rangeStart) return { a: null, b: null, days: 0, valid: false };
+        var a = rangeStart;
+        var b = rangeEnd || rangeStart;
+        var days = Math.round((parse(b) - parse(a)) / 86400000) + 1;
+        return { a: a, b: b, days: days, valid: days <= MAX_RANGE };
+    }
+    function renderWeekdays() {
+        var el = $('calWeekdays');
+        if (!el) return;
+        var html = '';
+        for (var i = 1; i <= 7; i += 1) html += '<span>' + L(WEEK_ZH[i % 7], WEEK_EN[i % 7]) + '</span>';
+        el.innerHTML = html;
+    }
+    function buildColors() {
+        var box = $('calColors');
+        if (!box) return;
+        var html = '<button type="button" class="cal-color none" data-color="" aria-pressed="true" aria-label="' + L('无颜色', 'No colour') + '">×</button>';
+        COLORS.forEach(function (c, i) {
+            html += '<button type="button" class="cal-color" data-color="' + c + '" style="--sw:' + c + '" aria-pressed="false" aria-label="' + L(COLOR_NAMES[i][0], COLOR_NAMES[i][1]) + '"></button>';
+        });
+        box.innerHTML = html;
+    }
+    function renderGrid() {
+        var grid = $('calGrid');
+        if (!grid || !cursor) return;
+        var y = cursor.getFullYear(), m = cursor.getMonth();
+        var mn = $('calMonthNum'), yr = $('calMonthYear');
+        if (mn) mn.textContent = isEn() ? MON_EN[m] : (m + 1) + ' 月';
+        if (yr) yr.textContent = String(y);
+        var first = new Date(y, m, 1, 12);
+        var offset = (first.getDay() + 6) % 7;
+        var start = new Date(y, m, 1 - offset, 12);
+        var info = rangeInfo();
+        var html = '';
+        for (var i = 0; i < 42; i += 1) {
+            var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 12);
+            var key = ymd(d);
+            var st = statusOf(key);
+            var e = entryOf(key);
+            var cls = ['cal-day'];
+            if (d.getMonth() !== m) cls.push('other');
+            if (st.isRest) cls.push('rest');
+            var pressed = false;
+            if (batchMode) {
+                if (info.a && key >= info.a && key <= info.b) { cls.push('in-range'); pressed = true; }
+                if (info.a && key === info.a) cls.push('range-start');
+                if (info.a && key === info.b) cls.push('range-end');
+            } else if (key === selectedKey) {
+                cls.push('selected'); pressed = true;
+            }
+            html += '<button type="button" class="' + cls.join(' ') + '" data-cal-day="' + key + '" aria-label="' + ariaFor(key) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"><span class="num">' + d.getDate() + '</span><span class="cal-markers">' + markersHtml(e) + '</span></button>';
+        }
+        grid.innerHTML = html;
+    }
+    function updateDayCell(key) {
+        var btn = document.querySelector('#calGrid [data-cal-day="' + key + '"]');
+        if (!btn) return;
+        var st = statusOf(key);
+        var e = entryOf(key);
+        btn.classList.toggle('rest', st.isRest);
+        var m = btn.querySelector('.cal-markers');
+        if (m) m.innerHTML = markersHtml(e);
+        btn.setAttribute('aria-label', ariaFor(key));
+    }
+    function renderEditor() {
+        if (!selectedKey) return;
+        var d = parse(selectedKey);
+        var st = statusOf(selectedKey);
+        var e = entryOf(selectedKey);
+        var dateEl = $('calSelectedDate');
+        if (dateEl) dateEl.textContent = dayLabel(selectedKey);
+        var statusEl = $('calSelectedStatus');
+        if (statusEl) statusEl.textContent = labelOf(selectedKey);
+        var school = !st.isRest;
+        var seg = $('calStateSeg');
+        if (seg) {
+            seg.querySelectorAll('[data-cal-state]').forEach(function (b) {
+                var on = (b.getAttribute('data-cal-state') === 'school') === school;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+        if (noteEl && document.activeElement !== noteEl) noteEl.value = e.note || '';
+        draftColor = COLORS.indexOf(e.color) > -1 ? e.color : '';
+        document.querySelectorAll('#calColors .cal-color').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === draftColor));
+        });
+        var resetBtn = $('calResetBtn');
+        if (resetBtn) resetBtn.style.visibility = hasDifferentSchool(selectedKey) ? 'visible' : 'hidden';
+    }
+    function updateBatchPanel() {
+        var info = rangeInfo();
+        var text = L('在月历上点选起止日期', 'Pick a start and end date');
+        if (info.a) {
+            text = info.a === info.b
+                ? shortLabel(info.a) + ' · ' + L('1 天', '1 day')
+                : shortLabel(info.a) + ' – ' + shortLabel(info.b) + ' · ' + info.days + L(' 天', ' days');
+        }
+        var rangeEl = $('calBatchRange');
+        if (rangeEl) rangeEl.textContent = text;
+        var disabled = !info.a || !info.valid;
+        ['calRangeSchool', 'calRangeRest', 'calRangeReset'].forEach(function (id) {
+            var b = $(id);
+            if (b) b.disabled = disabled;
+        });
+        // 点击批量按钮即直接保存，不再显示“已设置”提示；仅保留超长区间警告。
+        var msg = '';
+        var warn = false;
+        if (info.a && !info.valid) {
+            msg = L('一次最多设置 ' + MAX_RANGE + ' 天', 'At most ' + MAX_RANGE + ' days at once');
+            warn = true;
+        }
+        var m = $('calBatchMsg');
+        if (m) { m.textContent = msg; m.classList.toggle('warn', warn); }
+    }
+    function renderAll() {
+        renderGrid();
+        var ed = $('calEditor'), bp = $('calBatchPanel');
+        if (ed) ed.hidden = batchMode;
+        if (bp) bp.hidden = !batchMode;
+        if (batchMode) updateBatchPanel(); else renderEditor();
+        var bb = $('calBatchBtn');
+        if (bb) {
+            bb.textContent = batchMode ? L('完成设置', 'Done') : L('批量管理', 'Batch');
+            bb.classList.toggle('on', batchMode);
+            bb.setAttribute('aria-expanded', batchMode ? 'true' : 'false');
+        }
+    }
+    function refreshHome() {
+        try { if (typeof renderUI === 'function') renderUI(); } catch (e) {}
+        try { if (typeof renderHoliday === 'function') renderHoliday(); } catch (e) {}
+    }
+    function saveNoteNow() {
+        clearTimeout(noteTimer);
+        noteTimer = 0;
+        if (batchMode || !selectedKey || !noteEl) return;
+        Core.set(selectedKey, { note: noteEl.value.trim().slice(0, 120), color: draftColor });
+        updateDayCell(selectedKey);
+        refreshHome();
+    }
+    function selectDate(key, focusGrid) {
+        if (!batchMode) saveNoteNow();
+        if (noteEl && document.activeElement === noteEl) noteEl.blur();
+        selectedKey = key;
+        cursor = monthStart(parse(key));
+        renderAll();
+        if (focusGrid) {
+            var btn = document.querySelector('#calGrid [data-cal-day="' + key + '"]');
+            if (btn) btn.focus({ preventScroll: true });
+        }
+    }
+    function shiftMonth(delta) {
+        if (!batchMode) saveNoteNow();
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth() + delta, 1, 12);
+        if (!batchMode) {
+            var sd = parse(selectedKey);
+            if (sd.getFullYear() !== cursor.getFullYear() || sd.getMonth() !== cursor.getMonth()) {
+                var today = new Date();
+                selectedKey = (today.getFullYear() === cursor.getFullYear() && today.getMonth() === cursor.getMonth())
+                    ? ymd(today)
+                    : ymd(new Date(cursor.getFullYear(), cursor.getMonth(), 1, 12));
+            }
+        }
+        renderAll();
+    }
+    function setSchool(school) {
+        saveNoteNow();
+        if (!selectedKey) return;
+        var officialSchool = !officialOf(selectedKey).isRest;
+        // 与官方默认一致时不写个人覆盖：状态回到“官方默认 / 周末 / 公众假期”。
+        Core.set(selectedKey, { school: school === officialSchool ? null : school });
+        updateDayCell(selectedKey);
+        renderEditor();
+        refreshHome();
+    }
+    function resetSchool() {
+        saveNoteNow();
+        if (!selectedKey) return;
+        Core.set(selectedKey, { school: null });
+        updateDayCell(selectedKey);
+        renderEditor();
+        refreshHome();
+    }
+    function toggleBatch() {
+        if (!batchMode) {
+            saveNoteNow();
+            batchMode = true;
+            rangeStart = null;
+            rangeEnd = null;
+        } else {
+            batchMode = false;
+            rangeStart = null;
+            rangeEnd = null;
+            cursor = monthStart(parse(selectedKey));
+        }
+        renderAll();
+    }
+    function batchSelect(key) {
+        if (!rangeStart || rangeEnd) {
+            rangeStart = key;
+            rangeEnd = null;
+        } else {
+            rangeEnd = key;
+            if (rangeEnd < rangeStart) { var t = rangeStart; rangeStart = rangeEnd; rangeEnd = t; }
+        }
+        renderAll();
+        var btn = document.querySelector('#calGrid [data-cal-day="' + key + '"]');
+        if (btn) btn.focus({ preventScroll: true });
+    }
+    function applyBatch(kind) {
+        var info = rangeInfo();
+        if (!info.a || !info.valid) return;
+        var base = parse(info.a);
+        var pairs = [];
+        for (var i = 0; i < info.days; i += 1) {
+            var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, 12);
+            var key = ymd(d);
+            var officialSchool = !officialOf(key).isRest;
+            var school = null;
+            if (kind !== 'default') {
+                var want = kind === 'school';
+                // 与官方默认一致时不写个人覆盖。
+                school = (want === officialSchool) ? null : want;
+            }
+            pairs.push([key, { school: school }]);
+        }
+        Core.setMany(pairs);
+        renderAll();
+        refreshHome();
+    }
+    function normalizeStoredOverrides() {
+        var snap = Core.snapshot();
+        Object.keys(snap).forEach(function (key) {
+            var e = snap[key];
+            if (e && typeof e.school === 'boolean' && !Core.hasDifferentSchool(parse(key))) {
+                Core.set(key, { school: null });
+            }
+        });
+    }
+    function applyLabels() {
+        var t = $('calTitle');
+        if (t) t.textContent = L('通勤日历', 'Commute calendar');
+        var back = document.querySelector('#view-calendar .back-btn');
+        if (back) back.setAttribute('aria-label', L('返回设置', 'Back to settings'));
+        var prev = $('calPrevBtn');
+        if (prev) prev.setAttribute('aria-label', L('上个月', 'Previous month'));
+        var next = $('calNextBtn');
+        if (next) next.setAttribute('aria-label', L('下个月', 'Next month'));
+        var reset = $('calResetBtn');
+        if (reset) {
+            reset.textContent = L('恢复默认', 'Restore default');
+            reset.title = L('恢复官方上学状态，保留备注和标记', 'Restore the official school day, keeping notes and colours');
+        }
+        var seg = $('calStateSeg');
+        if (seg) {
+            seg.setAttribute('aria-label', L('上学安排', 'School arrangement'));
+            var btns = seg.querySelectorAll('[data-cal-state]');
+            if (btns[0]) btns[0].textContent = L('正常上学', 'School');
+            if (btns[1]) btns[1].textContent = L('无需上学', 'No school');
+        }
+        var note = $('calNote');
+        if (note) { note.placeholder = L('添加备注', 'Add note'); note.setAttribute('aria-label', L('备注', 'Note')); }
+        var batchTitle = $('calBatchTitle');
+        if (batchTitle) batchTitle.textContent = L('批量设置', 'Batch edit');
+        var r1 = $('calRangeSchool');
+        if (r1) r1.textContent = L('正常上学', 'School');
+        var r2 = $('calRangeRest');
+        if (r2) r2.textContent = L('无需上学', 'No school');
+        var r3 = $('calRangeReset');
+        if (r3) r3.textContent = L('恢复默认', 'Restore default');
+        var monthCard = document.querySelector('#view-calendar .cal-card');
+        if (monthCard) monthCard.setAttribute('aria-label', L('通勤月历', 'Commute calendar'));
+        var editor = $('calEditor');
+        if (editor) editor.setAttribute('aria-label', L('日期详情', 'Day details'));
+        var bp = $('calBatchPanel');
+        if (bp) bp.setAttribute('aria-label', L('批量设置', 'Batch edit'));
+        var noteEditor = $('calNote');
+        if (noteEditor) noteEditor.setAttribute('aria-label', L('备注', 'Note'));
+    }
+    function init() {
+        if (!$('view-calendar')) return;
+        noteEl = $('calNote');
+        buildColors();
+        renderWeekdays();
+        applyLabels();
+        normalizeStoredOverrides();
+        selectedKey = ymd(new Date());
+        cursor = monthStart(parse(selectedKey));
+        renderAll();
+
+        $('calPrevBtn').addEventListener('click', function () { shiftMonth(-1); });
+        $('calNextBtn').addEventListener('click', function () { shiftMonth(1); });
+        $('calBatchBtn').addEventListener('click', toggleBatch);
+        $('calResetBtn').addEventListener('click', resetSchool);
+        $('calRangeSchool').addEventListener('click', function () { applyBatch('school'); });
+        $('calRangeRest').addEventListener('click', function () { applyBatch('rest'); });
+        $('calRangeReset').addEventListener('click', function () { applyBatch('default'); });
+        $('calStateSeg').addEventListener('click', function (ev) {
+            var b = ev.target.closest('[data-cal-state]');
+            if (b) setSchool(b.getAttribute('data-cal-state') === 'school');
+        });
+        $('calGrid').addEventListener('click', function (ev) {
+            var b = ev.target.closest('[data-cal-day]');
+            if (!b) return;
+            var key = b.getAttribute('data-cal-day');
+            if (batchMode) batchSelect(key); else selectDate(key, true);
+        });
+        if (noteEl) {
+            noteEl.addEventListener('input', function () {
+                clearTimeout(noteTimer);
+                noteTimer = window.setTimeout(saveNoteNow, 280);
+            });
+            noteEl.addEventListener('change', saveNoteNow);
+            noteEl.addEventListener('blur', saveNoteNow);
+        }
+        $('calColors').addEventListener('click', function (ev) {
+            var btn = ev.target.closest('[data-color]');
+            if (!btn) return;
+            draftColor = COLORS.indexOf(btn.getAttribute('data-color')) > -1 ? btn.getAttribute('data-color') : '';
+            document.querySelectorAll('#calColors .cal-color').forEach(function (el) {
+                el.setAttribute('aria-pressed', String(el === btn));
+                el.classList.remove('pop');
+            });
+            // 选中标记只做“放大再缩回原大小”的动效，不保留外框。
+            void btn.offsetWidth;
+            btn.classList.add('pop');
+            btn.addEventListener('animationend', function () { btn.classList.remove('pop'); }, { once: true });
+            saveNoteNow();
+        });
+    }
+    window.CommuteCalendar = {
+        onShow: function () {
+            if (!document.getElementById('view-calendar')) return;
+            normalizeStoredOverrides();
+            applyLabels();
+            renderWeekdays();
+            buildColors();
+            renderAll();
+        },
+        applyLang: function () {
+            applyLabels();
+            renderWeekdays();
+            buildColors();
+            renderAll();
+        }
+    };
+    init();
+})();
+</script>
 </body>
 </html>
