@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.18">
-    <meta name="shell-version" content="v311">
+    <meta name="shell-version" content="v326">
     <meta name="app-mode" content="cross-border">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
@@ -251,16 +251,16 @@ input[type="time"] {
         #view-home .card.hero-card {
             padding-top: 40px;
             padding-bottom: 10px;
-        }body:not(.theme-chase) #view-home .hero-time { text-shadow: 0 2px 10px rgba(0,0,0,0.05); }#view-home .progress-container { width: 80%; margin: 20px auto 16px; }body:not(.theme-chase) #view-home .hero-sub { color: #6E6E73; }#view-home .hero-sub:not(:empty) { margin-top: 14px; }#view-home .progress-bar { background: var(--text-main); }#view-home .progress-bar.urgent { animation: tx-progress-breathe 1.2s ease-in-out infinite; }@keyframes tx-progress-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }body:not(.theme-chase) #view-home .status-dot.green { background: var(--status-green); }body:not(.theme-chase) #view-home .status-dot.yellow { background: var(--status-yellow); }body:not(.theme-chase) #view-home .status-dot.red { background: var(--status-red); }body.theme-chase #view-home .status-dot.green { background: rgba(48, 209, 88, 0.7); }body.theme-chase #view-home .status-dot.yellow { background: rgba(255, 159, 10, 0.7); }body.theme-chase #view-home .status-dot.red { background: rgba(255, 69, 58, 0.75); }/* ===== 极致液态玻璃（Liquid Glass）注入 ===== */
+        }body:not(.theme-chase) #view-home .hero-time { text-shadow: 0 2px 10px rgba(0,0,0,0.05); }#view-home .progress-container { width: 80%; margin: 20px auto 16px; }body:not(.theme-chase) #view-home .hero-sub { color: #6E6E73; }#view-home .hero-sub:not(:empty) { margin-top: 14px; }#view-home .progress-bar { background: var(--text-main); }#view-home .progress-bar.urgent { animation: tx-progress-breathe 1.2s ease-in-out infinite; }@keyframes tx-progress-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }body:not(.theme-chase) #view-home .status-dot.green { background: var(--status-green); }body:not(.theme-chase) #view-home .status-dot.yellow { background: var(--status-yellow); }body:not(.theme-chase) #view-home .status-dot.red { background: var(--status-red); }body.theme-chase #view-home .status-dot.green { background: rgba(48, 209, 88, 0.7); }body.theme-chase #view-home .status-dot.yellow { background: rgba(255, 159, 10, 0.7); }body.theme-chase #view-home .status-dot.red { background: rgba(255, 69, 58, 0.75); }/* ===== 极致雾面玻璃（Frosted Glass）注入 ===== */
 
-/* ===== 深圳端出境卡片：液态玻璃升级 ===== */
+/* ===== 深圳端出境卡片：雾面玻璃升级 ===== */
    
         body:not(.theme-chase) .sz-port-link:active {
             background: rgba(255, 255, 255, 0.55) !important;
         }body.theme-chase .sz-port-link:active {
             background: rgba(255, 255, 255, 0.12) !important;
         }/* 1. 浅色模式：主卡片与普通卡片 */
-/* 3. 打卡按钮的液态玻璃升级 */
+/* 3. 打卡按钮的雾面玻璃升级 */
 /* ===== 终极纯工具：大数字自然塌陷 ===== */
         #view-home .hero-time {
             margin-bottom: 16px;
@@ -270,7 +270,7 @@ input[type="time"] {
         }#view-home .hero-time.checkin-mode {
             margin-top: 0;
             margin-bottom: 16px;
-        }#view-home #checkin-action-area > .action-card { margin-bottom: 0; }#view-home #checkin-action-area .flex-buttons { display: flex; gap: 12px; width: 100%; }#view-home #checkin-action-area .flex-buttons .action-card { flex: 1; margin: 0; width: auto; }/* ===== 今日/明日：液态玻璃分段控制器（浅色） ===== */
+        }#view-home #checkin-action-area > .action-card { margin-bottom: 0; }#view-home #checkin-action-area .flex-buttons { display: flex; gap: 12px; width: 100%; }#view-home #checkin-action-area .flex-buttons .action-card { flex: 1; margin: 0; width: auto; }/* ===== 今日/明日：雾面玻璃分段控制器（浅色） ===== */
         body:not(.theme-chase) .day-toggle {
             gap: 2px;
             padding: 2px;
@@ -290,7 +290,7 @@ input[type="time"] {
             background: rgba(255, 255, 255, 0.9);
             color: #1D1D1F;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
-        }/* ===== 今日/明日：液态玻璃分段控制器（深色） ===== */
+        }/* ===== 今日/明日：雾面玻璃分段控制器（深色） ===== */
         body.theme-chase .day-toggle {
             gap: 2px;
             padding: 2px;
@@ -309,8 +309,8 @@ input[type="time"] {
             background: rgba(255, 255, 255, 0.16);
             color: #FFFFFF;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }/* ===== 子页卡片：浅色液态玻璃 ===== */
-        /* ===== 子页卡片：深色液态玻璃 ===== */
+        }/* ===== 子页卡片：浅色雾面玻璃 ===== */
+        /* ===== 子页卡片：深色雾面玻璃 ===== */
         /* ===== 背景遮罩加雾 ===== */
         .modal-overlay {
             backdrop-filter: blur(10px) !important;
@@ -383,9 +383,9 @@ input[type="time"] {
         }.hour-item.rain-item {
             background: rgba(255,59,48,0.08);
             border-color: rgba(255,59,48,0.2);
-        }.weather-card { cursor: pointer; }/* ===== V1.6 天气二级页 液态玻璃补齐 ===== */
+        }.weather-card { cursor: pointer; }/* ===== V1.6 天气二级页 雾面玻璃补齐 ===== */
 
-        /* ===== 离线地图卡片：液态玻璃补齐 ===== */
+        /* ===== 离线地图卡片：雾面玻璃补齐 ===== */
         /* ===== 离线地图（二级页 · 由 map-1.7 合并） ===== */
         #view-map {
             --m-sea: #E8EDF3; --m-sz: #FFFFFF; --m-hk: #CCD8E6; --m-coast: #A8B5C4;
@@ -689,9 +689,12 @@ body.theme-chase #timePicker .time-col{background:rgba(255,255,255,.06)}
 #timePicker .time-cell{display:block;flex:0 0 40px;width:100%;height:40px;min-height:40px;max-height:40px;border:0;background:transparent;color:var(--text-main);font-family:inherit;font-size:17px;font-weight:600;border-radius:8px;scroll-snap-align:none;cursor:pointer;font-variant-numeric:tabular-nums}
 #timePicker .time-cell.on{background:var(--text-main);color:var(--bg-color)}
 #timePicker .time-actions{display:flex;gap:10px}
-#timePicker .time-actions button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
-#timePicker .time-cancel{background:transparent;color:var(--text-sub)}
-#timePicker .time-ok{background:var(--text-main);color:var(--bg-color);border-color:var(--text-main)}
+/* 取消 / 确定：保留原来的圆角矩形尺寸，只统一成白色并去掉白边 */
+#timePicker .time-actions button{flex:1;height:44px;min-height:44px;padding:0 14px;border-radius:12px;border:0!important;background:#FFFFFF!important;color:#1D1D1F!important;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:0;cursor:pointer;outline:none;box-shadow:0 6px 16px rgba(0,0,0,.08);-webkit-appearance:none;appearance:none}
+#timePicker .time-actions button:active{opacity:.85}
+#timePicker .time-cancel,#timePicker .time-ok{background:#FFFFFF!important;color:#1D1D1F!important;border:0!important}
+body.theme-chase #timePicker .time-actions button,body.theme-chase #timePicker .time-cancel,body.theme-chase #timePicker .time-ok{background:#FFFFFF!important;color:#1D1D1F!important;border:0!important;box-shadow:0 8px 22px rgba(0,0,0,.34)}
+body.theme-chase #timePicker .time-actions button:active{opacity:.85}
 .path-scope .field select{-webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
 body.theme-chase .path-scope .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A1A1A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
 .path-scope .line-trigger{display:none;width:100%;height:44px;border-radius:12px;border:1px solid var(--line); background:var(--surface-subtle);padding:0 12px;font-size:16px;color:var(--text-main);font-family:inherit; align-items:center;justify-content:space-between;cursor:pointer;text-align:left}
@@ -852,34 +855,34 @@ body.theme-chase #view-fare .card{border-color:rgba(255,255,255,.10)!important}
   .hero-time.time-in,.view-enter-tab,.view-enter-tab-back,.view-enter-sub,.view-enter-sub-back,#checkin-action-area.checkin-enter{animation:none!important}
 }
 
-/* ===== 轻液态玻璃：所有弹窗统一材质 ===== */
+/* ===== 轻雾面玻璃：所有弹窗统一材质 ===== */
 :root{
-  --liquid-overlay: rgba(0,0,0,.24);
-  --liquid-bg: rgba(255,255,255,.46);
-  --liquid-border: rgba(255,255,255,.64);
-  --liquid-highlight: rgba(255,255,255,.58);
-  --liquid-shine: rgba(255,255,255,.16);
-  --liquid-shadow: 0 28px 80px rgba(40,25,10,.16), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.18);
+  --frosted-overlay: rgba(0,0,0,.24);
+  --frosted-bg: rgba(255,255,255,.46);
+  --frosted-border: rgba(255,255,255,.64);
+  --frosted-highlight: rgba(255,255,255,.58);
+  --frosted-shine: rgba(255,255,255,.16);
+  --frosted-shadow: 0 28px 80px rgba(40,25,10,.16), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.18);
 }
 body.theme-chase{
-  --liquid-overlay: rgba(0,0,0,.50);
-  --liquid-bg: rgba(20,24,34,.50);
-  --liquid-border: rgba(255,255,255,.20);
-  --liquid-highlight: rgba(255,255,255,.22);
-  --liquid-shine: rgba(255,255,255,.07);
-  --liquid-shadow: 0 28px 80px rgba(0,0,0,.60), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35);
+  --frosted-overlay: rgba(0,0,0,.50);
+  --frosted-bg: rgba(20,24,34,.50);
+  --frosted-border: rgba(255,255,255,.20);
+  --frosted-highlight: rgba(255,255,255,.22);
+  --frosted-shine: rgba(255,255,255,.07);
+  --frosted-shadow: 0 28px 80px rgba(0,0,0,.60), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35);
 }
 .modal-overlay,
 .lm-overlay.center-modal,
 #overlay.center-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--liquid-overlay);
+  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--frosted-overlay);
   backdrop-filter: blur(8px) saturate(120%);
   -webkit-backdrop-filter: blur(8px) saturate(120%);
 }
 body.theme-chase .modal-overlay,
 body.theme-chase .lm-overlay.center-modal,
 body.theme-chase #overlay.center-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--liquid-overlay);
+  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--frosted-overlay);
 }
 body:not(.theme-chase) .modal-content,
 body.theme-chase .modal-content,
@@ -887,14 +890,14 @@ body:not(.theme-chase) .lm-overlay.center-modal .lm-card,
 body.theme-chase .lm-overlay.center-modal .lm-card,
 body:not(.theme-chase) #sheet.center-modal,
 body.theme-chase #sheet.center-modal{
-  background: linear-gradient(135deg, var(--liquid-highlight), transparent 30%, transparent 68%, var(--liquid-shine)), var(--liquid-bg) !important;
-  border: 1px solid var(--liquid-border) !important;
-  box-shadow: var(--liquid-shadow), inset 0 0 0 1px rgba(255,255,255,.08) !important;
+  background: linear-gradient(135deg, var(--frosted-highlight), transparent 30%, transparent 68%, var(--frosted-shine)), var(--frosted-bg) !important;
+  border: 1px solid var(--frosted-border) !important;
+  box-shadow: var(--frosted-shadow), inset 0 0 0 1px rgba(255,255,255,.08) !important;
   backdrop-filter: blur(52px) saturate(200%) contrast(1.02) !important;
   -webkit-backdrop-filter: blur(52px) saturate(200%) contrast(1.02) !important;
 }
 
-/* ===== 弹窗内部控件也走轻液态玻璃 ===== */
+/* ===== 弹窗内部控件也走轻雾面玻璃 ===== */
 body:not(.theme-chase) .modal-content .input-group input,
 body:not(.theme-chase) .modal-content .time-trigger,
 body:not(.theme-chase) .modal-content .locate-btn,
@@ -932,7 +935,7 @@ body.theme-chase .modal-content .chip.selected{
   border-color: var(--text-main) !important;
 }
 
-/* ===== 居中弹窗内部控件：轻液态玻璃 ===== */
+/* ===== 居中弹窗内部控件：轻雾面玻璃 ===== */
 body:not(.theme-chase) .lm-overlay.center-modal .lm-card input,
 body:not(.theme-chase) #sheet.center-modal .field input,
 body:not(.theme-chase) #sheet.center-modal .field select,
@@ -976,7 +979,7 @@ body.theme-chase .modal-content .chip.on{
   -webkit-backdrop-filter: none !important;
 }
 
-/* 覆盖自定义/旧主题遮罩，确保所有弹窗都是液态玻璃 */
+/* 覆盖自定义/旧主题遮罩，确保所有弹窗都是雾面玻璃 */
 body:not(.theme-chase) .modal-overlay,
 body.theme-chase .modal-overlay,
 body:not(.theme-chase) .lm-overlay.center-modal,
@@ -985,7 +988,7 @@ body:not(.theme-chase) #overlay.center-modal,
 body.theme-chase #overlay.center-modal,
 body:not(.theme-chase) #checklist-action-modal,
 body.theme-chase #checklist-action-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--liquid-overlay) !important;
+  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--frosted-overlay) !important;
   backdrop-filter: blur(8px) saturate(120%) !important;
   -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
 }
@@ -993,7 +996,7 @@ body.theme-chase .modal-overlay,
 body.theme-chase .lm-overlay.center-modal,
 body.theme-chase #overlay.center-modal,
 body.theme-chase #checklist-action-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--liquid-overlay) !important;
+  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--frosted-overlay) !important;
 }
 body:not(.theme-chase) .modal-content .cl-chip{
   background: rgba(255,255,255,.26) !important;
@@ -1260,7 +1263,7 @@ body.theme-chase .plan-card{
 body:not(.theme-chase) .plan-card,
 body.theme-chase .plan-card{border-radius:var(--ui-radius-sheet) var(--ui-radius-sheet) 0 0!important}
 body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-radius-sheet) 0 0!important}
-/* 悬浮岛：与卡片共用同一套液态玻璃 */
+/* 悬浮岛：与卡片共用同一套雾面玻璃 */
 .tabbar{
   border:1px solid var(--glass-border)!important;
   background:var(--glass-bg)!important;
@@ -1423,7 +1426,7 @@ body.theme-chase .wc-view{
 #wc-source{display:none!important}
 @media (prefers-reduced-motion:reduce){.wc-rain i,.wc-stars i,.wc-cloud{animation:none!important}}
 @media (max-width:360px){.wc-temp{font-size:98px}.wc-hero{min-height:288px}}
-/* ===== Liquid glass pass (concept copy) ===== */
+/* ===== Frosted glass pass (concept copy) ===== */
 .wc-view{position:relative;isolation:isolate}
 .wc-view::before{
   content:"";position:absolute;inset:-40px -20px 0;z-index:0;pointer-events:none;
@@ -1491,7 +1494,7 @@ body.theme-chase .wc-hero{
     0 24px 58px rgba(0,0,0,.34),
     inset 0 1px 0 rgba(255,255,255,.24);
 }
-/* ===== Liquid glass polish: no outer outlines, match app material ===== */
+/* ===== Frosted glass polish: no outer outlines, match app material ===== */
 .wc-hero,
 .wc-panel,
 .wc-metric,
@@ -2122,9 +2125,62 @@ html[lang="en"] #view-guide .gw-en{display:block}
   });
 })();
 </script>
+<script id="terminus-geo">
+/* 经纬度顺序自动识别：输入「纬度,经度」或「经度,纬度」都接受，内部统一保存为「纬度,经度」。 */
+(function(){
+  'use strict';
+  function bounds(){
+    return (window.TerminusDomain && window.TerminusDomain.mode && window.TerminusDomain.mode.geo && window.TerminusDomain.mode.geo.bounds)
+      || { latMin: 21.8, latMax: 23.2, lonMin: 113.4, lonMax: 114.9 };
+  }
+  function extract(v){
+    if (Array.isArray(v)) {
+      if (v.length !== 2) return null;
+      var x = Number(v[0]), y = Number(v[1]);
+      return (isFinite(x) && isFinite(y)) ? [x, y] : null;
+    }
+    if (v && typeof v === 'object' && isFinite(v.lat) && isFinite(v.lon)) return [Number(v.lat), Number(v.lon)];
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return null;
+    var nums = s.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g) || [];
+    if (nums.length !== 2) return null;
+    var a = Number(nums[0]), b = Number(nums[1]);
+    return (isFinite(a) && isFinite(b)) ? [a, b] : null;
+  }
+  function parse(v){
+    var p = extract(v);
+    if (!p) return null;
+    var a = p[0], b = p[1], bd = bounds();
+    var aLat = a >= bd.latMin && a <= bd.latMax, bLon = b >= bd.lonMin && b <= bd.lonMax;
+    var aLon = a >= bd.lonMin && a <= bd.lonMax, bLat = b >= bd.latMin && b <= bd.latMax;
+    if (aLat && bLon) return { lat: a, lon: b, order: 'latlon' };
+    if (aLon && bLat) return { lat: b, lon: a, order: 'lnglat' };
+    return null;
+  }
+  function normalize(v){
+    var p = parse(v);
+    return p ? p.lat.toFixed(5) + ',' + p.lon.toFixed(5) : '';
+  }
+  function format(lat, lon){
+    if (!isFinite(lat) || !isFinite(lon)) return '';
+    return Number(lat).toFixed(5) + ',' + Number(lon).toFixed(5);
+  }
+  function normalizeField(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var raw = String(el.value || '').trim();
+    if (!raw) return;
+    var n = normalize(raw);
+    if (n) el.value = n;
+  }
+  window.TerminusGeo = Object.freeze({
+    bounds: bounds, extract: extract, parse: parse, normalize: normalize, format: format, normalizeField: normalizeField
+  });
+})();
+</script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v311';
+window.TERMINUS_SHELL_VERSION = 'v326';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2166,7 +2222,7 @@ window.TERMINUS_SHELL_VERSION = 'v311';
 </style>
 <style id="pwa-surface-unification">
 /* ===== PWA 统一材质：主按钮 / 去白边 / 逐光平面分段 ===== */
-/* 浅色主按钮：白色液态玻璃；逐光主按钮：深色玻璃 */
+/* 浅色主按钮：白色雾面玻璃；逐光主按钮：深色玻璃 */
 body:not(.theme-chase) .btn-save,
 body:not(.theme-chase) .cl-add-btn,
 #operationGuide .og-btn {
@@ -2478,6 +2534,9 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 .path-scope #lmSearch:focus, .path-scope #lmSearch:focus-visible,
 .path-scope #fareSearch:focus, .path-scope #fareSearch:focus-visible { border-color: var(--line) !important; outline: none !important; box-shadow: none !important; }
 </style>
+
+
+
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -2552,14 +2611,14 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
         </div>
     </div>
 
-    <div class="card hero-card">
-        <div class="hero-title" id="hero-title-text">建议出门时间</div>
-        <div class="hero-time" id="suggested-time">--:--</div>
-        <div class="progress-container"><div id="progress-bar" class="progress-bar"></div></div>
-        <div id="checkin-action-area" style="display: none; width: 100%; margin-top: 16px;"></div>
-        <div class="hero-sub" id="status-text">
-            <span>请设置通勤参数</span>
-        </div>
+    <div class="card hero-card" id="hero-card">
+      <div class="hero-title" id="hero-title-text">建议出门时间</div>
+      <div class="hero-time" id="suggested-time">--:--</div>
+      <div class="progress-container"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="checkin-action-area" style="display: none; width: 100%; margin-top: 16px;"></div>
+      <div class="hero-sub" id="status-text">
+          <span>请设置通勤参数</span>
+      </div>
     </div>
 
     <div class="card holiday-card">
@@ -2737,13 +2796,13 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="gw-zh" lang="zh-CN">
                 <h2>首页建议</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">看今天和明天几点出门 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>未出门时 看首页大数字 就是建议出门时间 </li><li>点<span class="gw-chip">今日 / 明日</span>切换日期 香港假期和停课日会直接显示 不用打卡 </li><li>在<span class="gw-chip">通勤日历</span>里按天调整上学安排 今日/明日状态和圆点会跟着变 </li><li>点右上角刷新 获取最新数据 </li></ol></div><p class="gw-note">自学习引擎开启后 建议时间会随你的记录校准 关闭时按历史中位数或保底时间计算 详见下一张卡 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>未出门时 看首页大数字 就是建议出门时间 </li><li>点<span class="gw-chip">今日 / 明日</span>切换日期 香港假期和停课日会直接显示 不用打卡 </li><li>在<span class="gw-chip">通勤日历</span>里按天调整上学安排 今日/明日状态和圆点会跟着变 </li><li>通勤中首页卡片直接显示通勤状态 可打卡或撤销操作 </li><li>点右上角刷新 获取最新数据 </li></ol></div><p class="gw-note">自学习引擎开启后 建议时间会随你的记录校准 关闭时按历史中位数或保底时间计算 详见下一张卡 </p>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Home suggestion</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">See when to leave today and tomorrow.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap <span class="gw-chip">Today / Tomorrow</span> to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Adjust school days in the <span class="gw-chip">Commute calendar</span>; Today / Tomorrow status and the dot follow your changes.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time. See the next card.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Before you leave, the large number on Home is your suggested leave time.</li><li>Tap <span class="gw-chip">Today / Tomorrow</span> to switch days; Hong Kong holidays and school suspension days are shown directly, with no check-in needed.</li><li>Adjust school days in the <span class="gw-chip">Commute calendar</span>; Today / Tomorrow status and the dot follow your changes.</li><li>While commuting, swipe the Home card: page 1 for check-in and actions, page 2 for the next leg.</li><li>Tap the refresh button to get the latest data.</li></ol></div><p class="gw-note">With the learning engine on, the suggested time adapts to your records. Off, it uses your median or fallback time. See the next card.</p>
                 
             </div>
         </section>
@@ -2771,7 +2830,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="gw-zh" lang="zh-CN">
                 <h2>首页打卡</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">记录每天出门和到校时间 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>出门点<span class="gw-chip">我已出门</span> 逐项点亮检查单 </li><li>到校点<span class="gw-chip">我已到校</span> 开着定位进入学校附近会自动记录 点错可撤销 </li><li>放学点<span class="gw-chip">我已放学</span> 到家点<span class="gw-chip">我已到家</span> 保存 保存后 18:00 后首页自动切到明日 </li></ol></div><p class="gw-note">通勤日历里设为无需上学的日子按休息日处理 不显示打卡；设为正常上学的周末或假期可以照常打卡 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>出门点<span class="gw-chip">我已出门</span> 逐项点亮检查单 </li><li>到校点<span class="gw-chip">我已到校</span> 开着定位进入学校附近会自动记录 点错可撤销 </li><li>放学点<span class="gw-chip">我已放学</span> 到家点<span class="gw-chip">我已到家</span> 保存 保存后 18:00 后首页自动切到明日 </li><li>出门后首页卡片显示通勤中 可随时点我已到校或撤销出门 </li></ol></div><p class="gw-note">通勤日历里设为无需上学的日子按休息日处理 不显示打卡；设为正常上学的周末或假期可以照常打卡 </p>
                 
             </div>
             <div class="gw-en" lang="en">
@@ -3671,7 +3730,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="input-group">
                 <label>住宅坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度" inputmode="decimal">
+                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="decimal" onblur="TerminusGeo.normalizeField('input-origin-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-origin-coord','err-origin-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-origin-coord"></div>
@@ -3685,7 +3744,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="input-group">
                 <label>学校坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度" inputmode="decimal">
+                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="decimal" onblur="TerminusGeo.normalizeField('input-destination-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-destination-coord','err-destination-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-destination-coord"></div>
@@ -3759,7 +3818,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.17 · 沿途｜2026.12.13</div>
                 <ul class="changelog-list">
-                    <li><b>天气详情</b><br>重做天气二级页：加入天空状态、今日温度曲线和液态玻璃卡片；深圳 / 香港根据当前位置自动切换，香港天气改用 Open-Meteo 数据。</li>
+                    <li><b>天气详情</b><br>重做天气二级页：加入天空状态、今日温度曲线和雾面玻璃卡片；深圳 / 香港根据当前位置自动切换，香港天气改用 Open-Meteo 数据。</li>
                     <li><b>车费</b><br>新增八达通 / 单程票切换，按真实票价计算。</li>
                     <li><b>通勤徽章</b><br>新增 6 枚通勤徽章和三级徽章页，根据本地通勤、天气和口岸记录自动点亮。</li>
                     <li><b>通勤档案</b><br>假期不再计入“近 7 个上学日”；通勤档案新增通勤徽章入口。</li>
@@ -3779,7 +3838,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
              <div class="changelog-entry">
                 <div class="changelog-version">Version 1.16 · 通勤档案与上学日图表｜2026.12.08</div>
                 <ul class="changelog-list">
-                    <li><b>通勤档案二级页</b><br>通勤档案从弹窗改为独立二级页面，顶部提供返回箭头、标题“通勤档案”和去程 / 回程切换；历史记录继续使用液态玻璃卡片。</li>
+                    <li><b>通勤档案二级页</b><br>通勤档案从弹窗改为独立二级页面，顶部提供返回箭头、标题“通勤档案”和去程 / 回程切换；历史记录继续使用雾面玻璃卡片。</li>
                     <li><b>近 7 个上学日图表</b><br>新增通勤耗时条形图，按最近 7 个上学日统计并跳过周六日；图表随去程 / 回程切换，用柱形对比每天的通勤耗时。</li>
                 </ul>
             </div>
@@ -3814,7 +3873,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
                     <li><b>口岸预测修正</b><br>口岸等待改用出发时的排队情况判断，不再用到达时的拥堵倒推；返程按出境方向计算。</li>
                     <li><b>编辑行程快捷入口</b><br>编辑已保存的地铁段时，预计用时下方可以直接查看时刻表或车费；深圳地铁只提供车费，香港港铁两项都有，并自动带入线路、站点和方向。添加行程时不显示。</li>
                     <li><b>香港假期</b><br>内置 2026–2027 假期，接口改走代理更新；超出已覆盖年份时显示“假期数据待更新”，避免把未知日期当成正常上课。</li>
-                    <li><b>界面</b><br>弹窗统一为居中卡片和轻液态玻璃；逐光主题删去固定高度光层和底部光晕，修复清晨背景横线。</li>
+                    <li><b>界面</b><br>弹窗统一为居中卡片和轻雾面玻璃；逐光主题删去固定高度光层和底部光晕，修复清晨背景横线。</li>
                 </ul>
              </div>
              <div class="changelog-entry">
@@ -3848,7 +3907,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
                     <li><b>港铁多线时刻表</b><br>由东铁线扩展为十条线，可选线路、车站与方向；官方实时到站只显示分钟，顶部新增刷新，刷新图标常态灰、按下变黑。</li>
                     <li><b>巴士时刻表</b><br>「口岸巴士」更名为「巴士时刻表」，顶部补同款刷新按钮。</li>
                     <li><b>打卡即归档与皇岗小巴</b><br>保存上学记录（含自动保存）即写入通勤档案；皇岗口岸 B 字头下新增 44B1、N44B、79S、616S 四条小巴，统一「小巴」标签。</li>
-                    <li><b>英文与视觉</b><br>通勤路径与港铁时刻表补齐中英文；路径卡片改为液态玻璃与 24px 圆角，区域标签中性化，底部编辑弹层保持原样。</li>
+                    <li><b>英文与视觉</b><br>通勤路径与港铁时刻表补齐中英文；路径卡片改为雾面玻璃与 24px 圆角，区域标签中性化，底部编辑弹层保持原样。</li>
                 </ul>
             </div>
             <div class="changelog-entry">
@@ -3882,7 +3941,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
                 <div class="changelog-version">Version 1.9 · 轻简与新页｜2026.11.9</div>
                 <ul class="changelog-list">
                     <li><b>新页面结构</b><br>改为四页 App 式布局：首页 / 地图 / 通勤 / 设置，底部常驻悬浮岛切换，二级内容保留原页面。</li>
-                    <li><b>悬浮岛</b><br>底部改为液态玻璃悬浮岛，选中项为雾面胶囊，切换时胶囊滑动过渡，不再硬切。</li>
+                    <li><b>悬浮岛</b><br>底部改为雾面玻璃悬浮岛，选中项为雾面胶囊，切换时胶囊滑动过渡，不再硬切。</li>
                     <li><b>轻简主题</b><br>新增第四套主题「轻简」：纯白纯色，无玻璃、无渐变、无阴影，用 1px 细线分层，渲染压力最低。</li>
                     <li><b>多个新彩蛋</b><br>任意主题下双击 Hero，进入多款自制离线小游戏。</li>
                     <li><b>预约车队的士</b><br>通勤工具新增「预约车队的士」入口。</li>
@@ -3929,7 +3988,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="changelog-entry">
                 <div class="changelog-version">Version 1.5 · 秩序与呼吸｜2026.10.29</div>
                 <ul class="changelog-list">
-                    <li><b>液态玻璃材质</b><br>主卡片、二级页、弹窗与输入框统一为液态玻璃质感。</li>
+                    <li><b>雾面玻璃材质</b><br>主卡片、二级页、弹窗与输入框统一为雾面玻璃质感。</li>
                     <li><b>移除系统蓝</b><br>移除返回箭头、到站数字、底部图标、选中胶囊与主按钮的默认蓝色，回归黑白灰体系。</li>
                     <li><b>状态色语义</b><br>状态圆点恢复红黄绿语义：畅通绿、一般黄、拥堵红；深色模式降为半透明。</li>
                     <li><b>打卡状态机重构</b><br>P1 保留 72px 主时间，P2、P3 自动缩放并卡片化；操作按钮统一为四字文案。</li>
@@ -4286,7 +4345,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 住宅名称	Home name
 例如：XX花园	e.g. XX Garden
 住宅坐标（选填）	Home coordinates (optional)
-纬度, 经度	Lat, Lng
+纬度, 经度（两种顺序均可）	Lat, Lng (either order)
 学校名称	School name
 例如：XX学校	e.g. XX School
 学校坐标（选填）	School coordinates (optional)
@@ -4314,8 +4373,8 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 请选择主口岸	Choose a main port
 请选择备选口岸	Choose a backup port
 备选口岸不能与主口岸相同	Backup port must differ from the main port
-坐标格式：纬度, 经度（如 22.123, 114.123）	Format: lat, lng (e.g. 22.123, 114.123)
-坐标格式：纬度, 经度（如 22.000, 114.000）	Format: lat, lng (e.g. 22.000, 114.000)
+坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）	Format: lat, lng or lng, lat (auto-detected; e.g. 22.123, 114.123)
+坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）	Format: lat, lng or lng, lat (auto-detected; e.g. 22.000, 114.000)
 请输入合理的通勤时间	Enter a valid commute time
 住宅坐标格式有误	Invalid home coordinates
 学校坐标格式有误	Invalid school coordinates
@@ -4681,7 +4740,7 @@ JOIE 乐行	JOIE
         '<li><b>Identity first screen</b><br>First launch now starts before the four intro screens with an identity choice: Student or Worker. It uses the same intro style; tapping an identity goes straight to the next page.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.17 · Along the Way｜Dec 13, 2026</div><ul class="changelog-list">',
-        '<li><b>Weather details</b><br>The weather detail page now shows sky conditions, today\'s temperature curve and liquid-glass cards. Shenzhen / Hong Kong switch automatically by location, and Hong Kong weather uses Open-Meteo.</li>',
+        '<li><b>Weather details</b><br>The weather detail page now shows sky conditions, today\'s temperature curve and frosted-glass cards. Shenzhen / Hong Kong switch automatically by location, and Hong Kong weather uses Open-Meteo.</li>',
         '<li><b>Fares</b><br>Added an Octopus / single-journey ticket switch with real fares.</li>',
         '<li><b>Commute badges</b><br>Added 6 commute badges and a third-level badge page, unlocked automatically from local commute, weather and port records.</li>',
         '<li><b>Commute log</b><br>Public holidays no longer count as missed school days in the last 7 school days; the commute log now has a badge entry.</li>',
@@ -4695,7 +4754,7 @@ JOIE 乐行	JOIE
         '<li><b>Trip &amp; interaction fixes</b><br>Filtered GPS jumps, and fixed the MTR chevron, switch colors and refresh rotation.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.16 · Commute log &amp; school-day chart｜Dec 8, 2026</div><ul class="changelog-list">',
-        '<li><b>Commute log page</b><br>The commute log is now a full secondary page with a back arrow, the title “Commute log” and the same outbound / return switch as route planning. History cards keep the liquid-glass style.</li>',
+        '<li><b>Commute log page</b><br>The commute log is now a full secondary page with a back arrow, the title “Commute log” and the same outbound / return switch as route planning. History cards keep the frosted-glass style.</li>',
         '<li><b>Last 7 school days chart</b><br>A new commute-duration bar chart covers the last 7 school days, skips Saturdays and Sundays, and follows the outbound / return switch to compare daily travel time.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.15 Stable｜Dec 6, 2026</div><ul class="changelog-list">',
@@ -4721,7 +4780,7 @@ JOIE 乐行	JOIE
         '<li><b>Port prediction corrected</b><br>Port waiting is based on the queue at departure, not the congestion seen on arrival. Return trips use the departure queue.</li>',
         '<li><b>Leg shortcuts</b><br>When editing a saved metro leg, you can open the timetable or fare below the estimated duration. Shenzhen Metro offers fare only; Hong Kong MTR offers both and fills in the line, station and direction. New legs do not show these shortcuts.</li>',
         '<li><b>Hong Kong holidays</b><br>2026–2027 holidays are built in, and the feed now updates through a proxy. Beyond covered years the app shows that holiday data needs updating instead of treating unknown dates as school days.</li>',
-        '<li><b>Interface</b><br>Dialogs now use centered cards and light liquid glass. The Chase theme drops the fixed-height glow layer and lower glow, removing the morning background line.</li>',
+        '<li><b>Interface</b><br>Dialogs now use centered cards and light frosted glass. The Chase theme drops the fixed-height glow layer and lower glow, removing the morning background line.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.13 Stable｜Nov 26, 2026</div><ul class="changelog-list">',
         '<li><b>English coverage</b><br>Fare calculator, MTR stations and the global language switch are fully bilingual; MTR station names lead in English with Chinese subtitles, while Shenzhen station names stay in Chinese.</li>',
@@ -4746,7 +4805,7 @@ JOIE 乐行	JOIE
         '<li><b>Multi-line MTR timetable</b><br>East Rail only becomes all ten lines with line, station and direction selection; official real-time arrivals show minutes only, with a refresh button that is grey at rest and black on press.</li>',
         '<li><b>Bus timetable</b><br>Cross-border buses is renamed Bus timetable; a matching refresh button is added.</li>',
         '<li><b>Instant archive & GMB routes</b><br>Saving a morning check-in (manual or automatic) now writes straight to the commute log; four GMB routes 44B1, N44B, 79S and 616S join the B routes at Huanggang with a Minibus tag.</li>',
-        '<li><b>English & visuals</b><br>Commute path and the MTR timetable are fully bilingual; path cards use liquid glass and 24px corners with neutral region tags, while the bottom sheet is unchanged.</li>',
+        '<li><b>English & visuals</b><br>Commute path and the MTR timetable are fully bilingual; path cards use frosted glass and 24px corners with neutral region tags, while the bottom sheet is unchanged.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.11 · Taxi &amp; auto check-in｜Nov 18, 2026</div><ul class="changelog-list">',
         '<li><b>Book a taxi</b><br>No longer opens the Octopus intro; a dedicated in-app page now holds the urban fare table, four fleets and official links.</li>',
@@ -4803,7 +4862,7 @@ JOIE 乐行	JOIE
         '<li><b>Optional coordinates</b><br>Home and school coordinates in settings.</li>',
         '</ul></div>',
         '<div class="changelog-entry"><div class="changelog-version">Version 1.5 · Order &amp; breath｜Oct 29, 2026</div><ul class="changelog-list">',
-        '<li><b>Liquid glass</b><br>Cards, secondary pages, modals and inputs share a glass material.</li>',
+        '<li><b>Frosted glass</b><br>Cards, secondary pages, modals and inputs share a glass material.</li>',
         '<li><b>No system blue</b><br>Removed default blue from arrows, ETAs, icons, capsules and primary buttons.</li>',
         '<li><b>Status colors</b><br>Dots use red / yellow / green: clear, busy, congested.</li>',
         '<li><b>Check-in refactor</b><br>Large main time in P1; compact cards in P2 and P3; unified four-character buttons.</li>',
@@ -5215,6 +5274,7 @@ JOIE 乐行	JOIE
     // ============ 初始化 ============
     let firstRunChecklistPending = false; // 首次启动：设置保存后接着打开检查单
     let appStarted = false;
+    let bootRemoteLoaded = false; // first-run: skip weather/port/holiday network until setup is saved
 
     function renderLocalState() {
         // Local data first: date, suggestion, holiday list, ports and theme can paint
@@ -5244,6 +5304,7 @@ JOIE 乐行	JOIE
         if (holidayData.loading || holidayData.stale) fetchHoliday();
         fetchPortQueue();
         autoCheckinTick();
+        if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('resume'); } catch (e) {} }
     }
 
     function startApp() {
@@ -5256,8 +5317,11 @@ JOIE 乐行	JOIE
         applyTheme(savedTheme === 'chase' || savedTheme === 'dark' ? 'chase' : 'light');
         renderLocalState();
         if (typeof migrateTrips === 'function') migrateTrips();
-        warmStartEngine();
-        refreshRemoteData();
+        if (hasSaved) {
+            warmStartEngine();
+            refreshRemoteData();
+            bootRemoteLoaded = true;
+        }
         if (!hasSaved) {
             firstRunChecklistPending = true;
             if (!window.__operationGuideFirstRun) openSettings();
@@ -5290,19 +5354,99 @@ JOIE 乐行	JOIE
     function tickHome() {
         if (document.hidden) return;
         applyChaseTint();
-        if (autoCheckinTick()) return;
+        if (autoCheckinTick()) {
+            if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('tick'); } catch (e) {} }
+            return;
+        }
         if (getEffectiveDay() === 'today' && !checkInData.eveningSaved && (checkInData.morningOut || checkInData.eveningOut)) {
             renderUI();
+            if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('tick'); } catch (e) {} }
             return;
         }
         renderDate();
         renderDayToggle();
+        if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('tick'); } catch (e) {} }
     }
+
+    /* ============ 通勤提示桥：只读快照 + 自动到岗联动 ============ */
+    try {
+        window.TerminusTrip = {
+            get: function () {
+                var targetDate = getTargetDate();
+                var rest = effectiveRestStatus(targetDate);
+                return {
+                    now: Date.now(),
+                    date: todayYMD(),
+                    checkin: Object.assign({}, checkInData),
+                    config: Object.assign({}, userConfig),
+                    effectiveDay: getEffectiveDay(),
+                    targetDay: isTomorrowDate(targetDate) ? 'tomorrow' : 'today',
+                    isRest: !!(rest && rest.isRest),
+                    suspended: !!(warningData.suspended && !isTomorrowDate(targetDate)),
+                    role: (window.TerminusRole && window.TerminusRole.isWorker()) ? 'worker' : 'student',
+                    lang: (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'zh',
+                    port: {
+                        mainPort: userConfig.mainPort || '',
+                        backupPort: userConfig.backupPort || '',
+                        mainCode: (typeof portData.main === 'number') ? portData.main : null,
+                        backupCode: (typeof portData.backup === 'number') ? portData.backup : null,
+                        loading: !!portData.loading,
+                        fetchedAt: Number(portData.fetchedAt) || 0
+                    },
+                    weather: {
+                        szRain: !!weatherData.szRain,
+                        hkRain: !!weatherData.hkRain,
+                        loading: !!weatherData.loading
+                    }
+                };
+            },
+            getPortQueue: function (portName) {
+                try {
+                    var key = (PORT_MAP[portName] || {}).apiKey;
+                    var entry = (key && portData.raw) ? portData.raw[key] : null;
+                    if (entry && typeof entry.arrQueue === 'number') {
+                        return { arr: entry.arrQueue, dep: (typeof entry.depQueue === 'number') ? entry.depQueue : null, at: Number(portData.fetchedAt) || 0 };
+                    }
+                    if (portName && portName === userConfig.mainPort && typeof portData.main === 'number') {
+                        return { arr: portData.main, dep: (typeof portData.mainDep === 'number') ? portData.mainDep : null, at: Number(portData.fetchedAt) || 0 };
+                    }
+                    if (portName && portName === userConfig.backupPort && typeof portData.backup === 'number') {
+                        return { arr: portData.backup, dep: (typeof portData.backupDep === 'number') ? portData.backupDep : null, at: Number(portData.fetchedAt) || 0 };
+                    }
+                } catch (e) {}
+                return null;
+            },
+            runAutoCheckin: function () { return autoCheckinTick(); },
+            autoDiag: function () {
+                try {
+                    const catchupEnd = new Date(); catchupEnd.setHours(AUTO_CATCHUP_END_HOUR, 0, 0, 0);
+                    return {
+                        schoolDay: isTodaySchoolDay(), holidayLoading: !!holidayData.loading, holidayStale: !!holidayData.stale,
+                        warningLoading: !!warningData.loading, warningSuspended: !!warningData.suspended,
+                        geoBlocked: geoArrivalBlocked(Date.now()), geoFixAt: Number(checkInData.geoFixAt) || 0, geoInFence: !!checkInData.geoInFence,
+                        fenceGeoTried: !!fenceGeoTried, autoLock: !!autoTickLock, catchupEnd: catchupEnd.getTime(),
+                        schoolAt: todaySchoolAtMs(), routeEta: (window.TerminusReminder && window.TerminusReminder.getArrivalEta) ? window.TerminusReminder.getArrivalEta() : null
+                    };
+                } catch (e) { return { err: String(e) }; }
+            },
+            notify: function (reason) {
+                try {
+                    if (window.TerminusReminder && typeof window.TerminusReminder.onTripChange === 'function') {
+                        window.TerminusReminder.onTripChange(reason || 'checkin');
+                    }
+                } catch (e) {}
+            }
+        };
+    } catch (e) {}
 
     function loadConfig() {
         const parsed = window.TerminusBootstrap.readConfig();
         if (parsed) {
             userConfig = { ...defaultConfig, ...parsed };
+            if (window.TerminusGeo) {
+                if (userConfig.originCoord) userConfig.originCoord = window.TerminusGeo.normalize(userConfig.originCoord) || userConfig.originCoord;
+                if (userConfig.destinationCoord) userConfig.destinationCoord = window.TerminusGeo.normalize(userConfig.destinationCoord) || userConfig.destinationCoord;
+            }
             return true;
         }
         userConfig = { ...defaultConfig };
@@ -5314,8 +5458,8 @@ JOIE 乐行	JOIE
         clearErrors();
         document.getElementById('input-origin').value = userConfig.origin;
         document.getElementById('input-destination').value = userConfig.destination;
-        document.getElementById('input-origin-coord').value = userConfig.originCoord || '';
-        document.getElementById('input-destination-coord').value = userConfig.destinationCoord || '';
+        document.getElementById('input-origin-coord').value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.originCoord)) || userConfig.originCoord || '';
+        document.getElementById('input-destination-coord').value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.destinationCoord)) || userConfig.destinationCoord || '';
         document.getElementById('input-school-time').value = userConfig.schoolTime;
         if (window.syncTimeTrigger) window.syncTimeTrigger();
         document.getElementById('input-base-time').value = userConfig.baseTime;
@@ -5521,16 +5665,10 @@ JOIE 乐行	JOIE
         });
     }
 
-    /* 坐标统一成「纬度,经度」；空、格式不对或越出当前模式范围一律返回空串（即不输出点位） */
+    /* 坐标统一成「纬度,经度」；两种输入顺序都接受；空、格式不对或越出当前模式范围返回空串 */
     function normCoord(v) {
-        if (!v) return '';
-        const parts = String(v).replace(/[，、；;]/g, ',').replace(/\s+/g, ',').split(',').filter(x => x !== '');
-        if (parts.length < 2) return '';
-        const lat = parseFloat(parts[0]), lon = parseFloat(parts[1]);
-        if (!isFinite(lat) || !isFinite(lon)) return '';
-        const b = (window.TerminusDomain && window.TerminusDomain.mode.geo.bounds) || { latMin: 21.8, latMax: 23.2, lonMin: 113.4, lonMax: 114.9 };
-        if (lat < b.latMin || lat > b.latMax || lon < b.lonMin || lon > b.lonMax) return '';
-        return lat.toFixed(5) + ',' + lon.toFixed(5);
+        if (window.TerminusGeo && window.TerminusGeo.normalize) return window.TerminusGeo.normalize(v);
+        return '';
     }
 
     function saveSettings() {
@@ -5558,9 +5696,11 @@ JOIE 乐行	JOIE
             else if (backupPort === mainPort) { showError('err-backup-port', '备选口岸不能与主口岸相同'); errors.push('备选口岸不能与主口岸相同'); }
         }
         const originCoord = normCoord(originCoordRaw);
-        if (originCoordRaw && !originCoord) { showError('err-origin-coord', '坐标格式：纬度, 经度（如 22.123, 114.123）'); errors.push('住宅坐标格式有误'); }
+        if (originCoordRaw && !originCoord) { showError('err-origin-coord', '坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）'); errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）'); }
         const destinationCoord = normCoord(destinationCoordRaw);
-        if (destinationCoordRaw && !destinationCoord) { showError('err-destination-coord', '坐标格式：纬度, 经度（如 22.000, 114.000）'); errors.push('学校坐标格式有误'); }
+        if (destinationCoordRaw && !destinationCoord) { showError('err-destination-coord', '坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）'); errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）'); }
+        if (originCoord) { const el = document.getElementById('input-origin-coord'); if (el) el.value = originCoord; }
+        if (destinationCoord) { const el = document.getElementById('input-destination-coord'); if (el) el.value = destinationCoord; }
 
         if (errors.length > 0) {
             showToast(errors[0]);
@@ -5575,6 +5715,11 @@ JOIE 乐行	JOIE
         closeSettings();
         renderUI();
         if (portsRequired) fetchPortQueue();
+        if (!bootRemoteLoaded) {
+            bootRemoteLoaded = true;
+            try { warmStartEngine(); } catch (e) {}
+            try { refreshRemoteData(); } catch (e) {}
+        }
         if (firstRunChecklistPending) {
             firstRunChecklistPending = false;
             setTimeout(openChecklist, 280);
@@ -5598,6 +5743,34 @@ JOIE 乐行	JOIE
     }
     window.selectUserRole = selectUserRole;
     window.syncRoleChips = syncRoleChips;
+    /* Live role switch for the first-run identity screen (no page reload). */
+    function refreshRoleUI() {
+        if (!window.TerminusRole) return;
+        var roleId = TerminusRole.id();
+        document.documentElement.setAttribute('data-app-role', roleId);
+        document.body.setAttribute('data-app-role', roleId);
+        if (TerminusRole.isWorker()) {
+            document.querySelectorAll('#view-guide .gw-zh').forEach(function (root) { TerminusRole.localizeTree(root, 'zh'); });
+            document.querySelectorAll('#view-guide .gw-en').forEach(function (root) { TerminusRole.localizeTree(root, 'en'); });
+        }
+        try { renderDate(); } catch (e) {}
+        try { renderDayToggle(); } catch (e) {}
+        try { renderHoliday(); } catch (e) {}
+        try { renderUI(); } catch (e) {}
+        try { if (window.CommuteCalendar && CommuteCalendar.applyLang) CommuteCalendar.applyLang(); } catch (e) {}
+        try { if (window.FareCalc && FareCalc.refreshRole) FareCalc.refreshRole(); } catch (e) {}
+        try { if (window.OmMap && OmMap.syncConfig) OmMap.syncConfig(); } catch (e) {}
+        /* Default checklist follows the role until the user has customised and saved one. */
+        try {
+            if (!localStorage.getItem(window.TerminusDomain.keys.checklist)) {
+                checklistItems = loadChecklist();
+                checklistAdding = false;
+            }
+        } catch (e) {}
+        try { applyStaticI18n(); } catch (e) {}
+        try { syncRoleChips(); } catch (e) {}
+    }
+    window.refreshRoleUI = refreshRoleUI;
 
     (function bindInputErrors() {
         const map = {
@@ -5868,7 +6041,7 @@ JOIE 乐行	JOIE
         }
 
         fetchPortData().then(data => {
-            if (data) portData.raw = data;
+            if (data) { portData.raw = data; portData.fetchedAt = Date.now(); }
             const src = portData.raw;
             const mainKey = (PORT_MAP[userConfig.mainPort] || {}).apiKey;
             const backupKey = (PORT_MAP[userConfig.backupPort] || {}).apiKey;
@@ -5883,6 +6056,7 @@ JOIE 乐行	JOIE
             portData.loading = false;
             renderPorts();
             renderUI();
+            if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('port'); } catch (e) {} }
         });
     }
 
@@ -6223,6 +6397,7 @@ JOIE 乐行	JOIE
         }
         if (typeof reconcileCommuteWatch === 'function') reconcileCommuteWatch();
         if (typeof updatePortEta === 'function') updatePortEta();
+        if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('checkin'); } catch (e) {} }
     }
 
     function pushEveningToHistory() {
@@ -6292,11 +6467,8 @@ JOIE 乐行	JOIE
     function schoolFenceCenter() {
         const raw = String(userConfig.destinationCoord || '');
         if (!raw) return null;
-        const parts = raw.replace(/[，、；;]/g, ',').replace(/\s+/g, ',').split(',').filter(function (x) { return x !== ''; });
-        if (parts.length < 2) return null;
-        const lat = parseFloat(parts[0]), lon = parseFloat(parts[1]);
-        if (!isFinite(lat) || !isFinite(lon)) return null;
-        return { lat: lat, lon: lon };
+        const p = window.TerminusGeo ? window.TerminusGeo.parse(raw) : null;
+        return p ? { lat: p.lat, lon: p.lon } : null;
     }
 
     function geoArrivalBlocked(now) {
@@ -6434,24 +6606,49 @@ JOIE 乐行	JOIE
 
         if (checkInData.morningOut && !checkInData.morningIn && !checkInData.morningSaved) {
             if (checkInData.autoCanceled) return false;
-            if (now < schoolAt) return false;
-            // 围栏优先：定位还活着但人没进圈，就不按时间替他打卡
-            if (geoArrivalBlocked(now)) return false;
-            // 没有新鲜定位：先探一次单点（最多拖到上课后 10 分钟），失败才走时间兜底
-            if (schoolFenceCenter() && !fenceGeoTried && now < schoolAt + AUTO_ON_TIME_MS) {
-                if (primeFenceFix(now)) return false;
-            }
+            // PWA 无后台：恢复时用路线预计到达时间补全；没有路线预测才退回课/班时间兜底。
+            let routeEta = null;
+            try {
+                if (window.TerminusReminder && typeof window.TerminusReminder.getArrivalEta === 'function') {
+                    routeEta = window.TerminusReminder.getArrivalEta();
+                }
+            } catch (e) { routeEta = null; }
             const catchupEnd = new Date();
             catchupEnd.setHours(AUTO_CATCHUP_END_HOUR, 0, 0, 0);
-            if (now >= catchupEnd.getTime()) return false;
-            if (checkInData.morningOut >= schoolAt) return false;
+            // 到岗/到校口径统一由 reminder.arrivalPlan 决定（路线 ETA 优先，GPS 围栏与手动到岗优先，无路线退回课/班时间）
+            let plan = null;
+            try {
+                if (window.TerminusReminder && typeof window.TerminusReminder.arrivalPlan === 'function') {
+                    plan = window.TerminusReminder.arrivalPlan({
+                        now: now, morningOut: checkInData.morningOut, routeEta: routeEta, schoolAt: schoolAt,
+                        geoBlocked: geoArrivalBlocked(now), catchupEnd: catchupEnd.getTime(), autoCanceled: checkInData.autoCanceled
+                    });
+                }
+            } catch (e) { plan = null; }
+            let arrivalAt;
+            if (plan) {
+                if (!plan.ok) return false;
+                arrivalAt = plan.arrivalAt;
+            } else {
+                const useRouteEta = (typeof routeEta === 'number' && isFinite(routeEta) && routeEta > checkInData.morningOut);
+                arrivalAt = useRouteEta ? routeEta : schoolAt;
+                if (!useRouteEta && now < schoolAt) return false;
+                if (useRouteEta && now < arrivalAt) return false;
+                if (geoArrivalBlocked(now)) return false;
+                if (now >= catchupEnd.getTime()) return false;
+                if (checkInData.morningOut >= arrivalAt) return false;
+            }
+            // 没有新鲜定位：先探一次单点（最多拖到预计到达后 10 分钟），失败才走时间/ETA兜底
+            if (schoolFenceCenter() && !fenceGeoTried && now < arrivalAt + AUTO_ON_TIME_MS) {
+                if (primeFenceFix(now)) return false;
+            }
             autoTickLock = true;
             try {
-                checkInData.morningIn = schoolAt;
+                checkInData.morningIn = arrivalAt;
                 checkInData.autoIn = true;
                 checkInData.autoInAt = now;
                 checkInData.autoDue = now + AUTO_GRACE_MS;
-                checkInData.autoLate = (now - schoolAt) > AUTO_ON_TIME_MS;
+                checkInData.autoLate = (now - arrivalAt) > AUTO_ON_TIME_MS;
                 checkInData.autoCanceled = false;
                 if (window.OmMap && window.OmMap.footprintDissolve) window.OmMap.footprintDissolve();
                 persistCheckIn();
@@ -6568,8 +6765,8 @@ JOIE 乐行	JOIE
 
     function compassPair(v) {
         if (!v) return null;
-        var a = String(v).replace(/，/g, ',').split(',').map(Number);
-        return (a.length === 2 && a.every(Number.isFinite)) ? { lat: a[0], lon: a[1] } : null;
+        var p = window.TerminusGeo ? window.TerminusGeo.parse(v) : null;
+        return p ? { lat: p.lat, lon: p.lon } : null;
     }
 
     function compassNextPoint() {
@@ -7860,6 +8057,15 @@ JOIE 乐行	JOIE
 
     // ============ 时间倒推 & 渲染 ============
     function renderUI() {
+        try { renderUIInner(); }
+        finally {
+            // 英文/上班族下立刻同步本地化，避免按钮先显示默认中文/学生文案、下一帧才被翻译的闪烁
+            try {
+                if (typeof LANG !== 'undefined' && (LANG === 'en' || (window.TerminusRole && TerminusRole.isWorker()))) applyStaticI18n();
+            } catch (e) {}
+        }
+    }
+    function renderUIInner() {
         // Direction changes with check-in state: repaint labels and card data together.
         try { renderPorts(); } catch (e) {}
         const timeEl = document.getElementById('suggested-time');
@@ -8133,6 +8339,7 @@ JOIE 乐行	JOIE
         moveIndicator();
 
         if (targetId === 'view-mtr') { mtrAutoRefreshStart(); } else { mtrAutoRefreshStop(); }
+        if (targetId === 'view-fleet' && window.__terminusLoadRatesOnce) { try { window.__terminusLoadRatesOnce(); } catch (e) {} }
         if (window.BusTimetable) {
             if (targetId === 'view-bus') BusTimetable.onShow(); else BusTimetable.onHide();
         }
@@ -8208,6 +8415,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     const mtrState = { line:'EAL', station:'ADM', dir:'UP', dirTouched:false, loading:true, error:false, trains:[], dirsAvail:null };
     let mtrMode = 'heavy';
     const lrtState = { line:'505', station:'920', dir:'', destinations:[], trains:[], dirsAvail:{}, loading:true, error:false };
+    try { window.__LRT_DEST_SIMPLIFIED = LRT_DEST_SIMPLIFIED; } catch (e) {}
     const LRT_CIRCULAR = { '705':true, '706':true };
     function lrtCircularFallback(){ return { zh:'天水围循环线', en:'Tin Shui Wai Circular' }; }
     function lrtSimpDest(name){ return LRT_DEST_SIMPLIFIED[String(name || '')] || name; }
@@ -10306,15 +10514,11 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     var LABELS = [];
 
-    /* 坐标解析：只认「纬度,经度」，越出双城范围视为无效 */
+    /* 坐标解析：两种顺序都接受，越出当前模式范围视为无效 */
     function parseCoord(v) {
         if (!v) return null;
-        var parts = String(v).replace(/[，、；;]/g, ',').replace(/\s+/g, ',').split(',').filter(function (x) { return x !== ''; });
-        if (parts.length < 2) return null;
-        var lat = parseFloat(parts[0]), lon = parseFloat(parts[1]);
-        if (!isFinite(lat) || !isFinite(lon)) return null;
-        if (lat < 21.8 || lat > 23.2 || lon < 113.4 || lon > 114.9) return null;
-        return { lat: lat, lon: lon };
+        var p = window.TerminusGeo ? window.TerminusGeo.parse(v) : null;
+        return p ? { lat: p.lat, lon: p.lon } : null;
     }
 
     function buildRegions() {
@@ -11504,12 +11708,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     };
 })();
 
-/* ===== 彩蛋触发：hero card 双击（第一次轻提示，第二次进入） ===== */
+/* ===== 彩蛋触发：日期卡片（hero 下方）双击（第一次轻提示，第二次进入） ===== */
 (function () {
-    var hero = document.querySelector('#view-home .hero-card');
-    if (!hero) return;
+    var dateCard = document.querySelector('#view-home .holiday-card');
+    if (!dateCard) return;
     var lastTap = 0;
-    hero.addEventListener('click', function (e) {
+    dateCard.addEventListener('click', function (e) {
         var t = e.target;
         if (t && t.closest && t.closest('button, a, input, #checkin-action-area')) return;
         var isChase = document.body.classList.contains('theme-chase');
@@ -11603,7 +11807,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     })();
 
     renderMoney();
-    loadRates();
+    window.__terminusLoadRatesOnce = function(){
+        if (window.__terminusRatesLoaded) return;
+        window.__terminusRatesLoaded = true;
+        loadRates();
+    };
+    if (window.__operationGuideFirstRun !== true) window.__terminusLoadRatesOnce();
 })();
 </script>
 <script>
@@ -13886,6 +14095,13 @@ window.PathApp = {
         enter: function(){ applyFareLang(); },
         close: closePicker,
         applyLang: applyFareLang,
+        refreshRole: function(){
+            try {
+                state.passenger = (window.TerminusRole ? TerminusRole.farePassenger() : 'adult');
+                configurePassengerOptions();
+                calculate();
+            } catch (e) {}
+        },
         setRoute: function(network, from, to){
             try {
                 switchNetwork(network === 'mtr' ? 'mtr' : 'sz');
@@ -13941,6 +14157,13 @@ window.PathApp = {
 (function () {
   var el = document.getElementById('launch-splash');
   if (!el) return;
+  /* First-run: show the identity/tutorial screen immediately; no splash wait. */
+  if (window.__operationGuideFirstRun === true) {
+    try { sessionStorage.setItem(window.TerminusDomain.keys.launchSeen, '1'); } catch (e) {}
+    el.remove();
+    document.body.classList.remove('launching');
+    return;
+  }
   var seen = false;
   try { seen = sessionStorage.getItem(window.TerminusDomain.keys.launchSeen) === '1'; } catch (e) {}
   if (seen) { el.remove(); document.body.classList.remove('launching'); return; }
@@ -13998,7 +14221,7 @@ window.PathApp = {
   function roleL(zh,en){var enMode=(typeof LANG!=='undefined'&&LANG==='en')||document.documentElement.lang==='en';var t=enMode?en:zh;return window.TerminusRole?(enMode?TerminusRole.en(t):TerminusRole.zh(t)):t;}
   function distKm(a,b){var R=6371,toR=Math.PI/180;var dLat=(b.lat-a.lat)*toR,dLon=(b.lon-a.lon)*toR;var la=a.lat*toR,lb=b.lat*toR;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la)*Math.cos(lb)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(h));}
   function walkMin(km){return Math.max(1,Math.round(km*1.28/0.075));}
-  function parseCoord(s){if(!s)return null;var a=String(s).split(',').map(Number);return a.length===2&&a.every(Number.isFinite)?{lat:a[0],lon:a[1]}:null;}
+  function parseCoord(s){if(!s)return null;var p=window.TerminusGeo?window.TerminusGeo.parse(s):null;return p?{lat:p.lat,lon:p.lon}:null;}
   function stationNode(region,line,zh){return region+'|'+line+'|'+zh;}
   function addEdge(g,from,to,e){if(!g[from])g[from]=[];g[from].push(Object.assign({},e,{source:from,target:to}));}
   // 地铁按线路速度计算区间时间，避免所有线路共用同一个常数。
@@ -14379,9 +14602,8 @@ window.PathApp = {
   }
   function rtParse(v){
     if(!v)return null;
-    var a=String(v).split(/[,，\s]+/).map(Number);
-    if(a.length<2||isNaN(a[0])||isNaN(a[1]))return null;
-    return {lat:a[0],lon:a[1]};
+    var p=window.TerminusGeo?window.TerminusGeo.parse(v):null;
+    return p?{lat:p.lat,lon:p.lon}:null;
   }
   var RT_TRAD={'圍':'围','灣':'湾','園':'园','樓':'楼','鐵':'铁','東':'东','門':'门','橋':'桥','壆':'坳','頭':'头','邊':'边','鄭':'郑','嶺':'岭','塘':'塘','廠':'厂','業':'业','樂':'乐','觀':'观','馬':'马','龍':'龙','鳳':'凤','錦':'锦','貝':'贝','環':'环','寶':'宝','鹽':'盐','灣':'湾'};
   function rtNorm(n){
@@ -14690,8 +14912,8 @@ window.PathApp = {
   }
 
   function coordPair(value){
-    var a = String(value || '').split(',').map(function(x){ return Number(x); });
-    return a.length === 2 && isFinite(a[0]) && isFinite(a[1]) ? {lat:a[0], lon:a[1]} : null;
+    var p = window.TerminusGeo ? window.TerminusGeo.parse(value) : null;
+    return p ? {lat:p.lat, lon:p.lon} : null;
   }
   function dist2(a, b){
     var dy = a.lat - b.lat, dx = (a.lon - b.lon) * Math.cos((a.lat + b.lat) / 2 * Math.PI / 180);
@@ -15133,6 +15355,8 @@ window.PathApp = {
 
   /* The head boot script is the single source of truth for first-run state. */
   var firstRun = window.__operationGuideFirstRun === true;
+  var guideSeen = false;
+  try { guideSeen = localStorage.getItem(KEY) === '1'; } catch (e) {}
   function roleStepsFor(roleId) {
     var c = COPY[lang];
     return c.steps[roleId] || c.steps.student;
@@ -15251,6 +15475,15 @@ window.PathApp = {
   }
   langBtns.forEach(function(btn){ btn.addEventListener('click', function(){ setLang(btn.dataset.ogLang); }); });
   var roleNavigating = false;
+  function closeOverlayOnly() {
+    active = false;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('og-lock');
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener('popstate', onPop);
+    document.removeEventListener('keydown', onKey, true);
+  }
   rolesEl.addEventListener('click', function(e){
     var b = e.target.closest('[data-role]');
     if (!b || roleNavigating) return;
@@ -15261,7 +15494,23 @@ window.PathApp = {
     storedRole = picked;
     if (window.TerminusRole) TerminusRole.set(picked);
     if (b) b.classList.add('selected');
-    location.reload();
+    /* Apply the chosen role to the app in place (no reload / no second splash). */
+    try { if (window.refreshRoleUI) window.refreshRoleUI(); } catch (err) {}
+    /* If onboarding was already finished but identity was missing, go straight to setup. */
+    if (guideSeen) {
+      closeOverlayOnly();
+      roleNavigating = false;
+      setTimeout(function(){
+        try {
+          if (typeof switchView === 'function') switchView('view-settings');
+          if (typeof openSettings === 'function') openSettings();
+        } catch (err) {}
+      }, 60);
+      return;
+    }
+    index = 1;
+    roleNavigating = false;
+    render();
   });
   nextBtn.addEventListener('click', function(){
     if (isRoleStep()) return;
@@ -15274,8 +15523,6 @@ window.PathApp = {
      - no role yet: identity screen must come first;
      - role chosen, onboarding not finished: continue the four intro screens;
      - onboarding finished but commute setup still empty: reopen 通勤设置 directly (no identity loop). */
-  var guideSeen = false;
-  try { guideSeen = localStorage.getItem(KEY) === '1'; } catch (e) {}
   if (firstRun) {
     if (storedRole && guideSeen) {
       document.documentElement.classList.remove('og-boot');
@@ -16598,6 +16845,1329 @@ window.FerryTimetable = (() => {
     };
     init();
 })();
+</script>
+<script id="reminder-script">
+(function(){
+'use strict';
+
+/* ============================================================
+   Terminus 通勤计算（内部无头运行；提示页已取消，不产出 UI）
+   - 进度一律由墙钟推导；PWA 无后台也能在恢复时补全
+   - 路线：已保存去程优先，否则自动规划；出门时快照
+   - 实时：口岸排队、港铁/轻铁、屿巴 B2P、天气；其余暂用预估
+   - 保留供自动到校、回放/影子评分及后续原生弹窗/短信/灵动岛使用
+   ============================================================ */
+
+const REM_KEY = 'terminus_reminder_trip_v1';
+const NLB_RESOLVE_KEY = 'terminus_reminder_nlb_resolve_v1';
+const NLB_META_KEY = 'terminus_reminder_nlb_meta_v1';
+const SZ_PORT_MIN = 5;
+const RAIN_FACTOR = 1.35;
+const WAIT_EST = { bus: 5, metro: 3, lrt: 3 };
+const LIVE_TTL = 8 * 60 * 1000;
+const LIVE_REFRESH_MS = 45000;
+const TICK_MS = 3000;
+const SILENT_AFTER_RESUME_MS = 6000;
+const MAX_TRIP_MS = 10 * 60 * 60 * 1000;
+
+/* ===== ETA 回放 / 真实到达评分 / 影子模式 ===== */
+const ETA_LOG_KEY = 'terminus_eta_events_v1';
+const ETA_TOLERANCE_MIN = 2;       // ±2 分钟内视为准时
+const ETA_SHADOW_MIN_TRUTH = 3;    // 至少 3 个真实到达样本才开始影子偏移
+const ETA_SHADOW_WINDOW = 20;      // 影子偏移只看最近 20 个真实样本
+const ETA_SHADOW_CLAMP_MIN = 10;   // 影子偏移最多 ±10 分钟
+const ETA_MAX_TRIPS = 50;
+const ETA_MAX_PREDICTIONS = 40;
+
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmtHM(ms){
+  if (ms == null || !isFinite(ms)) return '--:--';
+  const d = new Date(Math.round(ms / 60000) * 60000);
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function roundMin(v){ return Math.max(0, Math.round(v)); }
+function fmtMin(v){ return String(Math.round(v * 10) / 10); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function normName(v){ return String(v == null ? '' : v).replace(/[\s（）()·\-—]/g, '').replace(/深圳灣/g,'深圳湾').replace(/口岸/g,'口岸'); }
+function isLrtLine(line){ return /^轻铁\s*/.test(String(line || '')); }
+function lrtCode(line){ const m = String(line || '').match(/(\d{3}[A-Z]?)/); return m ? m[1] : ''; }
+function modeLabelFor(mode, lang){
+  const map = { walk:['步行','Walk'], port:['口岸','Port'], bus:['巴士','Bus'], metro:['地铁','Metro'], lrt:['轻铁','Light Rail'] };
+  const x = map[mode] || [mode, mode];
+  return lang === 'en' ? x[1] : x[0];
+}
+function L(lang, zh, en){ return lang === 'en' ? en : zh; }
+
+/* ================= 线路数据与实时缓存 ================= */
+const live = {
+  mtr: Object.create(null),
+  lrt: Object.create(null),
+  bus: Object.create(null),
+  refreshing: false,
+  lastRefreshAt: 0
+};
+let nlbMetaMem = null;
+let nlbStopCache = Object.create(null);
+
+function mtrData(){ return (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.mtrData) || null; }
+function lrtData(){ return (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.lrtData) || null; }
+
+function hkQueueInfo(code){
+  if (code === 0) return { min: 2, level: 0 };
+  if (code === 1) return { min: 6, level: 1 };
+  if (code === 2) return { min: 12, level: 2 };
+  if (code === 4 || code === 99) return { min: 2, level: code };
+  return { min: 5, level: null };
+}
+
+/* ================= 路线快照与归一化 ================= */
+function portLabelOf(name){
+  return String(name || '').replace(/\/落马洲/g, '').replace(/口岸$/,'') + '口岸';
+}
+let __placeEnCache = null;
+function placeEnMap(){
+  if (__placeEnCache) return __placeEnCache;
+  const map = {};
+  try {
+    const md = mtrData();
+    if (md && md.lines) Object.keys(md.lines).forEach(function(k){
+      (md.lines[k].stations || []).forEach(function(s){ if (s.zh && s.en && !map[s.zh]) map[s.zh] = s.en; });
+    });
+    const ld = lrtData();
+    if (ld && ld.routes) Object.keys(ld.routes).forEach(function(k){
+      (ld.routes[k].stations || []).forEach(function(s){ if (s.zh && s.en && !map[s.zh]) map[s.zh] = s.en; });
+    });
+  } catch (e) {}
+  map['学校'] = 'School'; map['公司'] = 'Company'; map['家'] = 'Home';
+  __placeEnCache = map;
+  return map;
+}
+const PORT_EN = {
+  '深圳湾口岸': 'Shenzhen Bay', '福田口岸/落马洲': 'Lok Ma Chau', '罗湖口岸': 'Lo Wu',
+  '皇岗口岸': 'Huanggang', '莲塘口岸': 'Liantang', '文锦渡口岸': 'Wenjindu', '蛇口口岸': 'Shekou'
+};
+function portEnOf(name){
+  return PORT_EN[name] || '';
+}
+function placeEn(name){
+  if (!name) return '';
+  if (PORT_EN[name]) return PORT_EN[name];
+  return placeEnMap()[name] || name;
+}
+function lineEn(name){
+  const raw = String(name || '');
+  const lr = raw.match(/^轻铁\s*(\d+[A-Z]?)/);
+  if (lr) return 'Light Rail ' + lr[1];
+  const sz = raw.match(/^(\d+)号线$/);
+  if (sz) return 'Line ' + sz[1];
+  try {
+    const md = mtrData();
+    if (md && md.lines) {
+      const hit = Object.keys(md.lines).map(function(k){ return md.lines[k]; }).find(function(l){ return l.name === raw; });
+      if (hit && hit.en) return hit.en;
+    }
+  } catch (e) {}
+  return raw;
+}
+function destLabels(trip){
+  const worker = trip && trip.role === 'worker';
+  return {
+    zh: worker ? '公司' : '学校',
+    en: worker ? 'Company' : 'School'
+  };
+}
+function knownPorts(trip){
+  const out = [];
+  try {
+    const pm = window.TerminusDomain && window.TerminusDomain.portMap;
+    if (pm) Object.keys(pm).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); });
+  } catch (e) {}
+  [trip && trip.config && trip.config.mainPort, trip && trip.config && trip.config.backupPort, trip && trip.checkin && trip.checkin.morningPort].forEach(function(k){
+    if (k && out.indexOf(k) < 0) out.push(k);
+  });
+  return out;
+}
+function inferSavedPort(rawLegs, fallback, trip){
+  const names = knownPorts(trip);
+  if (!names.length) return fallback || '';
+  let lastTo = '';
+  for (let i = 0; i < (rawLegs || []).length; i++){
+    const r = rawLegs[i];
+    if (!r || typeof r !== 'object') continue;
+    if (r.type === 'walk' && r.to) lastTo = r.to;
+    if (r.type === 'port' || r.type === 'portArrive'){
+      const fields = [r.port, r.from, r.to, r.name, lastTo];
+      for (let k = 0; k < fields.length; k++){
+        const v = String(fields[k] || '');
+        if (!v) continue;
+        for (let n = 0; n < names.length; n++){
+          if (v.indexOf(names[n]) > -1 || names[n].indexOf(v) > -1) return names[n];
+        }
+      }
+    }
+  }
+  for (let i = 0; i < (rawLegs || []).length; i++){
+    const r = rawLegs[i]; if (!r) continue;
+    const text = [r.from, r.to, r.name].join(' ');
+    for (let n = 0; n < names.length; n++){ if (text.indexOf(names[n]) > -1) return names[n]; }
+  }
+  return fallback || '';
+}
+function normalizeLegs(rawLegs, opts){
+  const trip = opts.trip;
+  const lang = trip.lang || 'zh';
+  const dest = destLabels(trip);
+  const portName = opts.port || trip.checkin.morningPort || trip.config.mainPort || '';
+  const portLabel = portName ? portLabelOf(portName) : '';
+  const portEnName = portName ? portEnOf(portName) : '';
+  const destZh = dest.zh, destEn = dest.en;
+
+  const clean = [];
+  (rawLegs || []).forEach(function(r){
+    if (!r || typeof r !== 'object') return;
+    if (r.type === 'portArrive') return;
+    const plan = Number(r.plan);
+    if (!isFinite(plan) || plan <= 0) return;
+    clean.push(Object.assign({}, r, { plan: plan }));
+  });
+
+  let items = [];
+  for (let i = 0; i < clean.length; ){
+    const r = clean[i];
+    if (r.type === 'metro' || r.type === 'transfer'){
+      let j = i, sub = [], lines = [], from = '', to = '', valid = false;
+      while (j < clean.length && (clean[j].type === 'metro' || clean[j].type === 'transfer')){
+        const x = clean[j];
+        if (x.type === 'metro'){
+          const line = String(x.line || '地铁');
+          const kind = isLrtLine(line) ? 'lrt' : 'metro';
+          sub.push({ kind: kind, line: line, from: x.from || '', to: x.to || '', plan: x.plan || 0, region: x.region || '' });
+          lines.push(line);
+          if (!from) from = x.from || '';
+          if (x.to) to = x.to;
+          valid = true;
+        } else if (valid){
+          sub.push({ kind: 'transfer', station: x.station || x.from || '', to: x.to || '', plan: x.plan || 3 });
+        }
+        j++;
+      }
+      while (sub.length && sub[sub.length - 1].kind === 'transfer') sub.pop();
+      if (!valid || !sub.some(function(x){ return x.kind !== 'transfer'; })){ i = j; continue; }
+      const total = sub.reduce(function(a, x){ return a + (x.plan || 0); }, 0);
+      const allLrt = sub.filter(function(x){ return x.kind !== 'transfer'; }).every(function(x){ return x.kind === 'lrt'; });
+      const mode = allLrt ? 'lrt' : 'metro';
+      const labelZh = allLrt ? '轻铁' : '地铁';
+      const labelEn = allLrt ? 'Light Rail' : 'Metro';
+      const linesEn = lines.map(lineEn);
+      let nameZh, nameEn;
+      if (lines.length === 1){
+        nameZh = lines[0] + (to ? ' 往' + to : '');
+        nameEn = linesEn[0] + (to ? ' to ' + placeEn(to) : '');
+      } else if (lines.length === 2){
+        nameZh = lines[0] + ' → ' + lines[1];
+        nameEn = linesEn[0] + ' → ' + linesEn[1];
+      } else {
+        // 三线以上只显示首末线，避免窄屏下一段标题被挤成多行；换乘细节留在路线内。
+        nameZh = lines[0] + ' → ' + lines[lines.length - 1];
+        nameEn = linesEn[0] + ' → ' + linesEn[linesEn.length - 1];
+      }
+      items.push({
+        mode: mode, modeLabel: labelZh, modeLabelEn: labelEn, short: labelZh, shortEn: labelEn,
+        name: nameZh, nameEn: nameEn, plan: total, from: from, to: to,
+        lines: lines, sub: sub, region: (sub[0] && sub[0].region) || ''
+      });
+      i = j;
+      continue;
+    }
+    if (r.type === 'walk'){
+      let plan = r.plan, from = r.from || '', to = r.to || '', region = r.region || '';
+      let k = i + 1;
+      while (k < clean.length && clean[k].type === 'walk'){
+        plan += clean[k].plan;
+        if (clean[k].to) { to = clean[k].to; region = clean[k].region || region; }
+        k++;
+      }
+      items.push({ mode:'walk', modeLabel:'步行', modeLabelEn:'Walk', short:'步行', shortEn:'Walk', name:'', nameEn:'', plan: plan, from: from, to: to, region: region });
+      i = k;
+      continue;
+    }
+    if (r.type === 'port'){
+      items.push({
+        mode:'port', modeLabel:'口岸', modeLabelEn:'Port', short:'口岸', shortEn:'Port',
+        name: portLabel ? portLabel + '过关' : '口岸过关',
+        nameEn: portEnName ? 'Cross ' + portEnName : (portLabel ? 'Cross ' + placeEn(portLabel) : 'Border crossing'),
+        plan: r.plan || 10, from: r.from || '', to: r.to || '', port: portName || r.port || '', region: r.region || ''
+      });
+      i++;
+      continue;
+    }
+    if (r.type === 'bus'){
+      const line = String(r.line || '巴士');
+      const to = r.to || '';
+      items.push({
+        mode:'bus', modeLabel:'巴士', modeLabelEn:'Bus', short:'巴士', shortEn:'Bus',
+        name: line + (to ? ' 往' + to : ''), nameEn: line + (to ? ' to ' + placeEn(to) : ''),
+        plan: r.plan || 5, line: line, from: r.from || '', to: to, region: r.region || ''
+      });
+      i++;
+      continue;
+    }
+    i++;
+  }
+
+  // 步行命名
+  items.forEach(function(it, idx){
+    if (it.mode !== 'walk') return;
+    if (idx === 0){
+      const toName = it.to || portLabel || '口岸';
+      it.name = '步行到' + toName;
+      it.nameEn = 'Walk to ' + placeEn(toName);
+    } else if (idx === items.length - 1){
+      it.name = '步行到' + destZh;
+      it.nameEn = 'Walk to ' + destEn;
+    } else {
+      const toName = it.to || '下一站';
+      it.name = '步行到' + toName;
+      it.nameEn = 'Walk to ' + placeEn(toName);
+    }
+  });
+
+  // 末端微段合并（最后一段主段之后，仅步行/巴士且总时长 <= 12 分钟）
+  let lastMajor = -1;
+  items.forEach(function(it, idx){ if (it.mode === 'port' || it.mode === 'metro' || it.mode === 'lrt') lastMajor = idx; });
+  if (lastMajor >= 0 && lastMajor < items.length - 2){
+    const tail = items.slice(lastMajor + 1);
+    const total = tail.reduce(function(a, x){ return a + (x.plan || 0); }, 0);
+    if (tail.length >= 2 && total <= 12 && tail.some(function(x){ return x.mode === 'walk'; })){
+      const merged = {
+        mode:'walk', modeLabel:'步行', modeLabelEn:'Walk', short:'步行', shortEn:'Walk',
+        name: '步行到' + destZh, nameEn: 'Walk to ' + destEn,
+        plan: total, from: tail[0].from || '', to: destZh,
+        region: (tail[tail.length - 1] && tail[tail.length - 1].region) || '', sub: tail
+      };
+      items = items.slice(0, lastMajor + 1).concat([merged]);
+    }
+  }
+
+  // 去掉异常短段 / 空段
+  items = items.filter(function(it){ return it.plan > 0 || it.mode === 'port'; });
+  return items;
+}
+
+function readSavedRoute(){
+  try {
+    const arr = JSON.parse(localStorage.getItem('terminus_path_route_v1') || 'null');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function routeFromAutoPlan(trip){
+  try {
+    if (!window.RoutePlanner || typeof window.RoutePlanner.planRoutes !== 'function') return null;
+    const cfg = trip.config || {};
+    if (!cfg.originCoord || !cfg.destinationCoord) return null;
+    const res = window.RoutePlanner.planRoutes(cfg, 'outbound');
+    let routes = (res && res.routes) || [];
+    routes = routes.filter(function(r){ return r && r.ok && Array.isArray(r.legs) && r.legs.length; });
+    if (!routes.length) return null;
+    routes.sort(function(a, b){ return (a.total || 9999) - (b.total || 9999); });
+    return { legs: routes[0].legs, port: routes[0].port || '' };
+  } catch (e) { return null; }
+}
+
+function buildSnapshot(trip, now){
+  let raw = readSavedRoute();
+  let source = 'saved';
+  let port = trip.checkin.morningPort || trip.config.mainPort || '';
+  if (!raw.length){
+    const auto = routeFromAutoPlan(trip);
+    if (auto){ raw = auto.legs; port = auto.port || port; source = 'auto'; }
+  }
+  if (!raw.length) return null;
+  if (source === 'saved') port = inferSavedPort(raw, port, trip);
+  const legs = normalizeLegs(raw, { trip: trip, port: port });
+  if (!legs.length) return null;
+  return {
+    v: 1,
+    date: trip.date,
+    morningOut: trip.checkin.morningOut,
+    source: source,
+    port: port || '',
+    legs: legs,
+    dest: destLabels(trip),
+    createdAt: now
+  };
+}
+
+function loadSnapshot(){
+  try {
+    const s = JSON.parse(localStorage.getItem(REM_KEY) || 'null');
+    if (s && s.v === 1 && Array.isArray(s.legs) && s.legs.length && s.morningOut) return s;
+  } catch (e) {}
+  return null;
+}
+function saveSnapshot(s){ try { localStorage.setItem(REM_KEY, JSON.stringify(s)); } catch (e) {} }
+function clearSnapshot(){ try { localStorage.removeItem(REM_KEY); } catch (e) {} }
+
+/* ================= 纯计算：墙钟 → 当前段 / 下一段 / ETA ================= */
+function computeWeather(ctx){ return ctx.weather || { szRain:false, hkRain:false }; }
+function rainForLeg(leg, ctx){
+  if (!leg || leg.mode !== 'walk') return false;
+  const w = computeWeather(ctx);
+  if (leg.region === 'hk') return !!w.hkRain;
+  if (leg.region === 'sz') return !!w.szRain;
+  return !!(w.szRain || w.hkRain);
+}
+function liveEntry(cache, key, now){
+  if (!cache) return null;
+  const e = cache[key];
+  if (!e || !Array.isArray(e.deps) || !e.deps.length) return null;
+  if (!isFinite(e.at) || now - e.at > LIVE_TTL || e.at > now + 5 * 60000) return null;
+  return e;
+}
+function pickDeparture(deps, notBefore){
+  for (let i = 0; i < deps.length; i++){
+    if (deps[i] >= notBefore + 30000) return deps[i];
+  }
+  return null;
+}
+
+function predictLeg(leg, startMs, ctx, now){
+  const lang = ctx.lang || 'zh';
+  if (leg.mode === 'walk'){
+    const rain = rainForLeg(leg, ctx);
+    const dur = leg.plan * (rain ? RAIN_FACTOR : 1);
+    return {
+      start: startMs, end: startMs + dur * 60000, departAt: null, wait: 0, ride: dur,
+      source: rain ? 'rain' : 'walk', live: false, rain: rain, risk: false,
+      detail: L(lang, '步行约 ' + roundMin(dur) + ' 分钟', 'Walk ~' + roundMin(dur) + ' min')
+    };
+  }
+  if (leg.mode === 'port'){
+    const q = ctx.portQueue;
+    const hk = hkQueueInfo(q && typeof q.arr === 'number' ? q.arr : null);
+    const dur = SZ_PORT_MIN + hk.min;
+    return {
+      start: startMs, end: startMs + dur * 60000, departAt: null, wait: 0, ride: dur,
+      source: 'mixed', live: true, rain: false, risk: false, portLevel: hk.level, portHk: hk.min,
+      detail: ''
+    };
+  }
+  if (leg.mode === 'bus'){
+    const entry = liveEntry(ctx.live && ctx.live.bus, 'bus|' + leg.line + '|' + leg.from + '|' + leg.to, now);
+    let dep = entry ? pickDeparture(entry.deps, startMs) : null;
+    let src = dep != null ? 'live' : 'estimate';
+    if (dep == null){
+      dep = startMs + WAIT_EST.bus * 60000;
+    }
+    const wait = Math.max(0, (dep - startMs) / 60000);
+    const ride = leg.plan;
+    const risk = wait < 2;
+    const detail = src === 'live'
+      ? L(lang, '下一班 ' + fmtHM(dep) + ' · 等候 ' + roundMin(wait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
+                 'Next ' + fmtHM(dep) + ' · wait ' + roundMin(wait) + ' min · ride ' + roundMin(ride) + ' min')
+      : L(lang, '预估 ' + fmtHM(dep) + ' · 等候 ' + roundMin(wait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
+                 'Est. ' + fmtHM(dep) + ' · wait ' + roundMin(wait) + ' min · ride ' + roundMin(ride) + ' min');
+    return {
+      start: startMs, end: dep + ride * 60000, departAt: dep, wait: wait, ride: ride,
+      source: src, live: src === 'live', rain: false, risk: risk, detail: detail
+    };
+  }
+  if (leg.mode === 'metro' || leg.mode === 'lrt'){
+    let cursor = startMs;
+    let firstWait = null, firstSource = 'estimate', firstDep = null;
+    let rideTotal = 0, transferTotal = 0, anyLive = false;
+    const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to, plan: leg.plan }];
+    for (let i = 0; i < subs.length; i++){
+      const sub = subs[i];
+      if (sub.kind === 'transfer'){
+        cursor += (sub.plan || 0) * 60000;
+        transferTotal += sub.plan || 0;
+        continue;
+      }
+      const isLrt = sub.kind === 'lrt';
+      const key = (isLrt ? 'lrt' : 'mtr') + '|' + sub.line + '|' + sub.from + '|' + sub.to;
+      const entry = liveEntry(isLrt ? (ctx.live && ctx.live.lrt) : (ctx.live && ctx.live.mtr), key, now);
+      let dep = entry ? pickDeparture(entry.deps, cursor) : null;
+      let subLive = dep != null;
+      if (dep == null) dep = cursor + (isLrt ? WAIT_EST.lrt : WAIT_EST.metro) * 60000;
+      const wait = Math.max(0, (dep - cursor) / 60000);
+      if (firstWait == null){ firstWait = wait; firstSource = subLive ? 'live' : 'estimate'; firstDep = dep; }
+      if (subLive) anyLive = true;
+      cursor = dep + (sub.plan || 0) * 60000;
+      rideTotal += sub.plan || 0;
+    }
+    const ride = rideTotal + transferTotal;
+    const src = (firstSource === 'live') ? 'live' : 'estimate';
+    const risk = (firstWait != null && firstWait < 2);
+    const detail = src === 'live'
+      ? L(lang, '下一班 ' + fmtHM(firstDep) + ' · 等候 ' + roundMin(firstWait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
+                 'Next ' + fmtHM(firstDep) + ' · wait ' + roundMin(firstWait) + ' min · ride ' + roundMin(ride) + ' min')
+      : L(lang, '预估 ' + fmtHM(firstDep) + ' · 等候 ' + roundMin(firstWait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
+                 'Est. ' + fmtHM(firstDep) + ' · wait ' + roundMin(firstWait) + ' min · ride ' + roundMin(ride) + ' min');
+    return {
+      start: startMs, end: cursor, departAt: firstDep, wait: firstWait || 0, ride: ride,
+      source: src, live: src === 'live' || anyLive, rain: false, risk: risk, detail: detail
+    };
+  }
+  return { start: startMs, end: startMs + 60000, departAt: null, wait: 0, ride: 1, source: 'estimate', live: false, rain: false, risk: false, detail: '' };
+}
+
+function anchorFromLeg(l){
+  return {
+    start: l.start, end: l.end, departAt: l.departAt, wait: l.wait, ride: l.ride,
+    source: l.source, live: l.live, detail: l.detail, risk: l.risk, rain: l.rain,
+    portLevel: l.portLevel, portHk: l.portHk
+  };
+}
+
+function computeState(snap, now, ctx){
+  // 墙钟推导 + 已观测锚点：已经走过的段固定，当前/未来段才接受实时与天气变化；
+  // 这样雨天/口岸排队/班次更新不会把进度“拉回”到已经走过的段。
+  const prevAnchors = (snap.anchors && typeof snap.anchors === 'object') ? snap.anchors : {};
+  // 若上次计算时口岸排队还没加载（portLevel=null），本次已拿到排队数据，则从该口岸段起
+  // 丢弃旧锚点并用真实排队重算，避免把“加载中兜底 5 分钟”永久冻结。
+  let ignoreAnchorsFrom = Infinity;
+  if (ctx && ctx.portQueue && typeof ctx.portQueue.arr === 'number'){
+    for (let i = 0; i < snap.legs.length; i++){
+      if (snap.legs[i].mode === 'port' && prevAnchors[i] && prevAnchors[i].portLevel == null){ ignoreAnchorsFrom = i; break; }
+    }
+  }
+  const legs = [];
+  const pending = [];
+  let cursor = snap.morningOut;
+  let currentIndex = -1;
+  for (let i = 0; i < snap.legs.length; i++){
+    const leg = snap.legs[i];
+    const prev = (i < ignoreAnchorsFrom) ? prevAnchors[i] : null;
+    if (prev && isFinite(prev.start) && isFinite(prev.end) && now >= prev.end){
+      const fixed = {
+        index: i, leg: leg, start: prev.start, end: prev.end, departAt: prev.departAt,
+        wait: prev.wait || 0, ride: prev.ride || 0, source: prev.source || 'estimate',
+        live: !!prev.live, detail: prev.detail || '', risk: !!prev.risk, rain: !!prev.rain,
+        portLevel: prev.portLevel, portHk: prev.portHk
+      };
+      legs.push(fixed);
+      pending.push(anchorFromLeg(fixed));
+      cursor = prev.end;
+      continue;
+    }
+    const pred = predictLeg(leg, cursor, ctx, now);
+    const row = {
+      index: i, leg: leg,
+      start: cursor, end: pred.end, departAt: pred.departAt, wait: pred.wait, ride: pred.ride,
+      source: pred.source, live: pred.live, detail: pred.detail, risk: pred.risk, rain: pred.rain,
+      portLevel: pred.portLevel, portHk: pred.portHk
+    };
+    legs.push(row);
+    pending.push(anchorFromLeg(row));
+    if (currentIndex < 0 && now < pred.end) currentIndex = i;
+    cursor = pred.end;
+  }
+  if (currentIndex < 0) currentIndex = legs.length - 1;
+  const anchors = {};
+  for (let i = 0; i <= currentIndex; i++) anchors[i] = pending[i];
+  const arrived = now >= legs[legs.length - 1].end;
+  const current = legs[currentIndex];
+  const remaining = Math.max(0, current.end - now);
+  const total = Math.max(1, current.end - current.start);
+  const ratio = remaining / total;
+  const canNext = !arrived && currentIndex + 1 < legs.length;
+  const showNext = canNext && ratio <= 0.2 + 1e-9;
+  const next = (currentIndex + 1 < legs.length) ? legs[currentIndex + 1] : null;
+  const nextNext = (currentIndex + 2 < legs.length) ? legs[currentIndex + 2] : null;
+  const eta = legs[legs.length - 1].end;
+  const rainFlag = rainForLeg(current.leg, ctx);
+  return {
+    now: now, legs: legs, currentIndex: currentIndex, current: current,
+    arrived: arrived, remaining: remaining, total: total, ratio: ratio,
+    showNext: showNext, next: next, nextNext: nextNext, eta: eta,
+    rain: rainFlag, portQueue: (ctx.portQueue && typeof ctx.portQueue.arr === 'number') ? ctx.portQueue.arr : null,
+    anchors: anchors
+  };
+}
+
+function nextSourceMeta(nextLeg, nextPred, state, ctx){
+  const lang = ctx.lang || 'zh';
+  if (!nextLeg || !nextPred) return { cls: '', text: '' };
+  if (nextLeg.leg.mode === 'walk'){
+    const rain = nextPred.rain;
+    return rain ? { cls:'rain', text: L(lang, '雨中步速', 'Rain pace') } : { cls:'walk', text: L(lang, '步速估算', 'Pace est.') };
+  }
+  if (nextLeg.leg.mode === 'port'){
+    return { cls:'mixed', text: L(lang, '实时 + 估算', 'Live + est.') };
+  }
+  if (nextPred.source === 'live') return { cls:'live', text: L(lang, '实时班次', 'Live') };
+  return { cls:'estimate', text: L(lang, '预估', 'Est.') };
+}
+
+/* ================= 实时适配器 ================= */
+function parseWhen(raw){
+  if (!raw) return NaN;
+  const s = String(raw).trim();
+  if (!s) return NaN;
+  if (/[zZ]|[+-]\d\d:\d\d$/.test(s)) return Date.parse(s);
+  return Date.parse(s.replace(' ', 'T') + '+08:00');
+}
+
+function scheduleUrl(lineCode, stationCode){
+  return 'https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=' + encodeURIComponent(lineCode) + '&sta=' + encodeURIComponent(stationCode);
+}
+async function fetchJson(url, timeoutMs){
+  const ctrl = new AbortController();
+  const timer = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 8000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+
+function pickMtrDirection(line, from, to, data){
+  const st = line.stations || [];
+  const fi = st.findIndex(function(s){ return s.zh === from || s.en === from; });
+  const ti = st.findIndex(function(s){ return s.zh === to || s.en === to; });
+  const dirs = ['UP','DOWN'];
+  if (fi < 0 || ti < 0) return { dir:'UP', deps:[] };
+  const wantForward = ti > fi;
+  let best = null;
+  dirs.forEach(function(dir){
+    const trains = data[dir] || [];
+    const fits = [];
+    trains.forEach(function(tr){
+      const destIdx = st.findIndex(function(s){ return s.code === tr.dest; });
+      if (destIdx < 0) return;
+      const ok = wantForward ? destIdx >= ti : destIdx <= ti;
+      if (ok) fits.push({ tr: tr, destIdx: destIdx });
+    });
+    if (fits.length){
+      // 优先终点离目标站最近的（同方向分支中更贴近目标）
+      fits.sort(function(a,b){ return Math.abs(a.destIdx - ti) - Math.abs(b.destIdx - ti); });
+      if (!best || fits.length > best.fits.length) best = { dir: dir, fits: fits };
+    }
+  });
+  if (best) return { dir: best.dir, fits: best.fits };
+  // 兜底：选有车且终点方向与目标一致的方向；再兜底 UP
+  return { dir: (data.UP && data.UP.length) ? 'UP' : 'DOWN', fits: [] };
+}
+
+async function fetchMtrSchedule(lineName, from, to){
+  const md = mtrData();
+  if (!md || !md.lines) return null;
+  const line = Object.keys(md.lines).map(function(k){ return md.lines[k]; }).find(function(l){ return l.name === lineName || l.en === lineName; });
+  if (!line) return null;
+  const fromSt = (line.stations || []).find(function(s){ return s.zh === from || s.en === from; });
+  if (!fromSt) return null;
+  const j = await fetchJson(scheduleUrl(line.code, fromSt.code), 7000);
+  const data = j && j.data && j.data[line.code + '-' + fromSt.code];
+  if (!data) return null;
+  const pick = pickMtrDirection(line, from, to, data);
+  const at = Date.now();
+  const deps = [];
+  const src = pick.fits.length ? pick.fits.map(function(x){ return x.tr; }) : (data[pick.dir] || []);
+  src.forEach(function(tr){
+    let ms = NaN;
+    if (tr.time) ms = parseWhen(tr.time);
+    if (!isFinite(ms) && typeof tr.ttnt === 'number') ms = at + tr.ttnt * 60000;
+    if (isFinite(ms)) deps.push(ms);
+  });
+  deps.sort(function(a,b){ return a - b; });
+  const uniq = [];
+  deps.forEach(function(x){ if (!uniq.length || x - uniq[uniq.length - 1] > 10000) uniq.push(x); });
+  if (!uniq.length) return null;
+  return { at: at, deps: uniq.slice(0, 6) };
+}
+
+async function fetchLrtSchedule(lineName, from, to){
+  const ld = lrtData();
+  if (!ld || !ld.routes) return null;
+  const code = lrtCode(lineName);
+  const route = ld.routes[code];
+  if (!route) return null;
+  const fromSt = (route.stations || []).find(function(s){ return s.zh === from || s.en === from; });
+  if (!fromSt) return null;
+  const j = await fetchJson('https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=' + encodeURIComponent(fromSt.code) + '&with_special=1', 7000);
+  const simp = window.__LRT_DEST_SIMPLIFIED || {};
+  const stations = route.stations || [];
+  const ti = stations.findIndex(function(s){ return s.zh === to || s.en === to; });
+  const at = Date.now();
+  const deps = [];
+  (j.platform_list || []).forEach(function(pl){
+    (pl.route_list || []).forEach(function(tr){
+      if (String(tr.route_no) !== String(code)) return;
+      const destZh = simp[tr.dest_ch] || tr.dest_ch || '';
+      const di = stations.findIndex(function(s){ return s.zh === destZh; });
+      const ok = di < 0 || ti < 0 || di >= ti;
+      if (!ok) return;
+      const mins = parseFloat(tr.ttnt);
+      if (isFinite(mins)) deps.push(at + mins * 60000);
+    });
+  });
+  deps.sort(function(a,b){ return a - b; });
+  const uniq = [];
+  deps.forEach(function(x){ if (!uniq.length || x - uniq[uniq.length - 1] > 10000) uniq.push(x); });
+  if (!uniq.length) return null;
+  return { at: at, deps: uniq.slice(0, 6) };
+}
+
+async function ensureRailLive(leg, now){
+  if (!leg || leg.mode !== 'metro') return;
+  const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to }];
+  for (const sub of subs){
+    if (sub.kind === 'transfer') continue;
+    const isLrt = sub.kind === 'lrt';
+    const key = (isLrt ? 'lrt' : 'mtr') + '|' + sub.line + '|' + sub.from + '|' + sub.to;
+    const cache = isLrt ? live.lrt : live.mtr;
+    const cur = cache[key];
+    if (cur && now - cur.at < 40000) continue;
+    try {
+      const res = isLrt ? await fetchLrtSchedule(sub.line, sub.from, sub.to) : await fetchMtrSchedule(sub.line, sub.from, sub.to);
+      if (res) cache[key] = res;
+    } catch (e) {}
+  }
+}
+
+async function loadNlbMeta(){
+  if (nlbMetaMem) return nlbMetaMem;
+  try {
+    const cached = JSON.parse(localStorage.getItem(NLB_META_KEY) || 'null');
+    if (cached && cached.at && Date.now() - cached.at < 12 * 3600000 && Array.isArray(cached.routes)){ nlbMetaMem = cached.routes; return nlbMetaMem; }
+  } catch (e) {}
+  const j = await fetchJson('https://rt.data.gov.hk/v1/transport/nlb/route.php?action=list', 9000);
+  const routes = (j.routes || []).map(function(r){
+    return { id: r.routeId, no: String(r.routeNo || '').trim(), nameS: r.routeName_s || '', nameE: r.routeName_e || '' };
+  });
+  nlbMetaMem = routes;
+  try { localStorage.setItem(NLB_META_KEY, JSON.stringify({ at: Date.now(), routes: routes })); } catch (e) {}
+  return routes;
+}
+async function loadNlbStops(routeId){
+  if (nlbStopCache[routeId]) return nlbStopCache[routeId];
+  const j = await fetchJson('https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=list&routeId=' + encodeURIComponent(routeId), 9000);
+  const stops = (j.stops || []).map(function(s){
+    return { id: s.stopId, names: [s.stopName_s, s.stopName_c, s.stopName_e].filter(Boolean) };
+  });
+  nlbStopCache[routeId] = stops;
+  return stops;
+}
+function nlbStopMatches(stop, name){
+  const n = normName(name);
+  if (!n) return false;
+  return stop.names.some(function(sn){ const x = normName(sn); return x && (x === n || x.indexOf(n) > -1 || n.indexOf(x) > -1); });
+}
+async function resolveNlbStop(leg){
+  let cached = {};
+  try { cached = JSON.parse(localStorage.getItem(NLB_RESOLVE_KEY) || '{}') || {}; } catch (e) {}
+  const ck = leg.line + '|' + leg.from + '|' + leg.to;
+  if (cached[ck] && cached[ck].routeId && cached[ck].stopId) return cached[ck];
+  const meta = await loadNlbMeta();
+  const cands = meta.filter(function(r){ return r.no === leg.line; });
+  for (const c of cands){
+    try {
+      const stops = await loadNlbStops(c.id);
+      const fi = stops.findIndex(function(s){ return nlbStopMatches(s, leg.from); });
+      const ti = stops.findIndex(function(s){ return nlbStopMatches(s, leg.to); });
+      if (fi > -1 && (ti < 0 || ti >= fi)){
+        const out = { routeId: c.id, stopId: stops[fi].id };
+        cached[ck] = out;
+        try { localStorage.setItem(NLB_RESOLVE_KEY, JSON.stringify(cached)); } catch (e) {}
+        return out;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+async function fetchNlbEta(leg){
+  const target = await resolveNlbStop(leg);
+  if (!target) return null;
+  const j = await fetchJson('https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=estimatedArrivals&routeId=' + encodeURIComponent(target.routeId) + '&stopId=' + encodeURIComponent(target.stopId) + '&language=cn', 8000);
+  const at = Date.now();
+  const deps = [];
+  (j.estimatedArrivals || []).forEach(function(x){
+    let ms = parseWhen(x.estimatedArrivalTime);
+    if (!isFinite(ms) && x.eta) ms = parseWhen(x.eta);
+    if (isFinite(ms) && ms > at - 60000) deps.push(ms);
+  });
+  deps.sort(function(a,b){ return a - b; });
+  if (!deps.length) return null;
+  return { at: at, deps: deps.slice(0, 5) };
+}
+async function ensureBusLive(leg, now){
+  if (!leg || leg.mode !== 'bus') return;
+  const key = 'bus|' + leg.line + '|' + leg.from + '|' + leg.to;
+  const cur = live.bus[key];
+  if (cur && now - cur.at < 40000) return;
+  // 首版实时：屿巴 B2P；其他巴士用保守预估
+  if (leg.line !== 'B2P') return;
+  try {
+    const res = await fetchNlbEta(leg);
+    if (res) live.bus[key] = res;
+  } catch (e) {}
+}
+
+
+/* ================= ETA 回放 / 评分 / 影子模式 ================= */
+function etaClamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function etaMedian(xs){
+  if (!xs || !xs.length) return null;
+  const a = xs.slice().sort(function(x,y){ return x-y; });
+  const m = Math.floor(a.length/2);
+  return a.length % 2 ? a[m] : (a[m-1] + a[m]) / 2;
+}
+function etaPercentile(sorted, p){
+  if (!sorted || !sorted.length) return null;
+  const i = Math.min(sorted.length - 1, Math.max(0, Math.ceil(p * sorted.length) - 1));
+  return sorted[i];
+}
+function etaLoadStore(){
+  try {
+    const s = JSON.parse(localStorage.getItem(ETA_LOG_KEY) || 'null');
+    if (s && s.v === 1 && s.trips && typeof s.trips === 'object') return s;
+  } catch (e) {}
+  return { v: 1, trips: {} };
+}
+function etaSaveStore(store){
+  try {
+    const keys = Object.keys(store.trips).sort(function(a,b){
+      return (store.trips[b].updatedAt || 0) - (store.trips[a].updatedAt || 0);
+    });
+    keys.slice(ETA_MAX_TRIPS).forEach(function(k){ delete store.trips[k]; });
+    localStorage.setItem(ETA_LOG_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+function etaTripKey(date, morningOut){ return String(date || '') + ':' + String(morningOut || 0); }
+function etaLatestPrediction(rec, actualAt){
+  if (!rec || !rec.predictions || !rec.predictions.length) return null;
+  let best = null;
+  rec.predictions.forEach(function(p){ if (p && p.at <= actualAt + 5000) best = p; });
+  return best || rec.predictions[rec.predictions.length - 1];
+}
+/* 影子规则（只用此前已记录真实到达的行程，因果、不触碰当前预测）：
+   真实误差 = 实际到达 - 预测 ETA；下一步影子 ETA = 原 ETA + 最近真实误差中位数。 */
+function etaShadowOffset(store, key, at){
+  const rows = Object.keys(store.trips).map(function(k){ return store.trips[k]; }).filter(function(r){
+    return r && r.key !== key && r.truth && (r.truth.source === 'manual' || r.truth.source === 'gps')
+      && r.truth.recordedAt <= at && r.predictions && r.predictions.length;
+  }).sort(function(a,b){ return a.truth.actualAt - b.truth.actualAt; });
+  const win = rows.slice(-ETA_SHADOW_WINDOW);
+  const errs = [];
+  win.forEach(function(r){
+    const p = etaLatestPrediction(r, r.truth.actualAt);
+    if (p && isFinite(p.eta)) errs.push((r.truth.actualAt - p.eta) / 60000);
+  });
+  if (errs.length < ETA_SHADOW_MIN_TRUTH) return { offsetMin: null, truthCount: errs.length };
+  const med = etaClamp(etaMedian(errs), -ETA_SHADOW_CLAMP_MIN, ETA_SHADOW_CLAMP_MIN);
+  return { offsetMin: Math.round(med * 10) / 10, truthCount: errs.length };
+}
+function etaMaybeLogPrediction(trip, st, opts){
+  try {
+    if (!trip || !trip.checkin || !trip.checkin.morningOut || !st || !st.legs || !st.legs.length) return;
+    const now = Date.now();
+    const ci = trip.checkin;
+    const key = etaTripKey(ci.date, ci.morningOut);
+    const store = etaLoadStore();
+    let rec = store.trips[key];
+    if (!rec){
+      rec = { key: key, date: ci.date, morningOut: ci.morningOut, port: (snapshot && snapshot.port) || ci.morningPort || '', createdAt: now, updatedAt: now, predictions: [], truth: null };
+      store.trips[key] = rec;
+    }
+    const prev = rec.predictions[rec.predictions.length - 1];
+    const etaMs = Math.round(st.eta / 1000) * 1000;
+    const reason = (opts && opts.reason) || 'tick';
+    const showNext = !!st.showNext;
+    const material = !prev || Math.abs(etaMs - prev.eta) >= 60000 || prev.currentIndex !== st.currentIndex || prev.showNext !== showNext
+      || reason === 'resume' || reason === 'live' || reason === 'port' || (now - prev.at >= 5 * 60000);
+    if (!material) return;
+    if (prev && now - prev.at < 30000 && Math.abs(etaMs - prev.eta) < 60000 && prev.currentIndex === st.currentIndex && prev.showNext === showNext && reason !== 'resume' && reason !== 'live') return;
+    const portIdx = st.legs.findIndex(function(l){ return l.leg.mode === 'port'; });
+    const hk = st.legs.filter(function(l){ return portIdx >= 0 ? l.index > portIdx : l.leg.region === 'hk'; }).map(function(l){
+      return { name: l.leg.name, mode: l.leg.mode, eta: Math.round(l.end / 1000) * 1000, source: l.source, live: !!l.live };
+    });
+    const shadow = etaShadowOffset(store, key, now);
+    rec.predictions.push({
+      at: now, eta: etaMs, currentIndex: st.currentIndex, current: st.current.leg.name, showNext: showNext,
+      next: st.next ? { name: st.next.leg.name, eta: Math.round(st.next.end / 1000) * 1000, source: st.next.source } : null,
+      hk: hk,
+      shadowEta: shadow.offsetMin == null ? null : Math.round((etaMs + shadow.offsetMin * 60000) / 1000) * 1000,
+      shadowOffsetMin: shadow.offsetMin, shadowTruthN: shadow.truthCount, reason: reason
+    });
+    if (rec.predictions.length > ETA_MAX_PREDICTIONS) rec.predictions = rec.predictions.slice(-ETA_MAX_PREDICTIONS);
+    rec.updatedAt = now; rec.closed = false;
+    etaSaveStore(store);
+  } catch (e) {}
+}
+function etaRecordTruth(trip, now){
+  try {
+    const ci = trip && trip.checkin;
+    if (!ci || !ci.morningOut || !ci.morningIn) return;
+    const key = etaTripKey(ci.date, ci.morningOut);
+    const store = etaLoadStore();
+    const rec = store.trips[key];
+    if (!rec || !rec.predictions || !rec.predictions.length) return;
+    const source = ci.autoGeo === true ? 'gps' : (ci.autoIn === true ? 'eta' : 'manual');
+    rec.truth = { actualAt: ci.morningIn, source: source, autoIn: !!ci.autoIn, autoGeo: !!ci.autoGeo, recordedAt: now };
+    rec.closed = true; rec.updatedAt = now;
+    etaSaveStore(store);
+  } catch (e) {}
+}
+function etaClearTruth(trip){
+  try {
+    const ci = trip && trip.checkin;
+    if (!ci || !ci.morningOut) return;
+    const key = etaTripKey(ci.date, ci.morningOut);
+    const store = etaLoadStore();
+    const rec = store.trips[key];
+    if (rec && rec.truth){ rec.truth = null; rec.closed = false; rec.updatedAt = Date.now(); etaSaveStore(store); }
+  } catch (e) {}
+}
+function etaDiscardDraft(ci){
+  try {
+    if (!ci || !ci.morningOut) return;
+    const key = etaTripKey(ci.date, ci.morningOut);
+    const store = etaLoadStore();
+    const rec = store.trips[key];
+    if (rec && !rec.truth){ delete store.trips[key]; etaSaveStore(store); }
+  } catch (e) {}
+}
+function etaBaseMetrics(samples, tol){
+  const abs = [], signed = [];
+  (samples || []).forEach(function(s){
+    const e = (s.actualAt - s.predictedAt) / 60000;
+    if (!isFinite(e)) return;
+    signed.push(e); abs.push(Math.abs(e));
+  });
+  abs.sort(function(a,b){ return a-b; });
+  const n = signed.length;
+  const late = signed.filter(function(e){ return e > tol; }).length;
+  const early = signed.filter(function(e){ return e < -tol; }).length;
+  const onTime = n - late - early;
+  return {
+    n: n, p50: etaPercentile(abs, 0.5), p90: etaPercentile(abs, 0.9), bias: etaMedian(signed),
+    late: late, early: early, onTime: onTime,
+    latePct: n ? Math.round(late / n * 100) : 0, earlyPct: n ? Math.round(early / n * 100) : 0
+  };
+}
+/* 仅用 manual / gps 的真实到达评分；autoIn（按 ETA 自动补记）不是独立真值，单列不计入误差。
+   err = 实际到达 - 预测 ETA：> +tol = 晚到（预测偏早/乐观）；< -tol = 过早（预测偏保守）。 */
+function etaScoreTrips(trips, opts){
+  opts = opts || {};
+  const tol = opts.toleranceMin != null ? opts.toleranceMin : ETA_TOLERANCE_MIN;
+  const raw = [], shadow = [];
+  let truthTrips = 0, autoExcluded = 0, noPrediction = 0;
+  (trips || []).forEach(function(rec){
+    if (!rec || !rec.truth) return;
+    truthTrips++;
+    if (rec.truth.source !== 'manual' && rec.truth.source !== 'gps'){ autoExcluded++; return; }
+    const p = etaLatestPrediction(rec, rec.truth.actualAt);
+    if (!p || !isFinite(p.eta)){ noPrediction++; return; }
+    raw.push({ actualAt: rec.truth.actualAt, predictedAt: p.eta });
+    if (p.shadowEta != null && isFinite(p.shadowEta)) shadow.push({ actualAt: rec.truth.actualAt, predictedAt: p.shadowEta });
+  });
+  return {
+    toleranceMin: tol, truthTrips: truthTrips, scored: raw.length, autoExcluded: autoExcluded,
+    noPrediction: noPrediction, raw: etaBaseMetrics(raw, tol),
+    shadow: shadow.length ? etaBaseMetrics(shadow, tol) : null, shadowPairs: shadow.length
+  };
+}
+/* 对任意基准样本做按时间顺序的回放：影子偏移只用此前真实到达（walk-forward），不改原预测。 */
+function etaWalkForward(items, opts){
+  opts = opts || {};
+  const tol = opts.toleranceMin != null ? opts.toleranceMin : ETA_TOLERANCE_MIN;
+  const list = (items || []).filter(function(x){ return x && isFinite(x.actualAt) && Array.isArray(x.predictions) && x.predictions.length; })
+    .sort(function(a,b){ return a.actualAt - b.actualAt; });
+  const rawSamples = [], shadowSamples = [];
+  const stageRaw = {}, stageShadow = {};
+  const details = [];
+  list.forEach(function(item, idx){
+    const prior = list.slice(0, idx);
+    const errs = [];
+    prior.forEach(function(p){
+      const last = p.predictions[p.predictions.length - 1];
+      if (last && isFinite(last.eta)) errs.push((p.actualAt - last.eta) / 60000);
+    });
+    const win = errs.slice(-ETA_SHADOW_WINDOW);
+    let offsetMin = null;
+    if (win.length >= ETA_SHADOW_MIN_TRUTH) offsetMin = Math.round(etaClamp(etaMedian(win), -ETA_SHADOW_CLAMP_MIN, ETA_SHADOW_CLAMP_MIN) * 10) / 10;
+    const rows = [];
+    item.predictions.forEach(function(p){
+      if (!isFinite(p.eta)) return;
+      const label = p.label || 'pred';
+      const raw = { actualAt: item.actualAt, predictedAt: p.eta };
+      rawSamples.push(raw);
+      if (!stageRaw[label]) stageRaw[label] = [];
+      stageRaw[label].push(raw);
+      let shadow = null;
+      if (offsetMin != null){
+        shadow = { actualAt: item.actualAt, predictedAt: p.eta + offsetMin * 60000 };
+        shadowSamples.push(shadow);
+        if (!stageShadow[label]) stageShadow[label] = [];
+        stageShadow[label].push(shadow);
+      }
+      rows.push({ label: label, rawEta: p.eta, shadowEta: shadow ? shadow.predictedAt : null, errorMin: Math.round((item.actualAt - p.eta) / 60000 * 10) / 10 });
+    });
+    details.push({ key: item.key, actualAt: item.actualAt, offsetMin: offsetMin, truthCount: win.length, predictions: rows });
+  });
+  const byStage = {};
+  Object.keys(stageRaw).forEach(function(k){
+    byStage[k] = {
+      raw: etaBaseMetrics(stageRaw[k], tol),
+      shadow: stageShadow[k] && stageShadow[k].length ? etaBaseMetrics(stageShadow[k], tol) : null,
+      shadowPairs: stageShadow[k] ? stageShadow[k].length : 0
+    };
+  });
+  return {
+    toleranceMin: tol, trips: list.length, raw: etaBaseMetrics(rawSamples, tol),
+    shadow: shadowSamples.length ? etaBaseMetrics(shadowSamples, tol) : null, shadowPairs: shadowSamples.length,
+    byStage: byStage, details: details
+  };
+}
+function etaStoreSummary(){
+  const store = etaLoadStore();
+  const trips = Object.keys(store.trips).map(function(k){ return store.trips[k]; });
+  const score = etaScoreTrips(trips);
+  return Object.assign({ version: 1, trips: trips.length, shadowMinTruth: ETA_SHADOW_MIN_TRUTH, toleranceMin: ETA_TOLERANCE_MIN }, score);
+}
+
+/* ================= 模块状态（仅内部计算，不渲染提示页） ================= */
+let active = false;
+let snapshot = null;
+let currentTrip = null;
+let lastTrip = null;
+let lastState = null;
+let lastNext = null;
+let notice = null;
+let silentUntil = 0;
+let busy = false;
+let pendingSync = false;
+let booted = false;
+let timer = null;
+let refreshTimer = null;
+
+function tripActive(trip){
+  if (!trip) return false;
+  const ci = trip.checkin || {};
+  if (trip.effectiveDay !== 'today') return false;
+  if (trip.isRest || trip.suspended) return false;
+  if (ci.date !== trip.date) return false;
+  if (!ci.morningOut || ci.morningIn || ci.morningSaved) return false;
+  const elapsed = trip.now - ci.morningOut;
+  if (!(elapsed >= -60000 && elapsed < MAX_TRIP_MS)) return false;
+  return true;
+}
+
+function refreshTrip(){
+  try { currentTrip = (window.TerminusTrip && window.TerminusTrip.get) ? window.TerminusTrip.get() : null; } catch (e) { currentTrip = null; }
+  return currentTrip;
+}
+
+function buildOrLoadSnapshot(trip, now){
+  if (!trip || !trip.checkin || !trip.checkin.morningOut) return null;
+  const mind = trip.checkin.morningOut;
+  let snap = snapshot || loadSnapshot();
+  if (!snap || snap.date !== trip.date || snap.morningOut !== mind){
+    snap = buildSnapshot(trip, now);
+    if (snap) saveSnapshot(snap);
+  }
+  snapshot = snap;
+  return snap;
+}
+
+function computeCtx(trip, now){
+  let portQueue = null;
+  if (snapshot && snapshot.port && window.TerminusTrip && window.TerminusTrip.getPortQueue){
+    try { portQueue = window.TerminusTrip.getPortQueue(snapshot.port); } catch (e) {}
+  }
+  return {
+    now: now, lang: (trip && trip.lang) || 'zh',
+    weather: (trip && trip.weather) || { szRain:false, hkRain:false },
+    portQueue: portQueue, live: live
+  };
+}
+function computeNow(snap, now, trip){
+  const st = computeState(snap, now, computeCtx(trip || currentTrip, now));
+  if (st && st.anchors) snapshot.anchors = st.anchors;
+  return st;
+}
+
+/* ================= 提示（只对实质变化） ================= */
+function nextInfo(st){
+  if (!st || !st.showNext || !st.next) return null;
+  const nx = st.next;
+  return {
+    legIndex: nx.index, name: nx.leg.name, mode: nx.leg.mode,
+    source: nx.source, live: nx.live,
+    depMs: nx.departAt, depTime: nx.departAt ? fmtHM(nx.departAt) : '',
+    arriveMs: nx.end, arriveTime: fmtHM(nx.end),
+    risk: !!nx.risk, rain: !!nx.rain
+  };
+}
+function deriveNotice(prevNext, curNext, prevState, curState, lang){
+  if (!curNext) return null;
+  if (!prevNext || prevNext.legIndex !== curNext.legIndex){
+    return curNext.risk ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn' } : null;
+  }
+  const sameNext = prevNext.legIndex === curNext.legIndex;
+  if (!sameNext) return null;
+  if (prevNext.source !== curNext.source && curNext.source === 'live'){
+    return { text: L(lang, '实时班次已到 · 下一班改为 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), 'Live added · next at ' + curNext.depTime + (curNext.risk ? ' (tight transfer)' : '')), tone: curNext.risk ? 'warn' : 'ok' };
+  }
+  if (prevNext.depMs != null && curNext.depMs != null && prevNext.depMs !== curNext.depMs){
+    const late = curNext.depMs > prevNext.depMs;
+    return { text: L(lang, (late ? '赶不上 ' : '可搭 ' ) + prevNext.depTime + ' · 已改 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), (late ? 'Missed ' : 'Now catch ') + prevNext.depTime + ' · now ' + curNext.depTime + (curNext.risk ? ' (tight)' : '')), tone: curNext.risk ? 'warn' : (late ? 'warn' : 'ok') };
+  }
+  const arriveShift = Math.abs((curNext.arriveMs || 0) - (prevNext.arriveMs || 0)) >= 2 * 60000;
+  if (arriveShift){
+    if (curNext.mode === 'port') {
+      const late = curNext.arriveMs > prevNext.arriveMs;
+      return { text: L(lang, '口岸排队' + (late ? '变长' : '缓解') + ' · 预计 ' + curNext.arriveTime + ' 完成', 'Port queue ' + (late ? 'longer' : 'shorter') + ' · est. ' + curNext.arriveTime), tone: late ? 'warn' : 'ok' };
+    }
+    if (curNext.mode === 'walk' && prevNext.rain !== curNext.rain){
+      return { text: L(lang, (curNext.rain ? '下雨 · 步行时间延长' : '雨停 · 步行时间缩短') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk longer' : 'Rain stopped · walk shorter') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok' };
+    }
+    return { text: L(lang, '预计到达时间调整至 ' + curNext.arriveTime, 'Arrival adjusted to ' + curNext.arriveTime), tone:'warn' };
+  }
+  if (prevNext.rain !== curNext.rain && (curNext.mode === 'walk' || curNext.mode === 'port')){
+    return { text: L(lang, (curNext.rain ? '下雨 · 步行变慢' : '雨停 · 步行恢复') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk slower' : 'Rain stopped · walk normal') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok' };
+  }
+  return undefined; // 保持不变
+}
+
+/* ================= 同步主循环 ================= */
+async function refreshLive(silent){
+  if (!active || !snapshot || live.refreshing) return;
+  if (document.hidden) return;
+  live.refreshing = true;
+  try {
+    const now = Date.now();
+    const trip = currentTrip || refreshTrip();
+    const st = computeNow(snapshot, now, trip);
+    const idxs = [st.currentIndex, st.currentIndex + 1, st.currentIndex + 2].filter(function(i){ return i >= 0 && i < snapshot.legs.length; });
+    const seen = {};
+    const jobs = [];
+    idxs.forEach(function(i){
+      if (seen[i]) return; seen[i] = 1;
+      const leg = snapshot.legs[i];
+      if (leg.mode === 'bus' && leg.line === 'B2P') jobs.push(ensureBusLive(leg, now));
+      if (leg.mode === 'metro') jobs.push(ensureRailLive(leg, now));
+    });
+    await Promise.allSettled(jobs);
+    live.lastRefreshAt = Date.now();
+  } finally {
+    live.refreshing = false;
+  }
+  sync({ reason:'live', silent: !!silent });
+}
+
+function onTripChange(reason){
+  if (busy){ pendingSync = true; return; }
+  if (reason === 'resume') silentUntil = Date.now() + SILENT_AFTER_RESUME_MS;
+  sync({ reason: reason || 'checkin' });
+  if (reason === 'resume'){ try { refreshLive(true); } catch (e) {} }
+}
+
+function sync(opts){
+  opts = opts || {};
+  if (busy){ pendingSync = true; return; }
+  busy = true;
+  try {
+    const now = Date.now();
+    const trip = refreshTrip();
+    const wasActive = active;
+    const prevCi = lastTrip && lastTrip.checkin ? lastTrip.checkin : null;
+    const prevMorningIn = prevCi ? prevCi.morningIn : null;
+    currentTrip = trip;
+
+    if (!tripActive(trip)){
+      active = false;
+      lastState = null; lastNext = null; notice = null;
+      // 到达（手动 / GPS / 自动）时记录真实到达；只把 manual / gps 当作独立真值
+      if (trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn) etaRecordTruth(trip, now);
+      // 撤销出门：丢弃本次未到达的预测草稿
+      if (prevCi && prevCi.morningOut && trip && trip.checkin && !trip.checkin.morningOut) etaDiscardDraft(prevCi);
+      if (trip && trip.checkin && !trip.checkin.morningOut && snapshot){ snapshot = null; clearSnapshot(); }
+      lastTrip = trip;
+      return;
+    }
+
+    const snap = buildOrLoadSnapshot(trip, now);
+    if (!snap || !snap.legs || !snap.legs.length){
+      active = false;
+      lastTrip = trip;
+      return;
+    }
+    snapshot = snap;
+    const portLoading = !!(trip.port && trip.port.loading);
+    const hadAnchors = !!(snap.anchors && Object.keys(snap.anchors).length);
+    if (portLoading && !hadAnchors) snap.anchors = null;
+    const ctx = computeCtx(trip, now);
+    const st = computeNow(snap, now, trip);
+    if (portLoading && !hadAnchors) {
+      snapshot.anchors = null;
+    } else {
+      try { if (snapshot && st && st.anchors) { snapshot.anchors = st.anchors; saveSnapshot(snapshot); } } catch (e) {}
+    }
+    const prevNext = lastNext;
+    const prevState = lastState;
+    active = true;
+
+    // 到达补全（由主应用 autoCheckinTick 执行；这里触发一次，避免等 30 秒）
+    try { if (window.TerminusTrip && window.TerminusTrip.runAutoCheckin) window.TerminusTrip.runAutoCheckin(); } catch (e) {}
+    const tripAfter = refreshTrip();
+    if (tripAfter && tripAfter.checkin && tripAfter.checkin.morningIn){
+      etaRecordTruth(tripAfter, now);
+      active = false; lastState = null; lastNext = null; notice = null;
+      lastTrip = tripAfter;
+      return;
+    }
+
+    // 撤销到岗：撤销上一笔到达真值；本次行程继续记录预测
+    if (prevMorningIn && !trip.checkin.morningIn) etaClearTruth(trip);
+    // 记录预测快照（用于回放 / 评分 / 影子规则）
+    etaMaybeLogPrediction(trip, st, opts);
+
+    // 内部继续计算当前段/下一段/提示状态，但不产出任何页面；供后续原生通知/短信/灵动岛使用
+    const lang = trip.lang || 'zh';
+    const curInfo = nextInfo(st);
+    let newNotice = undefined;
+    const silent = opts.silent || now < silentUntil || !wasActive;
+    if (silent){
+      newNotice = null;
+    } else if (curInfo){
+      newNotice = deriveNotice(prevNext, curInfo, prevState, st, lang);
+      if (newNotice === undefined) newNotice = notice;
+    } else {
+      newNotice = null;
+    }
+    if (prevState && st.currentIndex !== prevState.currentIndex) newNotice = (curInfo && curInfo.risk) ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn' } : null;
+    notice = newNotice || null;
+    lastNext = curInfo;
+    lastState = st;
+    lastTrip = trip;
+  } finally {
+    busy = false;
+    if (pendingSync){ pendingSync = false; setTimeout(function(){ sync({ reason:'pending' }); }, 0); }
+  }
+}
+
+function tick(){
+  if (document.hidden) return;
+  refreshTrip();
+  if (!currentTrip || !tripActive(currentTrip)){ sync({ reason:'tick' }); return; }
+  try { if (window.TerminusTrip && window.TerminusTrip.runAutoCheckin) window.TerminusTrip.runAutoCheckin(); } catch (e) {}
+  sync({ reason:'tick' });
+  const now = Date.now();
+  if (active && now - live.lastRefreshAt > LIVE_REFRESH_MS){ refreshLive(false); }
+}
+
+function boot(){
+  if (booted) return;
+  booted = true;
+  silentUntil = Date.now() + SILENT_AFTER_RESUME_MS;
+  refreshTrip();
+  sync({ reason:'boot', silent:true });
+  // 首次打开：补全行程 + 拉实时（内部计算，不渲染）
+  setTimeout(function(){
+    try { if (window.TerminusTrip && window.TerminusTrip.runAutoCheckin) window.TerminusTrip.runAutoCheckin(); } catch (e) {}
+    sync({ reason:'boot' });
+    refreshLive(true);
+  }, 60);
+  timer = setInterval(tick, TICK_MS);
+  refreshTimer = setInterval(function(){
+    if (!document.hidden && active) refreshLive(false);
+  }, LIVE_REFRESH_MS);
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    silentUntil = Date.now() + SILENT_AFTER_RESUME_MS;
+    sync({ reason:'resume', silent:true });
+    try { if (window.TerminusTrip && window.TerminusTrip.runAutoCheckin) window.TerminusTrip.runAutoCheckin(); } catch (e) {}
+    refreshLive(true);
+  });
+  window.addEventListener('pageshow', function(e){
+    if (!e.persisted) return;
+    silentUntil = Date.now() + SILENT_AFTER_RESUME_MS;
+    sync({ reason:'pageshow', silent:true });
+    refreshLive(true);
+  });
+  window.addEventListener('online', function(){ refreshLive(true); });
+}
+
+/* ================= 对外接口 ================= */
+function getArrivalEta(){
+  try {
+    const trip = refreshTrip();
+    if (!tripActive(trip)) return null;
+    let snap = snapshot || loadSnapshot();
+    if (!snap || snap.date !== trip.date || snap.morningOut !== trip.checkin.morningOut){
+      snap = buildOrLoadSnapshot(trip, Date.now());
+    }
+    if (!snap || !snap.legs || !snap.legs.length) return null;
+    const now = Date.now();
+    const st = computeState(snap, now, computeCtx(trip, now));
+    return st && isFinite(st.eta) ? st.eta : null;
+  } catch (e) { return null; }
+}
+
+function arrivalPlan(opts){
+  opts = opts || {};
+  const now = Number(opts.now) || 0;
+  const morningOut = Number(opts.morningOut) || 0;
+  if (!morningOut) return { ok:false, reason:'no-out' };
+  if (opts.autoCanceled) return { ok:false, reason:'auto-canceled' };
+  const schoolAt = (typeof opts.schoolAt === 'number' && isFinite(opts.schoolAt)) ? opts.schoolAt : null;
+  const routeEta = (typeof opts.routeEta === 'number' && isFinite(opts.routeEta) && opts.routeEta > morningOut) ? opts.routeEta : null;
+  const useRouteEta = routeEta != null;
+  const arrivalAt = useRouteEta ? routeEta : schoolAt;
+  if (arrivalAt == null) return { ok:false, reason:'no-target' };
+  if (!useRouteEta && now < schoolAt) return { ok:false, reason:'before-school' };
+  if (useRouteEta && now < arrivalAt) return { ok:false, reason:'before-eta' };
+  if (opts.geoBlocked) return { ok:false, reason:'geo-outside' };
+  if (isFinite(opts.catchupEnd) && now >= opts.catchupEnd) return { ok:false, reason:'catchup-ended' };
+  if (morningOut >= arrivalAt) return { ok:false, reason:'invalid-out' };
+  return {
+    ok: true, arrivalAt: arrivalAt, routeBased: useRouteEta, eta: useRouteEta ? routeEta : null,
+    autoLate: (now - arrivalAt) > 10 * 60000
+  };
+}
+
+window.TerminusReminder = {
+  onTripChange: onTripChange,
+  getArrivalEta: getArrivalEta,
+  arrivalPlan: arrivalPlan,
+  replay: {
+    summary: etaStoreSummary,
+    score: etaScoreTrips,
+    walkForward: etaWalkForward,
+    exportData: function(){ return JSON.parse(JSON.stringify(etaLoadStore())); },
+    exportText: function(){ return JSON.stringify(etaLoadStore()); }
+  },
+  test: {
+    normalizeLegs: normalizeLegs,
+    buildSnapshot: buildSnapshot,
+    computeState: computeState,
+    computeAt: function(snap, now, ctx){ return computeState(snap, now, ctx || { now:now, lang:'zh', weather:{ szRain:false, hkRain:false }, portQueue:null, live:{ mtr:{}, lrt:{}, bus:{} } }); },
+    hkQueueInfo: hkQueueInfo,
+    predictLeg: predictLeg,
+    deriveNotice: deriveNotice,
+    nextInfo: nextInfo,
+    tripActive: tripActive,
+    arrivalPlan: arrivalPlan,
+    live: live,
+    getSnapshot: function(){ return snapshot; },
+    etaScoreTrips: etaScoreTrips,
+    etaWalkForward: etaWalkForward,
+    etaBaseMetrics: etaBaseMetrics,
+    etaMedian: etaMedian,
+    etaShadowOffset: etaShadowOffset,
+    etaLoadStore: etaLoadStore,
+    etaStoreKey: ETA_LOG_KEY
+  }
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once:true });
+else boot();
+})();
+
 </script>
 </body>
 </html>
