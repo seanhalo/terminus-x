@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.18">
-    <meta name="shell-version" content="v335">
+    <meta name="shell-version" content="v339">
     <meta name="app-mode" content="cross-border">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
@@ -312,14 +312,8 @@ input[type="time"] {
             -webkit-backdrop-filter: blur(10px) !important;
         }/* ===== 浅色弹窗：约80%水晶玻璃 ===== */
 /* ===== 深色弹窗：约80%水晶玻璃 ===== */
-/* ===== 浅色输入框：极微弱底，凹陷感 ===== */
-        body:not(.theme-chase) .modal-content .input-group input {
-            background: var(--surface-subtle) !important;
-            border: 1px solid rgba(0, 0, 0, 0.06) !important;
-        }body:not(.theme-chase) .modal-content .input-group input:focus {
-            border-color: var(--text-main) !important;
-            background: rgba(0, 0, 0, 0.05) !important;
-        }/* ===== 深色输入框：半透明凹槽，聚焦变白 ===== */
+/* ===== 弹窗输入框：浅色 / 逐光统一由文件末尾的 popup-control-system 管理 ===== */
+/* ===== 深色输入框：半透明凹槽，聚焦变白 ===== */
         body.theme-chase .input-group input {
             background: var(--surface-field) !important;
             border: 1px solid var(--surface-field-border) !important;
@@ -863,16 +857,7 @@ body.theme-chase #view-fare .card{border-color:rgba(255,255,255,.10)!important}
 }
 
 /* ===== 弹层统一材质：无白框/无内高光，仅保留玻璃与外阴影 ===== */
-/* 弹层内的输入/选择控件去白边；选中态保持现有高对比实心 */
-body #sheet.center-modal .field input,
-body #sheet.center-modal .field select,
-body #sheet.center-modal .field .picker-trigger,
-body #sheet.center-modal .field .line-trigger,
-body #sheet.center-modal .chip:not(.selected):not(.on),
-body .lm-overlay.center-modal .lm-card input,
-body #timePicker.center-modal .time-col {
-  border-color: transparent !important;
-}
+/* 弹窗内输入 / 选择触发器 / chip / 时间列的底色与边框统一由 popup-control-system 管理 */
 body .modal-content .chip.selected,
 body .modal-content .chip.on,
 body #sheet.center-modal .chip.selected,
@@ -2023,7 +2008,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v335';
+window.TERMINUS_SHELL_VERSION = 'v339';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2099,11 +2084,11 @@ body.theme-chase .plan-route { box-shadow: 0 12px 30px rgba(0,0,0,.38) !importan
 /* 备注弹窗：内联样式收口为 token 化控件与按钮 */
 #note-modal .note-actions { display: flex; gap: 10px; align-items: center; }
 #note-modal .note-actions .btn-save { flex: 1; margin-top: 0; width: auto; }
-#note-modal .note-input { width: 100%; height: 80px; box-sizing: border-box; display: block; border: 0; border-radius: 10px; padding: 12px; background: var(--surface-subtle); color: var(--text-main); font: inherit; font-size: 16px; outline: none; resize: vertical; }
-body.theme-chase #note-modal .note-input { background: var(--surface-field); }
+#note-modal .note-input { width: 100%; height: 80px; box-sizing: border-box; display: block; border-radius: 10px; padding: 12px; color: var(--text-main); font: inherit; font-size: 16px; outline: none; resize: vertical; }
 body #note-modal .btn-save.note-cancel { background: var(--surface-subtle) !important; color: var(--text-main) !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 body.theme-chase #note-modal .btn-save.note-cancel { background: var(--surface-field) !important; }
-/* 四屏、通勤设置、检查单及所有弹窗：去掉白色外框，保留玻璃和投影 */
+/* 四屏、通勤设置、检查单及所有弹窗：去掉白色外框，保留玻璃和投影；
+   弹窗内输入 / 选择器 / chip / 时间列的边框由 popup-control-system 统一管理 */
 #operationGuide .og-card,
 #operationGuide .og-icon { border-color: transparent !important; }
 /* 英文车费网络胶囊：按文字长度分配宽度，MTR/NLB 不再和 Shenzhen Metro 等宽 */
@@ -2114,26 +2099,6 @@ html[lang="en"] #view-fare .fare-net-tabs button {
     white-space: nowrap;
 }
 
-body:not(.theme-chase) .modal-content .input-group input,
-body.theme-chase .modal-content .input-group input,
-body:not(.theme-chase) .modal-content .checklist-row-inner input,
-body.theme-chase .modal-content .checklist-row-inner input,
-body:not(.theme-chase) .modal-content .coord-input-wrap input,
-body.theme-chase .modal-content .coord-input-wrap input,
-body:not(.theme-chase) .modal-content .time-trigger,
-body.theme-chase .modal-content .time-trigger,
-body:not(.theme-chase) .modal-content .locate-btn,
-body.theme-chase .modal-content .locate-btn,
-body:not(.theme-chase) .modal-content .line-trigger,
-body.theme-chase .modal-content .line-trigger,
-body:not(.theme-chase) .modal-content .picker-trigger,
-body.theme-chase .modal-content .picker-trigger { border-color: transparent !important; }
-/* 输入框聚焦态：只在用户主动点入后出现（逐光主题同样给可见焦点） */
-body.theme-chase .modal-content .input-group input:focus { border-color: var(--accent-color) !important; }
-body:not(.theme-chase) .modal-content .chip:not(.selected),
-body.theme-chase .modal-content .chip:not(.selected),
-body:not(.theme-chase) .modal-content .cl-chip:not(.selected),
-body.theme-chase .modal-content .cl-chip:not(.selected) { border-color: transparent !important; }
 
 /* 去掉卡片/弹窗顶部的白色内高光，避免视觉上仍像白边 */
 #operationGuide .og-card { box-shadow: 0 12px 32px rgba(0,0,0,.10) !important; }
@@ -2328,29 +2293,9 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
 }
 </style>
 <style id="input-no-black-line">
-/* ===== 输入框统一去黑线：任何输入框/文本域/下拉在聚焦、键盘焦点下都不出现黑边或 outline ===== */
+/* ===== 去掉浏览器默认 outline；弹窗输入框的聚焦边框统一由 popup-control-system 管理 ===== */
 input, textarea, select { outline: none !important; }
 input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible { outline: none !important; }
-/* 弹窗/检查单/站点搜索：原本无边，聚焦保持无边 */
-body:not(.theme-chase) .modal-content .input-group input:focus,
-body:not(.theme-chase) .modal-content .input-group input:focus-visible,
-body.theme-chase .modal-content .input-group input:focus,
-body.theme-chase .modal-content .input-group input:focus-visible,
-body .modal-content .input-group input:focus,
-body .modal-content .input-group input:focus-visible,
-body .modal-content .checklist-row-inner input:focus,
-body .modal-content .checklist-row-inner input:focus-visible,
-body .modal-content .coord-input-wrap input:focus,
-body .modal-content .coord-input-wrap input:focus-visible,
-body .modal-content #bus-station-search:focus,
-body .modal-content #mtr-station-search:focus,
-body .modal-content #cl-new-input:focus { border-color: transparent !important; outline: none !important; box-shadow: none !important; }
-/* 路径规划/车费/线路搜索：保留原本的浅灰细边，聚焦不变黑 */
-.path-scope .field input:focus, .path-scope .field input:focus-visible,
-.path-scope .field select:focus, .path-scope .field select:focus-visible,
-.path-scope #pickerSearch:focus, .path-scope #pickerSearch:focus-visible,
-.path-scope #lmSearch:focus, .path-scope #lmSearch:focus-visible,
-.path-scope #fareSearch:focus, .path-scope #fareSearch:focus-visible { border-color: var(--line) !important; outline: none !important; box-shadow: none !important; }
 </style>
 
 
@@ -2430,8 +2375,7 @@ body.pz-picker-open{overflow:hidden}
 </style>
 <style id="export-data-style">
 /* ===== 导出数据：复用主应用卡片 / 设置行 / 开关 / 按钮 / 模态框 ===== */
-.export-txt-tag{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;margin-left:7px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.28);color:var(--text-sub);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1;vertical-align:1px}
-body.theme-chase .export-txt-tag{background:rgba(255,255,255,.06)}
+.export-txt-tag{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 7px;margin-left:7px;border:1px solid transparent;border-radius:999px;background:var(--seg-glass-bg);box-shadow:var(--seg-glass-shadow);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);color:var(--seg-active-text);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1;vertical-align:1px}
 
 #view-export .ex-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
 #view-export .ex-card-head .card-title{margin-bottom:0}
@@ -2502,6 +2446,131 @@ body.theme-chase .export-txt-tag{background:rgba(255,255,255,.06)}
 </style>
 </style>
 
+<style id="popup-control-system">
+/* ==========================================================================
+   弹窗控件统一系统（通勤设置 / 检查单 / 备注 / 站点搜索 / 编辑行程 /
+   线路·站点·车费选择 / 时间选择）
+   - 所有弹窗内部控件共用这一组参数，不再逐弹窗打补丁；
+   - 浅色：白底 + 细灰线，保证内框与外框的色差；
+   - 逐光：沿用深色半透明凹槽、无边框；选中态仍为高对比实心。
+   ========================================================================== */
+:root{
+  --popup-field-bg:#FFFFFF;
+  --popup-field-border:rgba(0,0,0,.12);
+  --popup-field-focus-border:rgba(0,0,0,.20);
+  --popup-chip-bg:#F5F5F7;
+  --popup-chip-border:rgba(0,0,0,.10);
+  --popup-track-bg:#FFFFFF;
+  --popup-track-border:rgba(0,0,0,.12);
+  /* 定位按钮：浅色同样使用白底细线，与输入框保持一致；逐光保持深色凹槽 */
+  --popup-secondary-bg:#FFFFFF;
+  --popup-secondary-border:rgba(0,0,0,.12);
+}
+body.theme-chase{
+  --popup-field-bg:rgba(255,255,255,.06);
+  --popup-field-border:transparent;
+  --popup-field-focus-border:transparent;
+  --popup-chip-bg:rgba(255,255,255,.06);
+  --popup-chip-border:transparent;
+  --popup-track-bg:rgba(255,255,255,.06);
+  --popup-track-border:transparent;
+  --popup-secondary-bg:rgba(255,255,255,.08);
+  --popup-secondary-border:transparent;
+}
+
+/* 1. 文本输入 / 搜索框 / 选择触发器 / 备注 / 站点搜索 */
+body .modal-content .input-group input,
+body .modal-content .coord-input-wrap input,
+body .modal-content .checklist-row-inner input,
+body .modal-content #cl-new-input,
+body .modal-content #bus-station-search,
+body .modal-content #mtr-station-search,
+body .modal-content .note-input,
+body .modal-content .time-trigger,
+body #sheet.center-modal .field input,
+body #sheet.center-modal .field select,
+body #sheet.center-modal .field .picker-trigger,
+body #sheet.center-modal .field .line-trigger,
+body .lm-overlay.center-modal .lm-card input,
+body .lm-card #lmSearch,
+body .lm-card #pickerSearch,
+body .lm-card #fareSearch {
+  background: var(--popup-field-bg) !important;
+  border: 1px solid var(--popup-field-border) !important;
+  color: var(--text-main);
+}
+
+/* 2. 定位按钮 / 次级按钮 */
+body .modal-content .locate-btn {
+  background: var(--popup-secondary-bg) !important;
+  border-color: var(--popup-secondary-border) !important;
+}
+
+/* 3. 未选中 chip：与弹窗外框拉开色差；选中态保持实心 */
+body:not(.theme-chase) .modal-content .chip:not(.selected):not(.on),
+body:not(.theme-chase) .modal-content .cl-chip:not(.selected),
+body:not(.theme-chase) #sheet.center-modal .chip:not(.on):not(.selected) {
+  background: var(--popup-chip-bg) !important;
+  border-color: var(--popup-chip-border) !important;
+  color: var(--text-main);
+}
+body.theme-chase .modal-content .chip:not(.selected):not(.on),
+body.theme-chase .modal-content .cl-chip:not(.selected),
+body.theme-chase #sheet.center-modal .chip:not(.on):not(.selected) {
+  background: var(--popup-chip-bg) !important;
+  border-color: var(--popup-chip-border) !important;
+}
+
+/* 4. 时间选择列：与弹窗外框区分的凹槽面 */
+body #timePicker.center-modal .time-col {
+  background: var(--popup-track-bg) !important;
+  border: 1px solid var(--popup-track-border) !important;
+}
+
+/* 5. 聚焦态：浅色保持细灰线（不出现黑框、不消失）；逐光保持无边 */
+body:not(.theme-chase) .modal-content .input-group input:focus,
+body:not(.theme-chase) .modal-content .input-group input:focus-visible,
+body:not(.theme-chase) .modal-content .coord-input-wrap input:focus,
+body:not(.theme-chase) .modal-content .coord-input-wrap input:focus-visible,
+body:not(.theme-chase) .modal-content .checklist-row-inner input:focus,
+body:not(.theme-chase) .modal-content .checklist-row-inner input:focus-visible,
+body:not(.theme-chase) .modal-content #cl-new-input:focus,
+body:not(.theme-chase) .modal-content #bus-station-search:focus,
+body:not(.theme-chase) .modal-content #mtr-station-search:focus,
+body:not(.theme-chase) .modal-content .note-input:focus,
+body:not(.theme-chase) .modal-content .time-trigger:focus-visible,
+body:not(.theme-chase) #sheet.center-modal .field input:focus,
+body:not(.theme-chase) #sheet.center-modal .field input:focus-visible,
+body:not(.theme-chase) #sheet.center-modal .field select:focus,
+body:not(.theme-chase) #sheet.center-modal .field .picker-trigger:focus-visible,
+body:not(.theme-chase) #sheet.center-modal .field .line-trigger:focus-visible,
+body:not(.theme-chase) .lm-card #lmSearch:focus,
+body:not(.theme-chase) .lm-card #pickerSearch:focus,
+body:not(.theme-chase) .lm-card #fareSearch:focus,
+body:not(.theme-chase) .lm-overlay.center-modal .lm-card input:focus {
+  border-color: var(--popup-field-focus-border) !important;
+  background: var(--popup-field-bg) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+body.theme-chase .modal-content .input-group input:focus,
+body.theme-chase .modal-content .coord-input-wrap input:focus,
+body.theme-chase .modal-content .checklist-row-inner input:focus,
+body.theme-chase .modal-content #cl-new-input:focus,
+body.theme-chase .modal-content #bus-station-search:focus,
+body.theme-chase .modal-content #mtr-station-search:focus,
+body.theme-chase .modal-content .note-input:focus,
+body.theme-chase #sheet.center-modal .field input:focus,
+body.theme-chase .lm-card #lmSearch:focus,
+body.theme-chase .lm-card #pickerSearch:focus,
+body.theme-chase .lm-card #fareSearch:focus,
+body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
+  border-color: var(--popup-field-focus-border) !important;
+  background: var(--popup-field-bg) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -9063,6 +9132,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     let busKmbMetaMem = null;
     let busNlbMetaMem = null;
     let busLastFocus = null;
+    let busPendingFocus = null;
     const busState = {
         city: '', op: '', route: '', catalog: null, stationId: null, dir: 'O', dirTouched: false,
         stage: 'idle', dirData: { O: { status: 'idle', rows: [] }, I: { status: 'idle', rows: [] } },
@@ -9807,15 +9877,22 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (busState.autoTimer) { clearInterval(busState.autoTimer); busState.autoTimer = null; }
     }
     function busOnShow() {
+        busStartAutoRefresh();
+        if (busPendingFocus) {
+            var pending = busPendingFocus;
+            busPendingFocus = null;
+            busApplyFocus(pending);
+            return;
+        }
         if (!busState.catalog || busState.stage === 'errorStops') {
             busLoadRoute(busState.op, busState.route);
         } else {
             busLoadEta({ showLoading: true });
         }
-        busStartAutoRefresh();
     }
     function busOnHide() {
         busStopAutoRefresh();
+        busPendingFocus = null;
         busState.routeReq += 1;
         busState.etaReq += 1;
         busState.etaBusy = false;
@@ -9879,6 +9956,209 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         renderBusAll();
     })();
 
+    /* ==========================================================================
+       巴士数据微模型（供通勤路径的巴士段判断可用数据）
+       输入：{ op, line, from, to }；op 可为 KMB/CTB/NLB 或 九巴/城巴/屿巴。
+       输出：
+         - timetable：运营商线路表（九巴 / 城巴 / 屿巴）存在该线路时为对象，否则 null；
+         - fare：新大屿山巴士站到站车费里存在该起终点对时为对象，否则 null。
+       两项独立判断：只有一项就只显示那一项，两项都没有则调用方不显示入口。
+       ========================================================================== */
+    function busStopMatchKeys(name) {
+        var raw = String(name || '').trim();
+        if (!raw) return [];
+        var norm = busNormName(raw);
+        var baseRaw = raw.replace(/[（(][^）)]*[）)]/g, '');
+        var base = busNormName(baseRaw);
+        var keys = [];
+        if (norm) keys.push(norm);
+        if (base && base !== norm && keys.indexOf(base) < 0) keys.push(base);
+        return keys;
+    }
+    function busNamesMatch(a, b) {
+        var ka = busStopMatchKeys(a), kb = busStopMatchKeys(b);
+        if (!ka.length || !kb.length) return false;
+        return ka.some(function(k){ return kb.indexOf(k) >= 0; });
+    }
+    function busStaticStopsFor(opId, route) {
+        var routeStr = String(route || '').trim();
+        var out = [];
+        function push(name) { if (name) out.push(String(name)); }
+        var cached = busGetCachedCatalog(opId, routeStr);
+        if (cached && cached.data && Array.isArray(cached.data.stations)) {
+            cached.data.stations.forEach(function(st){ push(st.zh); push(st.en); });
+        }
+        if (opId === 'NLB') {
+            try {
+                var nlbStops = (window.FareCalc && typeof window.FareCalc.nlbRouteStopNames === 'function')
+                    ? window.FareCalc.nlbRouteStopNames(routeStr) : [];
+                (nlbStops || []).forEach(push);
+            } catch (e) {}
+        }
+        try {
+            var net = window.BUS_NETWORK_DATA;
+            if (net && net.routes && net.stops) {
+                (net.routes || []).forEach(function(r){
+                    if (r[0] === opId && String(r[1]) === routeStr) {
+                        (r[3] || []).forEach(function(stopId){
+                            var x = net.stops[opId] && net.stops[opId][stopId];
+                            if (x && x[0]) push(x[0]);
+                        });
+                    }
+                });
+            }
+        } catch (e) {}
+        try {
+            var portBus = window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.busData;
+            if (portBus && portBus.routes) {
+                (portBus.routes || []).forEach(function(br){
+                    if (br.operator === opId && String(br.route) === routeStr) {
+                        (br.stops || []).forEach(function(id){
+                            var x = portBus.stops && portBus.stops[String(id)];
+                            if (x && x[0]) push(x[0]);
+                        });
+                    }
+                });
+            }
+        } catch (e) {}
+        return out;
+    }
+    function busInspectSegment(segment) {
+        var seg = segment || {};
+        var route = String(seg.line != null ? seg.line : (seg.route != null ? seg.route : '')).trim();
+        var from = String(seg.from || '').trim();
+        var to = String(seg.to || '').trim();
+        var explicit = timetableOperator(seg.op);
+        var candidates = [];
+        timetableCityRouteGroups('hk').forEach(function(group){
+            if (!route || group.nums.indexOf(route) < 0) return;
+            var meta = timetableOperator(group.opId);
+            if (!meta) return;
+            var score = (explicit && explicit.id === meta.id) ? 100 : 0;
+            if (from || to) {
+                var stops = busStaticStopsFor(meta.id, route);
+                if (stops.length) {
+                    if (from && stops.some(function(x){ return busNamesMatch(x, from); })) score += 10;
+                    if (to && stops.some(function(x){ return busNamesMatch(x, to); })) score += 10;
+                }
+            }
+            candidates.push({ opId: meta.id, opLabel: meta.label.zh, score: score });
+        });
+        candidates.sort(function(a, b){ return b.score - a.score; });
+        var resolved = candidates.length ? candidates[0] : null;
+        var operator = resolved ? resolved.opId : (explicit ? explicit.id : '');
+        var timetable = null;
+        if (resolved && route) {
+            timetable = {
+                kind: 'bus',
+                op: resolved.opId,
+                opLabel: resolved.opLabel,
+                route: route,
+                from: from,
+                to: to
+            };
+        }
+        var fare = null;
+        if ((!operator || operator === 'NLB') && from && to) {
+            try {
+                var info = (window.FareCalc && typeof window.FareCalc.nlbFareInfo === 'function')
+                    ? window.FareCalc.nlbFareInfo(from, to) : null;
+                if (info) fare = { network: 'nlb', from: info.from, to: info.to, routes: info.routes || [] };
+            } catch (e) {}
+        }
+        return {
+            line: route,
+            from: from,
+            to: to,
+            operator: operator,
+            operatorLabel: operator ? (timetableOperatorLabel(operator, false) || operator) : '',
+            timetable: timetable,
+            fare: fare,
+            actions: { timetable: !!timetable, fare: !!fare }
+        };
+    }
+    function busFindStationIndex(cat, name) {
+        if (!cat || !Array.isArray(cat.stations) || !name) return -1;
+        var keys = busStopMatchKeys(name);
+        if (!keys.length) return -1;
+        var i, st, stKeys;
+        for (i = 0; i < cat.stations.length; i += 1) {
+            st = cat.stations[i];
+            stKeys = busStopMatchKeys(st.zh).concat(busStopMatchKeys(st.en));
+            if (stKeys.some(function(k){ return keys.indexOf(k) >= 0; })) return i;
+        }
+        try {
+            var canonical = (window.FareCalc && window.FareCalc.nlbResolveStop)
+                ? window.FareCalc.nlbResolveStop(name) : null;
+            if (canonical) {
+                var ck = busStopMatchKeys(canonical);
+                for (i = 0; i < cat.stations.length; i += 1) {
+                    st = cat.stations[i];
+                    stKeys = busStopMatchKeys(st.zh).concat(busStopMatchKeys(st.en));
+                    if (stKeys.some(function(k){ return ck.indexOf(k) >= 0; })) return i;
+                }
+            }
+        } catch (e) {}
+        return -1;
+    }
+    function busDirForSegment(cat, fromIdx, toIdx) {
+        if (!cat || !Array.isArray(cat.stations)) return 'O';
+        var fs = fromIdx >= 0 ? cat.stations[fromIdx] : null;
+        var ts = toIdx >= 0 ? cat.stations[toIdx] : null;
+        if (fs && ts) {
+            var canO = !!(fs.stops && fs.stops.O && ts.stops && ts.stops.O && fromIdx < toIdx);
+            var canI = !!(fs.stops && fs.stops.I && ts.stops && ts.stops.I && fromIdx > toIdx);
+            if (canO && !canI) return 'O';
+            if (canI && !canO) return 'I';
+            if (canO && canI) return 'O';
+            if (fs.stops && fs.stops.O && ts.stops && ts.stops.O) return 'O';
+            if (fs.stops && fs.stops.I && ts.stops && ts.stops.I) return 'I';
+        }
+        var focus = fs || ts;
+        if (focus && focus.stops) {
+            if (focus.stops.O) return 'O';
+            if (focus.stops.I) return 'I';
+        }
+        return busState.dir === 'I' ? 'I' : 'O';
+    }
+    /* 进入巴士时刻表后按线路 → 上车站 → 方向定位；停靠站名支持中英文与括号后缀归一化。 */
+    async function busApplyFocus(info) {
+        if (!info) return false;
+        var meta = timetableOperator(info.op);
+        if (!meta) return false;
+        var routeStr = String(info.route || '').trim();
+        if (!routeStr) return false;
+        var list = timetableCityData(meta.city)[meta.routeKey] || [];
+        if (!Array.isArray(list) || list.indexOf(routeStr) < 0) return false;
+        await busLoadRoute(meta.id, routeStr);
+        if (busState.op !== meta.id || String(busState.route) !== routeStr) return false;
+        if (busState.stage === 'errorStops' || !busState.catalog) return false;
+        var cat = busState.catalog;
+        var fromIdx = busFindStationIndex(cat, info.from);
+        var toIdx = busFindStationIndex(cat, info.to);
+        var targetIdx = fromIdx >= 0 ? fromIdx : toIdx;
+        if (targetIdx >= 0) {
+            busState.stationId = cat.stations[targetIdx].id;
+            busState.dir = busDirForSegment(cat, fromIdx, toIdx);
+            busState.dirTouched = true;
+            await busLoadEta({ showLoading: true });
+        }
+        return true;
+    }
+    /* 路径页调用：已在巴士页则立即定位；否则登记为待定位，进入巴士页时由 busOnShow 消费。 */
+    function busFocusSegment(op, route, from, to) {
+        var meta = timetableOperator(op);
+        var routeStr = String(route || '').trim();
+        if (!meta || !routeStr) return Promise.resolve(false);
+        var list = timetableCityData(meta.city)[meta.routeKey] || [];
+        if (!Array.isArray(list) || list.indexOf(routeStr) < 0) return Promise.resolve(false);
+        var info = { op: meta.id, route: routeStr, from: from || '', to: to || '' };
+        var view = document.getElementById('view-bus');
+        if (view && view.style.display !== 'none') return busApplyFocus(info);
+        busPendingFocus = info;
+        return Promise.resolve(true);
+    }
+
     /* 共享时刻表注册表：后续城市模块、其他时刻表页面可直接复用，不必复制运营商/分组/默认线路逻辑。 */
     window.TerminusTimetable = {
         data: busViewData,
@@ -9902,6 +10182,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         openStationPicker: busOpenStationPicker,
         closeStationPicker: busCloseStationPicker,
         pickRoute: busPickRoute,
+        inspect: busInspectSegment,
+        focus: busFocusSegment,
         city: function () { return busState.city; },
         pickerState: function () { return { city: busState.city, op: timetableOperatorLabel(busState.op, false), opId: busState.op, route: busState.route }; },
         selectRouteForTest: function (op, route) { const meta = timetableOperator(op); if (meta) busLoadRoute(meta.id, String(route)); },
@@ -12789,24 +13071,41 @@ function mtrStationCodeForName(lineCode, name){
     return st ? st.code : null;
   } catch (e) { return null; }
 }
-function fareSupports(network, from, to){
+function metroFareSupports(network, from, to){
   try {
     var names = network === 'mtr' ? FARE_DATA.mtrNames : FARE_DATA.szNames;
     return Array.isArray(names) && names.indexOf(from) >= 0 && names.indexOf(to) >= 0;
   } catch (e) { return true; }
 }
-function segmentShortcutInfo(){
-  var s = editingSegmentObj();
-  if (!s || segmentFormType() !== 'metro') return null;
+
+/* ==========================================================================
+   编辑已保存行程的快捷入口：统一能力模型（时刻表 / 车费）
+   - 地铁段：沿用原有线路 / 站点 / 轻铁 / 车费判断；
+   - 巴士段：交给 BusTimetable.inspect（数据微模型）判断时刻表与 NLB 车费数据；
+   - 两个能力独立：只有一项就只显示那一项，两项都没有则不显示入口。
+   ========================================================================== */
+function busDraftSegment(s){
+  var useStops = busStopsLoaded && busStops.length > 0;
+  var fromEl = document.getElementById(useStops ? 'fromSel' : 'busFrom');
+  var toEl = document.getElementById(useStops ? 'toSel' : 'busTo');
+  return {
+    op: sheetOp || (s && s.op) || '',
+    line: sheetLine || (s && s.line) || '',
+    from: (fromEl && String(fromEl.value || '').trim()) || (s && s.from) || '',
+    to: (toEl && String(toEl.value || '').trim()) || (s && s.to) || ''
+  };
+}
+function metroActionModel(s){
+  var model = { timetable: null, fare: null };
   var region = segmentFormRegion();
-  if (region !== 'sz' && region !== 'hk') return null;
+  if (region !== 'sz' && region !== 'hk') return model;
   var line = segmentFormValue('lineSel', s.line);
   var from = segmentFormValue('fromSel', s.from);
   var to = segmentFormValue('toSel', s.to);
-  if (!line || !from || !to || from === to) return null;
-  var network = region === 'hk' ? 'mtr' : 'sz';
+  if (!line || !from || !to || from === to) return model;
   var isLrt = region === 'hk' && String(line || '').indexOf('轻铁 ') === 0;
-  var out = { network: network, line: line, from: from, to: to, canFare: isLrt ? false : fareSupports(network, from, to), isLrt: isLrt };
+  var network = region === 'hk' ? 'mtr' : 'sz';
+  if (!isLrt && metroFareSupports(network, from, to)) model.fare = { network: network, from: from, to: to };
   if (isLrt) {
     var lrtCode = String(line).slice(3).trim();
     var lrtLine = LRT_ETA_DATA.routes[lrtCode];
@@ -12819,12 +13118,9 @@ function segmentShortcutInfo(){
         var b = ids.indexOf((lrtLine.stations.find(function(x){ return x.zh === to || x.en === to; }) || {}).code);
         if (a >= 0 && b >= 0 && a < b) lrtTarget = (d.terminals && d.terminals[0]) || '';
       });
-      out.lrt = true;
-      out.lrtLine = lrtCode;
-      out.lrtStation = lrtStation.code;
-      out.lrtTarget = lrtTarget;
+      model.timetable = { kind: 'lrt', line: lrtCode, station: lrtStation.code, target: lrtTarget };
     }
-    return out;
+    return model;
   }
   if (region === 'hk') {
     var code = mtrCodeForLineName(line);
@@ -12835,23 +13131,39 @@ function segmentShortcutInfo(){
       if (station && toStation) {
         var fromIdx = lineData.stations.findIndex(function(x){ return x.code === station; });
         var toIdx = lineData.stations.findIndex(function(x){ return x.code === toStation; });
-        out.code = code;
-        out.station = station;
-        out.dir = toIdx > fromIdx ? 'UP' : 'DOWN';
+        model.timetable = { kind: 'mtr', code: code, station: station, dir: toIdx > fromIdx ? 'UP' : 'DOWN' };
       }
     }
   }
-  return out;
+  return model;
+}
+function busActionModel(s){
+  var draft = busDraftSegment(s);
+  if (!draft.line) return { timetable: null, fare: null };
+  var info = (window.BusTimetable && typeof window.BusTimetable.inspect === 'function')
+    ? window.BusTimetable.inspect(draft) : null;
+  return {
+    timetable: info ? info.timetable : null,
+    fare: info ? info.fare : null,
+    bus: info
+  };
+}
+function segmentActionModel(){
+  var s = editingSegmentObj();
+  if (!s) return { timetable: null, fare: null };
+  var type = segmentFormType();
+  if (type === 'metro') return metroActionModel(s);
+  if (type === 'bus') return busActionModel(s);
+  return { timetable: null, fare: null };
 }
 function updateSegmentActions(){
   var box = document.getElementById('segmentActions');
   var tableBtn = document.getElementById('segmentTimetableBtn');
   var fareBtn = document.getElementById('segmentFareBtn');
   if (!box || !tableBtn || !fareBtn) return;
-  var s = editingSegmentObj();
-  var info = segmentShortcutInfo();
-  var showTable = !!(s && info && (info.lrt ? (info.lrtLine && info.lrtStation) : (info.code && info.station && info.dir)));
-  var showFare = !!(s && info && info.canFare);
+  var model = segmentActionModel();
+  var showTable = !!model.timetable;
+  var showFare = !!model.fare;
   tableBtn.textContent = T('查看时刻表', 'Timetable');
   fareBtn.textContent = T('查看车费', 'Fare');
   tableBtn.style.display = showTable ? '' : 'none';
@@ -12883,27 +13195,37 @@ function ensureSegmentUnchanged(){
 }
 function openSegmentTimetable(){
   if (!ensureSegmentUnchanged()) return;
-  var info = segmentShortcutInfo();
-  if (!info || (!info.lrt && (!info.code || !info.station))) { toast(pt('这段行程暂不支持时刻表', 'Timetable unavailable for this leg')); return; }
+  var model = segmentActionModel();
+  var target = model.timetable;
+  if (!target) { toast(pt('这段行程暂不支持时刻表', 'Timetable unavailable for this leg')); return; }
   closeSheet();
+  if (target.kind === 'bus') {
+    /* 先登记待定位（若已在巴士页则立即定位），再切到巴士时刻表，由 onShow 消费。 */
+    if (window.BusTimetable && typeof window.BusTimetable.focus === 'function') {
+      window.BusTimetable.focus(target.op, target.route, target.from, target.to);
+    }
+    if (typeof window.switchView === 'function') window.switchView('view-bus');
+    return;
+  }
   if (typeof window.switchView === 'function') window.switchView('view-mtr');
   setTimeout(function(){
     if (!window.MtrApp) return;
-    if (info.lrt) {
-      if (window.MtrApp.focusLrt) window.MtrApp.focusLrt(info.lrtLine, info.lrtStation, info.lrtTarget);
-    } else if (window.MtrApp.focus) {
-      window.MtrApp.focus(info.code, info.station, info.dir);
+    if (target.kind === 'lrt') {
+      if (window.MtrApp.focusLrt) window.MtrApp.focusLrt(target.line, target.station, target.target);
+    } else if (target.kind === 'mtr' && window.MtrApp.focus) {
+      window.MtrApp.focus(target.code, target.station, target.dir);
     }
   }, 0);
 }
 function openSegmentFare(){
   if (!ensureSegmentUnchanged()) return;
-  var info = segmentShortcutInfo();
-  if (!info || !info.canFare) { toast(pt('这段行程暂不支持车费', 'Fare unavailable for this leg')); return; }
+  var model = segmentActionModel();
+  var target = model.fare;
+  if (!target) { toast(pt('这段行程暂不支持车费', 'Fare unavailable for this leg')); return; }
   closeSheet();
   if (typeof window.switchView === 'function') window.switchView('view-fare');
   setTimeout(function(){
-    var ok = window.FareCalc && window.FareCalc.setRoute && window.FareCalc.setRoute(info.network, info.from, info.to);
+    var ok = window.FareCalc && window.FareCalc.setRoute && window.FareCalc.setRoute(target.network, target.from, target.to);
     if (!ok) toast(pt('该站点暂不支持车费', 'Fare unavailable for these stations'));
   }, 0);
 }
@@ -13624,6 +13946,13 @@ document.getElementById('arriveBtn').addEventListener('click', arriveLive);
 document.getElementById('skipBtn').addEventListener('click', skipLive);
 document.getElementById('segmentTimetableBtn').addEventListener('click', openSegmentTimetable);
 document.getElementById('segmentFareBtn').addEventListener('click', openSegmentFare);
+/* 编辑表单内站点/上下车站变化时，实时重算时刻表 / 车费快捷入口 */
+['fromSel','toSel','busFrom','busTo','lineSel'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', updateSegmentActions);
+  el.addEventListener('input', updateSegmentActions);
+});
 document.getElementById('backBtn').addEventListener('click', ()=>{ if(window.goBack) window.goBack(); else if(window.switchView) window.switchView('view-commute'); });
 let toastTimer = null;
 function toast(msg){
@@ -13641,6 +13970,7 @@ window.PathApp = {
   enter: function(){ if(!live) load(pathMode); render(); syncPathModeUI(); },
   getMode: function(){ return pathMode; },
   isLive: function(){ return !!live; },
+  actionModel: function(){ return segmentActionModel(); },
   applyPlan: function(legs){
     if(!Array.isArray(legs) || !legs.length) return false;
     segments = legs.map(function(l, i){
@@ -13828,6 +14158,54 @@ window.PathApp = {
   function nlbStopEn(name){ return NLB_STOP_EN[name] || ''; }
   function nlbStopDisplay(name){
     return (isEn() && nlbStopEn(name)) ? nlbStopEn(name) : name;
+  }
+  /* ===== NLB 数据能力查询：通勤路径的巴士段用它判断「查看车费」是否有数据 ===== */
+  function nlbStopKey(name){
+    return String(name || '').replace(/[\s（）()·,，.。\-–—]/g, '').toLowerCase();
+  }
+  function nlbEnsureData(){
+    if (!NLB_READY) { try { nlbBuildData(); } catch (e) { return false; } }
+    return NLB_READY;
+  }
+  function nlbResolveStop(name){
+    if (!nlbEnsureData()) return null;
+    var raw = String(name || '').trim();
+    if (!raw) return null;
+    var exact = NLB_STATIONS.find(function(s){ return s.name === raw; });
+    if (exact) return exact.name;
+    var key = nlbStopKey(raw);
+    if (!key) return null;
+    var hit = NLB_STATIONS.find(function(s){
+      return nlbStopKey(s.name) === key || (s.en && nlbStopKey(s.en) === key);
+    });
+    return hit ? hit.name : null;
+  }
+  function nlbFareInfo(from, to){
+    if (!nlbEnsureData()) return null;
+    var f = nlbResolveStop(from), t = nlbResolveStop(to);
+    if (!f || !t || f === t) return null;
+    var entries = NLB_PAIRS[f + '|' + t] || [];
+    if (!entries.length) return null;
+    var routes = [];
+    entries.forEach(function(e){ if (routes.indexOf(e[0]) < 0) routes.push(e[0]); });
+    routes.sort(nlbRouteOrder);
+    return { network: 'nlb', from: f, to: t, routes: routes };
+  }
+  function nlbRouteStopNames(routeNo){
+    try {
+      if (!nlbEnsureData()) return [];
+      var route = NLB_ROUTE_SET[String(routeNo || '').trim()];
+      if (!route || !Array.isArray(route.dirs)) return [];
+      var stops = (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.nlbFare && window.__TERMINUS_DATA__.nlbFare.stops) || [];
+      var out = [];
+      route.dirs.forEach(function(dir){
+        nlbDecodeStops(dir.s).forEach(function(i){
+          var st = stops[i];
+          if (st && st[0]) out.push(st[0]);
+        });
+      });
+      return out;
+    } catch (e) { return []; }
   }
   function isNlbHolidayNow(){
     var now = new Date();
@@ -14286,15 +14664,25 @@ window.PathApp = {
         },
         setRoute: function(network, from, to){
             try {
-                switchNetwork(network === 'mtr' ? 'mtr' : 'sz');
+                var net = network === 'mtr' ? 'mtr' : network === 'nlb' ? 'nlb' : 'sz';
+                switchNetwork(net);
                 var okFrom = true, okTo = true;
-                if (from) { if (byName(from)) state.from = from; else okFrom = false; }
-                if (to) { if (byName(to)) state.to = to; else okTo = false; }
+                if (from) {
+                    var f = net === 'nlb' ? nlbResolveStop(from) : (byName(from) ? from : null);
+                    if (f) state.from = f; else okFrom = false;
+                }
+                if (to) {
+                    var t = net === 'nlb' ? nlbResolveStop(to) : (byName(to) ? to : null);
+                    if (t) state.to = t; else okTo = false;
+                }
                 state.first = false;
                 renderFields();
                 return okFrom && okTo;
             } catch (e) { return false; }
-        }
+        },
+        nlbFareInfo: nlbFareInfo,
+        nlbResolveStop: nlbResolveStop,
+        nlbRouteStopNames: nlbRouteStopNames
     };
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -14399,6 +14787,37 @@ window.PathApp = {
     { name:'皇岗口岸', lat:22.5248, lon:114.0717, szStation:'皇岗口岸', szWalkMinutes:5, fixedLine:'皇巴', hkStation:'落马洲', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:8 },
     { name:'莲塘口岸', lat:22.5545, lon:114.1616, szStation:'莲塘口岸', szWalkMinutes:5, fixedLine:'B7', hkStation:'粉岭', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:20 }
   ];
+  /* 线路 → 运营商标签：自动规划生成的巴士段带上 op，通勤路径编辑时可直接判断时刻表 / 车费数据。 */
+  var PLAN_OP_LABELS = { KMB: '九巴', CTB: '城巴', NLB: '屿巴', GMB: '小巴' };
+  function planOpLabel(op) {
+    if (!op) return '';
+    var key = String(op);
+    if (PLAN_OP_LABELS[key]) return PLAN_OP_LABELS[key];
+    if (key === '九巴' || key === '城巴' || key === '屿巴' || key === '小巴') return key;
+    return '';
+  }
+  function planOpByRoute(route) {
+    var r = String(route || '').trim();
+    if (!r) return '';
+    try {
+      var list = BUS_DATA.routes || [];
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].route) === r && list[i].operator) return planOpLabel(list[i].operator);
+      }
+    } catch (e) {}
+    try {
+      var data = window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.busViewData;
+      var hk = data && data.hk;
+      if (hk) {
+        var order = ['九巴', '城巴', '屿巴'];
+        for (var j = 0; j < order.length; j++) {
+          var arr = hk[order[j]] || [];
+          if (arr.some(function(x){ return String(x) === r; })) return order[j];
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
   function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
   function roleL(zh,en){var enMode=(typeof LANG!=='undefined'&&LANG==='en')||document.documentElement.lang==='en';var t=enMode?en:zh;return window.TerminusRole?(enMode?TerminusRole.en(t):TerminusRole.zh(t)):t;}
   function distKm(a,b){var R=6371,toR=Math.PI/180;var dLat=(b.lat-a.lat)*toR,dLon=(b.lon-a.lon)*toR;var la=a.lat*toR,lb=b.lat*toR;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la)*Math.cos(lb)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(h));}
@@ -14569,7 +14988,7 @@ window.PathApp = {
       if(hm<=40) addEdge(g,'HOME',node,{kind:'walk',region:'sz',from:opts.originName,to:p.name,minutes:hm});
       var pns=lineNodes.sz[p.szStation]||[];
       if(pns.length){ var pm=Number(p.szWalkMinutes)||5; pns.forEach(function(n){ addEdge(g,n.id,node,{kind:'walk',region:'sz',from:p.szStation,to:p.name,minutes:pm}); }); }
-      (lineNodes.hk[p.hkStation]||[]).forEach(function(n){ addEdge(g,node,n.id,{kind:'port',port:p.name,region:'hk',from:p.name,to:p.hkStation,crossMode:p.crossMode,crossMinutes:p.crossMinutes,afterMode:p.afterMode,afterMinutes:p.afterMinutes,line:p.fixedLine||'跨境巴士',minutes:p.crossMinutes+p.afterMinutes}); });
+      (lineNodes.hk[p.hkStation]||[]).forEach(function(n){ addEdge(g,node,n.id,{kind:'port',port:p.name,region:'hk',from:p.name,to:p.hkStation,crossMode:p.crossMode,crossMinutes:p.crossMinutes,afterMode:p.afterMode,afterMinutes:p.afterMinutes,line:p.fixedLine||'跨境巴士',operator:planOpByRoute(p.fixedLine),minutes:p.crossMinutes+p.afterMinutes}); });
       // 往香港方向巴士：口岸 -> 巴士站点 -> 附近港铁站
       (BUS_DATA.routes||[]).forEach(function(br){
         var srcStops=br.stops||[], stopMap=BUS_DATA.stops||{};
@@ -14682,6 +15101,12 @@ window.PathApp = {
     return t;
   }
   function planOne(opts,portName,direction){
+    function busLeg(e, line, from, to, plan) {
+      var op = planOpLabel(e && e.operator) || planOpByRoute(line);
+      var leg = { type:'bus', region:'hk', line:line, from:from, to:to, plan:Number(plan)||0 };
+      if (op) leg.op = op;
+      return leg;
+    }
     var isReturn=direction==='return';
     var start=isReturn?'SCHOOL':'HOME', end=isReturn?'HOME':'SCHOOL';
     var g=buildGraphFor(opts,direction), dist={}, prev={}, pq=[];
@@ -14699,7 +15124,10 @@ window.PathApp = {
     }
     edges.forEach(function(e){
       if(e.kind==='portReturn'){
-        if(e.beforeMinutes>0){var bl={type:e.beforeMode,region:'hk',from:e.from,to:e.to,plan:Number(e.beforeMinutes)};if(e.beforeMode==='bus')bl.line=e.line||'巴士';legs.push(bl);}
+        if(e.beforeMinutes>0){
+          if(e.beforeMode==='bus'){ legs.push(busLeg(e, e.line||'巴士', e.from, e.to, e.beforeMinutes)); }
+          else { legs.push({type:e.beforeMode,region:'hk',from:e.from,to:e.to,plan:Number(e.beforeMinutes)}); }
+        }
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
       }
@@ -14710,29 +15138,32 @@ window.PathApp = {
       else if(e.kind==='port'){
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
-        if(e.afterMinutes>0){var al={type:e.afterMode,region:'hk',from:e.from,to:e.to,plan:Number(e.afterMinutes)};if(e.afterMode==='bus')al.line=e.line||'巴士';legs.push(al);}
+        if(e.afterMinutes>0){
+          if(e.afterMode==='bus'){ legs.push(busLeg(e, e.line||'巴士', e.from, e.to, e.afterMinutes)); }
+          else { legs.push({type:e.afterMode,region:'hk',from:e.from,to:e.to,plan:Number(e.afterMinutes)}); }
+        }
       }
       else if(e.kind==='busbridge'){
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
-        legs.push({type:'bus',region:'hk',line:e.route,from:e.fromStop,to:e.toStop,plan:Number(e.busMinutes)});
+        legs.push(busLeg(e, e.route, e.fromStop, e.toStop, e.busMinutes));
         if(e.walkMinutes>0) walkLeg(e.toStop,e.station,e.walkMinutes,'hk');
       }
       else if(e.kind==='busbridgeReturn'){
         walkLeg(e.station,e.toStop,e.walkMinutes,'hk');
-        legs.push({type:'bus',region:'hk',line:e.route,from:e.toStop,to:e.fromStop,plan:Number(e.busMinutes)});
+        legs.push(busLeg(e, e.route, e.toStop, e.fromStop, e.busMinutes));
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
       }
       else if(e.kind==='portBusSchool'){
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
-        legs.push({type:'bus',region:'hk',line:e.route,from:e.fromStop,to:e.toStop,plan:Number(e.busMinutes)});
+        legs.push(busLeg(e, e.route, e.fromStop, e.toStop, e.busMinutes));
         walkLeg(e.toStop,e.toName,e.walkMinutes,'hk');
       }
       else if(e.kind==='portBusSchoolReturn'){
         walkLeg(e.fromSchool,e.toStop,e.walkMinutes,'hk');
-        legs.push({type:'bus',region:'hk',line:e.route,from:e.toStop,to:e.fromStop,plan:Number(e.busMinutes)});
+        legs.push(busLeg(e, e.route, e.toStop, e.fromStop, e.busMinutes));
         if(!arrived){ legs.push({type:'portArrive',region:'port',plan:null}); arrived=true; }
         legs.push({type:'port',region:'port',plan:Number(e.crossMinutes)});
       }
@@ -14740,11 +15171,11 @@ window.PathApp = {
         walkLeg(e.from,e.to,e.minutes,e.region);
       }
       else if(e.kind==='lrt')legs.push({type:'metro',region:'hk',line:'轻铁 '+e.route,from:e.from,to:e.to,plan:Number(e.minutes)});
-      else if(e.kind==='busnet')legs.push({type:'bus',region:'hk',line:e.route,from:e.from,to:e.to,plan:Number(e.minutes)});
+      else if(e.kind==='busnet')legs.push(busLeg(e, e.route, e.from, e.to, e.minutes));
       else if(e.kind==='metro')legs.push({type:'metro',region:e.region,line:e.line,from:e.from,to:e.to,plan:Number(e.minutes)});
       else if(e.kind==='transfer')legs.push({type:'transfer',region:e.region,station:e.station,toStation:e.toStation||e.station,fromLine:e.fromLine,toLine:e.toLine,plan:Number(e.minutes)});
     });
-    var merged=[]; legs.forEach(function(l){var last=merged[merged.length-1]; if((l.type==='metro'||l.type==='bus')&&last&&last.type===l.type&&last.region===l.region&&last.line===l.line){last.to=l.to;last.plan+=l.plan;}else merged.push(Object.assign({},l));});
+    var merged=[]; legs.forEach(function(l){var last=merged[merged.length-1]; if((l.type==='metro'||l.type==='bus')&&last&&last.type===l.type&&last.region===l.region&&last.line===l.line&&(l.op||'')===(last.op||'')){last.to=l.to;last.plan+=l.plan;}else merged.push(Object.assign({},l));});
     merged.forEach(function(l){ if(l.plan!=null) l.plan=Math.max(0,Math.round(Number(l.plan)||0)); });
     var total=merged.reduce(function(a,l){return a+(Number(l.plan)||0);},0);
     return {ok:true,port:portName,total:total,legs:merged};
