@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.18">
-    <meta name="shell-version" content="v326">
+    <meta name="shell-version" content="v335">
     <meta name="app-mode" content="cross-border">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
@@ -150,6 +150,10 @@
             --glass-border-soft: transparent;
             --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             --seg-bg: rgba(30, 38, 52, 0.58);
+            --ui-overlay: rgba(0, 0, 0, 0.48);
+            --seg-glass-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
+            --seg-active-border: transparent;
+            --seg-glass-bg: rgba(255, 255, 255, 0.14);
             background: linear-gradient(180deg, var(--chase-a, #101726), var(--chase-b, #0A0E18));
         }
         body.theme-chase .ui-seg { border-color: transparent !important; }
@@ -180,16 +184,7 @@
         body.theme-chase.chase-bright .header-actions,
         body.theme-chase.chase-bright .settings-icon{color:#F8FAFF !important}
         body.theme-chase.chase-bright .header-sub{color:rgba(248,250,255,.82) !important}
-/* ===== 逐光 · 白天：地图切回浅色（真实日出日落切换，0.6s 淡入淡出）===== */
-        body.theme-chase.map-day #view-map {
-            --m-sea: #E8EDF3; --m-sz: #FFFFFF; --m-hk: #CCD8E6; --m-coast: #A8B5C4;
-            --m-region: rgba(29, 29, 31, 0.32);
-            --m-key: #8E97A4; --m-key-stroke: #FFFFFF;
-            --m-label: #6E6E73; --m-label-stroke: rgba(255, 255, 255, 0.9);
-            --m-accent: #E4693C; --m-ring: rgba(228, 105, 60, 0.58); --m-halo-op: 0.13;
-            --m-hair: #F0F0F2; --m-sw-border: #BFC9D6;
-            --m-plate-hair: rgba(29, 29, 31, 0.05); --m-plate-shadow: rgba(29, 29, 31, 0.04);
-        }#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
+/* ===== 地图主题：独立于页面主题；逐光默认极夜，浅色默认极昼；不再随日出切换 ===== */#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
             transition: fill .6s ease, stroke .6s ease, background .6s ease, color .6s ease;
         }* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-tap-highlight-color: transparent; }/* iOS Safari 默认按钮样式（蓝色文字 / 系统底色）重置 */
         button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
@@ -387,30 +382,43 @@ input[type="time"] {
 
         /* ===== 离线地图卡片：雾面玻璃补齐 ===== */
         /* ===== 离线地图（二级页 · 由 map-1.7 合并） ===== */
-        #view-map {
+        #view-map, #view-personalize .pz-preview {
             --m-sea: #E8EDF3; --m-sz: #FFFFFF; --m-hk: #CCD8E6; --m-coast: #A8B5C4;
             --m-region: rgba(29, 29, 31, 0.32);
+            --m-text: #1D1D1F;
             --m-key: #8E97A4; --m-key-stroke: #FFFFFF;
             --m-label: #6E6E73; --m-label-stroke: rgba(255, 255, 255, 0.9);
             --m-accent: #E4693C; --m-ring: rgba(228, 105, 60, 0.58); --m-halo-op: 0.13;
             --m-hair: #F0F0F2; --m-sw-border: #BFC9D6;
             --m-plate-hair: rgba(29, 29, 31, 0.05); --m-plate-shadow: rgba(29, 29, 31, 0.04);
-        }body.theme-chase #view-map {
+        }
+        body[data-map-theme="night"] #view-map, #view-personalize .pz-preview[data-pz-theme="night"] {
             --m-sea: #0D1015; --m-sz: #1A1F28; --m-hk: #232A37; --m-coast: #3A4453;
             --m-region: rgba(255, 255, 255, 0.30);
+            --m-text: #EEF0F5;
             --m-key: #8794A6; --m-key-stroke: #0D1015;
             --m-label: #B9C1CD; --m-label-stroke: rgba(10, 12, 18, 0.9);
             --m-accent: #FF8A5B; --m-ring: rgba(255, 138, 91, 0.55); --m-halo-op: 0.20;
             --m-hair: rgba(255, 255, 255, 0.08); --m-sw-border: rgba(255, 255, 255, 0.42);
             --m-plate-hair: rgba(255, 255, 255, 0.06); --m-plate-shadow: rgba(0, 0, 0, 0.35);
+        }
+        body[data-map-theme="provence"] #view-map, #view-personalize .pz-preview[data-pz-theme="provence"] {
+            --m-sea: #E7DDF4; --m-sz: #FBF6EE; --m-hk: #CBB8E4; --m-coast: #9C84BF;
+            --m-region: rgba(74, 50, 104, 0.54);
+            --m-text: #3D2C56;
+            --m-key: #7A629A; --m-key-stroke: #FBF6EE;
+            --m-label: #5D477C; --m-label-stroke: rgba(251, 246, 238, 0.9);
+            --m-accent: #D9772F; --m-ring: rgba(217, 119, 47, 0.58); --m-halo-op: 0.15;
+            --m-hair: rgba(74, 50, 104, 0.10); --m-sw-border: #B7A1D4;
+            --m-plate-hair: rgba(70, 42, 105, 0.08); --m-plate-shadow: rgba(70, 42, 105, 0.08);
         }#view-map .map-card { padding: 12px; }#view-map .plate {
             border-radius: 10px; overflow: hidden; background: var(--m-sea);
             box-shadow: inset 0 0 0 1px var(--m-plate-hair), inset 0 2px 8px var(--m-plate-shadow);
         }#omMap { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }#view-map .legend { display: flex; align-items: center; gap: 14px; padding: 10px 8px 4px; }#view-map .lg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-sub); }#view-map .sw { width: 9px; height: 9px; border-radius: 3px; }#view-map .sw.sz { background: var(--m-sz); box-shadow: inset 0 0 0 1px var(--m-sw-border); }#view-map .sw.hk { background: var(--m-hk); box-shadow: inset 0 0 0 1px var(--m-sw-border); }#view-map .sw.me { background: var(--m-accent); border-radius: 50%; }#view-map .sw.plan { width: 14px; height: 3px; border-radius: 2px; background: #FF3B30; }#view-map .card-pad { padding: 20px 20px 18px; }#view-map .kv { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; font-size: 13px; color: var(--text-sub); }#view-map .kv + .kv { border-top: 1px solid var(--m-hair); }#view-map .kv b { font-weight: 600; color: var(--text-main); font-size: 14px; }#view-map .kv b small { font-size: 11px; font-weight: 400; color: var(--text-sub); margin-left: 3px; }#view-map .glass-btn {width: 100%; margin-top: 14px; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600; font-family: inherit; color: var(--text-main); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.42); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); cursor: pointer; transition: background 0.15s ease;}#view-map .glass-btn:active { background: rgba(255, 255, 255, 0.85); }body.theme-chase #view-map .glass-btn {background: rgba(38, 46, 62, 0.52); border: 1px solid transparent; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);}body.theme-chase #view-map .glass-btn:active { background: rgba(58, 66, 84, 0.65); }#view-map .note { font-size: 10px; color: var(--text-sub); line-height: 1.6; text-align: center; margin-top: 10px; opacity: 0.6; }#view-map .status { font-size: 11px; color: var(--text-sub); text-align: center; margin-top: 8px; }#view-map .status.on { color: var(--text-main); }#omMap .land { fill-rule: evenodd; stroke: var(--m-coast); stroke-width: 1.1; stroke-linejoin: round; paint-order: fill stroke; }#omMap .land.sz path { fill: var(--m-sz); }#omMap .land.hk path { fill: var(--m-hk); }#omMap .rg { fill: var(--m-region); font-size: 24px; font-weight: 600; letter-spacing: 4px; }#omMap .rk { fill: var(--m-key); stroke: var(--m-key-stroke); stroke-width: 1.2; }#omMap .rt {
             fill: var(--m-label); font-size: 19px; letter-spacing: 0.4px;
             paint-order: stroke; stroke: var(--m-label-stroke); stroke-width: 5; stroke-linejoin: round;
-        }#omMap .rt.k { fill: var(--text-main); font-weight: 600; }#omHalo { fill: var(--m-accent); opacity: var(--m-halo-op); }#omRing { fill: none; stroke: var(--m-ring); stroke-width: 1.5; stroke-dasharray: 3.2 3.2; }#omDot { fill: var(--m-accent); stroke: #FFF; stroke-width: 1.6; }body.theme-chase #omDot { stroke: #12161D; }/* ===== 启程检查单（Checklist）===== */
-        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center;border-color:transparent!important;box-shadow:0 10px 24px rgba(0,0,0,0.16)!important}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
+        }#omMap .rt.k { fill: var(--m-text); font-weight: 600; }#omHalo { fill: var(--m-accent); opacity: var(--m-halo-op); }#omRing { fill: none; stroke: var(--m-ring); stroke-width: 1.5; stroke-dasharray: 3.2 3.2; }#omDot { fill: var(--m-accent); stroke: #FFF; stroke-width: 1.6; }body[data-map-theme="night"] #omDot { stroke: #12161D; }body[data-map-theme="provence"] #omDot { stroke: #FBF6EE; }/* ===== 启程检查单（Checklist）===== */
+        .checklist-row-inner { display: flex; align-items: center; gap: 8px; }.checklist-row-inner input { flex: 1; min-width: 0; }.cl-del { width: 30px; height: 30px; flex-shrink: 0; border: none; background: transparent; color: var(--text-sub); font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; transition: background 0.15s, color 0.15s; }.cl-del:active { background: var(--surface-press); }.cl-add-btn { width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); color: var(--text-main); font-size: 15px; font-weight: 600; box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); cursor: pointer; transition: transform .14s var(--ease), opacity .14s; }#checklist-action-modal { z-index: 500; background: rgba(0,0,0,0.62); }#checklist-modal .btn-save{height:48px;padding:0 14px;font-size:15px;border-radius:16px;display:flex;align-items:center;justify-content:center;border-color:transparent!important}.cl-hint { text-align: center; font-size: 12px; color: var(--text-sub); margin: -12px 0 16px; }#checklist-action-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.cl-chip { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(150,150,150,0.28); background: rgba(150,150,150,0.06); color: var(--text-main); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.cl-chip.selected { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }/* ===== 自学习端侧推理引擎（LocalInferenceEngine）===== */
         .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.engine-title { font-size: 14px; font-weight: 600; color: var(--text-main); }.engine-pro { font-size: 10px; color: var(--accent-color); font-weight: 600; margin-left: 4px; }.engine-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }.engine-switch { width: 46px; height: 28px; border-radius: 14px; border: none; background: var(--toggle-track); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }.engine-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--toggle-knob); transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }.engine-switch.on { background: var(--text-main); }body.theme-chase .engine-switch.on::after { background:#1D1D1F; }.engine-switch.on::after { transform: translateX(18px); }.engine-reset { background: transparent; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 4px 8px; }.engine-reset:active { opacity: 0.6; }/* ===== 赛博足迹（Cyber Footprint）===== */
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: var(--surface-chip); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--surface-subtle-border); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
@@ -442,7 +450,7 @@ input[type="time"] {
             transition: transform var(--t-norm) var(--ease), width var(--t-norm) var(--ease);
             pointer-events: none;
             z-index: 0;
-        }.tab-btn.active .tab-inner { color: var(--seg-active-text); }.app-container { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }/* ===== 通勤工具四宫格 ===== */
+        }.tab-btn.active .tab-inner { color: var(--seg-active-text); }.app-container { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }/* ===== 通勤工具卡片（与时刻表同规格） ===== */
         .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }/* ===== 设置页 ===== */
         .settings-page-card { padding: 4px 20px; }.setting-row {
             display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -450,8 +458,7 @@ input[type="time"] {
             background: transparent; border: none; border-bottom: 1px solid var(--surface-subtle-border);
             text-align: left; cursor: pointer;
         }.setting-row:last-child { border-bottom: none; }.setting-chev { color: var(--text-sub); font-size: 18px; }.theme-seg { display: flex; gap: 3px; }.theme-seg button { font-size: var(--fs-sm); padding: 5px 12px; cursor: pointer; color: var(--text-sub); }/* ===== 统一材质：所有卡片共用同一套 glass token ===== */
-        body:not(.theme-chase) .card, body:not(.theme-chase) .sz-port-link, body:not(.theme-chase) .tool-btn, body:not(.theme-chase) .holiday-card, body:not(.theme-chase) #view-home .card, body:not(.theme-chase) #view-mtr .card, body:not(.theme-chase) #view-bus .card, body:not(.theme-chase) #view-weather .card, body:not(.theme-chase) #view-map .card, body.theme-chase .card, body.theme-chase .sz-port-link, body.theme-chase .tool-btn, body.theme-chase .holiday-card, body.theme-chase #view-home .card, body.theme-chase #view-mtr .card, body.theme-chase #view-bus .card, body.theme-chase #view-weather .card, body.theme-chase #view-map .card,
-        body.theme-chase .action-card:not(.secondary) {
+        body:not(.theme-chase) .card, body:not(.theme-chase) .history-card, body:not(.theme-chase) .sz-port-link, body:not(.theme-chase) .tool-btn, body:not(.theme-chase) .holiday-card, body:not(.theme-chase) #view-home .card, body:not(.theme-chase) #view-mtr .card, body:not(.theme-chase) #view-bus .card, body:not(.theme-chase) #view-weather .card, body:not(.theme-chase) #view-map .card, body.theme-chase .card, body.theme-chase .history-card, body.theme-chase .sz-port-link, body.theme-chase .tool-btn, body.theme-chase .holiday-card, body.theme-chase #view-home .card, body.theme-chase #view-mtr .card, body.theme-chase #view-bus .card, body.theme-chase #view-weather .card, body.theme-chase #view-map .card {
             background: var(--glass-bg) !important;
             border: 1px solid var(--glass-border) !important;
             border-bottom: 1px solid var(--glass-border-soft) !important;
@@ -495,7 +502,7 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
 #view-fleet .fleet-row-label{font-size:var(--fs-md);color:var(--text-sub);line-height:1.45}
 #view-fleet .fleet-row-val{flex:0 0 auto;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--text-main);line-height:1.45;white-space:nowrap}
 #view-fleet .fleet-list{display:flex;flex-direction:column;gap:12px}
-#view-fleet .fleet-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background-color:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);border-radius:var(--radius-md);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background-color .38s var(--ease),border-color .38s var(--ease),box-shadow .38s var(--ease),transform .32s var(--ease)}
+#view-fleet .fleet-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);border-radius:var(--radius-md);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .38s var(--ease),border-color .38s var(--ease),box-shadow .38s var(--ease),transform .32s var(--ease)}
 #view-fleet .fleet-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(140% 160% at 8% -20%,var(--fleet-sheen-a),transparent 58%),linear-gradient(180deg,var(--fleet-sheen-b),transparent 46%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none;z-index:0}
 #view-fleet .fleet-card::after{content:"";position:absolute;left:0;top:50%;width:2px;height:24px;border-radius:0 2px 2px 0;background:var(--fleet-mark);opacity:0;transform:translateY(-50%) scaleY(.35);transform-origin:center;transition:opacity .35s var(--ease),transform .45s var(--ease);pointer-events:none;z-index:1}
 #view-fleet .fleet-card:active{transform:translateY(1px) scale(.992);background-color:var(--fleet-ice-press);box-shadow:inset 0 1px 0 var(--fleet-top),inset 0 0 0 1px var(--fleet-press-line);transition-duration:.14s}
@@ -855,164 +862,26 @@ body.theme-chase #view-fare .card{border-color:rgba(255,255,255,.10)!important}
   .hero-time.time-in,.view-enter-tab,.view-enter-tab-back,.view-enter-sub,.view-enter-sub-back,#checkin-action-area.checkin-enter{animation:none!important}
 }
 
-/* ===== 轻雾面玻璃：所有弹窗统一材质 ===== */
-:root{
-  --frosted-overlay: rgba(0,0,0,.24);
-  --frosted-bg: rgba(255,255,255,.46);
-  --frosted-border: rgba(255,255,255,.64);
-  --frosted-highlight: rgba(255,255,255,.58);
-  --frosted-shine: rgba(255,255,255,.16);
-  --frosted-shadow: 0 28px 80px rgba(40,25,10,.16), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.18);
+/* ===== 弹层统一材质：无白框/无内高光，仅保留玻璃与外阴影 ===== */
+/* 弹层内的输入/选择控件去白边；选中态保持现有高对比实心 */
+body #sheet.center-modal .field input,
+body #sheet.center-modal .field select,
+body #sheet.center-modal .field .picker-trigger,
+body #sheet.center-modal .field .line-trigger,
+body #sheet.center-modal .chip:not(.selected):not(.on),
+body .lm-overlay.center-modal .lm-card input,
+body #timePicker.center-modal .time-col {
+  border-color: transparent !important;
 }
-body.theme-chase{
-  --frosted-overlay: rgba(0,0,0,.50);
-  --frosted-bg: rgba(20,24,34,.50);
-  --frosted-border: rgba(255,255,255,.20);
-  --frosted-highlight: rgba(255,255,255,.22);
-  --frosted-shine: rgba(255,255,255,.07);
-  --frosted-shadow: 0 28px 80px rgba(0,0,0,.60), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35);
-}
-.modal-overlay,
-.lm-overlay.center-modal,
-#overlay.center-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--frosted-overlay);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
-}
-body.theme-chase .modal-overlay,
-body.theme-chase .lm-overlay.center-modal,
-body.theme-chase #overlay.center-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--frosted-overlay);
-}
-body:not(.theme-chase) .modal-content,
-body.theme-chase .modal-content,
-body:not(.theme-chase) .lm-overlay.center-modal .lm-card,
-body.theme-chase .lm-overlay.center-modal .lm-card,
-body:not(.theme-chase) #sheet.center-modal,
-body.theme-chase #sheet.center-modal{
-  background: linear-gradient(135deg, var(--frosted-highlight), transparent 30%, transparent 68%, var(--frosted-shine)), var(--frosted-bg) !important;
-  border: 1px solid var(--frosted-border) !important;
-  box-shadow: var(--frosted-shadow), inset 0 0 0 1px rgba(255,255,255,.08) !important;
-  backdrop-filter: blur(52px) saturate(200%) contrast(1.02) !important;
-  -webkit-backdrop-filter: blur(52px) saturate(200%) contrast(1.02) !important;
-}
-
-/* ===== 弹窗内部控件也走轻雾面玻璃 ===== */
-body:not(.theme-chase) .modal-content .input-group input,
-body:not(.theme-chase) .modal-content .time-trigger,
-body:not(.theme-chase) .modal-content .locate-btn,
-body:not(.theme-chase) .modal-content .line-trigger,
-body:not(.theme-chase) .modal-content .picker-trigger{
-  background: rgba(255,255,255,.28) !important;
-  border: 1px solid rgba(255,255,255,.58) !important;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-body.theme-chase .modal-content .input-group input,
-body.theme-chase .modal-content .time-trigger,
-body.theme-chase .modal-content .locate-btn,
-body.theme-chase .modal-content .line-trigger,
-body.theme-chase .modal-content .picker-trigger{
-  background: rgba(255,255,255,.06) !important;
-  border: 1px solid rgba(255,255,255,.14) !important;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-body:not(.theme-chase) .modal-content .chip{
-  background: rgba(255,255,255,.34) !important;
-  border: 1px solid rgba(255,255,255,.58) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-body.theme-chase .modal-content .chip{
-  background: rgba(255,255,255,.08) !important;
-  border: 1px solid rgba(255,255,255,.16) !important;
-}
-body:not(.theme-chase) .modal-content .chip.selected,
-body.theme-chase .modal-content .chip.selected{
+body .modal-content .chip.selected,
+body .modal-content .chip.on,
+body #sheet.center-modal .chip.selected,
+body #sheet.center-modal .chip.on {
   background: var(--text-main) !important;
   color: var(--bg-color) !important;
   border-color: var(--text-main) !important;
-}
-
-/* ===== 居中弹窗内部控件：轻雾面玻璃 ===== */
-body:not(.theme-chase) .lm-overlay.center-modal .lm-card input,
-body:not(.theme-chase) #sheet.center-modal .field input,
-body:not(.theme-chase) #sheet.center-modal .field select,
-body:not(.theme-chase) #sheet.center-modal .field .picker-trigger,
-body:not(.theme-chase) #sheet.center-modal .field .line-trigger,
-body:not(.theme-chase) #sheet.center-modal .chip,
-body:not(.theme-chase) #timePicker.center-modal .time-col{
-  background: rgba(255,255,255,.26) !important;
-  border: 1px solid rgba(255,255,255,.52) !important;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-body.theme-chase .lm-overlay.center-modal .lm-card input,
-body.theme-chase #sheet.center-modal .field input,
-body.theme-chase #sheet.center-modal .field select,
-body.theme-chase #sheet.center-modal .field .picker-trigger,
-body.theme-chase #sheet.center-modal .field .line-trigger,
-body.theme-chase #sheet.center-modal .chip,
-body.theme-chase #timePicker.center-modal .time-col{
-  background: rgba(255,255,255,.06) !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-body:not(.theme-chase) #sheet.center-modal .chip.selected,
-body.theme-chase #sheet.center-modal .chip.selected{
-  background: var(--text-main) !important;
-  color: var(--bg-color) !important;
-  border-color: var(--text-main) !important;
-}
-
-/* 选中态保持实心高对比，避免玻璃底吞掉文字 */
-body:not(.theme-chase) #sheet.center-modal .chip.on,
-body.theme-chase #sheet.center-modal .chip.on,
-body:not(.theme-chase) .modal-content .chip.on,
-body.theme-chase .modal-content .chip.on{
-  background: var(--text-main) !important;
-  color: var(--bg-color) !important;
-  border-color: var(--text-main) !important;
-  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-/* 覆盖自定义/旧主题遮罩，确保所有弹窗都是雾面玻璃 */
-body:not(.theme-chase) .modal-overlay,
-body.theme-chase .modal-overlay,
-body:not(.theme-chase) .lm-overlay.center-modal,
-body.theme-chase .lm-overlay.center-modal,
-body:not(.theme-chase) #overlay.center-modal,
-body.theme-chase #overlay.center-modal,
-body:not(.theme-chase) #checklist-action-modal,
-body.theme-chase #checklist-action-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.14), transparent 58%), var(--frosted-overlay) !important;
-  backdrop-filter: blur(8px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
-}
-body.theme-chase .modal-overlay,
-body.theme-chase .lm-overlay.center-modal,
-body.theme-chase #overlay.center-modal,
-body.theme-chase #checklist-action-modal{
-  background: radial-gradient(ellipse at 50% 10%, rgba(95,140,210,.13), transparent 58%), var(--frosted-overlay) !important;
-}
-body:not(.theme-chase) .modal-content .cl-chip{
-  background: rgba(255,255,255,.26) !important;
-  border: 1px solid rgba(255,255,255,.52) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-body.theme-chase .modal-content .cl-chip{
-  background: rgba(255,255,255,.07) !important;
-  border: 1px solid rgba(255,255,255,.14) !important;
-}
-body:not(.theme-chase) .modal-content .cl-chip.selected,
-body.theme-chase .modal-content .cl-chip.selected{
-  background: var(--text-main) !important;
-  color: var(--bg-color) !important;
-  border-color: var(--text-main) !important;
+  backdrop-filter: none !important;
 }
 
 /* ===== 编辑行程快捷入口 ===== */
@@ -1128,7 +997,7 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 .plan-route-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .plan-route-port{font-size:14px;font-weight:700}
 .plan-route-time{font-size:18px;font-weight:700;color:var(--text-main);white-space:nowrap}
-.plan-leg{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:12px;line-height:1.5;border-top:1px solid var(--surface-line)}
+.plan-leg{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:12px;line-height:1.5;border-top:1px solid var(--line)}
 .plan-leg:first-of-type{border-top:none}
 .plan-leg-type{flex:0 0 54px;color:var(--text-sub)}
 .plan-leg-body{flex:1;min-width:0}
@@ -1142,33 +1011,22 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 <style id="ui-consistency-pass">
 /* ===== UI consistency pass: material / buttons / radii / type / overlays ===== */
 :root{
-  --ui-radius-control:10px;
-  --ui-radius-card:16px;
-  --ui-radius-page:24px;
+  --ui-radius-card:var(--radius-md);
+  --ui-radius-page:var(--radius-lg);
   --ui-radius-sheet:26px;
   --ui-card-pad:24px;
   --ui-card-pad-content:20px;
-  --ui-card-pad-compact:16px;
   --ui-btn-h:51px;
   --ui-btn-radius:16px;
   --ui-btn-font:15px;
   --ui-overlay:rgba(0,0,0,.32);
   --ui-overlay-blur:8px;
 }
-body.theme-chase{
-  --accent-color:#E8A44C;
-  --text-main:#EEF0F5;
-  --text-sub:#A0A8B8;
-  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 28%,rgba(255,255,255,0) 58%),rgba(29,36,50,.46);
-  --ui-overlay:rgba(0,0,0,.48);
-  --glass-border:transparent;
-  --glass-border-soft:transparent;
-}
 /* 1. surfaces: one card material */
 .card,.history-card,.fleet-card,.mtr-station-card,.settings-page-card{
   border-radius:var(--ui-radius-page);
   border:1px solid var(--glass-border);
-  background-color:var(--glass-bg);
+  background:var(--glass-bg);
   box-shadow:var(--glass-shadow);
   -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
   backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
@@ -1231,7 +1089,12 @@ body:not(.theme-chase) #overlay.center-modal,
 body.theme-chase #overlay.center-modal,
 body:not(.theme-chase) .lm-overlay,
 body.theme-chase .lm-overlay,
-.plan-overlay{
+body:not(.theme-chase) .plan-overlay,
+body.theme-chase .plan-overlay,
+body:not(.theme-chase) #timePicker.center-modal,
+body.theme-chase #timePicker.center-modal,
+body:not(.theme-chase) .path-scope.sheet-overlay,
+body.theme-chase .path-scope.sheet-overlay{
   background:var(--ui-overlay)!important;
   -webkit-backdrop-filter:blur(var(--ui-overlay-blur))!important;
   backdrop-filter:blur(var(--ui-overlay-blur))!important;
@@ -1242,9 +1105,9 @@ body:not(.theme-chase) .lm-card,
 body:not(.theme-chase) .sheet,
 body:not(.theme-chase) .plan-card{
   border-radius:24px;
-  border:1px solid rgba(255,255,255,.74)!important;
+  border:0!important;
   background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.28) 38%,rgba(255,255,255,.56) 100%),rgba(255,255,255,.38)!important;
-  box-shadow:0 24px 70px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.16)!important;
   -webkit-backdrop-filter:blur(40px) saturate(180%) contrast(1.02)!important;
   backdrop-filter:blur(40px) saturate(180%) contrast(1.02)!important;
 }
@@ -1254,9 +1117,9 @@ body.theme-chase .lm-card,
 body.theme-chase .sheet,
 body.theme-chase .plan-card{
   border-radius:24px;
-  border:1px solid rgba(255,255,255,.18)!important;
+  border:0!important;
   background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 40%,rgba(255,255,255,.08) 100%),rgba(20,24,34,.42)!important;
-  box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.20)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.55)!important;
   -webkit-backdrop-filter:blur(40px) saturate(160%) contrast(1.02)!important;
   backdrop-filter:blur(40px) saturate(160%) contrast(1.02)!important;
 }
@@ -1283,28 +1146,6 @@ body .sheet:not(.center-modal){border-radius:var(--ui-radius-sheet) var(--ui-rad
 .ui-seg > button { position: relative; z-index: 1; min-height: 28px; height: 28px; padding: 0 10px !important; border: 1px solid transparent !important; border-radius: var(--radius-pill) !important; background: transparent !important; color: var(--text-sub) !important; font: inherit !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .ui-seg > button.active, .ui-seg > button.on { background: var(--seg-glass-bg) !important; color: var(--seg-active-text) !important; border-color: transparent !important; box-shadow: var(--seg-glass-shadow) !important; backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
 .ui-seg > button:disabled { opacity: .45; cursor: default; }
-/* 横向切换容器统一：不画外框，不用顶部 inset 高光 */
-.ui-seg, .mtr-mode-seg, .mtr-dir-seg, .fare-net-tabs, #view-bus .bus-route-select {
-    border-color: transparent !important;
-    box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
-}
-body.theme-chase .ui-seg,
-body.theme-chase .mtr-mode-seg,
-body.theme-chase .mtr-dir-seg,
-body.theme-chase .fare-net-tabs,
-body.theme-chase #view-bus .bus-route-select {
-    box-shadow: 0 12px 28px rgba(0,0,0,.32) !important;
-}
-/* 车费页横向切换有自己的 ID 级覆盖，单独对齐 */
-#view-fare .fare-net-tabs,
-body.theme-chase #view-fare .fare-net-tabs,
-body.theme-chase #view-fare .fare-seg {
-    border-color: transparent !important;
-    box-shadow: 0 8px 24px rgba(0,0,0,.08) !important;
-}
-body.theme-chase #view-fare .fare-net-tabs {
-    box-shadow: 0 12px 28px rgba(0,0,0,.32) !important;
-}
 /* 横向切换：容器外框和选中项内框都去掉 */
 .ui-seg, .mtr-mode-seg, .mtr-dir-seg, .mtr-line-strip, .fare-net-tabs, .fare-seg, #view-bus .bus-route-select {
     border-color: transparent !important;
@@ -1651,7 +1492,7 @@ body.theme-chase .badge-tile.locked{opacity:.72}
 .badge-detail-name{font-size:20px;font-weight:730;letter-spacing:-.04em}.badge-detail-desc{margin-top:4px;font-size:12px;line-height:1.55;color:var(--text-sub)}
 .badge-detail-meta{border-radius:14px;background:var(--surface-subtle);padding:12px 13px;font-size:12px;line-height:1.7;color:var(--text-sub);margin-bottom:12px}
 .badge-detail-meta b{color:var(--text-main)}
-.badge-detail-content .btn-save{margin-top:0;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.16)!important}
+.badge-detail-content .btn-save{margin-top:0}
 @media (max-width:360px){.badge-tile{padding-left:5px;padding-right:5px}.badge-counter{padding:0 12px;gap:5px}}
 </style>
 
@@ -1773,6 +1614,8 @@ html[lang="en"] #view-guide .gw-en{display:block}
     busNlbMeta: 'terminus_bus_nlb_meta_v1',
     calendar: 'terminus_calendar_overrides_v1',
     footprint: 'terminus_footprint',
+    mapTheme: 'terminus_map_theme_v1',
+    footprintColor: 'terminus_footprint_color_v1',
     pathRoute: 'terminus_path_route_v1',
     pathRouteReturn: 'terminus_path_route_return_v1',
     pathMode: 'terminus_path_mode_v1',
@@ -1970,7 +1813,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
       geo: { bounds: { latMin: 22.13, latMax: 22.58, lonMin: 113.82, lonMax: 114.45 } },
       fare: { networks: ['mtr', 'nlb'], defaultNetwork: 'mtr' },
       weather: { cities: ['hk'], defaultCity: 'hk' },
-      storage: { legacy: false, prefix: 'terminus_hk_', shared: ['theme', 'lang', 'launchSeen', 'role', 'reopenSettings'] },
+      storage: { legacy: false, prefix: 'terminus_hk_', shared: ['theme', 'lang', 'launchSeen', 'role', 'reopenSettings', 'mapTheme', 'footprintColor'] },
       features: { portQueue: false, portEta: false, mlpPort: false, autoPlan: false, fareSz: false, weatherSz: false, mapSz: false },
       badges: { disabled: ['bay'] }
     })
@@ -2180,7 +2023,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v326';
+window.TERMINUS_SHELL_VERSION = 'v335';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2221,50 +2064,48 @@ window.TERMINUS_SHELL_VERSION = 'v326';
 }
 </style>
 <style id="pwa-surface-unification">
-/* ===== PWA 统一材质：主按钮 / 去白边 / 逐光平面分段 ===== */
-/* 浅色主按钮：白色雾面玻璃；逐光主按钮：深色玻璃 */
+/* ===== PWA 统一材质：主按钮 / 弹层去白边 / 逐光平面分段 ===== */
+/* 主按钮：浅色白玻璃 / 逐光深色玻璃；只用外阴影，不再叠内高光 */
 body:not(.theme-chase) .btn-save,
 body:not(.theme-chase) .cl-add-btn,
+body:not(.theme-chase) .plan-apply,
+body:not(.theme-chase) #sheet.center-modal .btn.primary,
 #operationGuide .og-btn {
     background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.52) 45%, rgba(255,255,255,.68)) !important;
     color: #1D1D1F !important;
     border: 1px solid transparent !important;
-    box-shadow: 0 10px 26px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.76) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.10) !important;
     -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
     backdrop-filter: blur(28px) saturate(170%) !important;
 }
 body.theme-chase .btn-save,
-body.theme-chase .cl-add-btn {
+body.theme-chase .cl-add-btn,
+body.theme-chase .plan-apply,
+body.theme-chase #sheet.center-modal .btn.primary {
     background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 45%, rgba(255,255,255,.06)), rgba(29,36,50,.62) !important;
     color: #EEF0F5 !important;
     border: 1px solid transparent !important;
-    box-shadow: 0 12px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.38) !important;
     -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
     backdrop-filter: blur(28px) saturate(160%) !important;
 }
+/* 弹层内其它按钮：去白边/去内高光；危险操作保留红色功能边 */
+body #sheet.center-modal .btn:not(.primary):not(.danger) { border-color: transparent !important; box-shadow: 0 10px 26px rgba(0,0,0,.10) !important; }
+body.theme-chase #sheet.center-modal .btn:not(.primary):not(.danger) { box-shadow: 0 12px 30px rgba(0,0,0,.38) !important; }
+body #sheet.center-modal .btn.danger { box-shadow: none !important; }
+/* 自动规划路线卡：与卡片同材质，但不再单独加白框/内高光 */
+body .plan-route { border-color: transparent !important; box-shadow: 0 10px 26px rgba(0,0,0,.10) !important; }
+body.theme-chase .plan-route { box-shadow: 0 12px 30px rgba(0,0,0,.38) !important; }
+/* 备注弹窗：内联样式收口为 token 化控件与按钮 */
+#note-modal .note-actions { display: flex; gap: 10px; align-items: center; }
+#note-modal .note-actions .btn-save { flex: 1; margin-top: 0; width: auto; }
+#note-modal .note-input { width: 100%; height: 80px; box-sizing: border-box; display: block; border: 0; border-radius: 10px; padding: 12px; background: var(--surface-subtle); color: var(--text-main); font: inherit; font-size: 16px; outline: none; resize: vertical; }
+body.theme-chase #note-modal .note-input { background: var(--surface-field); }
+body #note-modal .btn-save.note-cancel { background: var(--surface-subtle) !important; color: var(--text-main) !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body.theme-chase #note-modal .btn-save.note-cancel { background: var(--surface-field) !important; }
 /* 四屏、通勤设置、检查单及所有弹窗：去掉白色外框，保留玻璃和投影 */
 #operationGuide .og-card,
 #operationGuide .og-icon { border-color: transparent !important; }
-body .modal-content,
-body #sheet.center-modal,
-body .lm-card,
-body .sheet,
-body .plan-card { border-color: transparent !important; }
-body .modal-content .input-group input,
-body .modal-content .checklist-row-inner input,
-body .modal-content .coord-input-wrap input,
-body .modal-content .time-trigger,
-body .modal-content .picker-trigger,
-body .modal-content .line-trigger,
-body .modal-content .locate-btn { border-color: transparent !important; }
-body .modal-content .chip,
-body .modal-content .cl-chip { border-color: transparent !important; }
-/* 逐光分段控件：去掉顶部内高光和立体内框，改成浅色同款平面 */
-body.theme-chase {
-    --seg-glass-shadow: 0 1px 4px rgba(0,0,0,.20) !important;
-    --seg-active-border: transparent !important;
-    --seg-glass-bg: rgba(255,255,255,.14) !important;
-}
 /* 英文车费网络胶囊：按文字长度分配宽度，MTR/NLB 不再和 Shenzhen Metro 等宽 */
 html[lang="en"] #view-fare .fare-net-tabs button {
     flex: 1 1 auto !important;
@@ -2273,17 +2114,6 @@ html[lang="en"] #view-fare .fare-net-tabs button {
     white-space: nowrap;
 }
 
-/* 提高优先级：匹配原有高优先级白边规则 */
-body:not(.theme-chase) .modal-content,
-body.theme-chase .modal-content,
-body:not(.theme-chase) #sheet.center-modal,
-body.theme-chase #sheet.center-modal,
-body:not(.theme-chase) .lm-card,
-body.theme-chase .lm-card,
-body:not(.theme-chase) .sheet,
-body.theme-chase .sheet,
-body:not(.theme-chase) .plan-card,
-body.theme-chase .plan-card { border-color: transparent !important; }
 body:not(.theme-chase) .modal-content .input-group input,
 body.theme-chase .modal-content .input-group input,
 body:not(.theme-chase) .modal-content .checklist-row-inner input,
@@ -2307,18 +2137,6 @@ body.theme-chase .modal-content .cl-chip:not(.selected) { border-color: transpar
 
 /* 去掉卡片/弹窗顶部的白色内高光，避免视觉上仍像白边 */
 #operationGuide .og-card { box-shadow: 0 12px 32px rgba(0,0,0,.10) !important; }
-body:not(.theme-chase) .modal-content,
-body:not(.theme-chase) #sheet.center-modal,
-body:not(.theme-chase) .lm-card,
-body:not(.theme-chase) .sheet,
-body:not(.theme-chase) .plan-card { box-shadow: 0 24px 70px rgba(0,0,0,.16) !important; }
-body.theme-chase .modal-content,
-body.theme-chase #sheet.center-modal,
-body.theme-chase .lm-card,
-body.theme-chase .sheet,
-body.theme-chase .plan-card { box-shadow: 0 24px 70px rgba(0,0,0,.55) !important; }
-#checklist-modal .btn-save { box-shadow: 0 10px 26px rgba(0,0,0,.10) !important; }
-body.theme-chase #checklist-modal .btn-save { box-shadow: 0 12px 30px rgba(0,0,0,.38) !important; }
 /* 启程检查单：左边添加物品，右边保存检查单（等宽两列） */
 .checklist-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:10px;margin-top:10px}
 .checklist-actions #checklist-add-area{min-width:0;width:100%}
@@ -2537,6 +2355,153 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 
 
 
+<style id="personalization-view-style">
+/* ===== 个性化：离线地图主题 / 赛博足迹颜色 ===== */
+#view-personalize .pz-card{position:relative;width:100%;box-sizing:border-box;padding:18px 20px;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+#view-personalize .pz-preview-card{min-height:0;padding-bottom:14px}
+#view-personalize .pz-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:20px}
+#view-personalize .pz-card-head .card-title{margin-bottom:0;flex:0 0 auto}
+#view-personalize .pz-picked{font-size:11.5px;font-weight:500;color:var(--text-sub);line-height:1.3;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#view-personalize .pz-theme-seg{width:100%;margin-top:12px;flex:0 0 auto}
+#view-personalize .pz-theme-seg > button{flex:1 1 0;min-width:0;padding:0 8px !important}
+#view-personalize .pz-colors{display:flex;align-items:center;gap:4px;margin-top:12px;min-width:0}
+#view-personalize .pz-color{position:relative;width:24px;height:24px;flex:0 0 auto;padding:0;border:0;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform .12s var(--ease)}
+#view-personalize .pz-color:active{transform:scale(.9)}
+@keyframes pz-color-pop{0%{transform:scale(1)}38%{transform:scale(1.32)}100%{transform:scale(1)}}
+#view-personalize .pz-color.pop{animation:pz-color-pop .34s var(--ease)}
+#view-personalize .pz-custom{position:relative;width:24px;height:24px;flex:0 0 auto;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-main);display:grid;place-items:center;cursor:pointer;transition:transform .12s var(--ease)}
+#view-personalize .pz-custom:active{transform:scale(.9)}
+#view-personalize .pz-custom.pop{animation:pz-color-pop .34s var(--ease)}
+#view-personalize .pz-custom svg{width:100%;height:100%;display:block;overflow:visible}
+#view-personalize .pz-custom-ring{fill:none;stroke-width:3.2;stroke-linecap:round}
+#view-personalize .pz-custom-center{fill:transparent;transition:fill .15s ease}
+#view-personalize .pz-custom-plus{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#view-personalize .pz-custom.is-custom .pz-custom-center{fill:var(--pz-color)}
+#view-personalize .pz-custom.is-custom .pz-custom-plus{opacity:0}
+#view-personalize .pz-preview{margin-top:12px}
+#view-personalize .pz-map{border-radius:14px;overflow:hidden;background:var(--m-sea);box-shadow:inset 0 0 0 1px var(--m-plate-hair);transition:background .35s ease}
+#view-personalize .pz-map svg{display:block;width:100%;height:auto}
+#view-personalize .pz-map .land{fill-rule:evenodd;stroke:var(--m-coast);stroke-width:1.1;stroke-linejoin:round;paint-order:fill stroke;transition:fill .35s ease,stroke .35s ease}
+#view-personalize .pz-map .land.sz path{fill:var(--m-sz)}
+#view-personalize .pz-map .land.hk path{fill:var(--m-hk)}
+#view-personalize .pz-map .rg{fill:var(--m-region);font-size:24px;font-weight:600;letter-spacing:4px;transition:fill .35s ease}
+#view-personalize .pz-map .pz-pin-halo{fill:var(--m-accent);opacity:.16}
+#view-personalize .pz-map .pz-pin-ring{fill:none;stroke:var(--m-accent);stroke-width:1.4;stroke-dasharray:3 3;opacity:.75}
+#view-personalize .pz-map .pz-pin-dot{fill:var(--m-accent);stroke:#FFF;stroke-width:1.6}
+#view-personalize .pz-preview[data-pz-theme="night"] .pz-pin-dot{stroke:#12161D}
+#view-personalize .pz-preview[data-pz-theme="provence"] .pz-pin-dot{stroke:#FBF6EE}
+#view-personalize .pz-legend{display:flex;align-items:center;gap:14px;padding:9px 2px 0;font-size:11px;color:var(--text-sub);line-height:1.3}
+#view-personalize .pz-lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#view-personalize .pz-lg-line{width:18px;height:3px;border-radius:2px;background:var(--pz-color,#FF3B30);flex:0 0 auto;transition:background .2s ease}
+#view-personalize .pz-lg-dot{width:9px;height:9px;border-radius:50%;background:var(--m-accent);flex:0 0 auto;transition:background .35s ease}
+#view-personalize .pz-actions{display:flex;gap:10px;margin-top:2px}
+#view-personalize .pz-actions .btn{flex:1;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-main)}
+#view-personalize .pz-actions .btn.primary{background:var(--glass-float-bg);font-weight:700}
+#view-personalize .pz-actions .btn:disabled{opacity:.42;cursor:default;transform:none}
+#view-personalize .pz-actions .btn:active{transform:scale(.985)}
+@media (max-width:355px){
+  #view-personalize .pz-card{padding:16px}
+  #view-personalize .pz-colors{gap:3px}
+  #view-personalize .pz-color,#view-personalize .pz-custom{width:21px;height:21px}
+  #view-personalize .pz-theme-seg > button{font-size:11px !important;padding:0 5px !important}
+  #view-personalize .pz-picked{font-size:10px}
+}
+
+/* ===== 个性化 · 自定义颜色选择器（底部玻璃面板，无关闭叉） ===== */
+body.pz-picker-open{overflow:hidden}
+.pz-picker-overlay{position:fixed;inset:0;z-index:320;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:0}
+.pz-picker-overlay[hidden]{display:none}
+.pz-picker-sheet{width:min(100vw,420px);max-height:92dvh;overflow-y:auto;background:var(--glass-float-bg);border:1px solid var(--glass-border);border-radius:26px 26px 0 0;box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);padding:16px 18px calc(18px + env(safe-area-inset-bottom));color:var(--text-main);animation:pz-sheet-up .28s var(--ease) both}
+@keyframes pz-sheet-up{from{transform:translateY(22px);opacity:.4}to{transform:none;opacity:1}}
+.pz-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;text-align:left}
+.pz-picker-title{font-size:17px;font-weight:650;letter-spacing:-.015em;line-height:1.3;flex:0 0 auto}
+.pz-picker-preview{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto}
+.pz-picker-swatch{width:22px;height:22px;border-radius:50%;background:var(--pz-draft,#FFB340);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.09);flex:0 0 auto;transition:background .12s ease}
+.pz-picker-hex{font-size:15px;font-weight:650;letter-spacing:.04em;color:var(--text-main);font-variant-numeric:tabular-nums}
+.pz-sv-picker{display:block;width:100%;height:auto;margin-top:12px;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.pz-picker-actions{display:flex;gap:10px;margin-top:12px}
+.pz-picker-actions .btn{flex:1;margin:0;padding:0 12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-main)}
+.pz-picker-actions .btn.primary{background:var(--glass-float-bg);font-weight:700}
+.pz-picker-actions .btn:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){
+  .pz-picker-sheet{animation:none}
+  #view-personalize .pz-color.pop,#view-personalize .pz-custom.pop{animation:none}
+}
+</style>
+<style id="export-data-style">
+/* ===== 导出数据：复用主应用卡片 / 设置行 / 开关 / 按钮 / 模态框 ===== */
+.export-txt-tag{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;margin-left:7px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.28);color:var(--text-sub);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1;vertical-align:1px}
+body.theme-chase .export-txt-tag{background:rgba(255,255,255,.06)}
+
+#view-export .ex-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+#view-export .ex-card-head .card-title{margin-bottom:0}
+#view-export .ex-card-meta{font-size:11.5px;font-weight:500;color:var(--text-sub);white-space:nowrap;line-height:1.3}
+#view-export .ex-scope-card{padding:0 20px 4px}
+#view-export .ex-scope-head{padding:14px 0 2px}
+#view-export .ex-scope-name{display:inline-flex;align-items:center;gap:6px;min-width:0}
+#view-export .ex-scope-name .export-txt-tag{margin-left:0}
+#view-export .ex-analysis-card{padding:18px 20px 16px}
+
+/* 统计 / 柱图 / 要点：沿用主应用 control 与文字参数，不另建玻璃配方 */
+.ex-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ex-stat-tile{background:var(--control-bg);border:1px solid var(--control-border);border-radius:var(--radius-md);padding:9px 8px 8px;min-width:0;box-shadow:var(--control-shadow);-webkit-backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat));backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat))}
+.ex-stat-value{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--text-main);white-space:nowrap}
+.ex-stat-value small{font-size:10px;font-weight:600;letter-spacing:0;color:var(--text-sub);margin-left:2px}
+.ex-stat-label{font-size:10px;font-weight:600;color:var(--text-sub);margin-top:3px;line-height:1.3}
+.ex-stat-sub{font-size:9px;color:var(--text-sub);line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-bars-wrap{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.ex-bars-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ex-bars-title{font-size:11px;font-weight:600;color:var(--text-main)}
+.ex-bars{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:88px;padding:0 2px}
+.ex-bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.ex-bar-val{font-size:9.5px;font-weight:600;color:var(--text-sub);line-height:1;font-variant-numeric:tabular-nums}
+.ex-bar-track{width:100%;max-width:30px;height:50px;display:flex;align-items:flex-end;justify-content:center}
+.ex-bar-fill{width:100%;border-radius:7px 7px 4px 4px;background:var(--text-main);opacity:.82;min-height:4px}
+.ex-bar-label{font-size:9.5px;color:var(--text-sub);line-height:1.2;white-space:nowrap}
+.ex-insights{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ex-insight{font-size:11px;line-height:1.55;color:var(--text-main)}
+.ex-insight b{font-weight:650;margin-right:4px}
+.ex-insight span{color:var(--text-sub)}
+.ex-empty{font-size:11.5px;line-height:1.6;color:var(--text-sub);padding:8px 2px 4px;text-align:center}
+
+#view-export .ex-output-card{padding:14px 20px}
+.ex-file-row{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-file-icon{width:40px;height:40px;flex:0 0 auto;border-radius:var(--radius-sm);display:grid;place-items:center;background:var(--control-bg);border:1px solid var(--control-border);box-shadow:var(--control-shadow);-webkit-backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat));backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat));font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--text-main)}
+.ex-file-info{min-width:0;flex:1}
+.ex-file-name{font-size:12px;font-weight:650;line-height:1.4;word-break:break-all;color:var(--text-main)}
+.ex-file-meta{font-size:10px;color:var(--text-sub);line-height:1.45;margin-top:2px}
+
+/* 操作按钮：直接使用主应用 .btn */
+.ex-footer{display:flex;gap:10px}
+.ex-footer .btn{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;color:var(--text-main)}
+.ex-footer .btn svg{width:15px;height:15px;flex:0 0 auto}
+
+/* 预览 / 结果：复用主应用 .modal-overlay + .modal-content，不再新增弹层或玻璃层 */
+#exModal[hidden],#exModal [hidden]{display:none !important}
+.ex-modal-content{display:flex;flex-direction:column;max-height:min(88dvh,720px)}
+.ex-modal-content .modal-title{margin-bottom:14px}
+.ex-preview-pane{display:flex;flex-direction:column;flex:1;min-height:0}
+.ex-preview-code{flex:1;min-height:0;overflow:auto;margin:0;padding:12px;border-radius:var(--radius-sm);background:var(--surface-subtle);border:1px solid var(--surface-subtle-border);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;font-size:9px;line-height:1.7;color:var(--text-main);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;tab-size:2;-webkit-overflow-scrolling:touch}
+.ex-modal-actions{display:flex;gap:8px;margin-top:14px;flex:0 0 auto}
+.ex-modal-actions .btn{flex:1;min-width:0;padding:0 6px;font-size:13px;min-height:48px;height:48px;color:var(--text-main)}
+.ex-result-file{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:var(--radius-md);background:var(--surface-subtle);border:1px solid var(--surface-subtle-border);min-width:0}
+
+@media (max-width:355px){
+  #view-export .ex-scope-card{padding:0 16px 4px}
+  #view-export .ex-analysis-card{padding:16px}
+  #view-export .ex-output-card{padding:14px 16px}
+  .ex-stat-grid{gap:6px}
+  .ex-stat-tile{padding:8px 6px 7px}
+  .ex-stat-value{font-size:18px}
+  .ex-footer .btn{padding:0 10px}
+  .ex-modal-content{padding:20px}
+  .ex-preview-code{font-size:8.5px;padding:10px}
+  .ex-modal-actions{gap:6px}
+  .ex-modal-actions .btn{font-size:12px;padding:0 4px}
+}
+</style>
+</style>
+
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -2573,12 +2538,14 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 })();
 </script>
 <script>
-/* 首帧主题：在样式计算前套用已保存主题，避免切主题时闪色 */
+/* 首帧主题：在样式计算前套用已保存主题 + 地图主题，避免切换时闪色 */
 (function () {
     try {
         var t = localStorage.getItem(window.TerminusDomain.keys.theme);
-        if (!t) return;
         if (t === 'dark' || t === 'chase') document.body.classList.add('theme-chase');
+        var mt = localStorage.getItem(window.TerminusDomain.keys.mapTheme);
+        if (mt !== 'day' && mt !== 'night' && mt !== 'provence') mt = (t === 'chase' || t === 'dark') ? 'night' : 'day';
+        document.body.setAttribute('data-map-theme', mt);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', (t === 'chase' || t === 'dark') ? '#0B0F18' : '#F5F5F7');
     } catch (e) {}
@@ -2736,6 +2703,22 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             </svg>
             <span>渡轮时刻表</span>
         </a>
+        <a class="tool-btn" href="#" onclick="switchView('view-path');return false;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="5" cy="19" r="2"></circle>
+                <circle cx="19" cy="5" r="2"></circle>
+                <path d="M7 19h4.5a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3H18"></path>
+            </svg>
+            <span>通勤路径规划</span>
+        </a>
+        <a class="tool-btn" href="#" onclick="switchView('view-fare');return false;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="3"></rect>
+                <rect x="8" y="6.5" width="8" height="3.5" rx="1"></rect>
+                <path d="M8.5 13.5h2M13.5 13.5h2M8.5 17h2M13.5 17h2"></path>
+            </svg>
+            <span>车费计算器</span>
+        </a>
     </div>
 
     </div>
@@ -2759,14 +2742,14 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
                     <button type="button" data-lang="en">English</button>
                 </div>
             </div>
+            <button type="button" class="setting-row" onclick="switchView('view-personalize')"><span>个性化</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
-            <button type="button" class="setting-row" onclick="switchView('view-path')"><span>通勤路径规划</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-calendar')"><span>通勤日历</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openInfo()"><span>更新日志</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
-            <button type="button" class="setting-row" onclick="switchView('view-fare')"><span>车费计算器</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-guide')"><span>使用指南</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" id="openExportRow" onclick="switchView('view-export')"><span>导出数据<span class="export-txt-tag">TXT</span></span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
         </div>
     </div>
 
@@ -2920,13 +2903,13 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="gw-zh" lang="zh-CN">
                 <h2>路径规划</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">演练路线 不做实时导航 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 通勤路径规划</span> </li><li>手动加每一段 或点<span class="gw-chip">自动规划</span> </li><li>点<span class="gw-chip">开始行程</span> 走过点<span class="gw-chip">到达</span> 没走点<span class="gw-chip">跳过</span> </li></ol></div><p class="gw-note">只用于演练和记录 不影响首页建议出门时间 也不读取实时排队 </p>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤 → 通勤路径规划</span> </li><li>手动加每一段 或点<span class="gw-chip">自动规划</span> </li><li>点<span class="gw-chip">开始行程</span> 走过点<span class="gw-chip">到达</span> 没走点<span class="gw-chip">跳过</span> </li></ol></div><p class="gw-note">只用于演练和记录 不影响首页建议出门时间 也不读取实时排队 </p>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Route planning</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Rehearse a route; it is not live navigation.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings</span> → <span class="gw-chip">Commute route planning</span> first.</li><li>Add each leg, or tap <span class="gw-chip">Plan automatically</span> to build one.</li><li>Tap <span class="gw-chip">Start trip</span> and then use <span class="gw-chip">Arrive</span> or <span class="gw-chip">Skip</span> for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> → <span class="gw-chip">Route planning</span> first.</li><li>Add each leg, or tap <span class="gw-chip">Plan automatically</span> to build one.</li><li>Tap <span class="gw-chip">Start trip</span> and then use <span class="gw-chip">Arrive</span> or <span class="gw-chip">Skip</span> for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
                 
             </div>
         </section>
@@ -2935,13 +2918,13 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
             <div class="gw-zh" lang="zh-CN">
                 <h2>车费</h2>
                 <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">估算单程车费 </p></div>
-                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">设置 → 车费计算器</span> </li><li>选<span class="gw-chip">深圳地铁 / 香港地铁 / 新大屿山巴士</span> 填出发站和抵达站 </li><li>地铁选<span class="gw-chip">成人 / 学生</span> 新大屿山巴士选<span class="gw-chip">成人 / 小童</span> 香港再选<span class="gw-chip">票种 / 头等</span> </li></ol></div>
+                <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤 → 车费计算器</span> </li><li>选<span class="gw-chip">深圳地铁 / 香港地铁 / 新大屿山巴士</span> 填出发站和抵达站 </li><li>地铁选<span class="gw-chip">成人 / 学生</span> 新大屿山巴士选<span class="gw-chip">成人 / 小童</span> 香港再选<span class="gw-chip">票种 / 头等</span> </li></ol></div>
                 
             </div>
             <div class="gw-en" lang="en">
                 <h2>Fares</h2>
                 <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Estimate a one-way fare.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Fare calculator</span> to estimate a fare.</li><li>Choose <span class="gw-chip">Shenzhen Metro / MTR / NLB</span> and your origin and destination.</li><li>Choose <span class="gw-chip">Adult / Student</span> for metro or <span class="gw-chip">Adult / Child</span> for NLB; for Hong Kong, also choose <span class="gw-chip">ticket type / first class</span> before calculating.</li></ol></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> → <span class="gw-chip">Fare calculator</span> to estimate a fare.</li><li>Choose <span class="gw-chip">Shenzhen Metro / MTR / NLB</span> and your origin and destination.</li><li>Choose <span class="gw-chip">Adult / Student</span> for metro or <span class="gw-chip">Adult / Child</span> for NLB; for Hong Kong, also choose <span class="gw-chip">ticket type / first class</span> before calculating.</li></ol></div>
                 
             </div>
         </section>
@@ -3062,6 +3045,104 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
         </section>
     </div>
 
+    <div id="view-personalize" class="view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <div class="subview-title" id="pzTitle">个性化</div>
+            <span class="back-btn-spacer"></span>
+        </div>
+
+        <section class="card pz-card pz-theme-card" aria-label="离线地图主题">
+            <div class="pz-card-head">
+                <div class="card-title">离线地图主题</div>
+            </div>
+            <div class="ui-seg pz-theme-seg" id="pzThemeSeg" role="group" aria-label="离线地图主题">
+                <button type="button" data-pz-theme="day">冰岛极昼</button>
+                <button type="button" data-pz-theme="night">冰岛极夜</button>
+                <button type="button" data-pz-theme="provence">普罗旺斯</button>
+            </div>
+        </section>
+
+        <section class="card pz-card pz-color-card" aria-label="赛博足迹颜色">
+            <div class="pz-card-head">
+                <div class="card-title">赛博足迹颜色</div>
+                <div class="pz-picked" id="pzPickedName" aria-live="polite">默认红</div>
+            </div>
+            <div class="pz-colors" id="pzColors" role="group" aria-label="赛博足迹颜色"></div>
+        </section>
+
+        <section class="card pz-card pz-preview-card" aria-label="地图效果预览">
+            <div class="pz-card-head">
+                <div class="card-title">地图效果预览</div>
+            </div>
+            <div class="pz-preview" id="pzPreview" data-pz-theme="day">
+                <div class="pz-map" id="pzMapWrap">
+                    <svg id="pzMap" viewBox="-10 -10 620 548.75" preserveAspectRatio="xMidYMid meet" role="img" aria-label="地图效果预览"></svg>
+                </div>
+                <div class="pz-legend">
+                    <span class="pz-lg"><i class="pz-lg-line" id="pzLegendLine"></i><span>赛博足迹</span></span>
+                    <span class="pz-lg"><i class="pz-lg-dot"></i><span>我的位置</span></span>
+                </div>
+            </div>
+        </section>
+
+        <div class="pz-actions">
+            <button class="btn pz-btn" id="pzResetBtn" type="button">恢复默认红</button>
+            <button class="btn primary pz-btn" id="pzSaveBtn" type="button">保存</button>
+        </div>
+    </div>
+
+    <!-- ============ 导出数据 ============ -->
+    <div id="view-export" class="view" style="display:none;">
+        <div class="subview-header">
+            <button class="back-btn" id="exBackBtn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <div class="subview-title" id="exTitle" data-ex-zh="导出数据" data-ex-en="Export data">导出数据</div>
+            <span class="back-btn-spacer"></span>
+        </div>
+
+        <section class="card holiday-card" aria-label="通勤数据报告">
+            <div class="holiday-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+            </div>
+            <div class="holiday-text" data-ex-zh="通勤数据报告" data-ex-en="Commute data report">通勤数据报告</div>
+        </section>
+
+        <section class="card ex-scope-card">
+            <div class="ex-card-head ex-scope-head">
+                <div class="card-title" data-ex-zh="导出内容" data-ex-en="Include in export">导出内容</div>
+                <div class="ex-card-meta" id="exScopeMeta">5 / 6</div>
+            </div>
+            <div class="ex-scope-list" id="exScopeList"></div>
+        </section>
+
+        <section class="card ex-analysis-card">
+            <div class="ex-card-head">
+                <div class="card-title" data-ex-zh="分析摘要" data-ex-en="Summary">分析摘要</div>
+            </div>
+            <div id="exAnalysisBody"></div>
+        </section>
+
+        <section class="card ex-output-card">
+            <div class="ex-file-row">
+                <div class="ex-file-icon" aria-hidden="true">TXT</div>
+                <div class="ex-file-info">
+                    <div class="ex-file-name" id="exFileName"></div>
+                    <div class="ex-file-meta" id="exFileMeta"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ex-footer">
+            <button class="btn" id="exPreviewBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-ex-zh="预览 TXT" data-ex-en="Preview TXT">预览 TXT</span>
+            </button>
+            <button class="btn primary" id="exExportBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+                <span data-ex-zh="导出 TXT" data-ex-en="Export TXT">导出 TXT</span>
+            </button>
+        </div>
+    </div>
     <div id="view-fare" class="view" style="display:none;">
         <div class="subview-header">
             <button class="back-btn" onclick="goBack()">&lt;</button>
@@ -4134,6 +4215,20 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 通勤	Commute
 设置	Settings
 离线地图	Offline map
+个性化	Personalization
+导出数据	Export data
+离线地图主题	Offline map theme
+冰岛极昼	Midnight Sun
+冰岛极夜	Polar Night
+普罗旺斯	Provence
+赛博足迹颜色	Footprint color
+地图效果预览	Map preview
+赛博足迹	Footprint
+恢复默认红	Reset to red
+已恢复默认红	Restored default red
+已保存	Saved
+自定义颜色	Custom color
+使用此颜色	Use this color
 通勤工具	Commute
 建议出门时间	Leave by
 明日建议出门时间	Tomorrow · leave by
@@ -4212,7 +4307,7 @@ body .modal-content #cl-new-input:focus { border-color: transparent !important; 
 通勤徽章	Badges
 徽章	Badges
 近 7 个上学日	Last 7 school days
-通勤路径规划	Commute route planning
+通勤路径规划	Route planning
 去程路径规划	Outbound route planning
 通勤路径	Commute path
 去程通勤路径	Outbound commute path
@@ -4659,7 +4754,7 @@ JOIE 乐行	JOIE
     var STATIC_TEXT_NODES = [];
     var STATIC_ATTRS = [];
     var STATIC_MAP = new WeakMap();
-    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-bus,#bus-station-modal,#lineModal,#view-fare,#farePickerOverlay,#port-sz-direction,#port-hk-direction,#port-sz-link-text,#view-calendar,#view-guide,#operationGuide';
+    var I18N_SKIP = '#view-mtr,#mtr-station-modal,#view-bus,#bus-station-modal,#lineModal,#view-fare,#farePickerOverlay,#port-sz-direction,#port-hk-direction,#port-sz-link-text,#view-calendar,#view-guide,#view-export,#exModal,#operationGuide';
     function captureStaticI18n() {
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {
@@ -4938,6 +5033,8 @@ JOIE 乐行	JOIE
             try { if (window.syncPickerTriggers) window.syncPickerTriggers(); } catch (e) {}
         }
         applyStaticI18n();
+        try { if (window.Personalization && window.Personalization.applyLang) window.Personalization.applyLang(); } catch (e) {}
+        try { if (window.DataExport && window.DataExport.applyLang) window.DataExport.applyLang(); } catch (e) {}
         scheduleAdaptiveHeaderTitles();
         try { if (window.FareCalc && window.FareCalc.applyLang) window.FareCalc.applyLang(); } catch (e) {}
         try { if (window.FerryTimetable && window.FerryTimetable.applyLang) window.FerryTimetable.applyLang(); } catch (e) {}
@@ -5553,16 +5650,13 @@ JOIE 乐行	JOIE
         lastChaseTintAt = nowMs;
         const isChase = document.body.classList.contains('theme-chase');
         if (!isChase) {
-            document.body.classList.remove('map-day', 'chase-bright');
+            document.body.classList.remove('chase-bright');
             return;
         }
         const now = new Date();
         const t = chaseTintAt(now.getHours() + now.getMinutes() / 60);
         document.documentElement.style.setProperty('--chase-a', t.a);
         document.documentElement.style.setProperty('--chase-b', t.b);
-        const st = sunTimes(now);
-        const h = now.getHours() + now.getMinutes() / 60;
-        document.body.classList.toggle('map-day', h >= st.sunrise && h < st.sunset);
         // 背景越亮，直接落在背景上的文字越需要深色
         const lum = chaseLum(t.a) * 0.35 + chaseLum(t.b) * 0.65;
         document.body.classList.toggle('chase-bright', lum > 0.30);
@@ -5589,6 +5683,7 @@ JOIE 乐行	JOIE
         }
         document.body.classList.toggle('theme-chase', theme === 'chase');
         localStorage.setItem(window.TerminusDomain.keys.theme, theme);
+        try { if (window.Personalization && window.Personalization.syncPageTheme) window.Personalization.syncPageTheme(); } catch (e) {}
         const tc = { light: '#F5F5F7', chase: '#0B0F18' };
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', tc[theme] || '#F5F5F7');
@@ -8361,6 +8456,10 @@ JOIE 乐行	JOIE
             if (window.PathApp) window.PathApp.enter();
         } else if (targetId === 'view-fare') {
             if (window.FareCalc) window.FareCalc.enter();
+        } else if (targetId === 'view-personalize') {
+            if (window.Personalization && window.Personalization.onShow) window.Personalization.onShow();
+        } else if (targetId === 'view-export') {
+            if (window.DataExport && window.DataExport.onShow) window.DataExport.onShow();
         } else if (targetId === 'view-history') {
             renderHistory();
         } else if (targetId === 'view-calendar') {
@@ -11044,6 +11143,13 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         footprintStop: footprintStop,
         footprintDissolve: footprintDissolve,
         footprintClear: footprintClear,
+        setFootprintColor: function (hex) {
+            var v = String(hex || '').trim().toUpperCase();
+            if (!/^#[0-9A-F]{6}$/.test(v)) return false;
+            FP_COLOR = v;
+            if (footprintPoints.length) fpRenderLine();
+            return true;
+        },
         drawRoute: drawRoute,
         clearRoute: clearRoute
     };
@@ -11068,14 +11174,90 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     <div class="modal-content">
         <div class="modal-title">通勤备注</div>
         <div class="input-group">
-            <textarea id="note-input" rows="3" placeholder="给这次通勤写点什么…" style="width:100%;height:80px;box-sizing:border-box;display:block;border:1px solid rgba(128,128,128,0.18);border:1px solid color-mix(in srgb, var(--text-main) 12%, transparent);border-radius:10px;padding:12px;background:rgba(128,128,128,0.08);background:color-mix(in srgb, var(--text-main) 6%, transparent);color:var(--text-main);caret-color:var(--text-main);font-family:inherit;font-size:15px;line-height:1.55;resize:none;outline:none;"></textarea>
+            <textarea id="note-input" rows="3" class="note-input" placeholder="给这次通勤写点什么…"></textarea>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;">
-            <button type="button" class="btn-save" style="flex:1;margin-top:0;background:transparent !important;color:var(--text-main) !important;border:1px solid var(--surface-subtle-border);" onclick="closeNoteModal()">取消</button>
-            <button type="button" class="btn-save" style="flex:1;margin-top:0;border:1px solid transparent;" onclick="saveNote()">保存</button>
+        <div class="note-actions">
+            <button type="button" class="btn-save note-cancel" onclick="closeNoteModal()">取消</button>
+            <button type="button" class="btn-save" onclick="saveNote()">保存</button>
         </div>
     </div>
 </div>
+
+<!-- ===== 个性化 · 自定义颜色选择器 ===== -->
+<div class="pz-picker-overlay" id="pzPickerOverlay" hidden>
+    <div class="pz-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pzPickerTitle">
+        <div class="pz-picker-head">
+            <div class="pz-picker-title" id="pzPickerTitle">自定义颜色</div>
+            <div class="pz-picker-preview">
+                <span class="pz-picker-swatch" id="pzPickerSwatch"></span>
+                <span class="pz-picker-hex" id="pzPickerHex">#FFB340</span>
+            </div>
+        </div>
+        <svg id="pzSvPicker" class="pz-sv-picker" viewBox="0 0 300 224" role="application" aria-label="自定义颜色选择器">
+            <defs>
+                <linearGradient id="pzSvWhite" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FFFFFF"/>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="pzSvBlack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#000000"/>
+                </linearGradient>
+                <linearGradient id="pzHueBar" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#FF0000"/>
+                    <stop offset="0.1667" stop-color="#FFFF00"/>
+                    <stop offset="0.3333" stop-color="#00FF00"/>
+                    <stop offset="0.5" stop-color="#00FFFF"/>
+                    <stop offset="0.6667" stop-color="#0000FF"/>
+                    <stop offset="0.8333" stop-color="#FF00FF"/>
+                    <stop offset="1" stop-color="#FF0000"/>
+                </linearGradient>
+                <clipPath id="pzSvClip"><rect x="0" y="0" width="300" height="176" rx="16"/></clipPath>
+            </defs>
+            <g clip-path="url(#pzSvClip)">
+                <rect id="pzSvBase" x="0" y="0" width="300" height="176" fill="#FF0000"/>
+                <rect x="0" y="0" width="300" height="176" fill="url(#pzSvWhite)"/>
+                <rect x="0" y="0" width="300" height="176" fill="url(#pzSvBlack)"/>
+            </g>
+            <circle id="pzSvHandle" cx="0" cy="0" r="8.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <rect x="0" y="196" width="300" height="18" rx="9" fill="url(#pzHueBar)"/>
+            <rect id="pzHueHandle" x="0" y="191" width="14" height="28" rx="7" fill="#FFFFFF" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+        </svg>
+        <div class="pz-picker-actions">
+            <button class="btn" id="pzPickerCancel" type="button">取消</button>
+            <button class="btn primary" id="pzPickerUse" type="button">使用此颜色</button>
+        </div>
+    </div>
+</div>
+
+    <!-- ============ 导出数据 · 预览 / 结果（复用主应用模态框） ============ -->
+    <div class="modal-overlay" id="exModal" aria-hidden="true">
+        <div class="modal-content ex-modal-content" role="dialog" aria-modal="true" aria-labelledby="exModalTitle">
+            <div class="modal-title" id="exModalTitle" data-ex-zh="TXT 预览" data-ex-en="TXT preview">TXT 预览</div>
+            <div class="ex-preview-pane" id="exPreviewPane">
+                <pre class="ex-preview-code" id="exPreviewCode"></pre>
+            </div>
+            <div id="exResultPane" hidden>
+                <div class="ex-result-file">
+                    <div class="ex-file-icon" aria-hidden="true">TXT</div>
+                    <div class="ex-file-info">
+                        <div class="ex-file-name" id="exResultFileName"></div>
+                        <div class="ex-file-meta" id="exResultFileMeta"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ex-modal-actions" id="exPreviewActions">
+                <button class="btn" id="exPreviewClose" type="button"><span data-ex-zh="关闭" data-ex-en="Close">关闭</span></button>
+                <button class="btn" id="exPreviewCopy" type="button"><span data-ex-zh="复制全文" data-ex-en="Copy all">复制全文</span></button>
+                <button class="btn primary" id="exPreviewExport" type="button"><span data-ex-zh="导出 TXT" data-ex-en="Export TXT">导出 TXT</span></button>
+            </div>
+            <div class="ex-modal-actions" id="exResultActions" hidden>
+                <button class="btn" id="exResultAgain" type="button"><span data-ex-zh="再次下载" data-ex-en="Download again">再次下载</span></button>
+                <button class="btn" id="exResultCopy" type="button"><span data-ex-zh="复制全文" data-ex-en="Copy all">复制全文</span></button>
+                <button class="btn primary" id="exResultDone" type="button"><span data-ex-zh="完成" data-ex-en="Done">完成</span></button>
+            </div>
+        </div>
+    </div>
 
 <!-- ===== 顶部 Toast 轻提示（自绘 · 替代 alert） ===== -->
 <div id="tx-toast" style="position:fixed;top:40px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 48px);box-sizing:border-box;background:var(--text-main);color:var(--bg-color);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;text-align:center;line-height:1.4;opacity:0;pointer-events:none;transition:opacity 0.3s ease;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);"></div>
@@ -13442,7 +13624,7 @@ document.getElementById('arriveBtn').addEventListener('click', arriveLive);
 document.getElementById('skipBtn').addEventListener('click', skipLive);
 document.getElementById('segmentTimetableBtn').addEventListener('click', openSegmentTimetable);
 document.getElementById('segmentFareBtn').addEventListener('click', openSegmentFare);
-document.getElementById('backBtn').addEventListener('click', ()=>{ if(window.switchView) window.switchView('view-settings'); });
+document.getElementById('backBtn').addEventListener('click', ()=>{ if(window.goBack) window.goBack(); else if(window.switchView) window.switchView('view-commute'); });
 let toastTimer = null;
 function toast(msg){
   if(typeof window.showToast === 'function'){ window.showToast(msg); return; }
@@ -17176,8 +17358,12 @@ function routeFromAutoPlan(trip){
   } catch (e) { return null; }
 }
 
+function savedRouteSig(raw){
+  try { return JSON.stringify(Array.isArray(raw) ? raw : []); } catch (e) { return ''; }
+}
 function buildSnapshot(trip, now){
   let raw = readSavedRoute();
+  const savedSig = savedRouteSig(raw);
   let source = 'saved';
   let port = trip.checkin.morningPort || trip.config.mainPort || '';
   if (!raw.length){
@@ -17196,6 +17382,7 @@ function buildSnapshot(trip, now){
     port: port || '',
     legs: legs,
     dest: destLabels(trip),
+    savedRouteSig: savedSig,
     createdAt: now
   };
 }
@@ -17864,10 +18051,14 @@ function refreshTrip(){
 function buildOrLoadSnapshot(trip, now){
   if (!trip || !trip.checkin || !trip.checkin.morningOut) return null;
   const mind = trip.checkin.morningOut;
+  const savedSig = savedRouteSig(readSavedRoute());
   let snap = snapshot || loadSnapshot();
-  if (!snap || snap.date !== trip.date || snap.morningOut !== mind){
+  // 出门快照通常复用；但用户途中改了已保存路线时，必须重建并按新路线重算。
+  const sameTrip = !!(snap && snap.date === trip.date && snap.morningOut === mind);
+  const routeSame = sameTrip && typeof snap.savedRouteSig === 'string' && snap.savedRouteSig === savedSig;
+  if (!routeSame){
     snap = buildSnapshot(trip, now);
-    if (snap) saveSnapshot(snap);
+    if (snap) saveSnapshot(snap); else clearSnapshot();
   }
   snapshot = snap;
   return snap;
@@ -17905,32 +18096,99 @@ function nextInfo(st){
 function deriveNotice(prevNext, curNext, prevState, curState, lang){
   if (!curNext) return null;
   if (!prevNext || prevNext.legIndex !== curNext.legIndex){
-    return curNext.risk ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn' } : null;
+    return curNext.risk ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn', kind:'tight' } : null;
   }
   const sameNext = prevNext.legIndex === curNext.legIndex;
   if (!sameNext) return null;
   if (prevNext.source !== curNext.source && curNext.source === 'live'){
-    return { text: L(lang, '实时班次已到 · 下一班改为 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), 'Live added · next at ' + curNext.depTime + (curNext.risk ? ' (tight transfer)' : '')), tone: curNext.risk ? 'warn' : 'ok' };
+    return { text: L(lang, '实时班次已到 · 下一班改为 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), 'Live added · next at ' + curNext.depTime + (curNext.risk ? ' (tight transfer)' : '')), tone: curNext.risk ? 'warn' : 'ok', kind:'live' };
   }
   if (prevNext.depMs != null && curNext.depMs != null && prevNext.depMs !== curNext.depMs){
     const late = curNext.depMs > prevNext.depMs;
-    return { text: L(lang, (late ? '赶不上 ' : '可搭 ' ) + prevNext.depTime + ' · 已改 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), (late ? 'Missed ' : 'Now catch ') + prevNext.depTime + ' · now ' + curNext.depTime + (curNext.risk ? ' (tight)' : '')), tone: curNext.risk ? 'warn' : (late ? 'warn' : 'ok') };
+    return { text: L(lang, (late ? '赶不上 ' : '可搭 ' ) + prevNext.depTime + ' · 已改 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), (late ? 'Missed ' : 'Now catch ') + prevNext.depTime + ' · now ' + curNext.depTime + (curNext.risk ? ' (tight)' : '')), tone: curNext.risk ? 'warn' : (late ? 'warn' : 'ok'), kind:'depart' };
   }
   const arriveShift = Math.abs((curNext.arriveMs || 0) - (prevNext.arriveMs || 0)) >= 2 * 60000;
   if (arriveShift){
     if (curNext.mode === 'port') {
       const late = curNext.arriveMs > prevNext.arriveMs;
-      return { text: L(lang, '口岸排队' + (late ? '变长' : '缓解') + ' · 预计 ' + curNext.arriveTime + ' 完成', 'Port queue ' + (late ? 'longer' : 'shorter') + ' · est. ' + curNext.arriveTime), tone: late ? 'warn' : 'ok' };
+      return { text: L(lang, '口岸排队' + (late ? '变长' : '缓解') + ' · 预计 ' + curNext.arriveTime + ' 完成', 'Port queue ' + (late ? 'longer' : 'shorter') + ' · est. ' + curNext.arriveTime), tone: late ? 'warn' : 'ok', kind:'port' };
     }
     if (curNext.mode === 'walk' && prevNext.rain !== curNext.rain){
-      return { text: L(lang, (curNext.rain ? '下雨 · 步行时间延长' : '雨停 · 步行时间缩短') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk longer' : 'Rain stopped · walk shorter') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok' };
+      return { text: L(lang, (curNext.rain ? '下雨 · 步行时间延长' : '雨停 · 步行时间缩短') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk longer' : 'Rain stopped · walk shorter') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop' };
     }
-    return { text: L(lang, '预计到达时间调整至 ' + curNext.arriveTime, 'Arrival adjusted to ' + curNext.arriveTime), tone:'warn' };
+    return { text: L(lang, '预计到达时间调整至 ' + curNext.arriveTime, 'Arrival adjusted to ' + curNext.arriveTime), tone:'warn', kind:'eta' };
   }
   if (prevNext.rain !== curNext.rain && (curNext.mode === 'walk' || curNext.mode === 'port')){
-    return { text: L(lang, (curNext.rain ? '下雨 · 步行变慢' : '雨停 · 步行恢复') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk slower' : 'Rain stopped · walk normal') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok' };
+    return { text: L(lang, (curNext.rain ? '下雨 · 步行变慢' : '雨停 · 步行恢复') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk slower' : 'Rain stopped · walk normal') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop' };
   }
   return undefined; // 保持不变
+}
+
+/* ================= 原生常驻通知桥（无原生环境自动跳过） ================= */
+let nativeLastSig = '';
+let nativeWasActive = false;
+function nativeCall(method, arg){
+  try {
+    const b = window.TerminusNative;
+    if (!b || typeof b[method] !== 'function') return;
+    if (arg === undefined) b[method](); else b[method](arg);
+  } catch (e) {}
+}
+function nativeLegName(leg, lang){
+  if (!leg) return '';
+  return (lang === 'en' && leg.nameEn) ? leg.nameEn : (leg.name || '');
+}
+function nativeSyncActive(trip, st, opts){
+  try {
+    const b = window.TerminusNative;
+    if (!b || typeof b.syncTrip !== 'function' || !trip || !trip.checkin || !st || !st.legs) return;
+    const lang = trip.lang || 'zh';
+    const legs = st.legs.map(function(r){
+      return { name: nativeLegName(r.leg, lang), mode: (r.leg && r.leg.mode) || '', start: r.start, end: r.end };
+    });
+    const noticePayload = notice ? { text: notice.text || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
+    const routeSig = (snapshot && snapshot.savedRouteSig) || '';
+    const payload = {
+      v: 1, active: true, routeSig: routeSig, lang: lang, role: trip.role || 'student',
+      origin: (trip.config && trip.config.origin) || '',
+      destination: (trip.config && trip.config.destination) || '',
+      morningOut: trip.checkin.morningOut, eta: Math.round(st.eta), now: Date.now(),
+      currentIndex: st.currentIndex, currentName: nativeLegName(st.current && st.current.leg, lang),
+      nextIndex: st.next ? st.next.index : -1, nextName: st.next ? nativeLegName(st.next.leg, lang) : '',
+      showNext: !!st.showNext, legs: legs,
+      notice: noticePayload
+    };
+    const noticeSig = noticePayload ? (noticePayload.kind + ':' + noticePayload.text) : '';
+    const sig = [trip.checkin.morningOut, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), st.next ? st.next.index + ':' + Math.round(st.next.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig].join('|');
+    const force = !!(opts && (opts.reason === 'boot' || opts.reason === 'resume' || opts.reason === 'checkin' || opts.reason === 'pageshow'));
+    if (force || sig !== nativeLastSig || !nativeWasActive){
+      nativeLastSig = sig;
+      b.syncTrip(JSON.stringify(payload));
+      nativeWasActive = true;
+    }
+  } catch (e) {}
+}
+function nativeNotifyArrival(trip){
+  try {
+    const b = window.TerminusNative;
+    if (!b || typeof b.notifyArrival !== 'function' || !trip || !trip.checkin) return;
+    const ci = trip.checkin;
+    if (!ci.morningOut || !ci.morningIn) return;
+    const payload = {
+      v: 1, lang: trip.lang || 'zh', role: trip.role || 'student',
+      origin: (trip.config && trip.config.origin) || '',
+      destination: (trip.config && trip.config.destination) || '',
+      morningOut: ci.morningOut, arrivedAt: ci.morningIn, eta: (lastState && lastState.eta) || 0
+    };
+    nativeLastSig = '';
+    nativeWasActive = false;
+    b.notifyArrival(JSON.stringify(payload));
+  } catch (e) {}
+}
+function nativeStopTrip(){
+  nativeLastSig = '';
+  nativeWasActive = false;
+  nativeCall('stopTrip');
 }
 
 /* ================= 同步主循环 ================= */
@@ -17986,17 +18244,25 @@ function sync(opts){
       // 撤销出门：丢弃本次未到达的预测草稿
       if (prevCi && prevCi.morningOut && trip && trip.checkin && !trip.checkin.morningOut) etaDiscardDraft(prevCi);
       if (trip && trip.checkin && !trip.checkin.morningOut && snapshot){ snapshot = null; clearSnapshot(); }
+      // 原生常驻通知：到达时发到校/到岗提醒；撤出/无行程时收起
+      const arrivedNow = !!(nativeWasActive && prevCi && trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn
+        && prevCi.morningOut === trip.checkin.morningOut && !prevCi.morningIn);
+      if (arrivedNow) nativeNotifyArrival(trip);
+      else if (nativeWasActive) nativeStopTrip();
       lastTrip = trip;
       return;
     }
 
+    const prevSnap = snapshot;
     const snap = buildOrLoadSnapshot(trip, now);
     if (!snap || !snap.legs || !snap.legs.length){
       active = false;
+      if (nativeWasActive) nativeStopTrip();
       lastTrip = trip;
       return;
     }
     snapshot = snap;
+    const routeChanged = !!(prevSnap && prevSnap.morningOut === snap.morningOut && prevSnap.savedRouteSig !== snap.savedRouteSig);
     const portLoading = !!(trip.port && trip.port.loading);
     const hadAnchors = !!(snap.anchors && Object.keys(snap.anchors).length);
     if (portLoading && !hadAnchors) snap.anchors = null;
@@ -18007,8 +18273,14 @@ function sync(opts){
     } else {
       try { if (snapshot && st && st.anchors) { snapshot.anchors = st.anchors; saveSnapshot(snapshot); } } catch (e) {}
     }
-    const prevNext = lastNext;
-    const prevState = lastState;
+    let prevNext = lastNext;
+    let prevState = lastState;
+    if (routeChanged) {
+      // 用户途中改路线：丢弃旧路线的下一段/提示状态，按新路线重新推导，避免旧提示残留。
+      prevNext = null;
+      prevState = null;
+      notice = null;
+    }
     active = true;
 
     // 到达补全（由主应用 autoCheckinTick 执行；这里触发一次，避免等 30 秒）
@@ -18016,6 +18288,7 @@ function sync(opts){
     const tripAfter = refreshTrip();
     if (tripAfter && tripAfter.checkin && tripAfter.checkin.morningIn){
       etaRecordTruth(tripAfter, now);
+      if (nativeWasActive) nativeNotifyArrival(tripAfter);
       active = false; lastState = null; lastNext = null; notice = null;
       lastTrip = tripAfter;
       return;
@@ -18044,6 +18317,8 @@ function sync(opts){
     lastNext = curInfo;
     lastState = st;
     lastTrip = trip;
+    nativeSyncActive(trip, st, opts);
+    nativeWasActive = true;
   } finally {
     busy = false;
     if (pendingSync){ pendingSync = false; setTimeout(function(){ sync({ reason:'pending' }); }, 0); }
@@ -18064,6 +18339,7 @@ function boot(){
   if (booted) return;
   booted = true;
   silentUntil = Date.now() + SILENT_AFTER_RESUME_MS;
+  try { nativeStopTrip(); } catch (e) {}
   refreshTrip();
   sync({ reason:'boot', silent:true });
   // 首次打开：补全行程 + 拉实时（内部计算，不渲染）
@@ -18169,5 +18445,1607 @@ else boot();
 })();
 
 </script>
+<script id="personalization-script">
+/* ===== 个性化：离线地图主题 / 赛博足迹颜色 ===== */
+(function () {
+    'use strict';
+    var NS = 'http://www.w3.org/2000/svg';
+    var DEFAULT_COLOR = '#FF3B30';
+    var PRESETS = [
+        { year: 2021, code: '17-5104', hex: '#898B8D', zh: '维港晨雾灰', en: 'Harbour Mist Grey' },
+        { year: 2022, code: '17-3938', hex: '#5C5DA1', zh: '晨昏暮色紫', en: 'Terminator Violet' },
+        { year: 2023, code: '18-1750', hex: '#B11C3F', zh: '旭日胭脂红', en: 'Sunrise Rouge' },
+        { year: 2024, code: '13-1023', hex: '#F5B48E', zh: '蜜桃晨光', en: 'Peach Dawn' },
+        { year: 2025, code: '17-1230', hex: '#9A6E5A', zh: '归途摩卡棕', en: 'Homeward Mocha' },
+        { year: 2026, code: '11-4201', hex: '#FAF8F3', zh: '云端暖白', en: 'Cloudline White' },
+        { year: 2027, code: '14-4812', hex: '#7BC4C7', zh: '深圳湾青蓝', en: 'Shenzhen Bay Aqua' },
+        { year: 2016, code: '15-3919', hex: '#889EC7', zh: '维港静雾蓝', en: 'Still Harbour Blue' },
+        { year: 2017, code: '15-0343', hex: '#7EA641', zh: '青山草木绿', en: 'Verdant Hills Green' }
+    ];
+    /* 旧色 → 定版色；已保存的旧色自动迁移到对应新色（名称随新色表更新） */
+    var LEGACY_PRESET_HEX = {
+        '#939597': '#898B8D', '#6667AB': '#5C5DA1', '#BE3455': '#B11C3F',
+        '#FFBE98': '#F5B48E', '#A47864': '#9A6E5A', '#F0EEE9': '#FAF8F3',
+        '#85CED1': '#7BC4C7', '#92A8D1': '#889EC7', '#88B04B': '#7EA641'
+    };
+    var MAP_IDS = ['day', 'night', 'provence'];
+    /* 深港高铁演示路径（深圳北 → 福田 → 落马洲 → 上水 → 大埔墟 → 沙田 → 九龙塘 → 西九龙） */
+    var HSR_WAYPOINTS = [
+        [193.8, 190.4], [207.8, 243.0], [223.0, 258.4], [259.1, 268.0],
+        [282.8, 308.7], [298.8, 352.9], [290.8, 385.7], [284.6, 409.6]
+    ];
+    var PREVIEW_REGIONS = [
+        { zh: '深圳', en: 'Shenzhen', x: 269.1, y: 166.4 },
+        { zh: '香港', en: 'Hong Kong', x: 263.2, y: 356.8 }
+    ];
+    var PREVIEW_PIN = [284.6, 409.6];
+    var SV_W = 300, SV_H = 176, VB_H = 224;
+
+    var state = { color: DEFAULT_COLOR, mapTheme: 'day' };
+    var pzReady = false;
+    var previewBuilt = false;
+    var previewRegionEls = [];
+    var previewRoutePts = [];
+    var hsv = { h: 0, s: 1, v: 1 };
+    var draftHex = DEFAULT_COLOR;
+    var dragging = false;
+
+    var el = {};
+
+    function currentLang() {
+        try { return (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'zh'; } catch (e) { return 'zh'; }
+    }
+    function tt(zh, en) {
+        try { if (typeof T === 'function') return T(zh, en); } catch (e) {}
+        return currentLang() === 'en' ? en : zh;
+    }
+    function storage() {
+        try { return window.TerminusDomain && window.TerminusDomain.storage; } catch (e) { return null; }
+    }
+    function normHex(v) {
+        v = String(v == null ? '' : v).trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(v)) v = v.split('').map(function (c) { return c + c; }).join('');
+        if (!/^[0-9a-fA-F]{6}$/.test(v)) return '';
+        return '#' + v.toUpperCase();
+    }
+    function presetOf(hex) {
+        var h = normHex(hex);
+        for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].hex === h) return PRESETS[i];
+        return null;
+    }
+    function colorMeta(hex) {
+        var h = normHex(hex) || DEFAULT_COLOR;
+        if (h === DEFAULT_COLOR) return { type: 'default', zh: '默认红', en: 'Default red' };
+        var p = presetOf(h);
+        if (p) return { type: 'preset', zh: p.zh, en: p.en, preset: p };
+        return { type: 'custom', zh: h, en: h };
+    }
+    function getStoredColor() {
+        var st = storage();
+        var v = normHex(st ? st.get('footprintColor') : null);
+        if (!v) return DEFAULT_COLOR;
+        if (LEGACY_PRESET_HEX[v]) {
+            v = LEGACY_PRESET_HEX[v];
+            try { if (st) st.set('footprintColor', v); } catch (e) {}
+        }
+        return v;
+    }
+    function getStoredMapTheme() {
+        var st = storage();
+        var v = st ? st.get('mapTheme') : null;
+        return MAP_IDS.indexOf(v) > -1 ? v : '';
+    }
+    function pageTheme() {
+        return document.body.classList.contains('theme-chase') ? 'chase' : 'light';
+    }
+    function defaultMapForPage() {
+        return pageTheme() === 'chase' ? 'night' : 'day';
+    }
+    function resolveMapTheme() {
+        return getStoredMapTheme() || defaultMapForPage();
+    }
+    function persistColor(hex) {
+        var st = storage(); if (!st) return;
+        try { if (hex === DEFAULT_COLOR) st.remove('footprintColor'); else st.set('footprintColor', hex); } catch (e) {}
+    }
+    function persistMapTheme(id) {
+        var st = storage(); if (!st) return;
+        try {
+            if (id === defaultMapForPage()) st.remove('mapTheme'); else st.set('mapTheme', id);
+        } catch (e) {}
+    }
+    function showTopToast(zh, en) {
+        var msg = tt(zh, en);
+        try { if (typeof window.showToast === 'function') { window.showToast(msg); return; } } catch (e) {}
+    }
+    function applyColorToMap() {
+        try { if (window.OmMap && typeof window.OmMap.setFootprintColor === 'function') window.OmMap.setFootprintColor(state.color); } catch (e) {}
+    }
+    function applyMapTheme() {
+        document.body.setAttribute('data-map-theme', state.mapTheme);
+        if (el.preview) el.preview.setAttribute('data-pz-theme', state.mapTheme);
+    }
+
+    function smoothRoute(pts, per) {
+        var out = [];
+        for (var i = 0; i < pts.length - 1; i++) {
+            var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+            for (var j = 0; j < per; j++) {
+                var t = j / per, t2 = t * t, t3 = t2 * t;
+                out.push([
+                    0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                    0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+                ]);
+            }
+        }
+        out.push(pts[pts.length - 1]);
+        return out;
+    }
+
+    function buildColors() {
+        var host = el.colors;
+        if (!host || host.getAttribute('data-built') === '1') return;
+        var frag = document.createDocumentFragment();
+        PRESETS.forEach(function (p, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pz-color';
+            b.style.setProperty('--sw', p.hex);
+            b.dataset.hex = p.hex;
+            b.dataset.year = String(p.year);
+            b.setAttribute('aria-pressed', 'false');
+            b.addEventListener('click', function () {
+                selectColor(p.hex, b);
+            });
+            frag.appendChild(b);
+        });
+        var cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'pz-custom';
+        cb.id = 'pzCustomBtn';
+        cb.setAttribute('aria-pressed', 'false');
+        cb.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true">'
+            + '<g class="pz-custom-ring">'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#FF3B30" stroke-dasharray="7.2 83.28" transform="rotate(0 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#FF9500" stroke-dasharray="7.2 83.28" transform="rotate(45 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#FFD60A" stroke-dasharray="7.2 83.28" transform="rotate(90 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#30D158" stroke-dasharray="7.2 83.28" transform="rotate(135 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#00C7BE" stroke-dasharray="7.2 83.28" transform="rotate(180 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#0A84FF" stroke-dasharray="7.2 83.28" transform="rotate(225 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#5E5CE6" stroke-dasharray="7.2 83.28" transform="rotate(270 16 16)"/>'
+            + '<circle cx="16" cy="16" r="14.4" stroke="#AF52DE" stroke-dasharray="7.2 83.28" transform="rotate(315 16 16)"/>'
+            + '</g>'
+            + '<circle class="pz-custom-center" cx="16" cy="16" r="7"/>'
+            + '<path class="pz-custom-plus" d="M16 12v8M12 16h8"/>'
+            + '</svg>';
+        cb.addEventListener('click', openPicker);
+        frag.appendChild(cb);
+        host.appendChild(frag);
+        el.customBtn = cb;
+        host.setAttribute('data-built', '1');
+    }
+
+    function buildPreview() {
+        if (previewBuilt) return;
+        var src = document.getElementById('omMap');
+        var svg = el.pzMap;
+        if (!svg) return;
+        var lands = document.createElementNS(NS, 'g');
+        ['sz', 'hk'].forEach(function (k) {
+            var land = src ? src.querySelector('.land.' + k) : null;
+            if (land) lands.appendChild(land.cloneNode(true));
+        });
+        svg.appendChild(lands);
+        var labels = document.createElementNS(NS, 'g');
+        PREVIEW_REGIONS.forEach(function (r) {
+            var t = document.createElementNS(NS, 'text');
+            t.setAttribute('class', 'rg');
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('x', r.x);
+            t.setAttribute('y', r.y);
+            t.textContent = currentLang() === 'en' ? r.en : r.zh;
+            labels.appendChild(t);
+            previewRegionEls.push({ el: t, zh: r.zh, en: r.en });
+        });
+        svg.appendChild(labels);
+        previewRoutePts = smoothRoute(HSR_WAYPOINTS, 16);
+        var route = document.createElementNS(NS, 'g');
+        route.setAttribute('id', 'pzRoute');
+        svg.appendChild(route);
+        el.pzRoute = route;
+        var pin = document.createElementNS(NS, 'g');
+        pin.setAttribute('transform', 'translate(' + PREVIEW_PIN[0] + ',' + PREVIEW_PIN[1] + ')');
+        [['pz-pin-halo', 17], ['pz-pin-ring', 9], ['pz-pin-dot', 5]].forEach(function (def) {
+            var c = document.createElementNS(NS, 'circle');
+            c.setAttribute('class', def[0]);
+            c.setAttribute('r', def[1]);
+            pin.appendChild(c);
+        });
+        svg.appendChild(pin);
+        previewBuilt = true;
+        renderPreviewRoute();
+    }
+
+    function renderPreviewRoute() {
+        if (!el.pzRoute || !previewRoutePts.length) return;
+        var pts = previewRoutePts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' ');
+        el.pzRoute.innerHTML = '<polyline points="' + pts + '" fill="none" stroke="' + state.color + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>'
+            + '<polyline points="' + pts + '" fill="none" stroke="' + state.color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>';
+    }
+
+    function render() {
+        if (!el.view) return;
+        var lang = currentLang();
+        var meta = colorMeta(state.color);
+        var name = lang === 'en' ? meta.en : meta.zh;
+        el.view.style.setProperty('--pz-color', state.color);
+        el.picked.textContent = name;
+        el.picked.setAttribute('aria-label', tt('当前颜色', 'Current color') + (lang === 'en' ? ': ' : '：') + name);
+        if (el.resetBtn) el.resetBtn.disabled = (state.color === DEFAULT_COLOR);
+        if (el.themeSeg) {
+            el.themeSeg.querySelectorAll('button').forEach(function (b) {
+                var on = b.dataset.pzTheme === state.mapTheme;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+        if (el.colors) {
+            el.colors.querySelectorAll('.pz-color').forEach(function (b) {
+                var p = presetOf(b.dataset.hex);
+                if (p) b.setAttribute('aria-label', (lang === 'en' ? p.en : p.zh) + ' ' + p.year);
+                b.setAttribute('aria-pressed', b.dataset.hex === state.color ? 'true' : 'false');
+            });
+        }
+        if (el.customBtn) {
+            var isCustom = meta.type === 'custom';
+            el.customBtn.classList.toggle('is-custom', isCustom);
+            el.customBtn.setAttribute('aria-pressed', isCustom ? 'true' : 'false');
+            el.customBtn.setAttribute('aria-label', tt('自定义颜色', 'Custom color'));
+        }
+        if (el.legendLine) el.legendLine.style.background = state.color;
+        if (el.preview) el.preview.setAttribute('data-pz-theme', state.mapTheme);
+        renderPreviewRoute();
+    }
+
+    function selectColor(hex, btn) {
+        hex = normHex(hex) || DEFAULT_COLOR;
+        state.color = hex;
+        persistColor(hex);
+        applyColorToMap();
+        render();
+        if (btn) {
+            btn.classList.remove('pop');
+            void btn.offsetWidth;
+            btn.classList.add('pop');
+            btn.addEventListener('animationend', function () { btn.classList.remove('pop'); }, { once: true });
+        }
+    }
+
+    function selectMapTheme(id) {
+        if (MAP_IDS.indexOf(id) === -1) return;
+        state.mapTheme = id;
+        persistMapTheme(id);
+        applyMapTheme();
+        render();
+    }
+
+    function applyLang() {
+        if (!el.view) return;
+        if (el.pzMap) el.pzMap.setAttribute('aria-label', tt('地图效果预览', 'Map preview'));
+        if (el.pickerSvg) el.pickerSvg.setAttribute('aria-label', tt('自定义颜色选择器', 'Custom color picker'));
+        previewRegionEls.forEach(function (r) { r.el.textContent = currentLang() === 'en' ? r.en : r.zh; });
+        if (el.themeSeg) el.themeSeg.setAttribute('aria-label', tt('离线地图主题', 'Offline map theme'));
+        if (el.colors) el.colors.setAttribute('aria-label', tt('赛博足迹颜色', 'Footprint color'));
+        render();
+    }
+
+    function syncPageTheme() {
+        if (!pzReady) return;
+        state.mapTheme = resolveMapTheme();
+        applyMapTheme();
+        render();
+    }
+
+    function onShow() {
+        state.mapTheme = resolveMapTheme();
+        state.color = getStoredColor();
+        applyMapTheme();
+        applyColorToMap();
+        render();
+        try { window.scrollTo(0, 0); } catch (e) {}
+    }
+
+    /* ---------- 自定义颜色选择器（自绘 SVG） ---------- */
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function hexToRgb(hex) {
+        var n = normHex(hex) || DEFAULT_COLOR;
+        return { r: parseInt(n.slice(1, 3), 16), g: parseInt(n.slice(3, 5), 16), b: parseInt(n.slice(5, 7), 16) };
+    }
+    function rgbToHex(rgb) {
+        function h(v) { var s = clamp(Math.round(v), 0, 255).toString(16); return s.length < 2 ? '0' + s : s; }
+        return ('#' + h(rgb.r) + h(rgb.g) + h(rgb.b)).toUpperCase();
+    }
+    function rgbToHsv(rgb) {
+        var r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
+        var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        var h = 0;
+        if (d) {
+            if (max === r) h = ((g - b) / d) % 6;
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h *= 60;
+            if (h < 0) h += 360;
+        }
+        return { h: h, s: max ? d / max : 0, v: max };
+    }
+    function hsvToRgb(h, s, v) {
+        var c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+        var r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };
+    }
+    function updatePicker() {
+        var rgb = hsvToRgb(hsv.h, hsv.s, hsv.v);
+        draftHex = rgbToHex(rgb);
+        el.svBase.setAttribute('fill', 'hsl(' + hsv.h.toFixed(1) + ', 100%, 50%)');
+        var x = clamp(hsv.s * SV_W, 12, SV_W - 12);
+        var y = clamp((1 - hsv.v) * SV_H, 12, SV_H - 12);
+        el.svHandle.setAttribute('cx', x.toFixed(1));
+        el.svHandle.setAttribute('cy', y.toFixed(1));
+        var hx = clamp((hsv.h / 360) * SV_W - 7, 1, SV_W - 15);
+        el.hueHandle.setAttribute('x', hx.toFixed(1));
+        el.pickerSwatch.style.background = draftHex;
+        el.pickerHex.textContent = draftHex;
+    }
+    function pickFromEvent(e) {
+        var svg = el.pickerSvg;
+        var r = svg.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = clamp((e.clientX - r.left) / r.width * SV_W, 0, SV_W);
+        var y = clamp((e.clientY - r.top) / r.height * VB_H, 0, VB_H);
+        if (y >= 180) hsv.h = clamp((x / SV_W) * 360, 0, 359.999);
+        else { hsv.s = clamp(x / SV_W, 0, 1); hsv.v = clamp(1 - y / SV_H, 0, 1); }
+        updatePicker();
+    }
+    function openPicker() {
+        hsv = rgbToHsv(hexToRgb(state.color));
+        draftHex = normHex(state.color) || DEFAULT_COLOR;
+        updatePicker();
+        el.pickerOverlay.hidden = false;
+        document.body.classList.add('pz-picker-open');
+    }
+    function closePicker() {
+        el.pickerOverlay.hidden = true;
+        document.body.classList.remove('pz-picker-open');
+        dragging = false;
+    }
+    function applyPicker() {
+        state.color = draftHex;
+        persistColor(state.color);
+        closePicker();
+        applyColorToMap();
+        render();
+        if (el.customBtn) {
+            el.customBtn.classList.remove('pop');
+            void el.customBtn.offsetWidth;
+            el.customBtn.classList.add('pop');
+            el.customBtn.addEventListener('animationend', function () { el.customBtn.classList.remove('pop'); }, { once: true });
+        }
+    }
+
+    function bind() {
+        el.themeSeg = document.getElementById('pzThemeSeg');
+        el.colors = document.getElementById('pzColors');
+        el.picked = document.getElementById('pzPickedName');
+        el.preview = document.getElementById('pzPreview');
+        el.pzMap = document.getElementById('pzMap');
+        el.pzRoute = document.getElementById('pzRoute');
+        el.legendLine = document.getElementById('pzLegendLine');
+        el.resetBtn = document.getElementById('pzResetBtn');
+        el.saveBtn = document.getElementById('pzSaveBtn');
+        el.pickerOverlay = document.getElementById('pzPickerOverlay');
+        el.pickerSvg = document.getElementById('pzSvPicker');
+        el.pickerSwatch = document.getElementById('pzPickerSwatch');
+        el.pickerHex = document.getElementById('pzPickerHex');
+        el.svBase = document.getElementById('pzSvBase');
+        el.svHandle = document.getElementById('pzSvHandle');
+        el.hueHandle = document.getElementById('pzHueHandle');
+
+        if (el.themeSeg) {
+            el.themeSeg.querySelectorAll('button').forEach(function (b) {
+                b.addEventListener('click', function () { selectMapTheme(b.dataset.pzTheme); });
+            });
+        }
+        if (el.resetBtn) {
+            el.resetBtn.addEventListener('click', function () {
+                if (state.color === DEFAULT_COLOR) return;
+                state.color = DEFAULT_COLOR;
+                persistColor(DEFAULT_COLOR);
+                applyColorToMap();
+                render();
+                showTopToast('已恢复默认红', 'Restored default red');
+            });
+        }
+        if (el.saveBtn) {
+            el.saveBtn.addEventListener('click', function () {
+                applyColorToMap();
+                render();
+                try { if (typeof switchView === 'function') switchView('view-settings'); } catch (e) {}
+                showTopToast('已保存', 'Saved');
+            });
+        }
+        if (el.pickerSvg) {
+            el.pickerSvg.addEventListener('pointerdown', function (e) {
+                dragging = true;
+                try { el.pickerSvg.setPointerCapture(e.pointerId); } catch (_) {}
+                pickFromEvent(e);
+                e.preventDefault();
+            });
+            el.pickerSvg.addEventListener('pointermove', function (e) {
+                if (dragging) { pickFromEvent(e); e.preventDefault(); }
+            });
+            var endDrag = function (e) {
+                dragging = false;
+                try { if (e && e.pointerId != null) el.pickerSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+            };
+            el.pickerSvg.addEventListener('pointerup', endDrag);
+            el.pickerSvg.addEventListener('pointercancel', endDrag);
+        }
+        document.getElementById('pzPickerCancel').addEventListener('click', closePicker);
+        document.getElementById('pzPickerUse').addEventListener('click', applyPicker);
+        el.pickerOverlay.addEventListener('click', function (e) { if (e.target === el.pickerOverlay) closePicker(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.pickerOverlay && !el.pickerOverlay.hidden) closePicker(); });
+    }
+
+    function init() {
+        el.view = document.getElementById('view-personalize');
+        if (!el.view) return;
+        bind();
+        buildColors();
+        buildPreview();
+        state.color = getStoredColor();
+        state.mapTheme = resolveMapTheme();
+        applyMapTheme();
+        applyColorToMap();
+        render();
+        pzReady = true;
+        applyLang();
+    }
+
+    window.Personalization = {
+        onShow: onShow,
+        applyLang: applyLang,
+        syncPageTheme: syncPageTheme
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
+</script>
+<script id="export-data-script">
+/* ===== 导出数据：本机生成 TXT 报告 ===== */
+(function () {
+    'use strict';
+
+    var DEFAULT_COLOR = '#FF3B30';
+    var DEFAULT_CHECKLIST = ['港澳通行证', '学生证', '八达通'];
+    var COLOR_NAMES = {
+        '#FF3B30': ['默认红', 'Default red'],
+        '#898B8D': ['维港晨雾灰', 'Harbour Mist Grey'],
+        '#5C5DA1': ['晨昏暮色紫', 'Terminator Violet'],
+        '#B11C3F': ['旭日胭脂红', 'Sunrise Rouge'],
+        '#F5B48E': ['蜜桃晨光', 'Peach Dawn'],
+        '#9A6E5A': ['归途摩卡棕', 'Homeward Mocha'],
+        '#FAF8F3': ['云端暖白', 'Cloudline White'],
+        '#7BC4C7': ['深圳湾青蓝', 'Shenzhen Bay Aqua'],
+        '#889EC7': ['维港静雾蓝', 'Still Harbour Blue'],
+        '#7EA641': ['青山草木绿', 'Verdant Hills Green']
+    };
+    var LEGACY_COLOR = {
+        '#939597': '#898B8D', '#6667AB': '#5C5DA1', '#BE3455': '#B11C3F',
+        '#FFBE98': '#F5B48E', '#A47864': '#9A6E5A', '#F0EEE9': '#FAF8F3',
+        '#85CED1': '#7BC4C7', '#92A8D1': '#889EC7', '#88B04B': '#7EA641'
+    };
+    var PORT_EN = {
+        '深圳湾口岸': 'Shenzhen Bay', '福田口岸/落马洲': 'Lok Ma Chau', '福田口岸': 'Lok Ma Chau',
+        '罗湖口岸': 'Lo Wu', '皇岗口岸': 'Huanggang', '莲塘口岸': 'Liantang',
+        '文锦渡口岸': 'Wenjindu', '蛇口口岸': 'Shekou'
+    };
+    var CHECKLIST_EN = {
+        '港澳通行证': 'HK/Macau permit', '学生证': 'Student ID', '工作证': 'Work ID', '八达通': 'Octopus'
+    };
+    var MAP_NAMES = {
+        day: ['冰岛极昼', 'Midnight Sun'],
+        night: ['冰岛极夜', 'Polar Night'],
+        provence: ['普罗旺斯', 'Provence']
+    };
+    var THEME_NAMES = { light: ['浅色', 'Light'], chase: ['逐光', 'Chase'] };
+    var PATH_TYPE = {
+        walk: ['步行', 'Walk'], metro: ['地铁', 'Metro'], bus: ['公交 / 巴士', 'Bus'],
+        transfer: ['转乘', 'Transfer'], portArrive: ['到达口岸', 'Arrive at port'], port: ['过关', 'Cross border']
+    };
+    var SOURCE_NAMES = { manual: ['手动', 'Manual'], gps: ['定位', 'GPS'], eta: ['自动', 'ETA'] };
+    var CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var WEEKDAY_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    var WEEKDAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    var state = {
+        options: { trips: true, calendar: true, routes: true, learning: true, raw: true, private: false }
+    };
+    var exportAt = new Date();
+    var data = null;
+    var currentReport = null;
+    var lastReport = null;
+    var lastDelivery = '';
+    var el = {};
+    var ready = false;
+
+    /* ---------- 基础工具 ---------- */
+    function currentLang() {
+        try { return (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'zh'; } catch (e) { return 'zh'; }
+    }
+    function L(zh, en) { return currentLang() === 'en' ? en : zh; }
+    function tt(zh, en) {
+        try { if (typeof T === 'function') return T(zh, en); } catch (e) {}
+        return L(zh, en);
+    }
+    function $(id) { return document.getElementById(id); }
+    function pad2(n) { n = Number(n); return (n < 10 ? '0' : '') + n; }
+    function round1(n) { return Math.round(n * 10) / 10; }
+    function num(v) { if (v === null || v === undefined || v === '') return null; var n = Number(v); return isFinite(n) ? n : null; }
+    function str(v) { if (v === null || v === undefined) return ''; if (Array.isArray(v)) return v.map(str).filter(Boolean).join(', '); return String(v).trim(); }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function store() { try { return window.TerminusDomain && window.TerminusDomain.storage; } catch (e) { return null; } }
+    function getJSON(name, fb) {
+        try { var st = store(); if (st && typeof st.getJSON === 'function') return st.getJSON(name, fb); } catch (e) {}
+        return fb;
+    }
+    function getRaw(name) {
+        try { var st = store(); if (st && typeof st.get === 'function') return st.get(name); } catch (e) {}
+        return null;
+    }
+    function rawLS(key, fb) {
+        try {
+            var raw = localStorage.getItem(key);
+            if (!raw) return fb;
+            var v = JSON.parse(raw);
+            return v == null ? fb : v;
+        } catch (e) { return fb; }
+    }
+    function normHex(v) {
+        var s = String(v == null ? '' : v).trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(function (c) { return c + c; }).join('');
+        if (!/^[0-9a-fA-F]{6}$/.test(s)) return '';
+        return '#' + s.toUpperCase();
+    }
+    function mean(arr) { if (!arr || !arr.length) return null; var s = 0; arr.forEach(function (v) { s += v; }); return s / arr.length; }
+    function median(arr) {
+        if (!arr || !arr.length) return null;
+        var a = arr.slice().sort(function (x, y) { return x - y; });
+        var m = Math.floor(a.length / 2);
+        return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+    }
+    function p90(arr) {
+        if (!arr || !arr.length) return null;
+        var a = arr.slice().sort(function (x, y) { return x - y; });
+        var i = Math.min(a.length - 1, Math.ceil(0.9 * a.length) - 1);
+        return a[i];
+    }
+    function statsOf(arr) {
+        if (!arr || !arr.length) return null;
+        return { count: arr.length, mean: round1(mean(arr)), median: round1(median(arr)), p90: round1(p90(arr)), min: Math.min.apply(null, arr), max: Math.max.apply(null, arr) };
+    }
+    function haversine(a, b) {
+        var R = 6371, rad = Math.PI / 180;
+        var dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+        var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+    }
+    function fmtTime(ts) {
+        if (ts == null || !isFinite(ts)) return '—';
+        var d = new Date(ts);
+        return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    function minOfDay(ts) { var d = new Date(ts); return d.getHours() * 60 + d.getMinutes(); }
+    function fmtMinOfDay(m) { m = Math.round(m); return pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60); }
+    function localYmd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function localStamp(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()); }
+    function localDateTime(d) { return localYmd(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+    function isoLocal(d) {
+        var off = -d.getTimezoneOffset();
+        var sign = off >= 0 ? '+' : '-';
+        var abs = Math.abs(off);
+        return localYmd(d) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + sign + pad2(Math.floor(abs / 60)) + ':' + pad2(abs % 60);
+    }
+    function tzLabel() {
+        var off = -exportAt.getTimezoneOffset();
+        var sign = off >= 0 ? '+' : '-';
+        var abs = Math.abs(off);
+        return 'UTC' + sign + Math.floor(abs / 60) + (abs % 60 ? ':' + pad2(abs % 60) : '');
+    }
+    function sizeLabel(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB';
+        return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+    }
+    function toast(msg) {
+        try { if (typeof window.showToast === 'function') { window.showToast(msg); return; } } catch (e) {}
+    }
+    function roleIdOf() { return data && data.roleId === 'worker' ? 'worker' : 'student'; }
+    function isWorker() { return roleIdOf() === 'worker'; }
+    function roleLabel() {
+        var id = roleIdOf();
+        var roles = window.TerminusDomain && window.TerminusDomain.roles;
+        if (roles && roles[id] && roles[id].label) return L(roles[id].label.zh, roles[id].label.en);
+        return id === 'worker' ? L('上班族', 'Worker') : L('学生党', 'Student');
+    }
+    function modeLabel() {
+        var m = window.TerminusDomain && window.TerminusDomain.mode;
+        if (m && m.label) return L(m.label.zh, m.label.en);
+        return data ? data.modeId : '';
+    }
+    function themeLabel() { return L(THEME_NAMES[data.theme][0], THEME_NAMES[data.theme][1]); }
+    function mapThemeLabel() { return L(MAP_NAMES[data.mapId][0], MAP_NAMES[data.mapId][1]); }
+    function colorLabel() {
+        var m = COLOR_NAMES[data.footprintColor];
+        return m ? L(m[0], m[1]) : data.footprintColor;
+    }
+    function autoLabel() { return isWorker() ? L('自动到岗', 'Auto arrival') : L('自动到校', 'Auto arrival'); }
+    function schoolWord() { return isWorker() ? L('上班', 'work') : L('上学', 'school'); }
+    function schoolPlaceWord() { return isWorker() ? L('公司', 'Company') : L('学校', 'School'); }
+    function portLabel(name) {
+        var s = String(name == null ? '' : name);
+        return currentLang() === 'en' ? (PORT_EN[s] || s) : s;
+    }
+    function dirLabel(dir) { return dir === 'evening' ? L('返程', 'Return') : L('去程', 'Outbound'); }
+    function sourceLabel(src) {
+        var m = SOURCE_NAMES[src] || [src || '—', src || '—'];
+        return L(m[0], m[1]);
+    }
+    function weekLabel(dow) { return currentLang() === 'en' ? WEEKDAY_EN[dow] : WEEKDAY_ZH[dow]; }
+    function monthLabel(m) { return currentLang() === 'en' ? MONTH_EN[m - 1] : (m + ' 月'); }
+    function planLabel(min) {
+        if (min == null || !isFinite(min)) return '';
+        return currentLang() === 'en' ? (min + ' min') : (min + ' 分');
+    }
+    function checklistDisplay() {
+        return data.checklist.map(function (x) { return currentLang() === 'en' ? (CHECKLIST_EN[x] || x) : x; });
+    }
+    function coordDisplay(v, isPrivate) {
+        if (!isPrivate) return L('已隐藏（开启「精确坐标与赛博足迹」后输出）', 'Hidden (enable exact location & footprint to include)');
+        return v ? v : L('未设置', 'Not set');
+    }
+    function coverageRange() {
+        if (data.stats.range && data.stats.range.from) return data.stats.range;
+        var today = localYmd(exportAt);
+        return { from: today, to: today };
+    }
+
+    /* ---------- 读取本机数据 ---------- */
+    function loadSnapshot() {
+        var config = getJSON('config', {});
+        if (!config || typeof config !== 'object') config = {};
+        var roleId = getRaw('role') || '';
+        if (roleId !== 'student' && roleId !== 'worker') roleId = 'student';
+        var modeMeta = (window.TerminusDomain && window.TerminusDomain.mode) || {};
+        var theme = document.body && document.body.classList.contains('theme-chase') ? 'chase' : 'light';
+        var mapStored = getRaw('mapTheme') || '';
+        if (!MAP_NAMES[mapStored]) mapStored = '';
+        var mapId = mapStored || (theme === 'chase' ? 'night' : 'day');
+        var colorHex = normHex(getRaw('footprintColor')) || DEFAULT_COLOR;
+        if (LEGACY_COLOR[colorHex]) colorHex = LEGACY_COLOR[colorHex];
+
+        var rawTripsIn = getJSON('trips', []);
+        if (!Array.isArray(rawTripsIn)) rawTripsIn = [];
+        var rawHistory = getJSON('history', []);
+        if (!Array.isArray(rawHistory)) rawHistory = [];
+        var tripData = buildTripData(rawTripsIn, rawHistory);
+
+        var calendarRaw = getJSON('calendar', {});
+        if (!calendarRaw || typeof calendarRaw !== 'object' || Array.isArray(calendarRaw)) calendarRaw = {};
+        var calEntries = [];
+        Object.keys(calendarRaw).sort().forEach(function (date) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+            var e = calendarRaw[date];
+            if (!e || typeof e !== 'object') return;
+            calEntries.push({ date: date, school: e.school === true ? true : (e.school === false ? false : null), note: str(e.note), color: str(e.color) });
+        });
+        var calStats = { total: calEntries.length, rest: 0, school: 0, notes: 0, colors: 0 };
+        calEntries.forEach(function (e) {
+            if (e.school === false) calStats.rest++;
+            if (e.school === true) calStats.school++;
+            if (e.note) calStats.notes++;
+            if (e.color) calStats.colors++;
+        });
+
+        var routeOut = getJSON('pathRoute', []);
+        var routeRet = getJSON('pathRouteReturn', []);
+        if (!Array.isArray(routeOut)) routeOut = [];
+        if (!Array.isArray(routeRet)) routeRet = [];
+        var pathMode = getRaw('pathMode') === 'return' ? 'return' : 'outbound';
+
+        var learningEnabled = getRaw('edgeEnabled') === '1';
+        var edgeMeta = getJSON('edgeMeta', {}) || {};
+        var engineSamples = num(edgeMeta.samples) || 0;
+        var tripLogs = getJSON('tripLog', []);
+        if (!Array.isArray(tripLogs)) tripLogs = [];
+        var portSamples = getJSON('portSamples', []);
+        if (!Array.isArray(portSamples)) portSamples = [];
+        var edgeWeights = getJSON('edgeWeights', null);
+        var portWeights = getJSON('portWeights', null);
+        var etaRaw = rawLS('terminus_eta_events_v1', { v: 1, trips: {} });
+        var etaMap = etaRaw && etaRaw.trips && typeof etaRaw.trips === 'object' ? etaRaw.trips : {};
+        var etaRecords = [];
+        Object.keys(etaMap).forEach(function (k) {
+            var r = etaMap[k];
+            if (!r || !Array.isArray(r.predictions) || !r.truth) return;
+            var actualAt = num(r.truth.actualAt);
+            if (actualAt == null) return;
+            var preds = r.predictions.filter(function (p) { return p && num(p.eta) != null; }).sort(function (a, b) { return (num(a.at) || 0) - (num(b.at) || 0); });
+            if (!preds.length) return;
+            var best = null;
+            preds.forEach(function (p) { if ((num(p.at) || 0) <= actualAt + 5000) best = p; });
+            if (!best) best = preds[preds.length - 1];
+            var predictedAt = num(best.eta);
+            if (predictedAt == null) return;
+            var src = r.truth.source || 'manual';
+            etaRecords.push({
+                date: r.date || localYmd(new Date(actualAt)),
+                predictedAt: predictedAt,
+                actualAt: actualAt,
+                errorMin: round1((actualAt - predictedAt) / 60000),
+                source: src
+            });
+        });
+        etaRecords.sort(function (a, b) { return a.actualAt - b.actualAt; });
+        var etaAbs = etaRecords.map(function (r) { return Math.abs(r.errorMin); });
+        var etaStats = {
+            evaluated: etaRecords.length,
+            mae: etaAbs.length ? round1(mean(etaAbs)) : null,
+            maxAbs: etaAbs.length ? round1(Math.max.apply(null, etaAbs)) : null,
+            sources: { manual: 0, gps: 0, eta: 0 }
+        };
+        etaRecords.forEach(function (r) { if (etaStats.sources[r.source] == null) etaStats.sources[r.source] = 0; etaStats.sources[r.source]++; });
+
+        var fpRaw = getJSON('footprint', {}) || {};
+        var fpPoints = [];
+        if (Array.isArray(fpRaw.points)) {
+            fpRaw.points.forEach(function (p) {
+                if (p && isFinite(p.lat) && isFinite(p.lon)) fpPoints.push({ lat: Number(p.lat), lon: Number(p.lon) });
+            });
+        }
+        var fpKm = 0;
+        for (var fi = 1; fi < fpPoints.length; fi++) fpKm += haversine([fpPoints[fi - 1].lat, fpPoints[fi - 1].lon], [fpPoints[fi].lat, fpPoints[fi].lon]);
+        fpKm = round1(fpKm);
+
+        var checklistRaw = getJSON('checklist', null);
+        var checklist;
+        if (Array.isArray(checklistRaw) && checklistRaw.length) checklist = checklistRaw.slice(0, 6).map(String);
+        else {
+            try { checklist = window.TerminusRole && TerminusRole.checklistDefaults ? TerminusRole.checklistDefaults() : DEFAULT_CHECKLIST.slice(); }
+            catch (e) { checklist = DEFAULT_CHECKLIST.slice(); }
+        }
+
+        var stats = computeTripStats(tripData.trips);
+
+        data = {
+            modeId: modeMeta.id || 'cross-border',
+            roleId: roleId,
+            theme: theme,
+            mapId: mapId,
+            footprintColor: colorHex,
+            config: {
+                origin: str(config.origin), destination: str(config.destination),
+                schoolTime: str(config.schoolTime), baseTime: num(config.baseTime),
+                mainPort: str(config.mainPort), backupPort: str(config.backupPort),
+                originCoord: str(config.originCoord), destinationCoord: str(config.destinationCoord)
+            },
+            checklist: checklist,
+            trips: tripData.trips,
+            rawTrips: tripData.rawTrips,
+            rawHistory: tripData.history,
+            usedHistory: tripData.usedHistory,
+            calendar: { entries: calEntries, stats: calStats, raw: calendarRaw },
+            routes: { outbound: routeOut, ret: routeRet, mode: pathMode },
+            learning: {
+                enabled: learningEnabled, engineSamples: engineSamples,
+                tripLogs: tripLogs, portSamples: portSamples,
+                edgeWeights: edgeWeights, portWeights: portWeights,
+                etaRecords: etaRecords, eta: etaStats
+            },
+            footprint: { date: str(fpRaw.date), points: fpPoints, count: fpPoints.length, km: fpKm },
+            stats: stats,
+            statsExtra: { calendar: calStats, eta: etaStats }
+        };
+        return data;
+    }
+
+    function buildTripData(rawTripsIn, rawHistory) {
+        var normalized = [];
+        function add(t, src) {
+            if (!t || typeof t !== 'object' || !t.date) return;
+            var date = String(t.date);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+            var dir = t.dir === 'evening' ? 'evening' : 'morning';
+            var outTs = num(t.outTs);
+            if (outTs == null && typeof t.outTime === 'number') outTs = t.outTime;
+            var inTs = num(t.inTs);
+            var actual = num(t.actual);
+            if (actual == null && outTs != null && inTs != null) actual = Math.max(1, Math.round((inTs - outTs) / 60000));
+            if (actual != null && !(actual > 0 && actual < 600)) actual = null;
+            var port = '';
+            if (t.port && typeof t.port === 'object') port = String(t.port.name || '');
+            else if (typeof t.port === 'string') port = t.port;
+            normalized.push({
+                date: date, dir: dir, outTs: outTs, inTs: inTs, actual: actual,
+                port: port, auto: t.autoIn === true, autoLate: t.autoLate === true,
+                status: String(t.status || ''), source: String(t.source || src || ''), note: String(t.note || '')
+            });
+        }
+        if (rawTripsIn.length) {
+            rawTripsIn.forEach(function (t) { add(t, 'trips'); });
+        } else {
+            rawHistory.forEach(function (h) {
+                if (!h || !h.date) return;
+                ['morning', 'evening'].forEach(function (dir) {
+                    var out = dir === 'morning' ? (h.morningOut != null ? h.morningOut : h.outTime) : h.eveningOut;
+                    var inTs = dir === 'morning' ? (h.morningIn != null ? h.morningIn : h.inTime) : h.eveningIn;
+                    var saved = dir === 'morning' ? (h.morningSaved === true || (out != null && inTs != null)) : (h.eveningSaved === true || (out != null && inTs != null));
+                    if (out == null && inTs == null) return;
+                    add({ date: h.date, dir: dir, outTs: out, inTs: inTs, status: saved ? 'saved' : (out != null ? 'open' : 'cancelled'), source: 'history', note: h.note || '' }, 'history');
+                });
+            });
+        }
+        var seen = {};
+        for (var i = normalized.length - 1; i >= 0; i--) {
+            var k = normalized[i].date + '|' + normalized[i].dir;
+            if (seen[k]) normalized.splice(i, 1); else seen[k] = 1;
+        }
+        normalized.sort(function (a, b) { return a.date === b.date ? (a.dir === 'morning' ? -1 : 1) : a.date.localeCompare(b.date); });
+        var rawTrips = rawTripsIn.length ? rawTripsIn.slice() : normalized.map(function (t) {
+            return { date: t.date, dir: t.dir, outTs: t.outTs, inTs: t.inTs, actual: t.actual, status: t.status, source: t.source, note: t.note };
+        });
+        return { trips: normalized, rawTrips: rawTrips, history: rawHistory, usedHistory: !rawTripsIn.length && rawHistory.length > 0 };
+    }
+
+    function computeTripStats(trips) {
+        var morning = trips.filter(function (t) { return t.dir === 'morning'; });
+        var evening = trips.filter(function (t) { return t.dir === 'evening'; });
+        var validMorning = morning.filter(function (t) { return t.actual != null; });
+        var validEvening = evening.filter(function (t) { return t.actual != null; });
+        var validAll = trips.filter(function (t) { return t.actual != null; });
+        var morningStats = statsOf(validMorning.map(function (t) { return t.actual; }));
+        var eveningStats = statsOf(validEvening.map(function (t) { return t.actual; }));
+        var allStats = statsOf(validAll.map(function (t) { return t.actual; }));
+        var depMins = morning.filter(function (t) { return t.outTs != null; }).map(function (t) { return minOfDay(t.outTs); });
+        var departures = depMins.length ? {
+            earliest: Math.min.apply(null, depMins),
+            latest: Math.max.apply(null, depMins),
+            avg: Math.round(mean(depMins))
+        } : null;
+        var portMap = {};
+        morning.forEach(function (t) { if (t.port) portMap[t.port] = (portMap[t.port] || 0) + 1; });
+        var ports = Object.keys(portMap).map(function (k) { return { port: k, count: portMap[k] }; }).sort(function (a, b) { return b.count - a.count; });
+        var autoCount = morning.filter(function (t) { return t.auto && t.actual != null; }).length;
+        var autoRate = validMorning.length ? round1(autoCount / validMorning.length * 100) : 0;
+        var missingIn = morning.filter(function (t) { return t.outTs != null && t.inTs == null && t.actual == null; }).length;
+        var morningDates = {};
+        morning.forEach(function (t) { morningDates[t.date] = 1; });
+        var eveningDates = {};
+        evening.forEach(function (t) { eveningDates[t.date] = 1; });
+        var missingEvening = Object.keys(morningDates).filter(function (d) { return !eveningDates[d]; }).length;
+        var recordDays = Object.keys(trips.reduce(function (o, t) { o[t.date] = 1; return o; }, {})).length;
+        var longest = validAll.reduce(function (a, b) { return (!a || b.actual > a.actual) ? b : a; }, null);
+        var byMonth = {};
+        validAll.forEach(function (t) {
+            var mk = t.date.slice(0, 7);
+            (byMonth[mk] = byMonth[mk] || []).push(t.actual);
+        });
+        var monthKeys = Object.keys(byMonth).sort().slice(-4);
+        var months = monthKeys.map(function (k) {
+            return { key: k, m: Number(k.slice(5, 7)), avg: round1(mean(byMonth[k])), count: byMonth[k].length };
+        });
+        var weekdayDur = {};
+        validMorning.forEach(function (t) {
+            var dw = new Date(t.date + 'T12:00:00').getDay();
+            (weekdayDur[dw] = weekdayDur[dw] || []).push(t.actual);
+        });
+        var monAvg = weekdayDur[1] ? round1(mean(weekdayDur[1])) : null;
+        var friAvg = weekdayDur[5] ? round1(mean(weekdayDur[5])) : null;
+        var dates = trips.map(function (t) { return t.date; }).sort();
+        var range = dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
+        return {
+            recordDays: recordDays, trips: trips.length,
+            morningCount: morning.length, eveningCount: evening.length,
+            validCount: validAll.length, missingIn: missingIn, missingEvening: missingEvening,
+            morning: morningStats, evening: eveningStats, all: allStats,
+            departures: departures, ports: ports,
+            autoCount: autoCount, autoRate: autoRate,
+            longest: longest, months: months, monAvg: monAvg, friAvg: friAvg,
+            range: range
+        };
+    }
+
+    /* ---------- 文字排版工具 ---------- */
+    function dispWidth(s) {
+        var n = 0;
+        for (var i = 0; i < s.length; i++) {
+            var c = s.charCodeAt(i);
+            if ((c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xfe30 && c <= 0xfe4f) || (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6)) n += 2;
+            else n += 1;
+        }
+        return n;
+    }
+    function padR(s, width) {
+        s = String(s == null ? '' : s);
+        var d = width - dispWidth(s);
+        return s + (d > 0 ? new Array(d + 1).join(' ') : '');
+    }
+    function tableRow(cols, widths) {
+        var out = '';
+        for (var i = 0; i < cols.length; i++) {
+            if (i === cols.length - 1) out += String(cols[i] == null ? '' : cols[i]);
+            else out += padR(cols[i], widths[i]) + ' ';
+        }
+        return out;
+    }
+    function tableSep(widths) {
+        return widths.map(function (w, i) { return i === widths.length - 1 ? '----' : new Array(Math.max(4, w) + 1).join('-'); }).join(' ');
+    }
+    function signed(n) { return (n > 0 ? '+' : '') + n; }
+    function fmtStat(st) {
+        if (!st) return '—';
+        if (currentLang() === 'en') return 'avg ' + st.mean + ' min · median ' + st.median + ' min · P90 ' + st.p90 + ' min · min ' + st.min + ' min · max ' + st.max + ' min';
+        return '平均 ' + st.mean + ' 分 · 中位 ' + st.median + ' 分 · P90 ' + st.p90 + ' 分 · 最短 ' + st.min + ' 分 · 最长 ' + st.max + ' 分';
+    }
+    function fmtDur(n) {
+        if (n == null) return '—';
+        return currentLang() === 'en' ? (n + ' min') : String(n);
+    }
+    function paren(s) { return currentLang() === 'en' ? ' (' + s + ')' : '（' + s + '）'; }
+
+    /* ---------- 导出范围 ---------- */
+    function scopeDefs() {
+        return [
+            { key: 'trips', zh: '通勤记录与统计', en: 'Commute records & stats' },
+            { key: 'calendar', zh: '通勤日历与备注', en: 'Commute calendar & notes' },
+            { key: 'routes', zh: '规划路线', en: 'Planned routes' },
+            { key: 'learning', zh: '学习与预测', en: 'Learning & ETA' },
+            { key: 'raw', zh: '完整原始数据附录', en: 'Full raw data appendix' },
+            { key: 'private', zh: '精确坐标与赛博足迹', en: 'Exact location & footprint', privacy: true }
+        ];
+    }
+    function includedNames() {
+        var names = [];
+        if (state.options.trips) names.push(L('通勤记录与统计', 'Commute records & stats'));
+        if (state.options.calendar) names.push(L('通勤日历与备注', 'Commute calendar & notes'));
+        if (state.options.routes) names.push(L('规划路线', 'Planned routes'));
+        if (state.options.learning) names.push(L('学习与预测', 'Learning & ETA'));
+        if (state.options.private) names.push(L('精确坐标与赛博足迹', 'Exact location & footprint'));
+        if (state.options.raw) names.push(L('完整原始数据附录', 'Full raw data appendix'));
+        return names;
+    }
+
+    /* ---------- 路线段描述 ---------- */
+    function pathTypeLabel(t) {
+        var m = PATH_TYPE[t] || [t || '', t || ''];
+        return L(m[0], m[1]);
+    }
+    function routeSegText(s) {
+        var t = s.type || 'walk';
+        if (t === 'walk') return (str(s.from) || '—') + ' → ' + (str(s.to) || '—');
+        if (t === 'metro' || t === 'bus') return (str(s.line) ? str(s.line) + ' · ' : '') + (str(s.from) || '—') + ' → ' + (str(s.to) || '—');
+        if (t === 'transfer') {
+            var out = (str(s.fromLine) || '—') + ' → ' + (str(s.toLine) || '—') + ' · ' + (str(s.station) || '—');
+            if (s.toStation && s.toStation !== s.station) out += ' → ' + str(s.toStation);
+            return out;
+        }
+        if (t === 'portArrive') return L('到达口岸', 'Arrive at port');
+        if (t === 'port') return L('过关', 'Border crossing');
+        return str(s.from) || str(s.line) || str(s.station) || L('行程段', 'Leg');
+    }
+    function routeLines(arr) {
+        var out = [];
+        if (!arr || !arr.length) return [L('暂无保存的路线。', 'No saved route.')];
+        arr.forEach(function (s, i) {
+            if (!s || typeof s !== 'object') return;
+            var t = pathTypeLabel(s.type);
+            var plan = s.type === 'portArrive' ? '' : planLabel(num(s.plan));
+            var parts = [t];
+            if (plan) parts.push(plan);
+            parts.push(routeSegText(s));
+            out.push('  ' + (i + 1) + '. ' + parts.join(' · '));
+        });
+        return out.length ? out : [L('暂无保存的路线。', 'No saved route.')];
+    }
+
+    /* ---------- TXT 报告生成 ---------- */
+    function rawDataObject() {
+        var d = data;
+        var opts = state.options;
+        var range = coverageRange();
+        var raw = {
+            meta: {
+                app: '晨昏线 Terminus X', appVersion: appVersion(), shellVersion: shellVersion(),
+                exportedAt: isoLocal(exportAt), timezone: tzLabel(),
+                mode: d.modeId, modeLabel: modeLabel(), lang: currentLang(),
+                dataRange: range,
+                scope: {
+                    trips: opts.trips, calendar: opts.calendar, routes: opts.routes,
+                    learning: opts.learning, rawAppendix: opts.raw, preciseLocationAndFootprint: opts.private
+                }
+            },
+            settings: {
+                role: d.roleId, roleLabel: roleLabel(),
+                origin: d.config.origin, destination: d.config.destination,
+                schoolTime: d.config.schoolTime, baseTimeMin: d.config.baseTime,
+                mainPort: d.config.mainPort || null, backupPort: d.config.backupPort || null,
+                originCoord: opts.private ? (d.config.originCoord || null) : null,
+                destinationCoord: opts.private ? (d.config.destinationCoord || null) : null,
+                theme: d.theme, mapTheme: d.mapId,
+                footprintColor: d.footprintColor,
+                checklist: d.checklist
+            }
+        };
+        if (opts.trips) {
+            raw.trips = d.rawTrips;
+            if (d.usedHistory && d.rawHistory.length) raw.history = d.rawHistory;
+        }
+        if (opts.calendar) raw.calendarOverrides = d.calendar.raw;
+        if (opts.routes) raw.routes = { mode: d.routes.mode, outbound: d.routes.outbound, return: d.routes.ret };
+        if (opts.learning) {
+            raw.learning = {
+                engineEnabled: d.learning.enabled,
+                engineSamples: d.learning.engineSamples,
+                tripLogs: d.learning.tripLogs,
+                portSamples: d.learning.portSamples,
+                etaRecords: d.learning.etaRecords,
+                edgeWeights: d.learning.edgeWeights,
+                portWeights: d.learning.portWeights
+            };
+        }
+        if (opts.private) {
+            raw.footprint = { date: d.footprint.date, points: d.footprint.points };
+        }
+        raw.analysis = {
+            coverage: range,
+            recordDays: d.stats.recordDays,
+            trips: d.stats.trips,
+            morningStats: d.stats.morning,
+            eveningStats: d.stats.evening,
+            allStats: d.stats.all,
+            departures: d.stats.departures,
+            ports: d.stats.ports,
+            autoCount: d.stats.autoCount,
+            autoRatePercent: d.stats.autoRate,
+            missingArrival: d.stats.missingIn,
+            missingEveningDays: d.stats.missingEvening,
+            calendar: d.calendar.stats,
+            eta: d.learning.eta,
+            footprint: opts.private ? { date: d.footprint.date, count: d.footprint.count, km: d.footprint.km } : null
+        };
+        return raw;
+    }
+
+    function appVersion() {
+        var m = document.querySelector('meta[name="app-version"]');
+        return m ? m.getAttribute('content') : '1.18';
+    }
+    function shellVersion() {
+        try { return window.TERMINUS_SHELL_VERSION || ''; } catch (e) { return ''; }
+    }
+
+    function buildReport() {
+        var en = currentLang() === 'en';
+        var opts = state.options;
+        var d = data;
+        var S = d.stats;
+        var E = d.learning.eta;
+        var lines = [];
+        var sections = [];
+        var sec = 0;
+        var SEP = '================================================';
+        var SUB = '------------------------------------------------';
+        function add() { for (var i = 0; i < arguments.length; i++) lines.push(arguments[i]); }
+        function section(title, contentLines) {
+            sec++;
+            sections.push(title);
+            add('', SUB, '【' + (en ? (sec + '. ') : (CN_NUM[sec] + '、')) + title + '】', SUB);
+            contentLines.forEach(function (l) { add(l); });
+        }
+        var included = includedNames();
+        var range = coverageRange();
+
+        add(L('晨昏线 Terminus X · 数据导出报告', 'Terminus X · Data export report'));
+        add(SEP);
+        add(L('导出时间：', 'Exported: ') + localDateTime(exportAt) + (en ? ' (' : '（') + tzLabel() + (en ? ')' : '）'));
+        add(L('应用版本：', 'App version: ') + appVersion() + ' · ' + L('壳 ', 'shell ') + shellVersion() + ' · ' + L('模式：', 'Mode: ') + modeLabel() + ' · ' + L('语言：', 'Language: ') + L('中文', 'English'));
+        add(L('数据范围：', 'Data range: ') + range.from + ' ~ ' + range.to);
+        add(L('导出内容：', 'Included: ') + (included.length ? included.join(L('、', ', ')) : L('无', 'None')));
+        if (!opts.private) add(L('精确坐标与赛博足迹：未包含（隐私默认隐藏）', 'Exact location & footprint: not included (hidden by default)'));
+        add(L(
+            '隐私提示：本文件由「晨昏线」在本机生成，未上传任何服务器。内容可能包含住址/学校、通勤时间、日历备注等个人信息，请妥善保管，勿公开分享。',
+            'Privacy: generated on this device by Terminus X; nothing is uploaded. It may contain home/school, commute times and calendar notes — keep it private.'
+        ));
+        add(SEP);
+
+        /* 一、概览 */
+        if (opts.trips) {
+            var ov = [];
+            if (!S.trips) {
+                ov.push(L('暂无通勤记录。', 'No commute records yet.'));
+            } else {
+                var topPorts = S.ports.slice(0, 3).map(function (p) { return portLabel(p.port) + ' ' + p.count + (en ? '×' : ' 次'); }).join(' · ');
+                var monthText = S.months.map(function (m) { return m.avg != null ? (monthLabel(m.m) + ' ' + m.avg + L(' 分', ' min')) : (monthLabel(m.m) + ' —'); }).join(' · ');
+                ov.push(L('覆盖范围：', 'Coverage: ') + range.from + ' ~ ' + range.to + L('（' + S.recordDays + ' 个有记录日）', ' (' + S.recordDays + ' days with records)'));
+                ov.push(L('通勤记录：', 'Commute records: ') + S.trips + L(' 条（去程 ' + S.morningCount + ' / 返程 ' + S.eveningCount + '）；有效时长 ' + S.validCount + ' 条', ' (outbound ' + S.morningCount + ' / return ' + S.eveningCount + '); ' + S.validCount + ' with duration'));
+                ov.push(L('数据完整性：缺到校 ' + S.missingIn + ' 条 · 缺返程 ' + S.missingEvening + ' 天', 'Data completeness: missing arrival ' + S.missingIn + ' · missing return ' + S.missingEvening + ' day(s)'));
+                ov.push(L('去程用时：', 'Outbound duration: ') + fmtStat(S.morning));
+                ov.push(L('返程用时：', 'Return duration: ') + fmtStat(S.evening));
+                if (S.departures) ov.push(L('出门节奏：最早 ' + fmtMinOfDay(S.departures.earliest) + ' · 平均 ' + fmtMinOfDay(S.departures.avg) + ' · 最晚 ' + fmtMinOfDay(S.departures.latest), 'Departure rhythm: earliest ' + fmtMinOfDay(S.departures.earliest) + ' · avg ' + fmtMinOfDay(S.departures.avg) + ' · latest ' + fmtMinOfDay(S.departures.latest)));
+                if (topPorts) ov.push(L('常用口岸（去程）：', 'Top ports (outbound): ') + topPorts);
+                var arrivalWord = isWorker() ? '到岗' : '到校';
+                ov.push(L(autoLabel() + '：' + S.autoCount + ' 次（占已' + arrivalWord + '去程 ' + S.autoRate + '%）', 'Auto arrival: ' + S.autoCount + ' (' + S.autoRate + '% of arrived outbound trips)'));
+                if (monthText) ov.push(L('月度平均：', 'Monthly average: ') + monthText);
+                if (S.monAvg != null || S.friAvg != null) ov.push(L('周内节奏：周一 ' + (S.monAvg != null ? S.monAvg + ' 分' : '—') + ' · 周五 ' + (S.friAvg != null ? S.friAvg + ' 分' : '—') + '（早间用时）', 'Weekday rhythm: Mon ' + (S.monAvg != null ? S.monAvg + ' min' : '—') + ' · Fri ' + (S.friAvg != null ? S.friAvg + ' min' : '—') + ' (morning)'));
+                if (opts.calendar) {
+                    var cs = d.calendar.stats;
+                    ov.push(L(
+                        '通勤日历：自定义 ' + cs.total + ' 条（休息 ' + cs.rest + ' 天 · 正常' + (isWorker() ? '上班' : '上学') + ' ' + cs.school + ' 天 · 备注 ' + cs.notes + ' 条）',
+                        'Commute calendar: ' + cs.total + ' custom entries (' + cs.rest + ' days off · ' + cs.school + ' ' + (isWorker() ? 'workdays' : 'school days') + ' · ' + cs.notes + ' notes)'
+                    ));
+                }
+                if (opts.learning) {
+                    if (E.evaluated) ov.push(L('ETA 预测：' + E.evaluated + ' 程 · 平均绝对误差 ' + E.mae + ' 分 · 最大绝对误差 ' + E.maxAbs + ' 分', 'ETA prediction: ' + E.evaluated + ' trips · MAE ' + E.mae + ' min · max ' + E.maxAbs + ' min'));
+                    else ov.push(L('ETA 预测：暂无已评估记录', 'ETA prediction: no evaluated records yet'));
+                }
+                if (opts.private) {
+                    var fp = d.footprint;
+                    if (fp.count) ov.push(L('赛博足迹：' + (fp.date || '—') + ' · ' + fp.count + ' 点 · 估算里程 ' + fp.km.toFixed(1) + ' km', 'Footprint: ' + (fp.date || '—') + ' · ' + fp.count + ' points · est. ' + fp.km.toFixed(1) + ' km'));
+                    else ov.push(L('赛博足迹：暂无记录', 'Footprint: no records yet'));
+                }
+            }
+            section(L('概览', 'Overview'), ov);
+        }
+
+        /* 二、通勤记录明细 */
+        if (opts.trips) {
+            if (!S.trips) {
+                section(L('通勤记录明细', 'Commute records'), [L('暂无通勤记录。', 'No commute records yet.')]);
+            } else {
+                var widths = en ? [10, 8, 5, 5, 8, 14, 6] : [10, 4, 5, 5, 4, 10, 4];
+                var header = en ? ['Date', 'Direction', 'Out', 'In', 'Duration', 'Port', 'Auto'] : ['日期', '方向', '出门', '到达', '用时', '口岸', '自动'];
+                var rows = [tableRow(header, widths), tableSep(widths)];
+                d.trips.forEach(function (t) {
+                    rows.push(tableRow([
+                        t.date,
+                        dirLabel(t.dir),
+                        t.outTs != null ? fmtTime(t.outTs) : '—',
+                        t.inTs != null ? fmtTime(t.inTs) : (t.actual != null && t.outTs != null ? fmtTime(t.outTs + t.actual * 60000) : '—'),
+                        fmtDur(t.actual),
+                        t.port ? portLabel(t.port) : '—',
+                        t.auto && t.actual != null ? L('自动', 'Auto') : (t.inTs != null || t.actual != null ? L('手动', 'Manual') : '—')
+                    ], widths));
+                });
+                rows.push('');
+                rows.push(L('说明：用时单位为分钟；「自动」表示自动到校记录；缺到校或缺失记录以「—」表示。', 'Notes: durations are in minutes; “Auto” means auto arrival; missing records are shown as “—”.'));
+                section(L('通勤记录明细', 'Commute records'), rows);
+            }
+        }
+
+        /* 三、通勤日历 */
+        if (opts.calendar) {
+            var cLines = [];
+            if (!d.calendar.entries.length) cLines.push(L('暂无自定义日历条目。', 'No custom calendar entries.'));
+            else {
+                var cw = en ? [10, 10, 8] : [10, 8, 8];
+                cLines.push(tableRow(en ? ['Date', 'Schedule', 'Color', 'Note'] : ['日期', '安排', '颜色', '备注'], cw));
+                cLines.push(tableSep(cw));
+                d.calendar.entries.forEach(function (e) {
+                    var sch = e.school === false ? (isWorker() ? L('无需上班', 'Day off') : L('无需上学', 'No school')) : (e.school === true ? (isWorker() ? L('正常上班', 'Workday') : L('正常上学', 'School')) : L('按官方校历', 'Official'));
+                    cLines.push(tableRow([e.date, sch, e.color || '—', e.note || '—'], cw));
+                });
+                cLines.push('');
+                cLines.push(L('说明：仅列出有自定义安排、备注或颜色标记的日期；未列出的日期按官方校历处理。', 'Notes: only dates with a custom schedule, note or colour are listed; other dates follow the official calendar.'));
+            }
+            section(L('通勤日历', 'Commute calendar'), cLines);
+        }
+
+        /* 四、规划路线 */
+        if (opts.routes) {
+            var rLines = [];
+            rLines.push(L('去程', 'Outbound'));
+            routeLines(d.routes.outbound).forEach(function (l) { rLines.push(l); });
+            rLines.push('');
+            rLines.push(L('返程', 'Return'));
+            routeLines(d.routes.ret).forEach(function (l) { rLines.push(l); });
+            section(L('规划路线', 'Planned routes'), rLines);
+        }
+
+        /* 五、学习与预测 */
+        if (opts.learning) {
+            var lLines = [];
+            lLines.push(L('端侧学习引擎：', 'On-device learning engine: ') + (d.learning.enabled ? L('开启', 'On') : L('关闭', 'Off')));
+            lLines.push(L('学习日志：', 'Learning logs: ') + d.learning.tripLogs.length + L(' 条 · 口岸样本：', ' · Port samples: ') + d.learning.portSamples.length + L(' 条', ''));
+            lLines.push(L('引擎学习次数：', 'Engine updates: ') + d.learning.engineSamples);
+            if (E.evaluated) {
+                lLines.push(L('ETA 记录：' + E.evaluated + ' 程 · 平均绝对误差 ' + E.mae + ' 分 · 最大绝对误差 ' + E.maxAbs + ' 分', 'ETA records: ' + E.evaluated + ' trips · MAE ' + E.mae + ' min · max ' + E.maxAbs + ' min'));
+                lLines.push(L('记录来源：自动 ' + (E.sources.eta || 0) + ' 程 · 定位 ' + (E.sources.gps || 0) + ' 程 · 手动 ' + (E.sources.manual || 0) + ' 程', 'Sources: ETA ' + (E.sources.eta || 0) + ' · GPS ' + (E.sources.gps || 0) + ' · Manual ' + (E.sources.manual || 0)));
+                lLines.push('');
+                lLines.push(L('ETA 明细（误差 = 实际到达 − 预测到达；负值表示早于预测）：', 'ETA details (error = actual arrival − predicted arrival; negative means earlier than predicted):'));
+                var ew = en ? [10, 8, 9, 9, 8, 8] : [10, 4, 8, 8, 7, 4];
+                lLines.push(tableRow(en ? ['Date', 'Direction', 'Predicted', 'Actual', 'Error', 'Source'] : ['日期', '方向', '预测到达', '实际到达', '误差', '来源'], ew));
+                lLines.push(tableSep(ew));
+                d.learning.etaRecords.forEach(function (r) {
+                    lLines.push(tableRow([
+                        r.date, dirLabel('morning'), fmtTime(r.predictedAt), fmtTime(r.actualAt),
+                        signed(r.errorMin) + (en ? ' min' : ' 分'), sourceLabel(r.source)
+                    ], ew));
+                });
+            } else {
+                lLines.push(L('ETA 记录：暂无已评估记录。', 'ETA records: no evaluated records yet.'));
+            }
+            section(L('学习与预测', 'Learning & ETA'), lLines);
+        }
+
+        /* 六、赛博足迹与位置 */
+        if (opts.private) {
+            var fLines = [];
+            fLines.push(L('住宅坐标：', 'Home coordinates: ') + coordDisplay(d.config.originCoord, true));
+            fLines.push(L(schoolPlaceWord() + '坐标：', schoolPlaceWord() + ' coordinates: ') + coordDisplay(d.config.destinationCoord, true));
+            fLines.push('');
+            var fp2 = d.footprint;
+            if (!fp2.count) {
+                fLines.push(L('当日暂无赛博足迹记录。', 'No footprint points recorded.'));
+            } else {
+                fLines.push(L('足迹日期：', 'Footprint date: ') + (fp2.date || '—'));
+                fLines.push(L('点数：', 'Points: ') + fp2.count + L(' 个 · 估算里程：', ' · Estimated distance: ') + fp2.km.toFixed(1) + L(' km（相邻点大圆距离累加，仅供参考）', ' km (sum of great-circle distances between consecutive points; for reference only)'));
+                fLines.push('');
+                fLines.push(L('轨迹点（序号  纬度, 经度）：', 'Points (index  latitude, longitude):'));
+                fp2.points.forEach(function (p, i) {
+                    fLines.push('  ' + pad2(i + 1) + '  ' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5));
+                });
+            }
+            section(L('赛博足迹与位置', 'Footprint & location'), fLines);
+        }
+
+        /* 七、基本设置与检查单 */
+        var coordHidden = false;
+        var sLines = [];
+        sLines.push(L('身份：', 'Role: ') + roleLabel());
+        sLines.push(L('住宅：', 'Home: ') + (d.config.origin || '—') + (opts.private ? (d.config.originCoord ? paren(L('坐标：', 'coords: ') + d.config.originCoord) : '') : paren(L('坐标已隐藏', 'coordinates hidden'))));
+        sLines.push(L(schoolPlaceWord() + '：', schoolPlaceWord() + ': ') + (d.config.destination || '—') + (opts.private ? (d.config.destinationCoord ? paren(L('坐标：', 'coords: ') + d.config.destinationCoord) : '') : paren(L('坐标已隐藏', 'coordinates hidden'))));
+        sLines.push((isWorker() ? L('到岗时间：', 'Work start: ') : L('上课时间：', 'Class start: ')) + (d.config.schoolTime || '—') + ' · ' + L('保底通勤：', 'Buffer: ') + (d.config.baseTime != null ? d.config.baseTime + L(' 分钟', ' min') : '—'));
+        if (d.config.mainPort || d.config.backupPort) {
+            sLines.push(L('主口岸：', 'Main port: ') + (d.config.mainPort ? portLabel(d.config.mainPort) : '—') + ' · ' + L('备选口岸：', 'Backup port: ') + (d.config.backupPort ? portLabel(d.config.backupPort) : '—'));
+        }
+        sLines.push(L('主题：', 'Theme: ') + themeLabel() + ' · ' + L('离线地图：', 'Offline map: ') + mapThemeLabel() + ' · ' + L('赛博足迹颜色：', 'Footprint colour: ') + colorLabel() + paren(d.footprintColor));
+        sLines.push(L('启程检查单：', 'Departure checklist: ') + checklistDisplay().join(L('、', ', ')));
+        section(L('基本设置与检查单', 'Settings & checklist'), sLines);
+
+        /* 八、原始数据附录 */
+        if (opts.raw) {
+            sec++;
+            sections.push(L('原始数据附录', 'Raw data appendix'));
+            add('', SUB, '【' + (en ? (sec + '. ') : (CN_NUM[sec] + '、')) + L('原始数据附录', 'Raw data appendix') + '】', SUB);
+            add(L('以下为本次导出包含数据的原始字段（JSON），可直接粘贴到分析工具中使用：', 'Raw fields of the included data (JSON), ready to paste into analysis tools:'));
+            add('');
+            JSON.stringify(rawDataObject(), null, 2).split('\n').forEach(function (l) { add(l); });
+        }
+
+        add('', SEP, L('— 文件结束 —', '— End of file —'), L('由 晨昏线 Terminus X 在本机生成 · 未上传任何服务器', 'Generated on this device by Terminus X · nothing uploaded'), SEP);
+
+        var text = lines.join('\n');
+        var fileText = '\ufeff' + text.replace(/\n/g, '\r\n');
+        var size = 0;
+        try { size = new Blob([fileText], { type: 'text/plain;charset=utf-8' }).size; } catch (e) { size = fileText.length; }
+        var stamp = localStamp(exportAt);
+        var filename = (en ? 'TerminusX-export-' : '晨昏线-数据导出-') + stamp + '.txt';
+        return { text: text, filename: filename, size: size, sections: sections, included: included };
+    }
+
+    /* ---------- 界面渲染 ---------- */
+    function applyStaticLabels() {
+        var en = currentLang() === 'en';
+        var nodes = document.querySelectorAll('#view-export [data-ex-zh], #exModal [data-ex-zh]');
+        for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            n.textContent = en ? n.getAttribute('data-ex-en') : n.getAttribute('data-ex-zh');
+        }
+        var back = $('exBackBtn');
+        if (back) back.setAttribute('aria-label', tt('返回设置', 'Back to settings'));
+        var hero = document.querySelector('#view-export .holiday-card');
+        if (hero) hero.setAttribute('aria-label', tt('通勤数据报告', 'Commute data report'));
+    }
+
+    function renderScope() {
+        var defs = scopeDefs();
+        var enabled = defs.filter(function (d) { return state.options[d.key]; }).length;
+        el.scopeMeta.textContent = enabled + ' / ' + defs.length;
+        el.scopeList.innerHTML = defs.map(function (d) {
+            var title = L(d.zh, d.en);
+            var on = !!state.options[d.key];
+            return '<div class="setting-row ex-scope-row" data-ex-key="' + d.key + '">'
+                + '<span class="ex-scope-name">' + esc(title) + (d.privacy ? '<span class="export-txt-tag">' + L('隐私', 'Private') + '</span>' : '') + '</span>'
+                + '<button type="button" class="engine-switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(title) + '" data-ex-key="' + d.key + '"></button>'
+                + '</div>';
+        }).join('');
+    }
+
+    function renderAnalysis() {
+        var opts = state.options;
+        if (!opts.trips) {
+            el.analysisBody.innerHTML = '<div class="ex-empty">' + L('开启「通勤记录与统计」后显示分析摘要', 'Turn on “Commute records & stats” to see the summary') + '</div>';
+            return;
+        }
+        var d = data, S = d.stats;
+        if (!S.trips) {
+            el.analysisBody.innerHTML = '<div class="ex-empty">' + L('暂无可分析的通勤记录', 'No commute records to analyze yet') + '</div>';
+            return;
+        }
+        var en = currentLang() === 'en';
+        var etaInfo = D_ETA();
+        var meanVal = S.all ? S.all.mean : '—';
+        var medianVal = S.all ? S.all.median : '—';
+        var etaVal = opts.learning ? (etaInfo.evaluated ? etaInfo.mae : null) : null;
+        var etaSub;
+        if (!opts.learning) etaSub = L('未包含', 'Not included');
+        else if (etaInfo.evaluated) etaSub = etaInfo.evaluated + ' ' + L('程预测', 'ETA trips');
+        else etaSub = L('暂无 ETA 记录', 'No ETA records');
+        var etaText = opts.learning && etaInfo.evaluated ? etaVal : '—';
+
+        var html = '<div class="ex-stat-grid">'
+            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + S.recordDays + '<small>' + L('天', 'd') + '</small></div><div class="ex-stat-label">' + (isWorker() ? L('工作日', 'Workdays') : L('上学日', 'School days')) + '</div><div class="ex-stat-sub">' + S.trips + ' ' + L('条通勤记录', 'trips') + '</div></div>'
+            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + meanVal + (S.all ? '<small>' + L('分', 'min') + '</small>' : '') + '</div><div class="ex-stat-label">' + L('平均用时', 'Average time') + '</div><div class="ex-stat-sub">' + L('中位 ', 'Median ') + medianVal + (S.all ? L(' 分钟', ' min') : '') + '</div></div>'
+            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + etaText + (etaText !== '—' ? '<small>' + L('分', 'min') + '</small>' : '') + '</div><div class="ex-stat-label">' + L('ETA 平均误差', 'ETA avg error') + '</div><div class="ex-stat-sub">' + etaSub + '</div></div>'
+            + '</div>';
+
+        if (S.months.length) {
+            var avgs = S.months.map(function (m) { return m.avg; });
+            var maxAvg = Math.max.apply(null, avgs);
+            var minAvg = Math.min.apply(null, avgs);
+            var span = Math.max(4, maxAvg - minAvg);
+            html += '<div class="ex-bars-wrap"><div class="ex-bars-head"><div class="ex-bars-title">' + L('月度平均用时', 'Monthly average') + '</div></div><div class="ex-bars">';
+            S.months.forEach(function (m) {
+                var h = 20 + Math.round((m.avg - minAvg) / span * 26);
+                html += '<div class="ex-bar-col"><div class="ex-bar-val">' + m.avg + '</div><div class="ex-bar-track"><div class="ex-bar-fill" style="height:' + h + 'px"></div></div><div class="ex-bar-label">' + monthLabel(m.m) + '</div></div>';
+            });
+            html += '</div></div>';
+        }
+
+        var ins = [];
+        if (S.departures) {
+            ins.push('<div class="ex-insight"><b>' + L('出门节奏', 'Departure rhythm') + '</b> <span>'
+                + L('最早 ' + fmtMinOfDay(S.departures.earliest) + ' · 平均 ' + fmtMinOfDay(S.departures.avg) + ' · 最晚 ' + fmtMinOfDay(S.departures.latest),
+                    'First ' + fmtMinOfDay(S.departures.earliest) + ' · Avg ' + fmtMinOfDay(S.departures.avg) + ' · Last ' + fmtMinOfDay(S.departures.latest))
+                + '</span></div>');
+        }
+        if (S.ports.length) {
+            var portVals = S.ports.slice(0, 3).map(function (p) {
+                return portLabel(p.port) + ' ' + p.count + (en ? '×' : ' 次');
+            }).join(' · ');
+            ins.push('<div class="ex-insight"><b>' + L('常用口岸', 'Top ports') + '</b> <span>' + esc(portVals) + '</span></div>');
+        }
+        if (S.longest) {
+            var longestTxt = (en ? (S.longest.actual + ' min · ' + S.longest.date + ' ' + dirLabel(S.longest.dir)) : (S.longest.actual + ' 分钟 · ' + S.longest.date + ' ' + dirLabel(S.longest.dir)));
+            if (S.autoCount) longestTxt += en ? ('; auto ' + S.autoCount + '×') : ('；' + autoLabel() + ' ' + S.autoCount + ' 次');
+            ins.push('<div class="ex-insight"><b>' + L('最长行程', 'Longest trip') + '</b> <span>' + esc(longestTxt) + '</span></div>');
+        }
+        if (S.monAvg != null || S.friAvg != null) {
+            var wd = en
+                ? ('Mon ' + (S.monAvg != null ? S.monAvg : '—') + ' min · Fri ' + (S.friAvg != null ? S.friAvg : '—') + ' min')
+                : ('周一 ' + (S.monAvg != null ? S.monAvg + ' 分' : '—') + ' · 周五 ' + (S.friAvg != null ? S.friAvg + ' 分' : '—'));
+            ins.push('<div class="ex-insight"><b>' + L('周内节奏', 'Weekday rhythm') + '</b> <span>' + wd + '</span></div>');
+        }
+        if (opts.calendar) {
+            var ct = d.calendar.stats.total;
+            ins.push('<div class="ex-insight"><b>' + L('通勤日历', 'Calendar') + '</b> <span>' + (en ? (ct + ' custom entries') : ('自定义 ' + ct + ' 条')) + '</span></div>');
+        }
+        if (opts.private) {
+            var fp = d.footprint;
+            var fpTxt = fp.count
+                ? (en ? ((fp.date || '—') + ' · ' + fp.count + ' points · est. ' + fp.km.toFixed(1) + ' km') : ((fp.date || '—') + ' · ' + fp.count + ' 个点 · 估算里程 ' + fp.km.toFixed(1) + ' km'))
+                : L('暂无记录', 'No records yet');
+            ins.push('<div class="ex-insight"><b>' + L('赛博足迹', 'Footprint') + '</b> <span>' + esc(fpTxt) + '</span></div>');
+        }
+        if (ins.length) html += '<div class="ex-insights">' + ins.join('') + '</div>';
+        el.analysisBody.innerHTML = html;
+    }
+    function D_ETA() { return data.learning.eta; }
+
+    function renderOutput() {
+        currentReport = buildReport();
+        el.fileName.textContent = currentReport.filename;
+        el.fileMeta.textContent = L('约 ', '~ ') + sizeLabel(currentReport.size) + ' · TXT / UTF-8';
+    }
+
+    function renderAll() {
+        renderScope();
+        renderAnalysis();
+        renderOutput();
+    }
+
+    /* ---------- 复制 / 下载 / 原生分享 ---------- */
+    function fallbackCopy(text) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            var ok = document.execCommand('copy');
+            ta.remove();
+            return ok;
+        } catch (e) { return false; }
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+    }
+    function deliverTxt(filename, text) {
+        var fileText = '\ufeff' + text.replace(/\r?\n/g, '\r\n');
+        var native = window.TerminusNative;
+        if (native && typeof native.exportTxt === 'function') {
+            try { native.exportTxt(filename, fileText); return 'native'; } catch (e) {}
+        }
+        try {
+            var blob = new Blob([fileText], { type: 'text/plain;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () {
+                try { a.remove(); } catch (e) {}
+                try { URL.revokeObjectURL(url); } catch (e) {}
+            }, 800);
+        } catch (e) {}
+        return 'download';
+    }
+
+    /* ---------- 复用主应用模态框：预览 / 结果（同一层，不新增弹层） ---------- */
+    var modalMode = '';
+    function setModalMode(mode) {
+        modalMode = mode;
+        var isPreview = mode === 'preview';
+        el.modalTitle.setAttribute('data-ex-zh', isPreview ? 'TXT 预览' : 'TXT 已生成');
+        el.modalTitle.setAttribute('data-ex-en', isPreview ? 'TXT preview' : 'TXT ready');
+        el.modalTitle.textContent = currentLang() === 'en' ? el.modalTitle.getAttribute('data-ex-en') : el.modalTitle.getAttribute('data-ex-zh');
+        el.previewPane.hidden = !isPreview;
+        el.resultPane.hidden = isPreview;
+        el.previewActions.hidden = !isPreview;
+        el.resultActions.hidden = isPreview;
+    }
+    function openModal(mode) {
+        setModalMode(mode);
+        el.modal.classList.add('active');
+        el.modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+        if (!el.modal) return;
+        el.modal.classList.remove('active');
+        el.modal.setAttribute('aria-hidden', 'true');
+    }
+    function openPreview() {
+        var rep = buildReport();
+        lastReport = rep;
+        el.previewCode.textContent = rep.text;
+        openModal('preview');
+        el.previewCode.scrollTop = 0;
+    }
+    function showResult(rep) {
+        lastReport = rep;
+        $('exResultFileName').textContent = rep.filename;
+        $('exResultFileMeta').textContent = sizeLabel(rep.size) + ' · TXT / UTF-8';
+        openModal('result');
+    }
+    function doExport() {
+        var rep = buildReport();
+        lastReport = rep;
+        lastDelivery = deliverTxt(rep.filename, rep.text);
+        showResult(rep);
+        toast(L('TXT 已生成', 'TXT ready'));
+    }
+    function copyAll(text) {
+        copyText(text).then(function (ok) {
+            toast(ok ? L('已复制全文', 'Copied full text') : L('复制失败，请长按选择文本', 'Copy failed — select the text manually'));
+        });
+    }
+
+    /* ---------- 语言 / 显示 ---------- */
+    function applyLang() {
+        if (!ready) return;
+        closeModal();
+        applyStaticLabels();
+        renderAll();
+    }
+    function onShow() {
+        exportAt = new Date();
+        closeModal();
+        loadSnapshot();
+        applyStaticLabels();
+        renderAll();
+        ready = true;
+        try { window.scrollTo(0, 0); } catch (e) {}
+    }
+
+    function bind() {
+        el.scopeList.addEventListener('click', function (e) {
+            var row = e.target.closest ? e.target.closest('[data-ex-key]') : null;
+            if (!row) return;
+            var key = row.getAttribute('data-ex-key');
+            if (!key || !(key in state.options)) return;
+            state.options[key] = !state.options[key];
+            renderAll();
+        });
+        $('exPreviewBtn').addEventListener('click', openPreview);
+        $('exExportBtn').addEventListener('click', doExport);
+        $('exPreviewClose').addEventListener('click', closeModal);
+        $('exPreviewCopy').addEventListener('click', function () { copyAll(buildReport().text); });
+        $('exPreviewExport').addEventListener('click', doExport);
+        $('exResultAgain').addEventListener('click', function () {
+            if (!lastReport) lastReport = buildReport();
+            lastDelivery = deliverTxt(lastReport.filename, lastReport.text);
+            toast(lastDelivery === 'native' ? L('已打开分享', 'Share sheet opened') : L('已开始下载', 'Download started'));
+        });
+        $('exResultCopy').addEventListener('click', function () {
+            if (!lastReport) lastReport = buildReport();
+            copyAll(lastReport.text);
+        });
+        $('exResultDone').addEventListener('click', closeModal);
+        el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && el.modal && el.modal.classList.contains('active')) closeModal();
+        });
+    }
+
+    function init() {
+        el.view = $('view-export');
+        if (!el.view) return;
+        el.scopeList = $('exScopeList');
+        el.scopeMeta = $('exScopeMeta');
+        el.analysisBody = $('exAnalysisBody');
+        el.fileName = $('exFileName');
+        el.fileMeta = $('exFileMeta');
+        el.modal = $('exModal');
+        el.modalTitle = $('exModalTitle');
+        el.previewPane = $('exPreviewPane');
+        el.resultPane = $('exResultPane');
+        el.previewActions = $('exPreviewActions');
+        el.resultActions = $('exResultActions');
+        el.previewCode = $('exPreviewCode');
+        if (!el.scopeList || !el.modal || !el.previewCode) return;
+        bind();
+        loadSnapshot();
+        applyStaticLabels();
+        renderAll();
+        ready = true;
+    }
+
+    window.DataExport = { onShow: onShow, applyLang: applyLang };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
+</script>
+
 </body>
 </html>
