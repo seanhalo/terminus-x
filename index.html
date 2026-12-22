@@ -8,8 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.18">
-    <meta name="shell-version" content="v345">
+    <meta name="shell-version" content="v349">
     <meta name="app-mode" content="cross-border">
+    <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -1514,6 +1515,14 @@ body.og-lock{overflow:hidden!important}
 #operationGuide .og-brand-zh,#operationGuide .og-brand-en{display:inline-block}
 #operationGuide .og-brand-en{letter-spacing:-.018em}
 #operationGuide .og-lang{width:auto;align-self:flex-start}
+#operationGuide .og-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px;min-width:0}
+#operationGuide .og-tools .og-lang{align-self:center}
+#operationGuide .og-import-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;min-height:34px;padding:0 13px;border-radius:var(--radius-pill);border:1px solid var(--seg-border);background:var(--seg-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));color:var(--seg-active-text);font:inherit;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;flex:0 0 auto;transition:transform .15s var(--ease),background .15s var(--ease)}
+#operationGuide .og-import-btn:active{transform:scale(.97)}
+#operationGuide .og-import-btn:focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}
+#operationGuide .imp-en{display:none}
+html[lang="en"] #operationGuide .imp-zh{display:none}
+html[lang="en"] #operationGuide .imp-en{display:inline}
 #operationGuide .og-shell{width:min(352px,100%);display:flex;flex-direction:column;gap:16px;transform:translateY(-20px)}
 #operationGuide .og-progress{display:flex;align-items:center;justify-content:center;gap:6px;height:6px}
 #operationGuide .og-dot{width:6px;height:6px;border-radius:999px;background:rgba(120,120,128,.28);transition:width .25s var(--ease),background .25s var(--ease)}
@@ -1775,6 +1784,15 @@ html[lang="en"] #view-guide .gw-en{display:block}
     });
   }
 
+  /* Mode data manifests (runtime bundle, cache prefix, dataset list) are injected from
+     src/mode-manifest.json at build time. Add a mode in both places; business code reads
+     mode.data / flags instead of hardcoding bundle names or cache prefixes. */
+  var MODE_DATA = {"cross-border":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-shell-","datasets":["lrtData","mtrData","busViewData","nlbFare","szFare","busData","routeData","transitNetwork","commonBus","ferryData"]},"hk-light":{"runtime":"data/runtime/hk-light-data.js","cachePrefix":"terminus-hk-light-shell-","datasets":["lrtData","mtrData","busViewData","nlbFare","szFare","busData","routeData","transitNetwork","commonBus","ferryData"]}};
+  Object.keys(MODE_DATA).forEach(function (id) {
+    Object.freeze(MODE_DATA[id]);
+    if (Array.isArray(MODE_DATA[id].datasets)) Object.freeze(MODE_DATA[id].datasets);
+  });
+
   /* Mode capabilities. Add new modes here; business code reads flags, not mode ids. */
   var MODES = Object.freeze({
     'cross-border': Object.freeze({
@@ -1789,7 +1807,8 @@ html[lang="en"] #view-guide .gw-en{display:block}
       weather: { cities: ['sz', 'hk'], defaultCity: 'sz' },
       storage: { legacy: true, prefix: '', shared: [] },
       features: { portQueue: true, portEta: true, mlpPort: true, autoPlan: true, fareSz: true, weatherSz: true, mapSz: true },
-      badges: { disabled: [] }
+      badges: { disabled: [] },
+      data: MODE_DATA['cross-border']
     }),
     'hk-light': Object.freeze({
       id: 'hk-light',
@@ -1803,7 +1822,8 @@ html[lang="en"] #view-guide .gw-en{display:block}
       weather: { cities: ['hk'], defaultCity: 'hk' },
       storage: { legacy: false, prefix: 'terminus_hk_', shared: ['theme', 'lang', 'launchSeen', 'role', 'reopenSettings', 'mapTheme', 'footprintColor'] },
       features: { portQueue: false, portEta: false, mlpPort: false, autoPlan: false, fareSz: false, weatherSz: false, mapSz: false },
-      badges: { disabled: ['bay'] }
+      badges: { disabled: ['bay'] },
+      data: MODE_DATA['hk-light']
     })
   });
 
@@ -1911,6 +1931,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     modes: MODES,
     mode: mode,
     modeId: mode.id,
+    data: mode.data,
     keys: keys,
     legacyKeys: LEGACY_KEYS,
     ports: PORTS,
@@ -1935,6 +1956,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
   window.TerminusMode = Object.freeze({
     id: mode.id,
     cfg: mode,
+    data: mode.data,
     modes: MODES,
     has: has,
     storageKey: function(name){ return keys[name] || name; },
@@ -2011,7 +2033,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v345';
+window.TERMINUS_SHELL_VERSION = 'v349';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2088,6 +2110,10 @@ body.theme-chase .plan-route { box-shadow: 0 12px 30px rgba(0,0,0,.38) !importan
 #note-modal .note-actions { display: flex; gap: 10px; align-items: center; }
 #note-modal .note-actions .btn-save { flex: 1; margin-top: 0; width: auto; }
 #note-modal .note-input { width: 100%; height: 80px; box-sizing: border-box; display: block; border-radius: 10px; padding: 12px; color: var(--text-main); font: inherit; font-size: 16px; outline: none; resize: vertical; }
+#import-modal { z-index: 2100; }
+#import-modal .note-actions { display: flex; gap: 10px; align-items: center; }
+#import-modal .note-actions .btn-save { flex: 1; margin-top: 0; width: auto; }
+#import-modal .note-input { width: 100%; height: 80px; box-sizing: border-box; display: block; border-radius: 10px; padding: 12px; color: var(--text-main); font: inherit; font-size: 16px; outline: none; resize: vertical; }
 /* 取消与保存共用 .btn-save 白玻璃（逐光同为深色玻璃），不再单独降级取消按钮 */
 /* 四屏、通勤设置、检查单及所有弹窗：去掉白色外框，保留玻璃和投影；
    弹窗内输入 / 选择器 / chip / 时间列的边框由 popup-control-system 统一管理 */
@@ -2791,6 +2817,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
             <button type="button" class="setting-row" onclick="openChecklist()"><span>启程检查单</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="switchView('view-guide')"><span>使用指南</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" id="openExportRow" onclick="switchView('view-export')"><span>导出数据<span class="export-txt-tag">TXT</span></span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" id="openImportRow"><span>导入数据<span class="export-txt-tag">TXT</span></span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
         </div>
     </div>
 
@@ -4250,6 +4277,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 离线地图	Offline map
 个性化	Personalization
 导出数据	Export data
+导入数据	Import data
 离线地图主题	Offline map theme
 冰岛极昼	Midnight Sun
 冰岛极夜	Polar Night
@@ -5212,6 +5240,7 @@ JOIE 乐行	JOIE
         return trips.find(function(t){ return t && (t.id === key || (t.date === date && t.dir === dir)); }) || null;
     }
     function saveTrips(){
+        if (window.__terminusImporting) return;
         trips.sort(function(a,b){ return (a.outTs || 0) - (b.outTs || 0); });
         while (trips.length > 730) trips.shift();
         try { localStorage.setItem(TRIPS_KEY, JSON.stringify(trips)); } catch (e) {}
@@ -6531,6 +6560,7 @@ JOIE 乐行	JOIE
 
     /* ============ 打卡动作：手动时间戳来自按钮点击；自动到校按上课时间推定 ============ */
     function persistCheckIn() {
+        if (window.__terminusImporting) return;
         var _stored = true;
         try { localStorage.setItem(window.TerminusDomain.keys.checkin, JSON.stringify(checkInData)); } catch (e) { _stored = false; }
         if (!_stored && typeof window.__terminusStorageFail === 'function') window.__terminusStorageFail();
@@ -7279,6 +7309,7 @@ JOIE 乐行	JOIE
     let pendingPort = null;
 
     function persistTripLogs(){
+        if (window.__terminusImporting) return;
         try { localStorage.setItem(TRIP_LOG_KEY, JSON.stringify(tripLogs.slice(-730))); } catch(e) {}
     }
     function appendTripLog(entry){
@@ -10304,6 +10335,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         } catch (e) { return {}; }
     })();
     function saveCalendarOverrides() {
+        if (window.__terminusImporting) return true;
         try { localStorage.setItem(CALENDAR_OVERRIDES_KEY, JSON.stringify(calendarOverrides)); return true; }
         catch (e) { return false; }
     }
@@ -11244,6 +11276,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     }
 
     function fpSave() {
+        if (window.__terminusImporting) return;
         try { localStorage.setItem(FP_KEY, JSON.stringify({ date: fpYmd(), points: footprintPoints })); } catch (e) {}
     }
 
@@ -11490,6 +11523,20 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         <div class="note-actions">
             <button type="button" class="btn-save" onclick="closeNoteModal()">取消</button>
             <button type="button" class="btn-save" onclick="saveNote()">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 导入数据弹窗（粘贴 TXT · 与通勤备注同风格） ===== -->
+<div class="modal-overlay" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-content">
+        <div class="modal-title" id="import-modal-title">导入数据</div>
+        <div class="input-group">
+            <textarea id="import-input" rows="3" class="note-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="导入数据"></textarea>
+        </div>
+        <div class="note-actions">
+            <button type="button" class="btn-save" id="import-cancel">取消</button>
+            <button type="button" class="btn-save" id="import-save">保存</button>
         </div>
     </div>
 </div>
@@ -15893,9 +15940,12 @@ window.PathApp = {
     <div class="og-shell">
         <div class="og-brand">
             <div class="og-brand-title" id="ogBrandTitle"><span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span></div>
-            <div class="og-lang ui-seg" role="group" aria-label="Language">
-                <button type="button" data-og-lang="zh" class="active">简体中文</button>
-                <button type="button" data-og-lang="en">English</button>
+            <div class="og-tools">
+                <div class="og-lang ui-seg" role="group" aria-label="Language">
+                    <button type="button" data-og-lang="zh" class="active">简体中文</button>
+                    <button type="button" data-og-lang="en">English</button>
+                </div>
+                <button type="button" class="og-import-btn" id="ogImportBtn" aria-label="导入数据 / Import TXT"><span class="imp-zh">导入数据</span><span class="imp-en">Import TXT</span></button>
             </div>
         </div>
         <div class="og-progress" id="ogProgress" aria-hidden="true"></div>
@@ -16078,7 +16128,7 @@ window.PathApp = {
     try { history.pushState({operationGuide:true}, '', location.href); } catch (e) {}
   }
   function onPop(){ if (active) syncHistory(); }
-  function onKey(e){ if (active && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } }
+  function onKey(e){ if (active && e.key === 'Escape') { var im = document.getElementById('import-modal'); if (im && im.classList.contains('active')) return; e.preventDefault(); e.stopPropagation(); } }
   function open(isReview){
     if (active) return;
     review = !!isReview;
@@ -18258,6 +18308,7 @@ function etaLoadStore(){
   return { v: 1, trips: {} };
 }
 function etaSaveStore(store){
+  if (window.__terminusImporting) return;
   try {
     const keys = Object.keys(store.trips).sort(function(a,b){
       return (store.trips[b].updatedAt || 0) - (store.trips[a].updatedAt || 0);
@@ -20402,6 +20453,797 @@ else boot();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
 })();
+</script>
+
+<script id="import-data-script">
+/* ===== 导入数据（TXT 粘贴 · 合并：相同覆盖 / 新增追加 / 本机独有保留） =====
+   UI: onboarding 胶囊 + 设置页入口 → 同一个类似通勤备注的弹窗；所有校验与结果统一用 toast。
+   解析仅依赖 TXT 末尾的“原始数据附录”JSON；不修改导出格式。 */
+(function(){
+  'use strict';
+
+  var FLASH_KEY = 'terminus_import_flash_v1';
+  var MAX_CHARS = 2000000;
+  var STORAGE_LIMIT = 4800000;
+  var CAL_COLORS = ['#8E7CC3', '#5E8CE6', '#E5B84F', '#E58A62', '#D97888', '#63A98C'];
+  var MAP_IDS = ['day', 'night', 'provence'];
+  var toastTimer = null;
+  var modalBusy = false;
+  var lastFocus = null;
+
+  function $(id){ return document.getElementById(id); }
+  function key(name){
+    return (window.TerminusDomain && window.TerminusDomain.keys && window.TerminusDomain.keys[name]) || name;
+  }
+  function appMode(){ return (window.TerminusDomain && window.TerminusDomain.mode) || {}; }
+  function appModeId(){ return (window.TerminusDomain && window.TerminusDomain.modeId) || 'cross-border'; }
+  function isEn(){
+    try {
+      if (document.documentElement.lang === 'en') return true;
+      if (localStorage.getItem(key('lang')) === 'en') return true;
+    } catch (e) {}
+    return false;
+  }
+  function L(zh, en){ return isEn() ? (en == null ? zh : en) : zh; }
+  function targetL(lang, zh, en){ return lang === 'en' ? (en == null ? zh : en) : zh; }
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsJSON(k, fallback){
+    try { var raw = localStorage.getItem(k); if (raw == null) return fallback; var v = JSON.parse(raw); return v == null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function has(o, k){ return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function badKey(k){ return k === '__proto__' || k === 'prototype' || k === 'constructor'; }
+  function str(v){ return v == null ? '' : String(v); }
+  function clip(s, n){ s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n) : s; }
+  function numOrNull(v){
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v); return isFinite(n) ? n : null;
+  }
+  function ymdToday(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function validYmd(s){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+    var p = String(s).split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+  function deepEqual(a, b){
+    if (a === b) return true;
+    if (a == null || b == null) return false;
+    if (Array.isArray(a) || Array.isArray(b)) {
+      if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;
+      return true;
+    }
+    if (typeof a !== 'object' || typeof b !== 'object') return false;
+    var ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length) return false;
+    for (var j = 0; j < ka.length; j++) {
+      var k = ka[j];
+      if (!has(b, k) || !deepEqual(a[k], b[k])) return false;
+    }
+    return true;
+  }
+  /* JSON-only clone with depth/size/bad-key protection. Used for routes / trips / logs. */
+  function sanitizeValue(v, depth){
+    depth = depth || 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    if (typeof v === 'string') return clip(v, 4000);
+    if (depth >= 6) return null;
+    if (Array.isArray(v)) {
+      var arr = v.slice(0, 200), outA = [];
+      for (var i = 0; i < arr.length; i++) outA.push(sanitizeValue(arr[i], depth + 1));
+      return outA;
+    }
+    if (typeof v === 'object') {
+      var out = {}, keys = Object.keys(v).slice(0, 60);
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j];
+        if (badKey(k)) continue;
+        out[k] = sanitizeValue(v[k], depth + 1);
+      }
+      return out;
+    }
+    return null;
+  }
+  function userErr(code, zh, en){
+    var e = new Error(zh);
+    e.importUser = { code: code, zh: zh, en: en || zh };
+    return e;
+  }
+  function errorText(e){
+    if (e && e.importUser) return isEn() ? e.importUser.en : e.importUser.zh;
+    return L('导入失败，数据未改变', 'Import failed; no data was changed');
+  }
+
+  /* ---------- TXT / JSON parsing ---------- */
+  function findJsonEnd(s, start){
+    var depth = 0, inStr = false, esc = false;
+    for (var i = start; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+      } else {
+        if (c === '"') inStr = true;
+        else if (c === '{') depth++;
+        else if (c === '}') { depth--; if (depth === 0) return i; }
+      }
+    }
+    return -1;
+  }
+  function extractRawJson(text){
+    var t = String(text == null ? '' : text);
+    if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+    t = t.replace(/\r\n?/g, '\n');
+    var trimmed = t.trim();
+    if (!trimmed) throw userErr('EMPTY', '请先粘贴 TXT 数据', 'Paste TXT data first');
+    if (trimmed.length > MAX_CHARS) throw userErr('TOO_BIG', '粘贴内容过长，无法导入', 'Pasted content is too long');
+    var raw = null;
+    if (trimmed.charAt(0) === '{') {
+      try { raw = JSON.parse(trimmed); } catch (e) { raw = null; }
+      if (raw && isObj(raw) && isObj(raw.meta)) return raw;
+    }
+    var lines = t.split('\n'), headingEnd = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (/^【[^】]*(原始数据附录|Raw data appendix)[^】]*】\s*$/.test(lines[i].trim())) { headingEnd = i; break; }
+    }
+    var from = -1;
+    if (headingEnd >= 0) {
+      var pos = 0;
+      for (var j = 0; j <= headingEnd; j++) pos += lines[j].length + 1;
+      from = pos;
+    } else {
+      var m = /(原始数据附录|Raw data appendix)/i.exec(t);
+      if (m) from = m.index;
+    }
+    if (from < 0) throw userErr('NO_RAW', '未找到「完整原始数据附录」；请在导出时开启该选项后重新导出', 'Raw data appendix not found; enable it when exporting');
+    var start = t.indexOf('{', from);
+    if (start < 0) throw userErr('NO_RAW', '未找到「完整原始数据附录」；请在导出时开启该选项后重新导出', 'Raw data appendix not found; enable it when exporting');
+    var end = findJsonEnd(t, start);
+    if (end < 0) throw userErr('BAD_FORMAT', 'TXT 的原始数据附录不完整，无法导入', 'The raw data appendix is incomplete');
+    try { raw = JSON.parse(t.slice(start, end + 1)); }
+    catch (e) { throw userErr('BAD_FORMAT', 'TXT 的原始数据附录损坏，无法导入', 'The raw data appendix is corrupted'); }
+    if (!isObj(raw) || !isObj(raw.meta)) throw userErr('BAD_FORMAT', '无法识别该 TXT；请粘贴晨昏线导出的完整 TXT', 'Unrecognized TXT; paste a full Terminus X export');
+    return raw;
+  }
+
+  /* ---------- active trip guard ---------- */
+  function isActiveTrip(){
+    try {
+      var ci = lsJSON(key('checkin'), null);
+      if (!isObj(ci) || ci.date !== ymdToday()) return false;
+      if (ci.morningOut && !ci.morningIn && !ci.morningSaved) return true;
+      if (ci.eveningOut && !ci.eveningIn && !ci.eveningSaved) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  /* ---------- config merge ---------- */
+  function normalizePort(p){
+    var map = window.TerminusDomain && window.TerminusDomain.portMap;
+    if (!map) return null;
+    var q = str(p).trim();
+    if (has(map, q)) return q;
+    /* Legacy/seed exports may store the short label; canonicalize known aliases. */
+    var aliases = { '福田口岸': '福田口岸/落马洲' };
+    if (aliases[q] && has(map, aliases[q])) return aliases[q];
+    return null;
+  }
+  function portKnown(p){ return !!normalizePort(p); }
+  function validTime(v){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(str(v)); }
+  function parseCoord(v, bounds){
+    var s = str(v).trim();
+    if (!s) return '';
+    var nums = s.split(/[,\s]+/).map(Number);
+    if (nums.length !== 2 || !isFinite(nums[0]) || !isFinite(nums[1])) return null;
+    var lat = nums[0], lon = nums[1];
+    if (bounds) {
+      if (lat < bounds.latMin || lat > bounds.latMax || lon < bounds.lonMin || lon > bounds.lonMax) return null;
+    }
+    return lat.toFixed(5) + ',' + lon.toFixed(5);
+  }
+  function validateMergedConfig(cfg){
+    var mode = appMode();
+    if (!isObj(cfg)) return false;
+    if (!(window.TerminusDomain && typeof window.TerminusDomain.validateConfig === 'function')) return false;
+    if (!window.TerminusDomain.validateConfig(cfg)) return false;
+    if (!validTime(cfg.schoolTime)) return false;
+    var bt = Number(cfg.baseTime);
+    if (!isFinite(bt) || bt <= 0 || bt > 600) return false;
+    if (mode.ports && mode.ports.required) {
+      if (!portKnown(cfg.mainPort) || !portKnown(cfg.backupPort)) return false;
+    }
+    return true;
+  }
+
+  /* ---------- plan builder ---------- */
+  function buildPlan(text, opts){
+    opts = opts || {};
+    var onboarding = !!opts.onboarding;
+    var raw = extractRawJson(text);
+    var modeId = appModeId();
+    if (raw.meta.mode && raw.meta.mode !== modeId) {
+      throw userErr('MODE_MISMATCH', 'TXT 的模式与当前 App 不一致，未导入', 'TXT mode does not match this app; nothing imported');
+    }
+    var settings = isObj(raw.settings) ? raw.settings : null;
+    var scope = isObj(raw.meta.scope) ? raw.meta.scope : {};
+    var privateOn = scope.preciseLocationAndFootprint === true;
+    var currentLang = isEn() ? 'en' : 'zh';
+    var targetLang = (raw.meta.lang === 'en' || raw.meta.lang === 'zh') ? raw.meta.lang : currentLang;
+    var updates = Object.create(null);
+    var summary = {
+      settings: 0, routes: 0,
+      calendar: { added: 0, overwritten: 0 },
+      trips: { added: 0, overwritten: 0 },
+      learning: { added: 0, overwritten: 0, model: 0, logsAdded: 0, logsOverwritten: 0, samplesAdded: 0, samplesOverwritten: 0 },
+      footprint: 0,
+      routeCleared: false, modelReset: false, etaSkipped: false, footprintSkipped: false,
+      skipped: 0, trimmed: 0
+    };
+    function put(name, val){ updates[key(name)] = val; }
+    function markSkip(){ summary.skipped++; }
+
+    /* ===== settings / config ===== */
+    var configChangedFields = 0;
+    var configValidForOnboarding = false;
+    var roleValidForOnboarding = false;
+    if (settings) {
+      /* config (field merge; privacy-gated coordinates) */
+      var existingCfgRaw = lsJSON(key('config'), {});
+      var existingCfg = isObj(existingCfgRaw) ? existingCfgRaw : {};
+      var mergedCfg = Object.assign({}, existingCfg);
+      var s = settings;
+      if (str(s.origin).trim()) mergedCfg.origin = clip(str(s.origin).trim(), 80);
+      if (str(s.destination).trim()) mergedCfg.destination = clip(str(s.destination).trim(), 80);
+      if (s.schoolTime !== undefined && s.schoolTime !== null && s.schoolTime !== '') {
+        if (!validTime(s.schoolTime)) throw userErr('CONFIG_INVALID', 'TXT 中的通勤配置不合法，未导入', 'Commute setup in this TXT is incomplete or invalid');
+        mergedCfg.schoolTime = str(s.schoolTime);
+      }
+      if (s.baseTimeMin !== undefined && s.baseTimeMin !== null && s.baseTimeMin !== '') {
+        var btv = Number(s.baseTimeMin);
+        if (!isFinite(btv) || btv <= 0 || btv > 600) throw userErr('CONFIG_INVALID', 'TXT 中的通勤配置不合法，未导入', 'Commute setup in this TXT is incomplete or invalid');
+        mergedCfg.baseTime = btv;
+      }
+      if (str(s.mainPort).trim()) {
+        var mp = normalizePort(s.mainPort);
+        if (!mp) throw userErr('CONFIG_INVALID', 'TXT 中的通勤配置不合法，未导入', 'Commute setup in this TXT is incomplete or invalid');
+        mergedCfg.mainPort = mp;
+      }
+      if (str(s.backupPort).trim()) {
+        var bp = normalizePort(s.backupPort);
+        if (!bp) throw userErr('CONFIG_INVALID', 'TXT 中的通勤配置不合法，未导入', 'Commute setup in this TXT is incomplete or invalid');
+        mergedCfg.backupPort = bp;
+      }
+      var coordsExported = privateOn || (scope.preciseLocationAndFootprint == null && (s.originCoord != null || s.destinationCoord != null));
+      if (coordsExported) {
+        var bounds = appMode().geo && appMode().geo.bounds;
+        var oc = parseCoord(s.originCoord, bounds);
+        var dc = parseCoord(s.destinationCoord, bounds);
+        if (oc === null || dc === null) throw userErr('CONFIG_INVALID', 'TXT 中的坐标格式无效，未导入', 'Coordinates in this TXT are invalid; nothing imported');
+        mergedCfg.originCoord = oc;
+        mergedCfg.destinationCoord = dc;
+      }
+      if (existingCfg.origin !== mergedCfg.origin) configChangedFields++;
+      if (existingCfg.destination !== mergedCfg.destination) configChangedFields++;
+      if (existingCfg.schoolTime !== mergedCfg.schoolTime) configChangedFields++;
+      if (Number(existingCfg.baseTime) !== Number(mergedCfg.baseTime)) configChangedFields++;
+      if (existingCfg.mainPort !== mergedCfg.mainPort) configChangedFields++;
+      if (existingCfg.backupPort !== mergedCfg.backupPort) configChangedFields++;
+      if (existingCfg.originCoord !== mergedCfg.originCoord) configChangedFields++;
+      if (existingCfg.destinationCoord !== mergedCfg.destinationCoord) configChangedFields++;
+      if (!validateMergedConfig(mergedCfg)) throw userErr('CONFIG_INVALID', 'TXT 中的通勤配置不完整或不合法，未导入', 'Commute setup in this TXT is incomplete or invalid; nothing imported');
+      configValidForOnboarding = true;
+      if (configChangedFields > 0) { put('config', JSON.stringify(mergedCfg)); summary.settings += configChangedFields; }
+
+      /* role / lang / theme / map / colour / checklist */
+      if (s.role === 'student' || s.role === 'worker') {
+        roleValidForOnboarding = true;
+        if (lsGet(key('role')) !== s.role) { put('role', s.role); summary.settings++; }
+      }
+      if (raw.meta.lang === 'zh' || raw.meta.lang === 'en') {
+        if (lsGet(key('lang')) !== raw.meta.lang) { put('lang', raw.meta.lang); summary.settings++; }
+      }
+      if (s.theme === 'light' || s.theme === 'chase') {
+        if (lsGet(key('theme')) !== s.theme) { put('theme', s.theme); summary.settings++; }
+      }
+      if (MAP_IDS.indexOf(s.mapTheme) >= 0) {
+        if (lsGet(key('mapTheme')) !== s.mapTheme) { put('mapTheme', s.mapTheme); summary.settings++; }
+      }
+      if (typeof s.footprintColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(s.footprintColor)) {
+        var fc = s.footprintColor.toUpperCase();
+        if (str(lsGet(key('footprintColor'))).toUpperCase() !== fc) { put('footprintColor', fc); summary.settings++; }
+      }
+      if (Array.isArray(s.checklist)) {
+        var chk = [];
+        for (var ci = 0; ci < s.checklist.length && chk.length < 6; ci++) {
+          var item = str(s.checklist[ci]).trim();
+          if (item) chk.push(clip(item, 40));
+        }
+        if (chk.length) {
+          var curChk = lsJSON(key('checklist'), null);
+          if (!deepEqual(curChk, chk)) { put('checklist', JSON.stringify(chk)); summary.settings++; }
+        }
+      }
+    }
+    var curRole = lsGet(key('role'));
+    if (curRole === 'student' || curRole === 'worker') roleValidForOnboarding = true;
+
+    /* ===== routes ===== */
+    if (raw.routes !== undefined && raw.routes !== null) {
+      if (!isObj(raw.routes)) { markSkip(); }
+      else {
+        var routeChanged = false;
+        ['outbound', 'return'].forEach(function(dirKey){
+          if (!has(raw.routes, dirKey)) return;
+          var arr = raw.routes[dirKey];
+          if (!Array.isArray(arr)) { markSkip(); return; }
+          var clean = [], ok = true;
+          for (var ri = 0; ri < arr.length && ri < 60; ri++) {
+            if (!isObj(arr[ri])) { ok = false; break; }
+            clean.push(sanitizeValue(arr[ri], 0));
+          }
+          if (!ok) { markSkip(); return; }
+          var storeName = dirKey === 'outbound' ? 'pathRoute' : 'pathRouteReturn';
+          var oldArr = lsJSON(key(storeName), []);
+          if (!Array.isArray(oldArr)) oldArr = [];
+          if (!deepEqual(oldArr, clean)) {
+            put(storeName, JSON.stringify(clean));
+            summary.routes++;
+            routeChanged = true;
+            if (!clean.length) summary.routeCleared = true;
+          }
+        });
+        if (raw.routes.mode === 'outbound' || raw.routes.mode === 'return') {
+          if (lsGet(key('pathMode')) !== raw.routes.mode) { put('pathMode', raw.routes.mode); summary.routes++; routeChanged = true; }
+        }
+        if (routeChanged) { put('pathBusStops', null); put('reminderTrip', null); }
+      }
+    }
+
+    /* ===== calendar ===== */
+    if (raw.calendarOverrides !== undefined && raw.calendarOverrides !== null) {
+      if (!isObj(raw.calendarOverrides)) { markSkip(); }
+      else {
+        var oldCalRaw = lsJSON(key('calendar'), {});
+        var oldCal = isObj(oldCalRaw) ? oldCalRaw : {};
+        var mergedCal = Object.assign({}, oldCal);
+        var calChanged = false;
+        Object.keys(raw.calendarOverrides).forEach(function(date){
+          if (badKey(date) || !validYmd(date)) { markSkip(); return; }
+          var e = raw.calendarOverrides[date];
+          if (!isObj(e)) { markSkip(); return; }
+          var clean = {}, any = false;
+          if (has(e, 'school') && typeof e.school === 'boolean') { clean.school = e.school; any = true; }
+          if (has(e, 'note')) {
+            var nt = str(e.note).trim();
+            if (nt) { clean.note = clip(nt, 120); any = true; }
+          }
+          if (has(e, 'color') && CAL_COLORS.indexOf(e.color) >= 0) { clean.color = e.color; any = true; }
+          if (!any) { markSkip(); return; }
+          var had = has(oldCal, date);
+          if (had && deepEqual(oldCal[date], clean)) return;
+          if (had) summary.calendar.overwritten++; else summary.calendar.added++;
+          mergedCal[date] = clean;
+          calChanged = true;
+        });
+        if (calChanged) put('calendar', JSON.stringify(mergedCal));
+      }
+    }
+
+    /* ===== trips + legacy history ===== */
+    function tripKeyOf(t){ return str(t && t.date) + '|' + (t && t.dir === 'evening' ? 'evening' : 'morning'); }
+    function normalizeTrip(t, src){
+      if (!isObj(t)) return null;
+      var date = str(t.date);
+      if (!validYmd(date)) return null;
+      var dir = t.dir === 'evening' ? 'evening' : (t.dir === 'morning' || t.dir == null ? 'morning' : null);
+      if (!dir) return null;
+      var outTs = numOrNull(t.outTs !== undefined ? t.outTs : t.outTime);
+      var inTs = numOrNull(t.inTs !== undefined ? t.inTs : t.inTime);
+      var actual = numOrNull(t.actual);
+      if (actual == null && outTs != null && inTs != null) actual = Math.max(1, Math.round((inTs - outTs) / 60000));
+      if (actual != null && !(actual > 0 && actual < 600)) actual = null;
+      if (outTs == null && inTs == null && actual == null) return null;
+      var clean = sanitizeValue(t, 0);
+      if (!isObj(clean)) clean = {};
+      clean.version = 1;
+      clean.id = date + '-' + dir;
+      clean.date = date;
+      clean.dir = dir;
+      clean.outTs = outTs;
+      clean.inTs = inTs;
+      clean.actual = actual;
+      if (clean.outTs == null) delete clean.outTs;
+      if (clean.inTs == null) delete clean.inTs;
+      if (clean.actual == null) delete clean.actual;
+      if (typeof clean.note === 'string') clean.note = clip(clean.note, 500);
+      if (!clean.status) clean.status = (outTs != null && inTs != null) ? 'saved' : (outTs != null ? 'open' : 'cancelled');
+      if (clean.createdAt == null) clean.createdAt = outTs != null ? outTs : (inTs != null ? inTs : Date.now());
+      if (clean.updatedAt == null) clean.updatedAt = clean.createdAt;
+      if (src === 'history' && !clean.source) clean.source = 'history';
+      return clean;
+    }
+    var importedTrips = Object.create(null);
+    if (Array.isArray(raw.history)) {
+      raw.history.forEach(function(h){
+        if (!isObj(h) || !validYmd(str(h.date))) { if (h != null) markSkip(); return; }
+        ['morning', 'evening'].forEach(function(dir){
+          var out = dir === 'morning' ? (h.morningOut != null ? h.morningOut : h.outTime) : h.eveningOut;
+          var inn = dir === 'morning' ? (h.morningIn != null ? h.morningIn : h.inTime) : h.eveningIn;
+          var saved = dir === 'morning' ? (h.morningSaved === true || (out != null && inn != null)) : (h.eveningSaved === true || (out != null && inn != null));
+          if (out == null && inn == null && !saved) return;
+          var rec = normalizeTrip({
+            date: str(h.date), dir: dir, outTs: out, inTs: inn,
+            actual: (out != null && inn != null) ? Math.max(1, Math.round((inn - out) / 60000)) : null,
+            status: saved ? 'saved' : (out != null ? 'open' : 'cancelled'), note: h.note || '', source: 'history'
+          }, 'history');
+          if (rec) importedTrips[tripKeyOf(rec)] = rec;
+        });
+      });
+    } else if (raw.history !== undefined && raw.history !== null && !Array.isArray(raw.history)) markSkip();
+    if (Array.isArray(raw.trips)) {
+      raw.trips.forEach(function(t){
+        var rec = normalizeTrip(t, 'trips');
+        if (!rec) { markSkip(); return; }
+        importedTrips[tripKeyOf(rec)] = rec;
+      });
+    } else if (raw.trips !== undefined && raw.trips !== null && !Array.isArray(raw.trips)) markSkip();
+    function tripRecordsEqual(a, b){
+      if (!isObj(a) || !isObj(b)) return deepEqual(a, b);
+      var ax = Object.assign({}, a), bx = Object.assign({}, b);
+      delete ax.updatedAt; delete bx.updatedAt;
+      return deepEqual(ax, bx);
+    }
+    var importedTripKeys = Object.keys(importedTrips);
+    if (importedTripKeys.length) {
+      var oldTripsRaw = lsJSON(key('trips'), []);
+      var oldTrips = Array.isArray(oldTripsRaw) ? oldTripsRaw.slice() : [];
+      var outTrips = oldTrips.slice();
+      var changedTrips = false;
+      function findTripIndex(date, dir){
+        for (var ti = 0; ti < outTrips.length; ti++) {
+          var t = outTrips[ti];
+          if (isObj(t) && t.date === date && t.dir === dir) return ti;
+        }
+        return -1;
+      }
+      importedTripKeys.forEach(function(k){
+        var rec = importedTrips[k], idx = findTripIndex(rec.date, rec.dir);
+        if (idx >= 0) {
+          if (!tripRecordsEqual(outTrips[idx], rec)) { outTrips[idx] = rec; summary.trips.overwritten++; changedTrips = true; }
+        } else {
+          outTrips.push(rec); summary.trips.added++; changedTrips = true;
+        }
+      });
+      if (changedTrips) {
+        outTrips.sort(function(a, b){ return (Number(a && a.outTs) || 0) - (Number(b && b.outTs) || 0); });
+        if (outTrips.length > 730) { summary.trimmed += outTrips.length - 730; outTrips = outTrips.slice(-730); }
+        put('trips', JSON.stringify(outTrips));
+      }
+    }
+
+    /* ===== learning ===== */
+    function validWeights(w, version, w1Len){
+      if (!isObj(w) || w.version !== version) return false;
+      var vars = [['W1', w1Len], ['b1', 6], ['W2', 6], ['b2', 1]];
+      for (var vi = 0; vi < vars.length; vi++) {
+        var arr = w[vars[vi][0]], len = vars[vi][1];
+        if (!Array.isArray(arr) || arr.length !== len) return false;
+        for (var ai = 0; ai < arr.length; ai++) if (typeof arr[ai] !== 'number' || !isFinite(arr[ai])) return false;
+      }
+      return {
+        version: w.version,
+        W1: w.W1.map(Number), b1: w.b1.map(Number), W2: w.W2.map(Number), b2: w.b2.map(Number)
+      };
+    }
+    function mergeWeight(keyName, field, version, w1Len, resetFlag){
+      if (!has(raw.learning, field)) return;
+      var incoming = raw.learning[field];
+      var curRaw = lsJSON(key(keyName), null);
+      if (incoming === null) {
+        if (curRaw != null) { put(keyName, null); summary.learning.model++; if (resetFlag) summary.modelReset = true; }
+        return;
+      }
+      var clean = validWeights(incoming, version, w1Len);
+      if (!clean) { markSkip(); return; }
+      if (!deepEqual(curRaw, clean)) { put(keyName, JSON.stringify(clean)); summary.learning.model++; }
+    }
+    function logKey(e){ return str(e && e.kind) + '|' + (e && e.dir === 'evening' ? 'evening' : 'morning') + '|' + str(e && e.tripId); }
+    function psKey(e){ return (e && e.dir === 'evening' ? 'evening' : 'morning') + '|' + str(e && (e.tripId != null ? e.tripId : e.ts)) + '|' + str(e && e.port); }
+    if (raw.learning !== undefined && raw.learning !== null) {
+      if (!isObj(raw.learning)) { markSkip(); }
+      else {
+        var Lr = raw.learning;
+        if (has(Lr, 'engineEnabled') && typeof Lr.engineEnabled === 'boolean') {
+          var ev = Lr.engineEnabled ? '1' : '0';
+          if (lsGet(key('edgeEnabled')) !== ev) { put('edgeEnabled', ev); summary.learning.model++; }
+        }
+        if (has(Lr, 'engineSamples')) {
+          var es = numOrNull(Lr.engineSamples);
+          if (es == null || es < 0) markSkip();
+          else {
+            es = Math.round(es);
+            var metaRaw = lsJSON(key('edgeMeta'), {});
+            var meta = isObj(metaRaw) ? Object.assign({}, metaRaw) : {};
+            if (Number(meta.samples) !== es) { meta.samples = es; put('edgeMeta', JSON.stringify(meta)); summary.learning.model++; }
+          }
+        }
+        mergeWeight('edgeWeights', 'edgeWeights', '1.0', 48, true);
+        mergeWeight('portWeights', 'portWeights', '2.0', 66, true);
+        /* tripLogs */
+        if (has(Lr, 'tripLogs')) {
+          if (!Array.isArray(Lr.tripLogs)) markSkip();
+          else {
+            var oldLogsRaw = lsJSON(key('tripLog'), []);
+            var oldLogs = Array.isArray(oldLogsRaw) ? oldLogsRaw.slice() : [];
+            var changedLogs = false;
+            Lr.tripLogs.forEach(function(e){
+              if (!isObj(e) || !str(e.kind) || (e.dir !== 'morning' && e.dir !== 'evening') || e.tripId == null) { markSkip(); return; }
+              var clean = sanitizeValue(e, 0);
+              if (!isObj(clean)) { markSkip(); return; }
+              clean.kind = str(e.kind); clean.dir = e.dir; clean.tripId = e.tripId;
+              var k = logKey(clean), idx = -1;
+              for (var li = 0; li < oldLogs.length; li++) if (isObj(oldLogs[li]) && logKey(oldLogs[li]) === k) { idx = li; break; }
+              if (idx >= 0) {
+                if (!deepEqual(oldLogs[idx], clean)) { oldLogs[idx] = clean; summary.learning.overwritten++; summary.learning.logsOverwritten++; changedLogs = true; }
+              } else {
+                oldLogs.push(clean); summary.learning.added++; summary.learning.logsAdded++; changedLogs = true;
+              }
+            });
+            if (changedLogs) {
+              if (oldLogs.length > 730) { summary.trimmed += oldLogs.length - 730; oldLogs = oldLogs.slice(-730); }
+              put('tripLog', JSON.stringify(oldLogs));
+            }
+          }
+        }
+        /* portSamples */
+        if (has(Lr, 'portSamples')) {
+          if (!Array.isArray(Lr.portSamples)) markSkip();
+          else {
+            var oldSamplesRaw = lsJSON(key('portSamples'), []);
+            var oldSamples = Array.isArray(oldSamplesRaw) ? oldSamplesRaw.slice() : [];
+            var changedSamples = false;
+            Lr.portSamples.forEach(function(e){
+              if (!isObj(e) || !str(e.port) || (e.dir !== 'morning' && e.dir !== 'evening')) { markSkip(); return; }
+              var clean = sanitizeValue(e, 0);
+              if (!isObj(clean)) { markSkip(); return; }
+              clean.dir = e.dir; clean.port = str(e.port);
+              var k = psKey(clean), idx = -1;
+              for (var si = 0; si < oldSamples.length; si++) if (isObj(oldSamples[si]) && psKey(oldSamples[si]) === k) { idx = si; break; }
+              if (idx >= 0) {
+                if (!deepEqual(oldSamples[idx], clean)) { oldSamples[idx] = clean; summary.learning.overwritten++; summary.learning.samplesOverwritten++; changedSamples = true; }
+              } else {
+                oldSamples.push(clean); summary.learning.added++; summary.learning.samplesAdded++; changedSamples = true;
+              }
+            });
+            if (changedSamples) {
+              var byDir = { morning: [], evening: [] };
+              oldSamples.forEach(function(s){ if (s && s.dir === 'evening') byDir.evening.push(s); else byDir.morning.push(s); });
+              var trimmedSamples = byDir.morning.slice(-100).concat(byDir.evening.slice(-100)).sort(function(a, b){ return (Number(a && a.ts) || 0) - (Number(b && b.ts) || 0); });
+              if (trimmedSamples.length < oldSamples.length) summary.trimmed += oldSamples.length - trimmedSamples.length;
+              put('portSamples', JSON.stringify(trimmedSamples));
+            }
+          }
+        }
+        if (Array.isArray(Lr.etaRecords) && Lr.etaRecords.length) summary.etaSkipped = true;
+      }
+    }
+
+    /* ===== footprint (same-day only) ===== */
+    if (has(raw, 'footprint') && raw.footprint !== null && raw.footprint !== undefined) {
+      if (!isObj(raw.footprint)) markSkip();
+      else {
+        var fpDate = str(raw.footprint.date);
+        if (fpDate !== ymdToday()) summary.footprintSkipped = true;
+        else {
+          var fpPts = [];
+          if (Array.isArray(raw.footprint.points)) {
+            raw.footprint.points.forEach(function(p){
+              if (p && isFinite(Number(p.lat)) && isFinite(Number(p.lon)) && fpPts.length < 50) fpPts.push({ lat: Number(p.lat), lon: Number(p.lon) });
+            });
+          }
+          var fpTarget = { date: fpDate, points: fpPts };
+          if (!deepEqual(lsJSON(key('footprint'), null), fpTarget)) { put('footprint', JSON.stringify(fpTarget)); summary.footprint = 1; }
+        }
+      }
+    }
+
+    /* ===== onboarding gate + guideSeen ===== */
+    var onboardingComplete = !!(configValidForOnboarding && roleValidForOnboarding);
+    if (onboarding) {
+      if (!onboardingComplete) {
+        throw userErr('INCOMPLETE_ONBOARDING', 'TXT 缺少完整通勤配置；请完成引导后在设置中导入', 'TXT lacks a complete commute setup; finish onboarding, then import in Settings');
+      }
+      put('guideSeen', '1');
+    }
+
+    var hasChanges = Object.keys(updates).length > 0;
+    return {
+      raw: raw, updates: updates, summary: summary, onboarding: onboarding, onboardingComplete: onboardingComplete,
+      targetLang: targetLang, hasChanges: hasChanges, modeId: modeId
+    };
+  }
+
+  /* ---------- apply with snapshot / rollback / quota guard ---------- */
+  function applyPlan(plan){
+    var keys = Object.keys(plan.updates);
+    var snapshot = {};
+    var curTotal = 0;
+    try {
+      for (var li = 0; li < localStorage.length; li++) {
+        var lk = localStorage.key(li);
+        curTotal += (lk || '').length + (localStorage.getItem(lk) || '').length;
+      }
+    } catch (e) {}
+    var projected = curTotal;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      snapshot[k] = lsGet(k);
+      projected -= k.length + (snapshot[k] == null ? 0 : snapshot[k].length);
+      var nv = plan.updates[k];
+      if (nv != null) projected += k.length + String(nv).length;
+    }
+    if (projected > STORAGE_LIMIT) throw userErr('STORAGE', '数据过大，超出本机存储限制，未导入', 'Data is too large for local storage; nothing imported');
+    try {
+      for (var j = 0; j < keys.length; j++) {
+        var kk = keys[j], vv = plan.updates[kk];
+        if (vv == null) localStorage.removeItem(kk); else localStorage.setItem(kk, String(vv));
+      }
+      for (var v = 0; v < keys.length; v++) {
+        var k2 = keys[v], expect = plan.updates[k2] == null ? null : String(plan.updates[k2]);
+        if (lsGet(k2) !== expect) throw new Error('readback mismatch');
+      }
+    } catch (e) {
+      for (var r = 0; r < keys.length; r++) {
+        var kr = keys[r];
+        try { if (snapshot[kr] == null) localStorage.removeItem(kr); else localStorage.setItem(kr, snapshot[kr]); } catch (e2) {}
+      }
+      throw userErr('WRITE_FAILED', '导入失败，数据未改变', 'Import failed; no data was changed');
+    }
+  }
+
+  /* ---------- summary / toast ---------- */
+  function summaryText(plan){
+    var en = plan.targetLang === 'en';
+    if (en) return plan.onboarding ? 'Imported — onboarding skipped' : 'Imported';
+    return plan.onboarding ? '导入完成，已跳过引导' : '导入完成';
+  }
+
+  function toast(msg, ms){
+    var el = document.getElementById('tx-toast');
+    if (!el) return;
+    el.textContent = String(msg == null ? '' : msg);
+    el.style.opacity = '1';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.style.opacity = '0'; toastTimer = null; }, ms || 3200);
+  }
+
+  /* ---------- modal UI ---------- */
+  function isOnboarding(){ var og = document.getElementById('operationGuide'); return !!(og && og.classList.contains('active')); }
+  function syncOnboardingEntry(){
+    var btn = document.getElementById('ogImportBtn');
+    if (!btn) return;
+    var seen = false;
+    try { seen = localStorage.getItem(key('guideSeen')) === '1'; } catch (e) {}
+    btn.hidden = seen;
+  }
+  function applyModalLabels(){
+    var title = $('import-modal-title'), input = $('import-input'), cancel = $('import-cancel'), save = $('import-save');
+    if (title) title.textContent = L('导入数据', 'Import data');
+    if (cancel) cancel.textContent = L('取消', 'Cancel');
+    if (save) save.textContent = L('保存', 'Save');
+    if (input) {
+      input.setAttribute('aria-label', L('导入数据', 'Import data'));
+      input.placeholder = L('在此粘贴 TXT 数据', 'Paste TXT data here');
+    }
+  }
+  function openModal(){
+    if (!isOnboarding() && isActiveTrip()) {
+      toast(L('当前正在通勤中，请先完成或撤销本次通勤再导入', 'A commute is in progress; finish or cancel it before importing'), 3400);
+      return;
+    }
+    var modal = $('import-modal'), input = $('import-input');
+    if (!modal || !input) return;
+    lastFocus = document.activeElement;
+    applyModalLabels();
+    input.value = '';
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    setTimeout(function(){ try { input.focus(); } catch (e) {} }, 150);
+  }
+  function closeModal(){
+    var modal = $('import-modal'), input = $('import-input');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    if (input) input.value = '';
+    if (lastFocus && lastFocus.isConnected) { try { lastFocus.focus(); } catch (e) {} }
+    lastFocus = null;
+  }
+  function scheduleFlash(text, ms){
+    try { sessionStorage.setItem(FLASH_KEY, JSON.stringify({ text: text, ms: ms || 4600 })); } catch (e) {}
+  }
+  function showPendingFlash(){
+    try {
+      var raw = sessionStorage.getItem(FLASH_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(FLASH_KEY);
+      var f = JSON.parse(raw);
+      if (f && f.text) setTimeout(function(){ toast(f.text, f.ms || 4600); }, 700);
+    } catch (e) {}
+  }
+  function onSave(){
+    if (modalBusy) return;
+    var input = $('import-input');
+    var text = input ? input.value : '';
+    if (!String(text).trim()) { toast(L('请先粘贴 TXT 数据', 'Paste TXT data first'), 2800); return; }
+    var onboarding = isOnboarding();
+    if (!onboarding && isActiveTrip()) {
+      toast(L('当前正在通勤中，请先完成或撤销本次通勤再导入', 'A commute is in progress; finish or cancel it before importing'), 3400);
+      return;
+    }
+    modalBusy = true;
+    try {
+      var plan = buildPlan(text, { onboarding: onboarding });
+      if (!plan.hasChanges) {
+        closeModal();
+        toast(L('数据与本机一致，无需导入', 'Data already matches; nothing to import'), 3200);
+        return;
+      }
+      var textOut = summaryText(plan);
+      window.__terminusImporting = true;
+      try {
+        applyPlan(plan);
+      } catch (applyErr) {
+        window.__terminusImporting = false;
+        throw applyErr;
+      }
+      scheduleFlash(textOut, 4600);
+      closeModal();
+      location.reload();
+    } catch (e) {
+      window.__terminusImporting = false;
+      toast(errorText(e), 3800);
+    } finally {
+      modalBusy = false;
+    }
+  }
+  function init(){
+    var modal = $('import-modal');
+    if (!modal) return;
+    modal.setAttribute('aria-hidden', 'true');
+    var ogBtn = $('ogImportBtn');
+    if (ogBtn) ogBtn.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+    var row = $('openImportRow');
+    if (row) row.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+    var cancel = $('import-cancel'), save = $('import-save'), input = $('import-input');
+    if (cancel) cancel.addEventListener('click', closeModal);
+    if (save) save.addEventListener('click', onSave);
+    modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && modal.classList.contains('active')) { e.preventDefault(); closeModal(); }
+    });
+    var og = $('operationGuide');
+    if (og && typeof MutationObserver === 'function') {
+      try { new MutationObserver(syncOnboardingEntry).observe(og, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    }
+    syncOnboardingEntry();
+    showPendingFlash();
+  }
+
+  window.TerminusImport = { open: openModal, close: closeModal, parse: extractRawJson, buildPlan: buildPlan, applyPlan: applyPlan, isActiveTrip: isActiveTrip };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
 </script>
 
 </body>
