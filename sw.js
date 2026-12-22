@@ -1,23 +1,23 @@
-/* Shell content refresh: 1.18-v341 enlarges merged export header typography (report title matches scope rows); version v341. */
+/* Shell content refresh: 1.18-v345 isolates all mode-scoped storage keys (route/reminder/NLB/ETA), shares one public-holiday source, aborts losing CORS proxy requests, scopes severe-weather/weather ML context to today, and localizes/gates the map compass; version v345. */
 const APP_VERSION = '1.18'; // big app version; must match index.html app-version
-const SHELL_VERSION = 'v341'; // unified small version: HTML meta / inline JS / SW cache
+const SHELL_VERSION = 'v345'; // unified small version: HTML meta / inline JS / SW cache
 const CACHE = 'terminus-shell-' + SHELL_VERSION;
 const INDEX = './index.html';
 const APP_MARK = 'name="app-version"';
 const DATA_RUNTIME = [
   './data/runtime/all-data.js'
 ];
+// Icons / manifest are optional: a partial deployment still works. Runtime data is mandatory (see install).
 const ASSETS = [
   './manifest.webmanifest',
   './logo-a-purple.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png',
-  './icons/maskable-512.png',
-  ...DATA_RUNTIME
+  './icons/maskable-512.png'
 ];
 
-const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v341</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
+const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v345</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
 
 function fetchWithTimeout(input, init, ms) {
   const ctrl = new AbortController();
@@ -42,9 +42,10 @@ function offlinePage() {
   });
 }
 
-// The app shell is mandatory: if index.html cannot be fetched, let install fail so an
-// existing good cache / service worker stays in place instead of being replaced by an
-// empty cache. Icons and manifest are optional so a partial deployment still works.
+// The app shell AND runtime data are mandatory for a usable offline install. If either
+// cannot be fetched, let install fail so an existing good cache / service worker stays
+// in place instead of being replaced by an incomplete cache. Icons / manifest remain
+// optional so a partial deployment still works.
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     const cache = await caches.open(CACHE);
@@ -52,6 +53,11 @@ self.addEventListener('install', function (event) {
     const res = await fetchWithTimeout(req, null, 15000);
     if (!(await isAppHtml(res))) throw new Error('app shell fetch failed');
     await cache.put(INDEX, res);
+    for (const url of DATA_RUNTIME) {
+      const r = await fetchWithTimeout(new Request(url, { cache: 'reload' }), null, 15000);
+      if (!(r && r.ok)) throw new Error('runtime data fetch failed: ' + url);
+      await cache.put(url, r);
+    }
     await Promise.all(ASSETS.map(async function (url) {
       try {
         const r = await fetchWithTimeout(new Request(url, { cache: 'reload' }), null, 10000);
@@ -68,7 +74,10 @@ self.addEventListener('activate', function (event) {
     const hasIndex = await cache.match(INDEX, { ignoreSearch: true });
     if (hasIndex) {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      // Only clean our own versioned shell caches; never touch other apps on the same origin.
+      await Promise.all(keys.filter(function (k) {
+        return k.indexOf('terminus-shell-') === 0 && k !== CACHE;
+      }).map(function (k) { return caches.delete(k); }));
     }
     await self.clients.claim();
   })());
@@ -102,10 +111,13 @@ self.addEventListener('fetch', function (event) {
   // Let the browser handle service-worker script updates itself.
   if (url.pathname.endsWith('/sw.js')) return;
 
-  // Navigation: cache-first. This is the critical path at the border / on weak
-  // networks: the cached app opens immediately, while a background request refreshes
-  // it if the network eventually answers with a real app page.
+  const scopePath = new URL('./', self.location.href).pathname;
+  const isAppNavigation = url.pathname === scopePath || url.pathname === scopePath + 'index.html';
+
+  // Navigation: only the app shell is served cache-first. Other same-origin navigations
+  // (e.g. a direct manifest / standalone page request) are left to the browser.
   if (req.mode === 'navigate') {
+    if (!isAppNavigation) return;
     const cachePromise = caches.open(CACHE);
     const hitPromise = cachePromise.then(function (cache) {
       return cache.match(INDEX, { ignoreSearch: true });
@@ -153,9 +165,11 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Same-origin assets: cache-first, background refresh. ignoreSearch lets the
-  // `?v=4` cache-busting URLs in index.html match the precached copies.
-  const hitPromise = caches.match(req, { ignoreSearch: true });
+  // Same-origin assets: cache-first, background refresh, only within the current shell
+  // cache namespace. ignoreSearch lets `?v=4` asset URLs match the precached copies.
+  const hitPromise = caches.open(CACHE).then(function (cache) {
+    return cache.match(req, { ignoreSearch: true });
+  });
   event.waitUntil(hitPromise.then(function (cached) {
     return cached ? revalidateAsset(req) : null;
   }).catch(function () {}));
