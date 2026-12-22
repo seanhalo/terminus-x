@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.18">
-    <meta name="shell-version" content="v339">
+    <meta name="shell-version" content="v341">
     <meta name="app-mode" content="cross-border">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=4">
@@ -2008,7 +2008,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v339';
+window.TERMINUS_SHELL_VERSION = 'v341';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2377,36 +2377,15 @@ body.pz-picker-open{overflow:hidden}
 /* ===== 导出数据：复用主应用卡片 / 设置行 / 开关 / 按钮 / 模态框 ===== */
 .export-txt-tag{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 7px;margin-left:7px;border:1px solid transparent;border-radius:999px;background:var(--seg-glass-bg);box-shadow:var(--seg-glass-shadow);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);color:var(--seg-active-text);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1;vertical-align:1px}
 
-#view-export .ex-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
-#view-export .ex-card-head .card-title{margin-bottom:0}
-#view-export .ex-card-meta{font-size:11.5px;font-weight:500;color:var(--text-sub);white-space:nowrap;line-height:1.3}
+/* 前两张卡合并：报告标题 / 导出内容 / 计数 / 范围列表共处一张卡 */
 #view-export .ex-scope-card{padding:0 20px 4px}
-#view-export .ex-scope-head{padding:14px 0 2px}
+#view-export .ex-merged-head{display:flex;align-items:center;gap:10px;padding:15px 0 3px;min-width:0}
+#view-export .ex-merged-head .holiday-icon{flex:0 0 auto;display:flex;align-items:center}
+#view-export .ex-report-title{flex:0 0 auto;font-size:16px;font-weight:600;line-height:1.25;color:var(--text-main);white-space:nowrap}
+#view-export .ex-include-label{flex:0 1 auto;min-width:0;font-size:13px;font-weight:500;line-height:1.25;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-export .ex-card-meta{flex:0 0 auto;margin-left:auto;font-size:13px;font-weight:500;color:var(--text-sub);white-space:nowrap;line-height:1.25;font-variant-numeric:tabular-nums}
 #view-export .ex-scope-name{display:inline-flex;align-items:center;gap:6px;min-width:0}
 #view-export .ex-scope-name .export-txt-tag{margin-left:0}
-#view-export .ex-analysis-card{padding:18px 20px 16px}
-
-/* 统计 / 柱图 / 要点：沿用主应用 control 与文字参数，不另建玻璃配方 */
-.ex-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ex-stat-tile{background:var(--control-bg);border:1px solid var(--control-border);border-radius:var(--radius-md);padding:9px 8px 8px;min-width:0;box-shadow:var(--control-shadow);-webkit-backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat));backdrop-filter:blur(var(--control-blur)) saturate(var(--control-sat))}
-.ex-stat-value{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--text-main);white-space:nowrap}
-.ex-stat-value small{font-size:10px;font-weight:600;letter-spacing:0;color:var(--text-sub);margin-left:2px}
-.ex-stat-label{font-size:10px;font-weight:600;color:var(--text-sub);margin-top:3px;line-height:1.3}
-.ex-stat-sub{font-size:9px;color:var(--text-sub);line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ex-bars-wrap{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.ex-bars-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.ex-bars-title{font-size:11px;font-weight:600;color:var(--text-main)}
-.ex-bars{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:88px;padding:0 2px}
-.ex-bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
-.ex-bar-val{font-size:9.5px;font-weight:600;color:var(--text-sub);line-height:1;font-variant-numeric:tabular-nums}
-.ex-bar-track{width:100%;max-width:30px;height:50px;display:flex;align-items:flex-end;justify-content:center}
-.ex-bar-fill{width:100%;border-radius:7px 7px 4px 4px;background:var(--text-main);opacity:.82;min-height:4px}
-.ex-bar-label{font-size:9.5px;color:var(--text-sub);line-height:1.2;white-space:nowrap}
-.ex-insights{margin-top:10px;display:flex;flex-direction:column;gap:6px}
-.ex-insight{font-size:11px;line-height:1.55;color:var(--text-main)}
-.ex-insight b{font-weight:650;margin-right:4px}
-.ex-insight span{color:var(--text-sub)}
-.ex-empty{font-size:11.5px;line-height:1.6;color:var(--text-sub);padding:8px 2px 4px;text-align:center}
 
 #view-export .ex-output-card{padding:14px 20px}
 .ex-file-row{display:flex;align-items:center;gap:10px;min-width:0}
@@ -2430,13 +2409,21 @@ body.pz-picker-open{overflow:hidden}
 .ex-modal-actions .btn{flex:1;min-width:0;padding:0 6px;font-size:13px;min-height:48px;height:48px;color:var(--text-main)}
 .ex-result-file{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:var(--radius-md);background:var(--surface-subtle);border:1px solid var(--surface-subtle-border);min-width:0}
 
+@media (max-width:375px){
+  html[lang="en"] #view-export .ex-report-title{font-size:15px}
+  html[lang="en"] #view-export .ex-include-label{font-size:12px}
+  html[lang="en"] #view-export .ex-card-meta{font-size:12px}
+}
 @media (max-width:355px){
   #view-export .ex-scope-card{padding:0 16px 4px}
-  #view-export .ex-analysis-card{padding:16px}
+  #view-export .ex-merged-head{gap:7px;padding-top:14px}
+  #view-export .ex-report-title{font-size:14px}
+  #view-export .ex-include-label{font-size:12px}
+  #view-export .ex-card-meta{font-size:12px}
+  html[lang="en"] #view-export .ex-report-title{font-size:13px}
+  html[lang="en"] #view-export .ex-include-label{font-size:11px}
+  html[lang="en"] #view-export .ex-card-meta{font-size:11.5px}
   #view-export .ex-output-card{padding:14px 16px}
-  .ex-stat-grid{gap:6px}
-  .ex-stat-tile{padding:8px 6px 7px}
-  .ex-stat-value{font-size:18px}
   .ex-footer .btn{padding:0 10px}
   .ex-modal-content{padding:20px}
   .ex-preview-code{font-size:8.5px;padding:10px}
@@ -3169,26 +3156,16 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
             <span class="back-btn-spacer"></span>
         </div>
 
-        <section class="card holiday-card" aria-label="通勤数据报告">
-            <div class="holiday-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-            </div>
-            <div class="holiday-text" data-ex-zh="通勤数据报告" data-ex-en="Commute data report">通勤数据报告</div>
-        </section>
-
-        <section class="card ex-scope-card">
-            <div class="ex-card-head ex-scope-head">
-                <div class="card-title" data-ex-zh="导出内容" data-ex-en="Include in export">导出内容</div>
+        <section class="card ex-scope-card ex-report-card" aria-label="通勤数据报告">
+            <div class="ex-merged-head">
+                <div class="holiday-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                </div>
+                <div class="ex-report-title" data-ex-zh="通勤数据报告" data-ex-en="Commute data report">通勤数据报告</div>
+                <div class="ex-include-label" data-ex-zh="导出内容" data-ex-en="Include">导出内容</div>
                 <div class="ex-card-meta" id="exScopeMeta">5 / 6</div>
             </div>
             <div class="ex-scope-list" id="exScopeList"></div>
-        </section>
-
-        <section class="card ex-analysis-card">
-            <div class="ex-card-head">
-                <div class="card-title" data-ex-zh="分析摘要" data-ex-en="Summary">分析摘要</div>
-            </div>
-            <div id="exAnalysisBody"></div>
         </section>
 
         <section class="card ex-output-card">
@@ -20195,7 +20172,7 @@ else boot();
         }
         var back = $('exBackBtn');
         if (back) back.setAttribute('aria-label', tt('返回设置', 'Back to settings'));
-        var hero = document.querySelector('#view-export .holiday-card');
+        var hero = document.querySelector('#view-export .ex-report-card');
         if (hero) hero.setAttribute('aria-label', tt('通勤数据报告', 'Commute data report'));
     }
 
@@ -20213,87 +20190,6 @@ else boot();
         }).join('');
     }
 
-    function renderAnalysis() {
-        var opts = state.options;
-        if (!opts.trips) {
-            el.analysisBody.innerHTML = '<div class="ex-empty">' + L('开启「通勤记录与统计」后显示分析摘要', 'Turn on “Commute records & stats” to see the summary') + '</div>';
-            return;
-        }
-        var d = data, S = d.stats;
-        if (!S.trips) {
-            el.analysisBody.innerHTML = '<div class="ex-empty">' + L('暂无可分析的通勤记录', 'No commute records to analyze yet') + '</div>';
-            return;
-        }
-        var en = currentLang() === 'en';
-        var etaInfo = D_ETA();
-        var meanVal = S.all ? S.all.mean : '—';
-        var medianVal = S.all ? S.all.median : '—';
-        var etaVal = opts.learning ? (etaInfo.evaluated ? etaInfo.mae : null) : null;
-        var etaSub;
-        if (!opts.learning) etaSub = L('未包含', 'Not included');
-        else if (etaInfo.evaluated) etaSub = etaInfo.evaluated + ' ' + L('程预测', 'ETA trips');
-        else etaSub = L('暂无 ETA 记录', 'No ETA records');
-        var etaText = opts.learning && etaInfo.evaluated ? etaVal : '—';
-
-        var html = '<div class="ex-stat-grid">'
-            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + S.recordDays + '<small>' + L('天', 'd') + '</small></div><div class="ex-stat-label">' + (isWorker() ? L('工作日', 'Workdays') : L('上学日', 'School days')) + '</div><div class="ex-stat-sub">' + S.trips + ' ' + L('条通勤记录', 'trips') + '</div></div>'
-            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + meanVal + (S.all ? '<small>' + L('分', 'min') + '</small>' : '') + '</div><div class="ex-stat-label">' + L('平均用时', 'Average time') + '</div><div class="ex-stat-sub">' + L('中位 ', 'Median ') + medianVal + (S.all ? L(' 分钟', ' min') : '') + '</div></div>'
-            + '<div class="ex-stat-tile"><div class="ex-stat-value">' + etaText + (etaText !== '—' ? '<small>' + L('分', 'min') + '</small>' : '') + '</div><div class="ex-stat-label">' + L('ETA 平均误差', 'ETA avg error') + '</div><div class="ex-stat-sub">' + etaSub + '</div></div>'
-            + '</div>';
-
-        if (S.months.length) {
-            var avgs = S.months.map(function (m) { return m.avg; });
-            var maxAvg = Math.max.apply(null, avgs);
-            var minAvg = Math.min.apply(null, avgs);
-            var span = Math.max(4, maxAvg - minAvg);
-            html += '<div class="ex-bars-wrap"><div class="ex-bars-head"><div class="ex-bars-title">' + L('月度平均用时', 'Monthly average') + '</div></div><div class="ex-bars">';
-            S.months.forEach(function (m) {
-                var h = 20 + Math.round((m.avg - minAvg) / span * 26);
-                html += '<div class="ex-bar-col"><div class="ex-bar-val">' + m.avg + '</div><div class="ex-bar-track"><div class="ex-bar-fill" style="height:' + h + 'px"></div></div><div class="ex-bar-label">' + monthLabel(m.m) + '</div></div>';
-            });
-            html += '</div></div>';
-        }
-
-        var ins = [];
-        if (S.departures) {
-            ins.push('<div class="ex-insight"><b>' + L('出门节奏', 'Departure rhythm') + '</b> <span>'
-                + L('最早 ' + fmtMinOfDay(S.departures.earliest) + ' · 平均 ' + fmtMinOfDay(S.departures.avg) + ' · 最晚 ' + fmtMinOfDay(S.departures.latest),
-                    'First ' + fmtMinOfDay(S.departures.earliest) + ' · Avg ' + fmtMinOfDay(S.departures.avg) + ' · Last ' + fmtMinOfDay(S.departures.latest))
-                + '</span></div>');
-        }
-        if (S.ports.length) {
-            var portVals = S.ports.slice(0, 3).map(function (p) {
-                return portLabel(p.port) + ' ' + p.count + (en ? '×' : ' 次');
-            }).join(' · ');
-            ins.push('<div class="ex-insight"><b>' + L('常用口岸', 'Top ports') + '</b> <span>' + esc(portVals) + '</span></div>');
-        }
-        if (S.longest) {
-            var longestTxt = (en ? (S.longest.actual + ' min · ' + S.longest.date + ' ' + dirLabel(S.longest.dir)) : (S.longest.actual + ' 分钟 · ' + S.longest.date + ' ' + dirLabel(S.longest.dir)));
-            if (S.autoCount) longestTxt += en ? ('; auto ' + S.autoCount + '×') : ('；' + autoLabel() + ' ' + S.autoCount + ' 次');
-            ins.push('<div class="ex-insight"><b>' + L('最长行程', 'Longest trip') + '</b> <span>' + esc(longestTxt) + '</span></div>');
-        }
-        if (S.monAvg != null || S.friAvg != null) {
-            var wd = en
-                ? ('Mon ' + (S.monAvg != null ? S.monAvg : '—') + ' min · Fri ' + (S.friAvg != null ? S.friAvg : '—') + ' min')
-                : ('周一 ' + (S.monAvg != null ? S.monAvg + ' 分' : '—') + ' · 周五 ' + (S.friAvg != null ? S.friAvg + ' 分' : '—'));
-            ins.push('<div class="ex-insight"><b>' + L('周内节奏', 'Weekday rhythm') + '</b> <span>' + wd + '</span></div>');
-        }
-        if (opts.calendar) {
-            var ct = d.calendar.stats.total;
-            ins.push('<div class="ex-insight"><b>' + L('通勤日历', 'Calendar') + '</b> <span>' + (en ? (ct + ' custom entries') : ('自定义 ' + ct + ' 条')) + '</span></div>');
-        }
-        if (opts.private) {
-            var fp = d.footprint;
-            var fpTxt = fp.count
-                ? (en ? ((fp.date || '—') + ' · ' + fp.count + ' points · est. ' + fp.km.toFixed(1) + ' km') : ((fp.date || '—') + ' · ' + fp.count + ' 个点 · 估算里程 ' + fp.km.toFixed(1) + ' km'))
-                : L('暂无记录', 'No records yet');
-            ins.push('<div class="ex-insight"><b>' + L('赛博足迹', 'Footprint') + '</b> <span>' + esc(fpTxt) + '</span></div>');
-        }
-        if (ins.length) html += '<div class="ex-insights">' + ins.join('') + '</div>';
-        el.analysisBody.innerHTML = html;
-    }
-    function D_ETA() { return data.learning.eta; }
-
     function renderOutput() {
         currentReport = buildReport();
         el.fileName.textContent = currentReport.filename;
@@ -20302,7 +20198,6 @@ else boot();
 
     function renderAll() {
         renderScope();
-        renderAnalysis();
         renderOutput();
     }
 
@@ -20453,7 +20348,6 @@ else boot();
         if (!el.view) return;
         el.scopeList = $('exScopeList');
         el.scopeMeta = $('exScopeMeta');
-        el.analysisBody = $('exAnalysisBody');
         el.fileName = $('exFileName');
         el.fileMeta = $('exFileMeta');
         el.modal = $('exModal');
