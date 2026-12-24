@@ -1,6 +1,6 @@
 /* BUILD TEMPLATE — rendered per mode by build-data.mjs (do not deploy directly; root sw.js is generated).
    Mode tokens (cache prefix / runtime bundle / shell version) are rendered by build-data.mjs.
-   Shell content refresh: 1.19-v354: add 1.19 changelog and new-feature usage guide; guide zh text punctuation-free; remove departure-checklist hint line and offline-map location status prompts; version v354. */
+   Shell content refresh: 1.19-v354: add 1.19 changelog and new-feature usage guide; guide zh text punctuation-free; onboarding first screen unified to 360px with shorter EN title; early onboarding boot + in-place role switching; remove departure-checklist hint line and offline-map location status prompts; version v354. */
 const APP_VERSION = '1.19'; // big app version; must match index.html app-version
 const SHELL_VERSION = 'v354'; // unified small version: HTML meta / inline JS / SW cache
 const CACHE_PREFIX = 'terminus-shell-';

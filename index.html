@@ -1547,7 +1547,6 @@ html[lang="en"] #operationGuide .imp-en{display:inline}
 #operationGuide .og-dot.done{background:rgba(120,120,128,.55)}
 #operationGuide .og-card{position:relative;height:360px;min-height:360px;display:flex;flex-direction:column;border-radius:28px;padding:22px 24px 20px;overflow:hidden;background:var(--glass-bg);border:1px solid var(--glass-border);border-bottom-color:var(--glass-border-soft);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 #operationGuide .og-card[data-og-step="5"]{--og-glow:rgba(90,159,155,.25);--og-icon-bg:rgba(90,159,155,.16);--og-icon-ink:#386E69}
-#operationGuide .og-card.og-role-step{height:auto;min-height:0}
 #operationGuide .og-body[hidden],#operationGuide .og-btn[hidden]{display:none!important}
 #operationGuide .og-roles{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;margin:4px 0 0}
 #operationGuide .og-roles[hidden]{display:none}
@@ -1565,6 +1564,11 @@ html[lang="en"] #operationGuide .imp-en{display:inline}
 #operationGuide .og-btn{margin-top:18px;width:100%;height:50px;min-height:50px;flex:0 0 auto;border:0;border-radius:14px;background:var(--text-main);color:var(--bg-color);font:inherit;font-size:15px;font-weight:650;letter-spacing:0;cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease)}
 #operationGuide .og-btn:active{transform:scale(.985);opacity:.86}
 @media (max-width:380px), (max-height:620px){#operationGuide{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}#operationGuide .og-shell{transform:none;margin:auto;gap:12px}#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}#operationGuide .og-role{padding:9px 11px;border-radius:14px}#operationGuide .og-role-icon{width:34px;height:34px;border-radius:10px}#operationGuide .og-role-title{font-size:15px}#operationGuide .og-role-sub{font-size:11.5px}#operationGuide .og-card.og-role-step .og-icon{width:56px;height:56px;border-radius:22px}#operationGuide .og-card.og-role-step .og-icon svg{width:56px;height:56px}#operationGuide .og-card.og-role-step .og-title{font-size:25px;margin:8px 0 8px}#operationGuide .og-card.og-role-step .og-body{font-size:14.5px;line-height:1.65}#operationGuide .og-card.og-role-step .og-roles{gap:8px}}
+@media (min-width:381px) and (min-height:621px){
+  #operationGuide .og-card.og-role-step .og-title{margin-top:14px;margin-bottom:16px}
+  #operationGuide .og-card.og-role-step .og-roles{margin-top:10px;gap:14px}
+  #operationGuide .og-card.og-role-step .og-role{padding:19px 15px}
+}
 </style>
 <style id="guide-base-style">
 #view-guide{display:flex;flex-direction:column;gap:16px;padding-bottom:30px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:visible}
@@ -1990,6 +1994,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     isWorker: function(){ return currentRole.id === 'worker'; },
     zh: roleZh,
     en: roleEn,
+    zhFor: function(roleId, text){ return roleId === 'worker' ? applyRoleMap(text, ROLE_ZH_MAP) : text; },
     farePassenger: roleFarePassenger,
     checklistDefaults: roleChecklistDefaults,
     localizeTree: localizeTree
@@ -2646,6 +2651,337 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 })();
 </script>
 
+<script>
+(function () {
+  var el = document.getElementById('launch-splash');
+  if (!el) return;
+  /* First-run: show the identity/tutorial screen immediately; no splash wait. */
+  if (window.__operationGuideFirstRun === true) {
+    try { sessionStorage.setItem(window.TerminusDomain.keys.launchSeen, '1'); } catch (e) {}
+    el.remove();
+    document.body.classList.remove('launching');
+    return;
+  }
+  var seen = false;
+  try { seen = sessionStorage.getItem(window.TerminusDomain.keys.launchSeen) === '1'; } catch (e) {}
+  if (seen) { el.remove(); document.body.classList.remove('launching'); return; }
+  try { sessionStorage.setItem(window.TerminusDomain.keys.launchSeen, '1'); } catch (e) {}
+  var reduced = false;
+  try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduced) {
+    el.classList.add('ls-reduced');
+    document.body.classList.add('og-reveal');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
+    return;
+  }
+  setTimeout(function () {
+    el.classList.add('ls-done');
+    document.body.classList.add('og-reveal');
+    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
+  }, 650);
+})();
+</script>
+
+<div id="operationGuide" aria-hidden="true">
+    <div class="og-shell">
+        <div class="og-brand">
+            <div class="og-brand-title" id="ogBrandTitle"><span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span></div>
+            <div class="og-tools">
+                <div class="og-lang ui-seg" role="group" aria-label="Language">
+                    <button type="button" data-og-lang="zh" class="active">简体中文</button>
+                    <button type="button" data-og-lang="en">English</button>
+                </div>
+                <button type="button" class="og-import-btn" id="ogImportBtn" aria-label="导入数据 / Import TXT"><span class="imp-zh">导入数据</span><span class="imp-en">Import TXT</span></button>
+            </div>
+        </div>
+        <div class="og-progress" id="ogProgress" aria-hidden="true"></div>
+        <div class="og-card" role="dialog" aria-modal="true" aria-labelledby="ogTitle" data-og-step="1">
+            <div class="og-icon" id="ogIcon"></div>
+            <h2 class="og-title" id="ogTitle">先选一个身份</h2>
+            <p class="og-body" id="ogBody"></p>
+            <div class="og-roles" id="ogRoles" hidden></div>
+            <button class="og-btn" type="button" id="ogNext" hidden>继续</button>
+        </div>
+    </div>
+</div>
+<script>
+
+(function(){
+  var KEY = window.TerminusDomain.keys.guideSeen;
+  var COPY = {
+    zh: {
+      role: {
+        title:'先选一个身份',
+        options:[
+          {id:'student', label:'学生党'},
+          {id:'worker', label:'上班族'}
+        ]
+      },
+      steps: {
+        student: [
+          {title:'出发前', body:'填写家、学校、上课时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。'},
+          {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
+          {title:'到校与学习', body:'点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
+          {title:'放学回家', body:'放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。'}
+        ],
+        worker: [
+          {title:'出发前', body:'填写家、公司、上班时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上班、备注和颜色。设置与记录只存本机。'},
+          {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
+          {title:'到岗与工作', body:'点「我已到岗」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
+          {title:'下班回家', body:'下班、到家分别打卡，记录写入通勤档案并参与徽章判定。上班安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。'}
+        ]
+      },
+      brand:'晨昏线 Terminus X',
+      next:'继续', start:'开始设置', done:'完成'
+    },
+    en: {
+      role: {
+        title:'Choose commute',
+        options:[
+          {id:'student', label:'Student'},
+          {id:'worker', label:'Worker'}
+        ]
+      },
+      steps: {
+        student: [
+          {title:'Before you go', body:'Enter home, school, class time, fallback commute and ports. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.'},
+          {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
+          {title:'At school', body:'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
+          {title:'Heading home', body:'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.'}
+        ],
+        worker: [
+          {title:'Before you go', body:'Enter home, company, work start time, fallback commute and ports. Home suggests a leave time. Set workdays and colours in the commute calendar. Data stays local.'},
+          {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
+          {title:'At work', body:'Tap “I’ve arrived at work” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
+          {title:'Heading home', body:'Check out at work and check in at home. Records enter the commute log and count toward badges. Change workdays in Settings → Commute calendar.'}
+        ]
+      },
+      brand:'Terminus X',
+      next:'Continue', start:'Start setup', done:'Done'
+    }
+  };
+  var ICONS = [
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 40c11 0 9-22 22-22 8 0 10 8 16 14" stroke="#E8A44C" stroke-width="2.6"/><path d="M9 40c8 0 12-7 17-12" stroke="#6D93C4" stroke-width="2.2" opacity=".9"/><circle cx="9" cy="40" r="3.2" fill="#E8A44C"/><circle cx="47" cy="32" r="3.2" fill="#6D93C4"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 29c0-10 8-18 18-18 11 0 17 8 16 17-.5 8-7 13-15 13-4 0-8-2-11-5" stroke="#4FAE8A" stroke-width="2.6"/><path d="M18 28c3 4 5 6 7 7 4-6 8-10 14-14" stroke="#6D93C4" stroke-width="2.4"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33c4-11 12-17 20-17s16 6 20 15" stroke="#6D93C4" stroke-width="2.4"/><path d="M8 40c5-10 12-15 20-15s15 5 20 12" stroke="#8B7FD6" stroke-width="2.4" opacity=".9"/><circle cx="29" cy="29" r="4.2" fill="#E8A44C"/><circle cx="29" cy="29" r="8.2" stroke="#E8A44C" stroke-width="1.2" opacity=".32"/></svg>',
+    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40C14 40 16 33 21 26c4-6 8-8 11-6 4 2 5 7 9 10 3 3 6 4 9 4" stroke="#D884A8" stroke-width="2.6"/><path d="M7 45c9 0 13-7 18-14 3-4 6-6 9-5 5 2 7 10 14 12" stroke="#E8A44C" stroke-width="2.2" opacity=".9"/><circle cx="40" cy="18" r="4" fill="#8FB89F"/></svg>'
+  ];
+  var ROLE_ICON = '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="20" r="7" stroke="#E8A44C" stroke-width="2.4"/><path d="M7 43c0-7 5-12 12-12s12 5 12 12" stroke="#E8A44C" stroke-width="2.4"/><circle cx="38" cy="22" r="6" stroke="#6D93C4" stroke-width="2.4"/><path d="M27 43c1-6 5-10 11-10s10 4 11 10" stroke="#6D93C4" stroke-width="2.4"/><path d="M34 13l4-4 4 4" stroke="#8B7FD6" stroke-width="2" opacity=".8"/></svg>';
+  var ROLE_MINI = {
+    student: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 5l8 4.5-8 4.5-8-4.5Z"/><path d="M7 11.8V16c2.8 1.8 7.2 1.8 10 0v-4.2"/></svg>',
+    worker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="11" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17M10 12.5v1.8h4v-1.8"/></svg>'
+  };
+  var overlay = document.getElementById('operationGuide');
+  if (!overlay) return;
+  var dotsEl = document.getElementById('ogProgress');
+  var rolesEl = document.getElementById('ogRoles');
+  var brandEl = document.getElementById('ogBrandTitle');
+  var cardEl = overlay.querySelector('.og-card');
+  var iconEl = document.getElementById('ogIcon');
+  var langBtns = overlay.querySelectorAll('[data-og-lang]');
+  var titleEl = document.getElementById('ogTitle');
+  var bodyEl = document.getElementById('ogBody');
+  var nextBtn = document.getElementById('ogNext');
+  var index = 0;
+  var lang = 'zh';
+  var review = false;
+  var active = false;
+  var previousOverflow = '';
+  var storedRole = (window.TerminusRole && TerminusRole.storedId()) || '';
+  var selectedRole = storedRole;
+  var totalSteps = 5;
+  /* 引导脚本已提前到主应用脚本之前执行：需要打开设置时等主应用函数就绪，避免首次加载时抢跑失败 */
+  function whenAppReady(fn, delay, tries) {
+    delay = delay || 40;
+    tries = (tries == null) ? 120 : tries;
+    setTimeout(function () {
+      if (typeof switchView === 'function' && typeof openSettings === 'function') {
+        try { fn(); } catch (e) {}
+        return;
+      }
+      if (tries > 0) whenAppReady(fn, 60, tries - 1);
+    }, delay);
+  }
+
+  /* The head boot script is the single source of truth for first-run state. */
+  var firstRun = window.__operationGuideFirstRun === true;
+  var guideSeen = false;
+  try { guideSeen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  function roleStepsFor(roleId) {
+    var c = COPY[lang];
+    return c.steps[roleId] || c.steps.student;
+  }
+  function isRoleStep() {
+    return !review && firstRun && !storedRole && index === 0;
+  }
+  function readLang(){
+    try { if (localStorage.getItem(window.TerminusDomain.keys.lang) === 'en') return 'en'; } catch (e) {}
+    try { if (document.documentElement.lang === 'en') return 'en'; } catch (e) {}
+    return 'zh';
+  }
+  function renderDots(total, activeIndex) {
+    var html = '';
+    for (var i = 0; i < total; i++) {
+      html += '<span class="og-dot' + (i === activeIndex ? ' active' : '') + (i < activeIndex ? ' done' : '') + '"></span>';
+    }
+    dotsEl.innerHTML = html;
+  }
+  function renderRoles(copy) {
+    rolesEl.innerHTML = copy.role.options.map(function (o) {
+      return '<button type="button" class="og-role' + (selectedRole === o.id ? ' selected' : '') + '" data-role="' + o.id + '" aria-pressed="' + (selectedRole === o.id ? 'true' : 'false') + '">'
+        + '<span class="og-role-icon" aria-hidden="true">' + (ROLE_MINI[o.id] || '') + '</span>'
+        + '<span class="og-role-copy"><span class="og-role-title">' + o.label + '</span></span>'
+        + '</button>';
+    }).join('');
+  }
+  function render(){
+    var copy = COPY[lang];
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    if (lang === 'en') {
+      brandEl.innerHTML = '<span class="og-brand-en">Terminus X</span>';
+    } else {
+      brandEl.innerHTML = '<span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span>';
+    }
+    brandEl.setAttribute('aria-label', copy.brand);
+    langBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.ogLang === lang); });
+    var roleStep = isRoleStep();
+    cardEl.classList.toggle('og-role-step', roleStep);
+    var steps = roleStepsFor(selectedRole || 'student');
+    totalSteps = review ? steps.length : (firstRun ? steps.length + 1 : steps.length);
+    var stepIndex = review ? index : (firstRun ? index - 1 : index);
+    if (roleStep) {
+      iconEl.innerHTML = ROLE_ICON;
+      titleEl.textContent = copy.role.title;
+      bodyEl.textContent = '';
+      bodyEl.hidden = true;
+      rolesEl.hidden = false;
+      renderRoles(copy);
+      nextBtn.hidden = true;
+      nextBtn.disabled = true;
+    } else {
+      var s = steps[stepIndex] || steps[0];
+      iconEl.innerHTML = ICONS[stepIndex % ICONS.length];
+      titleEl.textContent = s.title;
+      bodyEl.textContent = s.body;
+      bodyEl.hidden = false;
+      rolesEl.hidden = true;
+      rolesEl.innerHTML = '';
+      nextBtn.hidden = false;
+      nextBtn.disabled = false;
+      var isLast = stepIndex === steps.length - 1;
+      nextBtn.textContent = isLast ? (review ? copy.done : copy.start) : copy.next;
+    }
+    cardEl.setAttribute('data-og-step', String(index + 1));
+    renderDots(totalSteps, index);
+    overlay.setAttribute('aria-hidden','false');
+  }
+  function setLang(next){
+    if (next !== 'en' && next !== 'zh') return;
+    lang = next;
+    try { if (typeof applyLang === 'function') applyLang(lang); } catch (e) {}
+    try { localStorage.setItem(window.TerminusDomain.keys.lang, lang); } catch (e) {}
+    render();
+  }
+  function syncHistory(){
+    try { history.pushState({operationGuide:true}, '', location.href); } catch (e) {}
+  }
+  function onPop(){ if (active) syncHistory(); }
+  function onKey(e){ if (active && e.key === 'Escape') { var im = document.getElementById('import-modal'); if (im && im.classList.contains('active')) return; e.preventDefault(); e.stopPropagation(); } }
+  function open(isReview){
+    if (active) return;
+    review = !!isReview;
+    lang = readLang();
+    storedRole = (window.TerminusRole && TerminusRole.storedId()) || '';
+    selectedRole = storedRole;
+    if (review) index = 0;
+    else if (firstRun && !storedRole) index = 0;
+    else if (firstRun) index = 1;
+    else index = 0;
+    active = true;
+    previousOverflow = document.body.style.overflow;
+    document.body.classList.add('og-lock');
+    render();
+    overlay.classList.add('active');
+    document.documentElement.classList.remove('og-boot');
+    syncHistory();
+    window.addEventListener('popstate', onPop);
+    document.addEventListener('keydown', onKey, true);
+  }
+  function finish(){
+    try { localStorage.setItem(KEY,'1'); } catch (e) {}
+    window.__operationGuideFirstRun = false;
+    active = false;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('og-lock');
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener('popstate', onPop);
+    document.removeEventListener('keydown', onKey, true);
+    if (review) {
+      if (typeof switchView === 'function') switchView('view-settings');
+      else whenAppReady(function(){ switchView('view-settings'); }, 40);
+      return;
+    }
+    whenAppReady(function(){ openSettings(); }, 160);
+  }
+  langBtns.forEach(function(btn){ btn.addEventListener('click', function(){ setLang(btn.dataset.ogLang); }); });
+  var roleNavigating = false;
+  function closeOverlayOnly() {
+    active = false;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('og-lock');
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener('popstate', onPop);
+    document.removeEventListener('keydown', onKey, true);
+  }
+  rolesEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-role]');
+    if (!b || roleNavigating) return;
+    var picked = b.getAttribute('data-role');
+    if (!picked) return;
+    roleNavigating = true;
+    selectedRole = picked;
+    storedRole = picked;
+    if (window.TerminusRole) TerminusRole.set(picked);
+    if (b) b.classList.add('selected');
+    /* Apply the chosen role to the app in place (no reload / no second splash). */
+    try { if (window.refreshRoleUI) window.refreshRoleUI(); } catch (err) {}
+    /* If onboarding was already finished but identity was missing, go straight to setup. */
+    if (guideSeen) {
+      closeOverlayOnly();
+      roleNavigating = false;
+      whenAppReady(function(){ switchView('view-settings'); openSettings(); }, 60);
+      return;
+    }
+    index = 1;
+    roleNavigating = false;
+    render();
+  });
+  nextBtn.addEventListener('click', function(){
+    if (isRoleStep()) return;
+    if (index < totalSteps - 1) { index += 1; render(); }
+    else finish();
+  });
+  window.openOperationGuide = open;
+
+  /* No-config routing:
+     - no role yet: identity screen must come first;
+     - role chosen, onboarding not finished: continue the four intro screens;
+     - onboarding finished but commute setup still empty: reopen 通勤设置 directly (no identity loop). */
+  if (firstRun) {
+    if (storedRole && guideSeen) {
+      document.documentElement.classList.remove('og-boot');
+      whenAppReady(function(){ switchView('view-settings'); openSettings(); }, 260);
+    } else {
+      // Open underneath the launch splash so the home screen never flashes between them.
+      requestAnimationFrame(function(){ open(false); });
+    }
+  }
+})();
+
+</script>
+
 <div class="app-container">
     <div id="view-home" class="view">
     <div class="header">
@@ -3142,6 +3478,35 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
             </div>
         </section>
     </div>
+
+<script id="guide-role-originals">
+/* Snapshot guide copy before any role mapping so Student/Worker switching can restore it in place. */
+(function(){
+  var guide = document.getElementById('view-guide');
+  if (!guide || window.__guideRoleOriginals) return;
+  window.__guideRoleOriginals = {
+    zh: Array.prototype.map.call(guide.querySelectorAll('.gw-zh'), function(x){ return x.innerHTML; }),
+    en: Array.prototype.map.call(guide.querySelectorAll('.gw-en'), function(x){ return x.innerHTML; })
+  };
+  window.applyGuideRole = function(){
+    try {
+      var orig = window.__guideRoleOriginals;
+      var worker = !!(window.TerminusRole && TerminusRole.isWorker());
+      var zs = guide.querySelectorAll('.gw-zh'), es = guide.querySelectorAll('.gw-en');
+      Array.prototype.forEach.call(zs, function(root, i){
+        if (orig.zh[i] == null) return;
+        root.innerHTML = orig.zh[i];
+        if (worker) TerminusRole.localizeTree(root, 'zh');
+      });
+      Array.prototype.forEach.call(es, function(root, i){
+        if (orig.en[i] == null) return;
+        root.innerHTML = orig.en[i];
+        if (worker) TerminusRole.localizeTree(root, 'en');
+      });
+    } catch (e) {}
+  };
+})();
+</script>
 
     <div id="view-calendar" class="view" style="display:none;">
         <div class="subview-header">
@@ -4824,8 +5189,11 @@ JOIE 乐行	JOIE
             if (!zh || !zh.trim() || !/[\u4e00-\u9fff]/.test(zh)) continue;
             var rec = STATIC_MAP.get(n);
             if (rec) {
-                var transformed = (window.TerminusRole && TerminusRole.isWorker()) ? TerminusRole.zh(rec.zh) : rec.zh;
-                if (!(zh !== rec.zh && zh === transformed)) rec.zh = zh;
+                /* 角色切换时节点会变成 worker 映射文案；不能把它当成新的原文，否则切回学生党无法还原 */
+                var mappedByRole = !!(window.TerminusRole && TerminusRole.zhFor && (
+                    zh === TerminusRole.zhFor('student', rec.zh) || zh === TerminusRole.zhFor('worker', rec.zh)
+                ));
+                if (zh !== rec.zh && !mappedByRole) rec.zh = zh;
                 continue;
             }
             var roleMapped = window.TerminusRole && TerminusRole.zh(zh) !== zh;
@@ -5901,8 +6269,10 @@ JOIE 乐行	JOIE
         if (!window.TerminusRole || !TerminusRole.roles[role]) return;
         if (TerminusRole.storedId() === role) { syncRoleChips(); return; }
         TerminusRole.set(role);
-        try { sessionStorage.setItem(window.TerminusDomain.keys.reopenSettings, '1'); } catch (e) {}
-        location.reload();
+        /* 原地刷新角色相关文案/默认值/指南/地图/日历，不整页重载，避免换角色后卡顿 */
+        try { if (window.refreshRoleUI) window.refreshRoleUI(); } catch (e) {}
+        try { syncRoleChips(); } catch (e) {}
+        try { if (typeof applyStaticI18n === 'function') applyStaticI18n(); } catch (e) {}
     }
     window.selectUserRole = selectUserRole;
     window.syncRoleChips = syncRoleChips;
@@ -5912,7 +6282,9 @@ JOIE 乐行	JOIE
         var roleId = TerminusRole.id();
         document.documentElement.setAttribute('data-app-role', roleId);
         document.body.setAttribute('data-app-role', roleId);
-        if (TerminusRole.isWorker()) {
+        if (window.applyGuideRole) {
+            window.applyGuideRole();
+        } else if (TerminusRole.isWorker()) {
             document.querySelectorAll('#view-guide .gw-zh').forEach(function (root) { TerminusRole.localizeTree(root, 'zh'); });
             document.querySelectorAll('#view-guide .gw-en').forEach(function (root) { TerminusRole.localizeTree(root, 'en'); });
         }
@@ -14852,36 +15224,7 @@ window.PathApp = {
 })();
 </script>
 
-<script>
-(function () {
-  var el = document.getElementById('launch-splash');
-  if (!el) return;
-  /* First-run: show the identity/tutorial screen immediately; no splash wait. */
-  if (window.__operationGuideFirstRun === true) {
-    try { sessionStorage.setItem(window.TerminusDomain.keys.launchSeen, '1'); } catch (e) {}
-    el.remove();
-    document.body.classList.remove('launching');
-    return;
-  }
-  var seen = false;
-  try { seen = sessionStorage.getItem(window.TerminusDomain.keys.launchSeen) === '1'; } catch (e) {}
-  if (seen) { el.remove(); document.body.classList.remove('launching'); return; }
-  try { sessionStorage.setItem(window.TerminusDomain.keys.launchSeen, '1'); } catch (e) {}
-  var reduced = false;
-  try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (reduced) {
-    el.classList.add('ls-reduced');
-    document.body.classList.add('og-reveal');
-    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
-    return;
-  }
-  setTimeout(function () {
-    el.classList.add('ls-done');
-    document.body.classList.add('og-reveal');
-    setTimeout(function () { el.remove(); document.body.classList.remove('launching'); }, 300);
-  }, 650);
-})();
-</script>
+
 
 
 <script>
@@ -15967,7 +16310,8 @@ window.PathApp = {
 <script id="terminus-role-boot">
 /* Role-specific static guide copy + reopen commute settings after a role switch reload. */
 (function(){
-  if (window.TerminusRole && TerminusRole.isWorker()) {
+  if (window.applyGuideRole) window.applyGuideRole();
+  else if (window.TerminusRole && TerminusRole.isWorker()) {
     document.querySelectorAll('#view-guide .gw-zh').forEach(function(root){ TerminusRole.localizeTree(root, 'zh'); });
     document.querySelectorAll('#view-guide .gw-en').forEach(function(root){ TerminusRole.localizeTree(root, 'en'); });
   }
@@ -15987,303 +16331,6 @@ window.PathApp = {
     });
   } catch (e) {}
 })();
-</script>
-
-<div id="operationGuide" aria-hidden="true">
-    <div class="og-shell">
-        <div class="og-brand">
-            <div class="og-brand-title" id="ogBrandTitle"><span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span></div>
-            <div class="og-tools">
-                <div class="og-lang ui-seg" role="group" aria-label="Language">
-                    <button type="button" data-og-lang="zh" class="active">简体中文</button>
-                    <button type="button" data-og-lang="en">English</button>
-                </div>
-                <button type="button" class="og-import-btn" id="ogImportBtn" aria-label="导入数据 / Import TXT"><span class="imp-zh">导入数据</span><span class="imp-en">Import TXT</span></button>
-            </div>
-        </div>
-        <div class="og-progress" id="ogProgress" aria-hidden="true"></div>
-        <div class="og-card" role="dialog" aria-modal="true" aria-labelledby="ogTitle" data-og-step="1">
-            <div class="og-icon" id="ogIcon"></div>
-            <h2 class="og-title" id="ogTitle">先选一个身份</h2>
-            <p class="og-body" id="ogBody"></p>
-            <div class="og-roles" id="ogRoles" hidden></div>
-            <button class="og-btn" type="button" id="ogNext" hidden>继续</button>
-        </div>
-    </div>
-</div>
-<script>
-
-(function(){
-  var KEY = window.TerminusDomain.keys.guideSeen;
-  var COPY = {
-    zh: {
-      role: {
-        title:'先选一个身份',
-        options:[
-          {id:'student', label:'学生党'},
-          {id:'worker', label:'上班族'}
-        ]
-      },
-      steps: {
-        student: [
-          {title:'出发前', body:'填写家、学校、上课时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。'},
-          {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
-          {title:'到校与学习', body:'点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
-          {title:'放学回家', body:'放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。'}
-        ],
-        worker: [
-          {title:'出发前', body:'填写家、公司、上班时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上班、备注和颜色。设置与记录只存本机。'},
-          {title:'出门打卡', body:'点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。'},
-          {title:'到岗与工作', body:'点「我已到岗」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。'},
-          {title:'下班回家', body:'下班、到家分别打卡，记录写入通勤档案并参与徽章判定。上班安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。'}
-        ]
-      },
-      brand:'晨昏线 Terminus X',
-      next:'继续', start:'开始设置', done:'完成'
-    },
-    en: {
-      role: {
-        title:'Choose your commute',
-        options:[
-          {id:'student', label:'Student'},
-          {id:'worker', label:'Worker'}
-        ]
-      },
-      steps: {
-        student: [
-          {title:'Before you go', body:'Enter home, school, class time, fallback commute and ports. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.'},
-          {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
-          {title:'At school', body:'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
-          {title:'Heading home', body:'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.'}
-        ],
-        worker: [
-          {title:'Before you go', body:'Enter home, company, work start time, fallback commute and ports. Home suggests a leave time. Set workdays and colours in the commute calendar. Data stays local.'},
-          {title:'Leaving', body:'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'},
-          {title:'At work', body:'Tap “I’ve arrived at work” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.'},
-          {title:'Heading home', body:'Check out at work and check in at home. Records enter the commute log and count toward badges. Change workdays in Settings → Commute calendar.'}
-        ]
-      },
-      brand:'Terminus X',
-      next:'Continue', start:'Start setup', done:'Done'
-    }
-  };
-  var ICONS = [
-    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 40c11 0 9-22 22-22 8 0 10 8 16 14" stroke="#E8A44C" stroke-width="2.6"/><path d="M9 40c8 0 12-7 17-12" stroke="#6D93C4" stroke-width="2.2" opacity=".9"/><circle cx="9" cy="40" r="3.2" fill="#E8A44C"/><circle cx="47" cy="32" r="3.2" fill="#6D93C4"/></svg>',
-    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 29c0-10 8-18 18-18 11 0 17 8 16 17-.5 8-7 13-15 13-4 0-8-2-11-5" stroke="#4FAE8A" stroke-width="2.6"/><path d="M18 28c3 4 5 6 7 7 4-6 8-10 14-14" stroke="#6D93C4" stroke-width="2.4"/></svg>',
-    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33c4-11 12-17 20-17s16 6 20 15" stroke="#6D93C4" stroke-width="2.4"/><path d="M8 40c5-10 12-15 20-15s15 5 20 12" stroke="#8B7FD6" stroke-width="2.4" opacity=".9"/><circle cx="29" cy="29" r="4.2" fill="#E8A44C"/><circle cx="29" cy="29" r="8.2" stroke="#E8A44C" stroke-width="1.2" opacity=".32"/></svg>',
-    '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40C14 40 16 33 21 26c4-6 8-8 11-6 4 2 5 7 9 10 3 3 6 4 9 4" stroke="#D884A8" stroke-width="2.6"/><path d="M7 45c9 0 13-7 18-14 3-4 6-6 9-5 5 2 7 10 14 12" stroke="#E8A44C" stroke-width="2.2" opacity=".9"/><circle cx="40" cy="18" r="4" fill="#8FB89F"/></svg>'
-  ];
-  var ROLE_ICON = '<svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="20" r="7" stroke="#E8A44C" stroke-width="2.4"/><path d="M7 43c0-7 5-12 12-12s12 5 12 12" stroke="#E8A44C" stroke-width="2.4"/><circle cx="38" cy="22" r="6" stroke="#6D93C4" stroke-width="2.4"/><path d="M27 43c1-6 5-10 11-10s10 4 11 10" stroke="#6D93C4" stroke-width="2.4"/><path d="M34 13l4-4 4 4" stroke="#8B7FD6" stroke-width="2" opacity=".8"/></svg>';
-  var ROLE_MINI = {
-    student: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 5l8 4.5-8 4.5-8-4.5Z"/><path d="M7 11.8V16c2.8 1.8 7.2 1.8 10 0v-4.2"/></svg>',
-    worker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="11" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17M10 12.5v1.8h4v-1.8"/></svg>'
-  };
-  var overlay = document.getElementById('operationGuide');
-  if (!overlay) return;
-  var dotsEl = document.getElementById('ogProgress');
-  var rolesEl = document.getElementById('ogRoles');
-  var brandEl = document.getElementById('ogBrandTitle');
-  var cardEl = overlay.querySelector('.og-card');
-  var iconEl = document.getElementById('ogIcon');
-  var langBtns = overlay.querySelectorAll('[data-og-lang]');
-  var titleEl = document.getElementById('ogTitle');
-  var bodyEl = document.getElementById('ogBody');
-  var nextBtn = document.getElementById('ogNext');
-  var index = 0;
-  var lang = 'zh';
-  var review = false;
-  var active = false;
-  var previousOverflow = '';
-  var storedRole = (window.TerminusRole && TerminusRole.storedId()) || '';
-  var selectedRole = storedRole;
-  var totalSteps = 5;
-
-  /* The head boot script is the single source of truth for first-run state. */
-  var firstRun = window.__operationGuideFirstRun === true;
-  var guideSeen = false;
-  try { guideSeen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  function roleStepsFor(roleId) {
-    var c = COPY[lang];
-    return c.steps[roleId] || c.steps.student;
-  }
-  function isRoleStep() {
-    return !review && firstRun && !storedRole && index === 0;
-  }
-  function readLang(){
-    try { if (localStorage.getItem(window.TerminusDomain.keys.lang) === 'en') return 'en'; } catch (e) {}
-    try { if (document.documentElement.lang === 'en') return 'en'; } catch (e) {}
-    return 'zh';
-  }
-  function renderDots(total, activeIndex) {
-    var html = '';
-    for (var i = 0; i < total; i++) {
-      html += '<span class="og-dot' + (i === activeIndex ? ' active' : '') + (i < activeIndex ? ' done' : '') + '"></span>';
-    }
-    dotsEl.innerHTML = html;
-  }
-  function renderRoles(copy) {
-    rolesEl.innerHTML = copy.role.options.map(function (o) {
-      return '<button type="button" class="og-role' + (selectedRole === o.id ? ' selected' : '') + '" data-role="' + o.id + '" aria-pressed="' + (selectedRole === o.id ? 'true' : 'false') + '">'
-        + '<span class="og-role-icon" aria-hidden="true">' + (ROLE_MINI[o.id] || '') + '</span>'
-        + '<span class="og-role-copy"><span class="og-role-title">' + o.label + '</span></span>'
-        + '</button>';
-    }).join('');
-  }
-  function render(){
-    var copy = COPY[lang];
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-    if (lang === 'en') {
-      brandEl.innerHTML = '<span class="og-brand-en">Terminus X</span>';
-    } else {
-      brandEl.innerHTML = '<span class="og-brand-zh">晨昏线</span><span class="og-brand-en">Terminus X</span>';
-    }
-    brandEl.setAttribute('aria-label', copy.brand);
-    langBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.ogLang === lang); });
-    var roleStep = isRoleStep();
-    cardEl.classList.toggle('og-role-step', roleStep);
-    var steps = roleStepsFor(selectedRole || 'student');
-    totalSteps = review ? steps.length : (firstRun ? steps.length + 1 : steps.length);
-    var stepIndex = review ? index : (firstRun ? index - 1 : index);
-    if (roleStep) {
-      iconEl.innerHTML = ROLE_ICON;
-      titleEl.textContent = copy.role.title;
-      bodyEl.textContent = '';
-      bodyEl.hidden = true;
-      rolesEl.hidden = false;
-      renderRoles(copy);
-      nextBtn.hidden = true;
-      nextBtn.disabled = true;
-    } else {
-      var s = steps[stepIndex] || steps[0];
-      iconEl.innerHTML = ICONS[stepIndex % ICONS.length];
-      titleEl.textContent = s.title;
-      bodyEl.textContent = s.body;
-      bodyEl.hidden = false;
-      rolesEl.hidden = true;
-      rolesEl.innerHTML = '';
-      nextBtn.hidden = false;
-      nextBtn.disabled = false;
-      var isLast = stepIndex === steps.length - 1;
-      nextBtn.textContent = isLast ? (review ? copy.done : copy.start) : copy.next;
-    }
-    cardEl.setAttribute('data-og-step', String(index + 1));
-    renderDots(totalSteps, index);
-    overlay.setAttribute('aria-hidden','false');
-  }
-  function setLang(next){
-    if (next !== 'en' && next !== 'zh') return;
-    lang = next;
-    try { if (typeof applyLang === 'function') applyLang(lang); } catch (e) {}
-    try { localStorage.setItem(window.TerminusDomain.keys.lang, lang); } catch (e) {}
-    render();
-  }
-  function syncHistory(){
-    try { history.pushState({operationGuide:true}, '', location.href); } catch (e) {}
-  }
-  function onPop(){ if (active) syncHistory(); }
-  function onKey(e){ if (active && e.key === 'Escape') { var im = document.getElementById('import-modal'); if (im && im.classList.contains('active')) return; e.preventDefault(); e.stopPropagation(); } }
-  function open(isReview){
-    if (active) return;
-    review = !!isReview;
-    lang = readLang();
-    storedRole = (window.TerminusRole && TerminusRole.storedId()) || '';
-    selectedRole = storedRole;
-    if (review) index = 0;
-    else if (firstRun && !storedRole) index = 0;
-    else if (firstRun) index = 1;
-    else index = 0;
-    active = true;
-    previousOverflow = document.body.style.overflow;
-    document.body.classList.add('og-lock');
-    render();
-    overlay.classList.add('active');
-    document.documentElement.classList.remove('og-boot');
-    syncHistory();
-    window.addEventListener('popstate', onPop);
-    document.addEventListener('keydown', onKey, true);
-  }
-  function finish(){
-    try { localStorage.setItem(KEY,'1'); } catch (e) {}
-    window.__operationGuideFirstRun = false;
-    active = false;
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('og-lock');
-    document.body.style.overflow = previousOverflow;
-    window.removeEventListener('popstate', onPop);
-    document.removeEventListener('keydown', onKey, true);
-    if (review) { switchView('view-settings'); return; }
-    setTimeout(function(){
-      if (typeof openSettings === 'function') openSettings();
-      else switchView('view-settings');
-    }, 160);
-  }
-  langBtns.forEach(function(btn){ btn.addEventListener('click', function(){ setLang(btn.dataset.ogLang); }); });
-  var roleNavigating = false;
-  function closeOverlayOnly() {
-    active = false;
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('og-lock');
-    document.body.style.overflow = previousOverflow;
-    window.removeEventListener('popstate', onPop);
-    document.removeEventListener('keydown', onKey, true);
-  }
-  rolesEl.addEventListener('click', function(e){
-    var b = e.target.closest('[data-role]');
-    if (!b || roleNavigating) return;
-    var picked = b.getAttribute('data-role');
-    if (!picked) return;
-    roleNavigating = true;
-    selectedRole = picked;
-    storedRole = picked;
-    if (window.TerminusRole) TerminusRole.set(picked);
-    if (b) b.classList.add('selected');
-    /* Apply the chosen role to the app in place (no reload / no second splash). */
-    try { if (window.refreshRoleUI) window.refreshRoleUI(); } catch (err) {}
-    /* If onboarding was already finished but identity was missing, go straight to setup. */
-    if (guideSeen) {
-      closeOverlayOnly();
-      roleNavigating = false;
-      setTimeout(function(){
-        try {
-          if (typeof switchView === 'function') switchView('view-settings');
-          if (typeof openSettings === 'function') openSettings();
-        } catch (err) {}
-      }, 60);
-      return;
-    }
-    index = 1;
-    roleNavigating = false;
-    render();
-  });
-  nextBtn.addEventListener('click', function(){
-    if (isRoleStep()) return;
-    if (index < totalSteps - 1) { index += 1; render(); }
-    else finish();
-  });
-  window.openOperationGuide = open;
-
-  /* No-config routing:
-     - no role yet: identity screen must come first;
-     - role chosen, onboarding not finished: continue the four intro screens;
-     - onboarding finished but commute setup still empty: reopen 通勤设置 directly (no identity loop). */
-  if (firstRun) {
-    if (storedRole && guideSeen) {
-      document.documentElement.classList.remove('og-boot');
-      setTimeout(function(){
-        try {
-          if (typeof switchView === 'function') switchView('view-settings');
-          if (typeof openSettings === 'function') openSettings();
-        } catch (e) {}
-      }, 260);
-    } else {
-      // Open underneath the launch splash so the home screen never flashes between them.
-      requestAnimationFrame(function(){ open(false); });
-    }
-  }
-})();
-
 </script>
 
 <script>
