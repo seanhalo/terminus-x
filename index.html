@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.19">
-    <meta name="shell-version" content="v366">
+    <meta name="shell-version" content="v368">
     <meta name="app-mode" content="cross-border">
     <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
@@ -1480,7 +1480,7 @@ body.theme-chase .wc-city-seg > .wc-city-btn.active{
 .badge-promo{margin:-6px 4px 0}
 .badge-promo h2{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.03em;font-weight:700;color:var(--text-main)}
 @media (max-width:360px){.badge-promo h2{font-size:24px}}
-.badge-grid-main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.badge-grid-main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:0}
 .badge-tile{appearance:none;border:0;font:inherit;color:var(--text-main);position:relative;border-radius:20px;padding:15px 8px 13px;background:var(--glass-bg);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:transform .18s ease}
 .badge-tile:active{transform:scale(.97)}.badge-tile .medal{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--badge-ink);background:radial-gradient(circle at 32% 23%,rgba(255,255,255,.92),transparent 36%),linear-gradient(145deg,var(--badge-a),var(--badge-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.78),inset 0 -8px 18px rgba(55,42,20,.10),0 8px 18px rgba(30,34,42,.12)}
 .badge-tile .medal svg{width:32px;height:32px;display:block}.badge-tile .medal::after{content:"";position:absolute;width:78%;height:32%;left:11%;top:8%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);pointer-events:none}
@@ -1811,12 +1811,12 @@ html[lang="en"] #view-guide .gw-en{display:block}
 
   var GROUPS = [
     { id: 'cross-border', items: [{ id: 'cross-border', available: true }] },
-    { id: 'local', items: [{ id: 'hk', available: true }, { id: 'sg', available: false }] }
+    { id: 'local', items: [{ id: 'hk', available: true }, { id: 'mo', available: false }] }
   ];
 
   var STR = {
     zh: {
-      regionStepTitle: '先选通勤地区',
+      regionStepTitle: '选择',
       backToRegion: '返回选择地区',
       rowLabel: '通勤地区',
       comingSoon: '即将推出',
@@ -1828,7 +1828,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
       ariaBack: '返回设置'
     },
     en: {
-      regionStepTitle: 'Choose commute region',
+      regionStepTitle: 'Choose region',
       backToRegion: 'Change region',
       rowLabel: 'Commute region',
       comingSoon: 'Coming soon',
@@ -1862,14 +1862,14 @@ html[lang="en"] #view-guide .gw-en{display:block}
       return '<span class="rg-title-inline"><span>' + (en ? 'Shenzhen' : '深圳') + '</span>' + SWAP_SVG + '<span>' + (en ? 'Hong Kong' : '香港') + '</span></span>';
     }
     if (id === 'hk') return en ? 'Hong Kong' : '香港';
-    return en ? 'Singapore' : '新加坡';
+    return en ? 'Macau' : '澳门';
   }
 
   function titlePlain(id, lang) {
     var en = lang === 'en';
     if (id === 'cross-border') return en ? 'Shenzhen to Hong Kong' : '深圳至香港';
     if (id === 'hk') return en ? 'Hong Kong' : '香港';
-    return en ? 'Singapore' : '新加坡';
+    return en ? 'Macau' : '澳门';
   }
 
   window.TerminusRegionCatalog = Object.freeze({
@@ -1896,7 +1896,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     'cross-border': {
       zh: {
         role: {
-          title: '先选一个身份',
+          title: '选择',
           options: [
             { id: 'student', label: '学生党' },
             { id: 'worker', label: '上班族' }
@@ -1946,7 +1946,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     hk: {
       zh: {
         role: {
-          title: '先选一个身份',
+          title: '选择',
           options: [
             { id: 'student', label: '学生党' },
             { id: 'worker', label: '上班族' }
@@ -2511,7 +2511,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v366';
+window.TERMINUS_SHELL_VERSION = 'v368';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -3721,7 +3721,9 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
     <style id="region-page-style">
         .region-row-right { display:flex; align-items:center; gap:8px; min-width:0; margin-left:auto; }
-        .region-row-value { font-size:13.5px; color:var(--text-sub); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px; }
+        .region-row-value { font-size:13.5px; color:var(--text-sub); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px; min-width:0; }
+        #regionSettingRow > span:first-child { white-space:nowrap; flex-shrink:0; }
+        #regionSettingRow.hide-region-value .region-row-value { display:none; }
         .region-row-value .rg-title-inline .tx-swap { width:14px; height:14px; }
         .rg-group-title { font-size:13px; font-weight:600; color:var(--text-sub); margin:12px 4px 8px; }
         .rg-group-title:first-child { margin-top:4px; }
@@ -7170,7 +7172,7 @@ JOIE 乐行	JOIE
         loadConfig();
         historyData = loadHistoryList();
         trips = loadTripsList();
-        try { engineEnabled = localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) === '1'; } catch (e) {}
+        try { engineEnabled = localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) !== '0'; } catch (e) {}
         try { engineSamples = loadEngineSamples(); } catch (e) {}
         try { engine.loadWeights(); } catch (e) {}
         try { tripLogs = loadTripLogsList(); } catch (e) {}
@@ -7192,6 +7194,8 @@ JOIE 乐行	JOIE
             refreshRoleUI();
             applyStaticI18n();
             renderLocalState();
+            try { reconcileCommuteWatch(); } catch (e) {}
+            try { updatePortEta(); } catch (e) {}
         }, 20);
     }
 
@@ -8668,7 +8672,8 @@ JOIE 乐行	JOIE
     // ============ 自学习端侧推理引擎（LocalInferenceEngine / Tiny MLP）============
     const EDGE_IN = 8, EDGE_HIDDEN = 6, EDGE_LR = 0.01;
 
-    let engineEnabled = (localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) === '1');
+    let engineEnabled = true;
+    try { engineEnabled = localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) !== '0'; } catch (e) {}
     let engineSamples = loadEngineSamples();
     let departurePort = null;   // 出门时刻口岸快照（训练用，用完即弃）
 
@@ -9604,7 +9609,7 @@ JOIE 乐行	JOIE
             else reconcileCommuteWatch();
             updatePortEta();
         });
-        setInterval(function () { if (!document.hidden && engineEnabled && isCommuting()) updatePortEta(); }, 30000);
+        setInterval(function () { if (!document.hidden) updatePortEta(); }, 30000);
     })();
 
     // ===== 特征工程：客观数据 → 0.0~1.0 =====
@@ -9972,7 +9977,27 @@ JOIE 乐行	JOIE
             var overflow = header.scrollWidth > header.clientWidth + 1;
             if (truncated || wrapped || overflow) header.classList.add('hide-title');
         });
+        syncAdaptiveRegionRow();
     }
+    function syncAdaptiveRegionRow() {
+        var row = document.getElementById('regionSettingRow');
+        var val = document.getElementById('regionRowValue');
+        if (!row || !val) return;
+        var label = row.querySelector('span');
+        if (!label) return;
+        row.classList.remove('hide-region-value');
+        var cs = getComputedStyle(label);
+        var lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4 || 20;
+        var labelRect = label.getBoundingClientRect();
+        var labelWrapped = labelRect.height > lineHeight * 1.5;
+        var inner = val.querySelector('.rg-title-inline');
+        var contentWidth = inner ? inner.getBoundingClientRect().width : val.scrollWidth;
+        var valSqueezed = val.getBoundingClientRect().width < contentWidth - 1;
+        var rowOverflow = row.scrollWidth > row.clientWidth + 1;
+        var labelOverflow = label.scrollWidth > label.clientWidth + 1;
+        if (labelWrapped || valSqueezed || rowOverflow || labelOverflow) row.classList.add('hide-region-value');
+    }
+    window.syncAdaptiveRegionRow = syncAdaptiveRegionRow;
     function scheduleAdaptiveHeaderTitles() {
         if (adaptiveHeaderRaf) cancelAnimationFrame(adaptiveHeaderRaf);
         adaptiveHeaderRaf = requestAnimationFrame(function() {
@@ -10059,6 +10084,7 @@ JOIE 乐行	JOIE
             target.classList.add(enterClass);
         }
         navDirection = 'forward';
+        if (targetId === 'view-map' && typeof updatePortEta === 'function') { try { updatePortEta(); } catch (e) {} }
         scheduleAdaptiveHeaderTitles();
     }
 
@@ -12855,7 +12881,6 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         for (var r = 0; r < rgAll.length; r++) rgAll[r].style.display = single ? 'none' : '';
         var lsz = document.getElementById('legendSz');
         if (lsz) lsz.style.display = single ? 'none' : '';
-        var pe = document.getElementById('portEtaRow'); if (pe) pe.style.display = single ? 'none' : '';
     }
     function syncConfig() {
         var cfg = appCfg();
@@ -17967,6 +17992,13 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   var badgeEntry = document.querySelector('.history-badge-entry');
   if (badgeEntry) badgeEntry.addEventListener('click', function(){ setTimeout(render, 40); });
   render();
+  var lastBadgeLang = document.documentElement.lang;
+  if (window.MutationObserver) {
+    new MutationObserver(function(){
+      var cur = document.documentElement.lang;
+      if (cur !== lastBadgeLang) { lastBadgeLang = cur; render(); }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
   if (window.TerminusLifecycle) window.TerminusLifecycle.register('badges', render, 50);
 })();
 </script>
@@ -18075,6 +18107,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     box.innerHTML = c.titleHtml(cur, L);
     var row = document.getElementById('regionSettingRow');
     if (row) row.setAttribute('aria-label', c.text(L).rowLabel + ': ' + c.fullLabelPlain(cur, L));
+    if (typeof window.syncAdaptiveRegionRow === 'function') { try { window.syncAdaptiveRegionRow(); } catch (e) {} }
   }
 
   function renderPage() {
@@ -21780,7 +21813,7 @@ else boot();
         if (!Array.isArray(routeRet)) routeRet = [];
         var pathMode = getRaw('pathMode') === 'return' ? 'return' : 'outbound';
 
-        var learningEnabled = getRaw('edgeEnabled') === '1';
+        var learningEnabled = getRaw('edgeEnabled') !== '0';
         var edgeMeta = getJSON('edgeMeta', {}) || {};
         var engineSamples = num(edgeMeta.samples) || 0;
         var tripLogs = getJSON('tripLog', []);
