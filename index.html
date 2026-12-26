@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.20">
-    <meta name="shell-version" content="v399">
+    <meta name="shell-version" content="v403">
     <meta name="app-mode" content="cross-border">
     <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
@@ -453,7 +453,7 @@ body[data-map-theme="tahiti"] #omDot { stroke: #FFF7E8; }/* ===== 启程检查�
             border: 1px solid transparent;
             background: transparent;
             transition: color var(--t-fast) var(--ease);
-        }.tab-btn svg { width: 20px; height: 20px; }.tab-inner span { font-size: var(--fs-xs); }.tab-indicator {
+        }.tab-btn svg { width: 20px; height: 20px; }.tab-inner span { font-size: 11px; }.tab-indicator {
             position: absolute;
             top: 3px;
             left: 3px;
@@ -631,7 +631,7 @@ body.theme-chase .path-scope .chips .chip.on{background:var(--text-main);color:v
 .path-scope .seg .body{flex:1;min-width:0}
 .path-scope .seg .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .path-scope .seg .type{font-size:14px;font-weight:600}
-.path-scope .seg .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;color:var(--text-sub); border:1px solid var(--line);white-space:nowrap}
+.path-scope .seg .tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;color:var(--text-sub); border:1px solid var(--line);white-space:nowrap}
 .path-scope .seg .tag.sz{color:#0A84FF;border-color:rgba(10,132,255,.22);background:rgba(10,132,255,.06)}
 .path-scope .seg .tag.hk{color:#E4693C;border-color:rgba(228,105,60,.26);background:rgba(228,105,60,.07)}
 .path-scope .seg .tag.port{color:#34A853;border-color:rgba(52,168,83,.26);background:rgba(52,168,83,.07)}
@@ -1073,7 +1073,6 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
 .card-title{font-size:var(--fs-md);font-weight:600}
 .path-scope .seg .type{font-size:12px;font-weight:600}
 .path-scope .seg .main{font-weight:500}
-.path-scope .seg .tag{font-size:10px;font-weight:600}
 /* 5. card padding variants */
 .plan-route{border-radius:var(--ui-radius-card)}
 .card{padding:var(--ui-card-pad)}
@@ -2617,7 +2616,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v399';
+window.TERMINUS_SHELL_VERSION = 'v403';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -2814,7 +2813,6 @@ body.theme-chase #view-fleet .fleet-go.is-live:active { background: #FFFFFF !imp
 #view-ferry .schedule-destination small{display:block;margin-top:2px;color:var(--text-sub);font-size:11px;font-weight:400}
 #view-ferry .schedule-destination-en,#view-ferry .schedule-destination-note{line-height:1.35}
 #view-ferry .schedule-time,#view-ferry .schedule-meta{flex:0 0 auto;text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-#view-ferry .schedule-time .time-unit,#view-ferry .schedule-meta .time-unit{font-size:10px;font-weight:400}
 #view-ferry .empty-state{padding:20px 0;color:var(--text-sub);font-size:13px;text-align:center}
 #view-ferry .route-next-time.closed{font-size:16px;letter-spacing:0}
 @media (max-width:359px){
@@ -4453,8 +4451,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 #view-mo-lrt-map .route-next {flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
 #view-mo-lrt .route-next-time {display:block;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
 #view-mo-lrt-map .route-next-time {display:block;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
-#view-mo-lrt .route-next-time .time-unit {font-size:11px;font-weight:500}
-#view-mo-lrt-map .route-next-time .time-unit {font-size:11px;font-weight:500}
+#view-mo-lrt .next-time .time-unit, #view-mo-lrt .route-next-time .time-unit {font-size:11px;font-weight:500}
 #view-mo-lrt .time-number {font-variant-numeric:tabular-nums}
 #view-mo-lrt-map .time-number {font-variant-numeric:tabular-nums}
 #view-mo-lrt .time-unit {margin-left:2px;color:var(--text-sub);font-size:12px;font-weight:400;letter-spacing:0}
@@ -4506,7 +4503,6 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 #view-mo-lrt .schedule-time, #view-mo-lrt .schedule-meta {flex:0 0 auto;text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 #view-mo-lrt-map .schedule-time, #view-mo-lrt-map .schedule-meta {flex:0 0 auto;text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 #view-mo-lrt .schedule-time .time-unit, #view-mo-lrt .schedule-meta .time-unit {font-size:10px;font-weight:400}
-#view-mo-lrt-map .schedule-time .time-unit, #view-mo-lrt-map .schedule-meta .time-unit {font-size:10px;font-weight:400}
 #view-mo-lrt .empty-state {padding:20px 0;color:var(--text-sub);font-size:13px;text-align:center}
 #view-mo-lrt-map .empty-state {padding:20px 0;color:var(--text-sub);font-size:13px;text-align:center}
 #view-mo-lrt .route-next-time.closed {font-size:16px;letter-spacing:0}
@@ -5923,11 +5919,15 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
       if (!ov) return;
       var idx = Array.prototype.indexOf.call(sections, sec);
       var zh = sec.querySelector('.gw-zh'), en = sec.querySelector('.gw-en');
-      if (zh) zh.innerHTML = ov.zh;
-      if (en) en.innerHTML = ov.en;
+      var bk = (CROSS_GUIDE_BACKUP && CROSS_GUIDE_BACKUP[idx]) || {};
+      function h2Of(html) { var m = String(html || '').match(/<h2>[\s\S]*?<\/h2>/i); return m ? m[0] : ''; }
+      var zhHtml = h2Of(bk.zh) + ov.zh;
+      var enHtml = h2Of(bk.en) + ov.en;
+      if (zh) zh.innerHTML = zhHtml;
+      if (en) en.innerHTML = enHtml;
       if (window.__guideRoleOriginals) {
-        if (zh) window.__guideRoleOriginals.zh[idx] = ov.zh;
-        if (en) window.__guideRoleOriginals.en[idx] = ov.en;
+        if (zh) window.__guideRoleOriginals.zh[idx] = zhHtml;
+        if (en) window.__guideRoleOriginals.en[idx] = enHtml;
       }
     });
     guide.setAttribute('data-guide-profile', profile);
@@ -15914,6 +15914,21 @@ function busDraftSegment(s){
 function metroActionModel(s){
   var model = { timetable: null, fare: null };
   var region = segmentFormRegion();
+  if (region === 'mo') {
+    var moLine = segmentFormValue('lineSel', s.line);
+    var moFrom = segmentFormValue('fromSel', s.from);
+    var moTo = segmentFormValue('toSel', s.to);
+    if (!moLine || !moFrom || !moTo || moFrom === moTo) return model;
+    var moLrt = (window.__TERMINUS_DATA__ || {}).moLrtData || { lines: [] };
+    var moLn = (moLrt.lines || []).find(function(l){ return l.zh === moLine || l.en === moLine; });
+    if (!moLn) return model;
+    var moSt = function(n){ return (moLn.stations || []).some(function(x){ return x.zh === n || x.en === n; }); };
+    if (moSt(moFrom) && moSt(moTo)) {
+      model.timetable = { kind: 'mo-lrt', line: moLn.zh, from: moFrom, to: moTo };
+      model.fare = { kind: 'mo-fare', network: 'lrt', from: moFrom, to: moTo };
+    }
+    return model;
+  }
   if (region !== 'sz' && region !== 'hk') return model;
   var line = segmentFormValue('lineSel', s.line);
   var from = segmentFormValue('fromSel', s.from);
@@ -15954,7 +15969,18 @@ function metroActionModel(s){
   return model;
 }
 function busActionModel(s){
-  if (segmentFormRegion() === 'mo') return { timetable: null, fare: null };
+  if (segmentFormRegion() === 'mo') {
+    var moDraft = busDraftSegment(s);
+    if (!moDraft.line) return { timetable: null, fare: null };
+    var moBus = (window.__TERMINUS_DATA__ || {}).moBusData || { routes: [] };
+    var moHasRoute = (moBus.routes || []).some(function(r){ return String(r.id) === String(moDraft.line); });
+    var moUseSavedF = s && s.from && busStopsLoaded && busStops.indexOf(s.from) < 0;
+    var moUseSavedT = s && s.to && busStopsLoaded && busStops.indexOf(s.to) < 0;
+    return {
+      timetable: moHasRoute ? { kind: 'mo-bus', route: String(moDraft.line), from: moUseSavedF ? s.from : moDraft.from, to: moUseSavedT ? s.to : moDraft.to } : null,
+      fare: { kind: 'mo-fare', network: 'bus' }
+    };
+  }
   var draft = busDraftSegment(s);
   if (!draft.line) return { timetable: null, fare: null };
   var info = (window.BusTimetable && typeof window.BusTimetable.inspect === 'function')
@@ -16016,6 +16042,20 @@ function openSegmentTimetable(){
   var target = model.timetable;
   if (!target) { toast(pt('这段行程暂不支持时刻表', 'Timetable unavailable for this leg')); return; }
   closeSheet();
+  if (target.kind === 'mo-bus') {
+    if (window.MoTransit && typeof window.MoTransit.focusBus === 'function') {
+      window.MoTransit.focusBus(target.route, target.from, target.to);
+    }
+    if (typeof window.switchView === 'function') window.switchView('view-bus');
+    return;
+  }
+  if (target.kind === 'mo-lrt') {
+    if (window.MoTransit && typeof window.MoTransit.focusLrt === 'function') {
+      window.MoTransit.focusLrt(target.line, target.from, target.to);
+    }
+    if (typeof window.switchView === 'function') window.switchView('view-mtr');
+    return;
+  }
   if (target.kind === 'bus') {
     /* 先登记待定位（若已在巴士页则立即定位），再切到巴士时刻表，由 onShow 消费。 */
     if (window.BusTimetable && typeof window.BusTimetable.focus === 'function') {
@@ -16040,6 +16080,12 @@ function openSegmentFare(){
   var target = model.fare;
   if (!target) { toast(pt('这段行程暂不支持车费', 'Fare unavailable for this leg')); return; }
   closeSheet();
+  if (target.kind === 'mo-fare') {
+    var moOk = !!(window.MoTransit && window.MoTransit.focusFare && window.MoTransit.focusFare(target.network, target.from, target.to));
+    if (typeof window.switchView === 'function') window.switchView('view-fare');
+    if (!moOk) toast(pt('该站点暂不支持车费', 'Fare unavailable for these stations'));
+    return;
+  }
   if (typeof window.switchView === 'function') window.switchView('view-fare');
   setTimeout(function(){
     var ok = window.FareCalc && window.FareCalc.setRoute && window.FareCalc.setRoute(target.network, target.from, target.to);
@@ -20772,6 +20818,13 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   }
   function lrtNumName(n) { return stName(findStation(Number(n))); }
 
+  function fareBreakRowsHtml(rows) {
+    return rows.map(function (r) {
+      return '<div class="fare-break-row' + (r.total ? ' total' : '') + '"><span>' + esc(r.k) + '</span><b>' + esc(r.v) + '</b></div>';
+    }).join('');
+  }
+  function fareMopVal(n) { return n == null ? '—' : 'MOP ' + money(n); }
+  function fareDiscVal(n) { return '− MOP ' + money(Math.round(n * 100) / 100); }
   function renderFare() {
     var title = document.getElementById('mof-title');
     if (title) title.textContent = L('车费计算器', 'Fare calculator');
@@ -20790,9 +20843,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       var selFare = state.fareTicket === 'card'
         ? (state.farePass === 'student' ? trip.fares.cardStudent : trip.fares.cardAdult)
         : trip.fares.adult;
-      var singleFareNote = (state.fareTicket === 'single' && state.farePass === 'student')
-        ? '<div style="font-size:12px;color:var(--text-secondary);line-height:1.5;padding:0 2px 12px">' + esc(L('学生购买单程票按成人票价计；学生优惠请使用学生电子预付卡。', 'Single tickets are full fare for students; student discount applies to Student Prepaid Card.')) + '</div>'
-        : '';
       function moLineBadges(ids) {
         var seen = {}, out = [];
         (ids || []).forEach(function (id) {
@@ -20811,6 +20861,19 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
           ? lrtItin.map(function (l) { return '<span>' + esc(lrtNumName(l.from)) + '</span>' + moLineBadges([l.line]) + '<span class="arrow">→</span>'; }).join('') + '<span>' + esc(stName(to)) + '</span>'
           : '<span>' + esc(stName(from)) + '</span><span class="arrow">→</span><span>' + esc(stName(to)) + '</span>');
 
+      var lrtBreakHtml = '';
+      if (!trip.same && selFare != null) {
+        var lrtRows = [];
+        lrtRows.push({ k: L('单程票票价', 'Single-journey fare'), v: fareMopVal(trip.fares.adult) });
+        if (state.fareTicket === 'card' && trip.fares.adult != null && selFare < trip.fares.adult) {
+          lrtRows.push({ k: state.farePass === 'student' ? L('学生电子预付卡优惠', 'Student card discount') : L('电子预付卡优惠', 'Prepaid card discount'), v: fareDiscVal(trip.fares.adult - selFare) });
+        } else if (state.fareTicket === 'single' && state.farePass === 'student') {
+          lrtRows.push({ k: L('单程票无学生优惠', 'No student discount on single tickets'), v: '—' });
+        }
+        lrtRows.push({ k: L('应付', 'Total'), v: fareMopVal(selFare), total: true });
+        lrtBreakHtml = '<div class="fare-break">' + fareBreakRowsHtml(lrtRows) + '</div>';
+      }
+
       body =
         '<div class="card fare-route-card">' +
           '<button class="fare-field" id="mof-from-btn" type="button"><span class="fare-field-label">' + esc(L('出发', 'From')) + '</span><span class="fare-field-value">' + esc(stName(from)) + '</span></button>' +
@@ -20825,7 +20888,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
           '<div class="fare-result-head"><div><div class="fare-result-label">' + esc(L('预计车费', 'Estimated fare')) + '</div>' +
           '<div class="fare-amount" id="mof-amount"><small>MOP</small> ' + (trip.same ? '—' : esc(money(selFare))) + '</div></div></div>' +
           '<div class="fare-route" id="mof-route-summary">' + routeSummary + '</div>' +
-          singleFareNote +
+          lrtBreakHtml +
         '</div>';
     } else {
       var fare;
@@ -20848,6 +20911,12 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
           '<div class="fare-result-head"><div><div class="fare-result-label">' + esc(L('预计车费', 'Estimated fare')) + '</div>' +
           '<div class="fare-amount" id="mof-amount"><small>MOP</small> ' + esc(money(fare)) + '</div></div></div>' +
           '<div class="fare-route">' + esc(ruleLabel) + '</div>' +
+          '<div class="fare-break">' + fareBreakRowsHtml((function () {
+            var r = [{ k: L('基础票价', 'Base fare'), v: fareMopVal(6) }];
+            if (fare < 6) r.push({ k: L('乘车优惠', 'Travel discount'), v: fareDiscVal(6 - fare) });
+            r.push({ k: L('应付', 'Total'), v: fareMopVal(fare), total: true });
+            return r;
+          })()) + '</div>' +
         '</div>';
     }
 
@@ -20964,6 +21033,82 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
   function render() { onShow('bus'); onShow('lrt'); onShow('lrt-map'); onShow('fare'); }
 
+  /* 行程编辑弹窗快捷入口：带入线路 / 方向 / 起终点后复用对应页面渲染 */
+  function busStopNameMatches(st, name) {
+    if (!name) return false;
+    var d = decodeStop(st);
+    return d.zh === name || d.en === name || String(d.code) === String(name);
+  }
+  function focusBus(routeId, fromName, toName) {
+    applyCachedRoutesIndex();
+    var routes = busData().routes || [];
+    var r = null;
+    for (var i = 0; i < routes.length; i++) {
+      if (String(routes[i].id) === String(routeId)) { r = routes[i]; break; }
+    }
+    if (!r || !(r.dirs || []).length) return false;
+    var dirs = r.dirs;
+    var chosen = null, chosenFromIdx = -1, chosenToIdx = -1;
+    for (var j = 0; j < dirs.length; j++) {
+      var sts = dirs[j].stops || [];
+      var fi = -1, ti = -1;
+      for (var k = 0; k < sts.length; k++) {
+        if (fi < 0 && busStopNameMatches(sts[k], fromName)) fi = k;
+        if (ti < 0 && busStopNameMatches(sts[k], toName)) ti = k;
+      }
+      if (!chosen && fi >= 0) { chosen = dirs[j]; chosenFromIdx = fi; chosenToIdx = ti; }
+      if (fi >= 0 && ti >= 0) { chosen = dirs[j]; chosenFromIdx = fi; chosenToIdx = ti; break; }
+    }
+    if (!chosen) {
+      chosen = dirs[0];
+      chosenFromIdx = -1;
+    }
+    state.selectedRoute = r.id;
+    state.selectedDir = chosen.dir;
+    state.selectedStopCode = '';
+    if (chosenFromIdx >= 0 && chosen.stops && chosen.stops[chosenFromIdx]) {
+      state.selectedStopCode = decodeStop(chosen.stops[chosenFromIdx]).code;
+    }
+    onShow('bus');
+    return true;
+  }
+  function focusLrt(lineZh, fromName, toName) {
+    var lines = lrtData().lines || [];
+    var ln = null;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].zh === lineZh || lines[i].en === lineZh || lines[i].id === lineZh) { ln = lines[i]; break; }
+    }
+    if (!ln) return false;
+    var sts = ln.stations || [];
+    var fi = -1, ti = -1;
+    for (var j = 0; j < sts.length; j++) {
+      if (fi < 0 && (sts[j].zh === fromName || sts[j].en === fromName)) fi = j;
+      if (ti < 0 && (sts[j].zh === toName || sts[j].en === toName)) ti = j;
+    }
+    state.lrtLine = ln.id;
+    state.lrtDir = (fi >= 0 && ti >= 0 && ti < fi) ? 1 : 0;
+    renderLrtTimetable();
+    return true;
+  }
+  function focusFare(network, fromName, toName) {
+    if (network === 'bus') {
+      state.fareNet = 'bus';
+      renderFare();
+      return true;
+    }
+    var all = lrtStationList(), fromSt = null, toSt = null;
+    for (var i = 0; i < all.length; i++) {
+      if (!fromSt && (all[i].zh === fromName || all[i].en === fromName)) fromSt = all[i];
+      if (!toSt && (all[i].zh === toName || all[i].en === toName)) toSt = all[i];
+    }
+    if (!fromSt || !toSt) return false;
+    state.fareNet = 'lrt';
+    state.fareFrom = fromSt.num;
+    state.fareTo = toSt.num;
+    renderFare();
+    return true;
+  }
+
   function applyLang() {
     syncToolLabels();
     closePicker();
@@ -21054,6 +21199,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     openStationPicker: function () { openBusPicker('stop'); },
     closeBusPicker: closeBusPicker,
     refreshBus: refreshBusEta,
+    focusBus: focusBus, focusLrt: focusLrt, focusFare: focusFare,
     calcTrip: calcTrip, officialCalc: officialCalc,
     _deriveStopEta: deriveStopEta,
     _etaDebug: function () { return { key: eta.key, loading: eta.loading, err: eta.err, via: eta.via, updatedAt: eta.updatedAt, timerActive: !!eta.timer, totalBuses: eta.data ? eta.data.totalBuses : null, hasSlots: !!eta.data }; },
