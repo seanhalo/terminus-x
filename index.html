@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.20">
-    <meta name="shell-version" content="v386">
+    <meta name="shell-version" content="v399">
     <meta name="app-mode" content="cross-border">
     <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
@@ -207,7 +207,7 @@ input[type="time"] {
         .view { display: flex; flex-direction: column; gap: 16px; }.view-enter { animation: view-in .32s var(--ease) both; }@keyframes view-in {
             from { opacity: 0; transform: translateY(10px) scale(.995); }
             to { opacity: 1; transform: none; }
-        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--surface-line); }.bus-line:last-child { border-bottom: none; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-dest { flex: 1; font-size: 13px; color: var(--text-sub); }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-etas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-remark { font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-gmb { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 500; line-height: 14px; color: var(--text-sub); vertical-align: 1px; }.bus-line.minibus-first { margin-top: 4px; padding-top: 12px; }.bus-port-title { cursor: default; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }#bus-cards { display: flex; flex-direction: column; gap: 16px; }.bus-note { font-size: 11px; color: var(--text-sub); text-align: center; opacity: 0.7; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
+        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { position: relative; width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn svg { width: 22px; height: 22px; display: block; flex: none; }.back-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--surface-line); }.bus-line:last-child { border-bottom: none; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-dest { flex: 1; font-size: 13px; color: var(--text-sub); }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-etas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-remark { font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-gmb { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 500; line-height: 14px; color: var(--text-sub); vertical-align: 1px; }.bus-line.minibus-first { margin-top: 4px; padding-top: 12px; }.bus-port-title { cursor: default; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }#bus-cards { display: flex; flex-direction: column; gap: 16px; }.bus-note { font-size: 11px; color: var(--text-sub); text-align: center; opacity: 0.7; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
         body.theme-chase .progress-container { background: #333333; }body.theme-chase .hero-time {
             color: #FFFFFF;
             text-shadow: 0 0 30px rgba(94, 156, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.2);
@@ -570,6 +570,7 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         .mtr-station-card .st-name{font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.02em;line-height:1.2}
         .mtr-station-card .st-en{font-size:var(--fs-sm);color:var(--text-sub);margin-top:4px}
         .mtr-station-card .chev{color:var(--text-main);font-size:22px;font-weight:400;line-height:1;flex:0 0 32px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin-left:2px;padding-right:0}
+        .mtr-station-card .chev svg{width:22px;height:22px;stroke-width:2;display:block;flex:none}
         .mtr-dir-seg{display:flex;gap:2px;padding:3px;background:var(--seg-bg);border:1px solid var(--seg-border);border-radius:var(--radius-pill);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
         .mtr-dir-btn{flex:1;border:1px solid transparent;background:transparent;border-radius:var(--radius-pill);padding:8px 10px;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-sub);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
         .mtr-dir-btn.on{background:var(--seg-active-bg);border-color:var(--seg-active-border);color:var(--seg-active-text)}
@@ -595,6 +596,7 @@ body.theme-chase #view-fleet{--fleet-ice:rgba(232,164,76,.13);--fleet-ice-line:r
         #view-bus .bus-route-no,#view-mo-bus .bus-route-no{flex:0 0 auto;font-size:15px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
         #view-bus .bus-route-op,#view-mo-bus .bus-route-op{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:600;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         #view-bus .bus-route-chev,#view-mo-bus .bus-route-chev{flex:0 0 32px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--text-main);font-size:22px;font-weight:400;line-height:1;margin-left:2px}
+        #view-bus .bus-route-chev svg,#view-mo-bus .bus-route-chev svg{width:22px;height:22px;stroke-width:2;display:block;flex:none}
         #view-bus .mtr-station-card,#view-mo-bus .mtr-station-card{width:100%;cursor:pointer}
         #view-bus .mtr-station-card:disabled,#view-mo-bus .mtr-station-card:disabled{opacity:1;cursor:default}
         #view-bus .mtr-station-card:disabled .chev,#view-mo-bus .mtr-station-card:disabled .chev{opacity:.25}
@@ -777,9 +779,6 @@ body.theme-chase .path-scope .chip{background:rgba(255,255,255,.06)}
 .path-scope .sheet-actions{display:flex;gap:10px;margin-top:6px}
 .path-scope .sheet-actions .btn{padding:13px;border-radius:14px;font-size:14px}
 .path-scope .sheet-actions .danger{flex:0 0 auto;background:transparent;color:var(--status-red);border:1px solid rgba(255,59,48,.3)}
-.path-scope.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-8px); background:rgba(29,29,31,.94);color:#fff;font-size:12px;font-weight:600;padding:10px 18px;border-radius:999px; z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:80vw;text-align:center}
-.path-scope.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-body.theme-chase .path-scope.toast{background:rgba(29,29,31,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* ===== 车费计算器 ===== */
 #view-fare .fare-title{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:-6px 4px 0}
 #view-fare .fare-net-tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--seg-bg);border:1px solid var(--seg-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
@@ -2618,7 +2617,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v386';
+window.TERMINUS_SHELL_VERSION = 'v399';
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
   var CONFIG_KEY = window.TerminusDomain.keys.config;
@@ -3668,7 +3667,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
                 <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
         </div>
-        <div class="holiday-text" id="holiday-text">查询香港假期中…</div>
+        <div class="holiday-text" id="holiday-text">查询假期中…</div>
         <div class="status-dot gray" id="holiday-dot"></div>
     </div>
 
@@ -3854,7 +3853,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
     </style>
     <div id="view-region" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" id="rgBackBtn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <button class="back-btn" id="rgBackBtn" type="button" onclick="switchView('view-settings')" aria-label="返回设置"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="rgTitle">通勤地区</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -3863,7 +3862,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
 <div id="view-guide" class="view g-view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title"><span class="gw-title-zh" lang="zh-CN">使用指南</span><span class="gw-title-en" lang="en">Using the app</span></div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4187,7 +4186,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
     <div id="view-calendar" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="calTitle">通勤日历</div>
             <button type="button" class="history-badge-entry" id="calBatchBtn" aria-expanded="false" aria-controls="calBatchPanel">批量管理</button>
         </div>
@@ -4234,7 +4233,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
     <div id="view-personalize" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <button class="back-btn" type="button" onclick="switchView('view-settings')" aria-label="返回设置"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="pzTitle">个性化</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4292,7 +4291,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
     <!-- ============ 导出数据 ============ -->
     <div id="view-export" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" id="exBackBtn" type="button" onclick="switchView('view-settings')" aria-label="返回设置">&lt;</button>
+            <button class="back-btn" id="exBackBtn" type="button" onclick="switchView('view-settings')" aria-label="返回设置"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="exTitle" data-ex-zh="通勤数据报告 导出内容" data-ex-en="Report &amp; content">通勤数据报告 导出内容</div>
             <div class="badge-counter" id="exScopeMeta" aria-label="已选导出内容"><b id="exScopeNum">5</b><span>/</span><span id="exScopeDen">6</span></div>
         </div>
@@ -4324,7 +4323,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
     </div>
     <div id="view-fare" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">车费计算器</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4364,7 +4363,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
     <div id="view-mtr" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">港铁时刻表</div>
             <div class="mtr-mode-seg ui-seg" id="mtr-mode-seg" role="tablist" aria-label="重铁或轻铁">
                 <button type="button" class="mtr-mode-btn on" data-mtr-mode="heavy" onclick="mtrSetMode('heavy')" role="tab" aria-selected="true">重铁</button>
@@ -4384,7 +4383,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
                 <div class="st-name" id="mtr-station-name">—</div>
                 <div class="st-en" id="mtr-station-en">—</div>
             </div>
-            <div class="chev" aria-hidden="true">&gt;</div>
+            <div class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 7.1 L16.6 12 L7.2 16.9"/></svg></div>
         </button>
         <div class="mtr-dir-seg" id="mtr-dir-seg"></div>
         <div id="mtr-cards"></div>
@@ -4392,7 +4391,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 
     <div id="view-bus" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">巴士时刻表</div>
             <button class="refresh-btn" id="bus-refresh" type="button" data-spin-refresh onclick="window.BusTimetable && window.BusTimetable.refresh()" title="刷新" aria-label="刷新时刻及实时到站">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4408,7 +4407,7 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
                 <div class="st-name" id="bus-station-name">—</div>
                 <div class="st-en" id="bus-station-en">—</div>
             </div>
-            <div class="chev" aria-hidden="true">&gt;</div>
+            <div class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 7.1 L16.6 12 L7.2 16.9"/></svg></div>
         </button>
         <div class="mtr-dir-seg" id="bus-dir-seg" role="group" aria-label="方向"></div>
         <div id="bus-eta-box" aria-live="polite"></div>
@@ -4661,7 +4660,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
     </style>
     <div id="view-mo-bus" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="goBack()">&lt;</button>
+            <button class="back-btn" type="button" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="mob-title">巴士时刻表</div>
             <button class="refresh-btn" id="mob-bus-refresh" type="button" data-spin-refresh onclick="window.MoTransit && window.MoTransit.refreshBus()" title="刷新" aria-label="刷新时刻及实时到站">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4677,7 +4676,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
                 <div class="st-name" id="mob-bus-station-name">—</div>
                 <div class="st-en" id="mob-bus-station-en"></div>
             </div>
-            <div class="chev" aria-hidden="true">&gt;</div>
+            <div class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 7.1 L16.6 12 L7.2 16.9"/></svg></div>
         </button>
         <div class="mtr-dir-seg" id="mob-bus-dir-seg" role="group" aria-label="方向" style="display:none"></div>
         <div id="mob-bus-eta-box" aria-live="polite"></div>
@@ -4685,7 +4684,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-mo-lrt" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="goBack()">&lt;</button>
+            <button class="back-btn" type="button" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="mol-title">轻轨时刻表</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4694,7 +4693,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-mo-lrt-map" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" id="mol-map-back" onclick="goBack()">&lt;</button>
+            <button class="back-btn" type="button" id="mol-map-back" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="mol-map-title">轻轨线路图</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4703,7 +4702,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-mo-fare" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="goBack()">&lt;</button>
+            <button class="back-btn" type="button" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="mof-title">车费计算器</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4712,7 +4711,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-ferry" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" id="ferry-back" type="button" aria-label="返回通勤" title="返回">&lt;</button>
+            <button class="back-btn" id="ferry-back" type="button" aria-label="返回通勤" title="返回"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title" id="ferry-title">渡轮时刻表</div>
             <button class="refresh-btn" type="button" data-ferry-refresh title="刷新" aria-label="刷新时刻及实时数据">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4748,7 +4747,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-weather" class="view wc-view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">今日天气详情</div>
             <div class="wc-city-seg ui-seg" id="wcCitySeg" role="tablist" aria-label="城市">
                 <button type="button" class="wc-city-btn active" data-city="sz" data-cap="weatherSz" role="tab" aria-selected="true">深圳</button>
@@ -4788,7 +4787,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
 <div id="view-fleet" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="goBack()">&lt;</button>
+            <button class="back-btn" type="button" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">预约车队的士</div>
             <div class="fleet-seg ui-seg" id="fleetSeg">
                 <button class="fleet-seg-btn active" type="button" data-cur="HKD" onclick="fleetSetCurrency('HKD')">HKD</button>
@@ -4900,7 +4899,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-game-train" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">末班车</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4919,7 +4918,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-game-chase" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">光暗穿门</div>
             <span class="back-btn-spacer"></span>
         </div>
@@ -4938,7 +4937,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-path" class="view path-scope" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" id="backBtn" aria-label="返回">&lt;</button>
+            <button class="back-btn" id="backBtn" aria-label="返回"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">通勤路径规划</div>
             <div class="day-toggle path-mode-toggle ui-seg" id="pathModeToggle" role="tablist" aria-label="去程或回程">
                 <button type="button" class="day-btn path-mode-btn active" data-path-mode="outbound" onclick="setPathMode('outbound')" role="tab" aria-selected="true">去程</button>
@@ -4956,7 +4955,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-history" class="view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="goBack()" aria-label="返回">&lt;</button>
+            <button class="back-btn" type="button" onclick="goBack()" aria-label="返回"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">通勤档案</div>
             <button type="button" class="history-badge-entry" onclick="switchView('view-badges')">通勤徽章</button>
             <div class="day-toggle history-mode-toggle ui-seg" id="historyModeToggle" role="tablist" aria-label="去程或回程">
@@ -4978,7 +4977,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 
     <div id="view-badges" class="view badges-view" style="display:none;">
         <div class="subview-header">
-            <button class="back-btn" type="button" onclick="switchView('view-history')" aria-label="返回通勤档案">&lt;</button>
+            <button class="back-btn" type="button" onclick="switchView('view-history')" aria-label="返回通勤档案"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>
             <div class="subview-title">通勤徽章</div>
             <div class="badge-counter" aria-label="已获得徽章"><b id="badgeCount">0</b><span>/</span><span id="badgeTotalCount">6</span></div>
         </div>
@@ -5160,7 +5159,6 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
   <button class="arrive" id="arriveBtn">到达</button>
 </div>
 
-<div class="toast path-scope" id="toast"></div>
 
 <div class="modal-overlay" id="settings-modal">
     <div class="modal-content">
@@ -5595,6 +5593,136 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
   window.TerminusRuntimeData = Object.freeze({
     has: function (key) { return !!present[key]; },
     get: function (key, fallback) { return root[key] !== undefined ? root[key] : fallback; }
+  });
+})();
+
+</script>
+<script data-terminus-module="src/modules/rail-itinerary.js">
+(function () {
+  'use strict';
+
+  /* Pure rail itinerary graph & line-state Dijkstra shared by FareCalc (SZ/MTR) and MoTransit (LRT).
+     State = (station, currentLine); changing lines adds a transfer penalty; walk edges connect linked
+     interchange complexes (e.g. 中环/香港) without emitting a fake line badge. No DOM/storage access. */
+  var FORBIDDEN = Object.freeze({
+    '东铁线': [['罗湖', '落马洲']],
+    '将军澳线': [['宝琳', '康城']]
+  });
+  var EXTRA = Object.freeze({
+    '东铁线': [['上水', '落马洲']],
+    '将军澳线': [['将军澳', '康城']]
+  });
+
+  function pairBlocked(forbidden, line, a, b) {
+    var list = (forbidden && forbidden[line]) || [];
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if ((p[0] === a && p[1] === b) || (p[0] === b && p[1] === a)) return true;
+    }
+    return false;
+  }
+
+  /* linesMap: { [lineName]: [stationName, ...] } (ordered stations; `line` in returned legs = map key).
+     opts: { forbidden?, extra?, walkLinks?: [[stationA, stationB], ...], stripSpaces?: boolean } */
+  function buildStationGraph(linesMap, opts) {
+    opts = opts || {};
+    var forbidden = opts.forbidden || FORBIDDEN;
+    var extra = opts.extra || EXTRA;
+    var strip = opts.stripSpaces !== false;
+    var adj = {};
+    function link(a, b, line, isWalk) {
+      if (!a || !b || a === b) return;
+      (adj[a] || (adj[a] = [])).push(isWalk ? { to: b, line: '', walk: true } : { to: b, line: line });
+      (adj[b] || (adj[b] = [])).push(isWalk ? { to: a, line: '', walk: true } : { to: a, line: line });
+    }
+    Object.keys(linesMap || {}).forEach(function (line) {
+      var arr = (linesMap[line] || []).map(function (x) {
+        x = String(x);
+        return strip ? x.replace(/\s+/g, '') : x;
+      });
+      for (var i = 0; i < arr.length - 1; i++) {
+        if (!pairBlocked(forbidden, line, arr[i], arr[i + 1])) link(arr[i], arr[i + 1], line, false);
+      }
+      (extra[line] || []).forEach(function (pair) { link(pair[0], pair[1], line, false); });
+    });
+    (opts.walkLinks || []).forEach(function (pair) { link(pair[0], pair[1], '', true); });
+    return adj;
+  }
+
+  /* Returns merged non-walk legs [{ line, from, to }], or null when from===to / unreachable.
+     Merging stops across walk edges so consecutive legs show each leg's real boarding station. */
+  function findLineLegs(adj, from, to, opts) {
+    if (!from || !to || from === to) return null;
+    if (!adj[from] || !adj[to]) return null;
+    var hop = (opts && opts.hop) || 2;
+    var firstPen = (opts && opts.firstPenalty) || 3;
+    var xferPen = (opts && opts.transferPenalty) || 16;
+    var walkCost = (opts && opts.walkCost) || 5;
+
+    var dist = {}, prev = {}, pq = [];
+    function hpPush(o) {
+      var i = pq.length; pq.push(o);
+      while (i > 0) { var p = (i - 1) >> 1; if (pq[p].d <= o.d) break; pq[i] = pq[p]; i = p; }
+      pq[i] = o;
+    }
+    function hpPop() {
+      var top = pq[0], last = pq.pop();
+      if (pq.length) {
+        var i = 0, n = pq.length;
+        while (true) {
+          var l = i * 2 + 1, r = l + 1, m = i;
+          if (l < n && pq[l].d < last.d) m = l;
+          if (r < n && pq[r].d < (m === i ? last.d : pq[l].d)) m = r;
+          if (m === i) break;
+          pq[i] = pq[m]; i = m;
+        }
+        pq[i] = last;
+      }
+      return top;
+    }
+
+    var startK = from + '\u0001';
+    dist[startK] = 0;
+    hpPush({ k: startK, s: from, ls: '', d: 0 });
+    var endK = null, guard = 0;
+    while (pq.length && guard++ < 60000) {
+      var cur = hpPop();
+      if (cur.d > dist[cur.k] + 1e-6) continue;
+      if (cur.s === to) { endK = cur.k; break; }
+      var list = adj[cur.s] || [];
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i], isW = !!e.walk;
+        var nextLs = isW ? cur.ls : e.line;
+        var pen = isW ? 0 : (cur.ls === e.line ? 0 : (cur.ls === '' ? firstPen : xferPen));
+        var nd = cur.d + (isW ? walkCost : hop) + pen, nk = e.to + '\u0001' + nextLs;
+        if (nd < (dist[nk] == null ? Infinity : dist[nk])) {
+          dist[nk] = nd;
+          prev[nk] = { pk: cur.k, fromS: cur.s, toS: e.to, line: nextLs, walk: isW };
+          hpPush({ k: nk, s: e.to, ls: nextLs, d: nd });
+        }
+      }
+    }
+    if (!endK) return null;
+
+    var steps = [], k = endK;
+    while (k && prev[k]) { steps.push(prev[k]); k = prev[k].pk; }
+    steps.reverse();
+    var merged = [], pendingWalk = false;
+    steps.forEach(function (p) {
+      if (p.walk) { pendingWalk = true; return; }
+      var last = merged[merged.length - 1];
+      if (!pendingWalk && last && last.line === p.line && last.to === p.fromS) last.to = p.toS;
+      else merged.push({ line: p.line, from: p.fromS, to: p.toS });
+      pendingWalk = false;
+    });
+    return merged.length ? merged : null;
+  }
+
+  window.TerminusRailItinerary = Object.freeze({
+    FORBIDDEN: FORBIDDEN,
+    EXTRA: EXTRA,
+    buildStationGraph: buildStationGraph,
+    findLineLegs: findLineLegs
   });
 })();
 
@@ -6104,7 +6232,8 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 加载日期…	Loading date…
 今日	Today
 明日	Tomorrow
-查询香港假期中…	Checking HK holidays…
+查询假期中…	Checking holidays…
+查询澳门假期中…	Checking Macau holidays…
 今日周末休息	Today: weekend — day off
 正常上课	School today
 停课	Suspended
@@ -6327,8 +6456,10 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 请选择主口岸	Choose a main port
 请选择备选口岸	Choose a backup port
 备选口岸不能与主口岸相同	Backup port must differ from the main port
-坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）	Format: lat, lng or lng, lat (auto-detected; e.g. 22.123, 114.123)
-坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）	Format: lat, lng or lng, lat (auto-detected; e.g. 22.000, 114.000)
+坐标格式：纬度, 经度（或经度, 纬度，自动识别）	Coordinates: lat, lng or lng, lat (auto-detected)
+行程进行中，不能切换去程/回程	Cannot switch direction during a trip
+已应用自动规划行程，请核对后再开始行程	Auto-planned route applied — review before starting
+行程进行中，不能重新规划	Cannot re-plan during a trip
 请输入合理的通勤时间	Enter a valid commute time
 住宅坐标格式有误	Invalid home coordinates
 学校坐标格式有误	Invalid school coordinates
@@ -7327,6 +7458,7 @@ JOIE 乐行	JOIE
             bootRemoteLoaded = true;
         }
         if (!hasSaved) {
+            try { fetchHoliday(); } catch (e) {}
             firstRunChecklistPending = true;
             if (!window.__operationGuideFirstRun && !window.__terminusRegionSwitchReturn) openSettings();
         }
@@ -7590,7 +7722,7 @@ JOIE 乐行	JOIE
             fade.style.display = 'block';
         }
         document.body.classList.toggle('theme-chase', theme === 'chase');
-        localStorage.setItem(window.TerminusDomain.keys.theme, theme);
+        try { localStorage.setItem(window.TerminusDomain.keys.theme, theme); } catch (e) {}
         try { if (window.Personalization && window.Personalization.syncPageTheme) window.Personalization.syncPageTheme(); } catch (e) {}
         const tc = { light: '#F5F5F7', chase: '#0B0F18' };
         const meta = document.querySelector('meta[name="theme-color"]');
@@ -7615,10 +7747,6 @@ JOIE 乐行	JOIE
             b.addEventListener('click', function () { applyTheme(b.dataset.theme, true); });
         });
     })();
-
-    function showError(id, msg) {
-        /* 表单错误统一由 saveSettings 汇总后用 Toast 提示 */
-    }
 
     function clearErrors() {
         document.querySelectorAll('.input-error').forEach(el => {
@@ -7689,19 +7817,19 @@ JOIE 乐行	JOIE
         clearErrors();
 
         const errors = [];
-        if (!origin) { showError('err-origin', '请输入住宅名称'); errors.push('请输入住宅名称'); }
-        if (!destination) { showError('err-destination', '请输入学校名称'); errors.push('请输入学校名称'); }
-        if (!schoolTime) { showError('err-school-time', '请选择上课时间'); errors.push('请选择上课时间'); }
-        if (!baseTimeRaw || isNaN(baseTime) || baseTime < 10 || baseTime > 300) { showError('err-base-time', '请输入 10–300 分钟之间的通勤时间'); errors.push('请输入合理的通勤时间'); }
+        if (!origin) { errors.push('请输入住宅名称'); }
+        if (!destination) { errors.push('请输入学校名称'); }
+        if (!schoolTime) { errors.push('请选择上课时间'); }
+        if (!baseTimeRaw || isNaN(baseTime) || baseTime < 10 || baseTime > 300) { errors.push('请输入合理的通勤时间'); }
         if (portsRequired) {
-            if (!mainPort) { showError('err-main-port', '请选择主口岸'); errors.push('请选择主口岸'); }
-            if (!backupPort) { showError('err-backup-port', '请选择备选口岸'); errors.push('请选择备选口岸'); }
-            else if (backupPort === mainPort) { showError('err-backup-port', '备选口岸不能与主口岸相同'); errors.push('备选口岸不能与主口岸相同'); }
+            if (!mainPort) { errors.push('请选择主口岸'); }
+            if (!backupPort) { errors.push('请选择备选口岸'); }
+            else if (backupPort === mainPort) { errors.push('备选口岸不能与主口岸相同'); }
         }
         const originCoord = normCoord(originCoordRaw);
-        if (originCoordRaw && !originCoord) { showError('err-origin-coord', '坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）'); errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.123, 114.123）'); }
+        if (originCoordRaw && !originCoord) { errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别）'); }
         const destinationCoord = normCoord(destinationCoordRaw);
-        if (destinationCoordRaw && !destinationCoord) { showError('err-destination-coord', '坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）'); errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别；如 22.000, 114.000）'); }
+        if (destinationCoordRaw && !destinationCoord) { errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别）'); }
         if (originCoord) { const el = document.getElementById('input-origin-coord'); if (el) el.value = originCoord; }
         if (destinationCoord) { const el = document.getElementById('input-destination-coord'); if (el) el.value = destinationCoord; }
 
@@ -7710,10 +7838,16 @@ JOIE 乐行	JOIE
             return;
         }
 
-        userConfig = portsRequired
+        var nextConfig = portsRequired
             ? { origin, destination, schoolTime, baseTime, mainPort, backupPort, originCoord, destinationCoord }
             : { origin, destination, schoolTime, baseTime, originCoord, destinationCoord };
-        localStorage.setItem(window.TerminusDomain.keys.config, JSON.stringify(userConfig));
+        try {
+            localStorage.setItem(window.TerminusDomain.keys.config, JSON.stringify(nextConfig));
+        } catch (e) {
+            try { window.__terminusStorageFail(); } catch (e2) { showToast('保存失败，请清理存储空间后重试'); }
+            return;
+        }
+        userConfig = nextConfig;
         if (window.OmMap && window.OmMap.syncConfig) window.OmMap.syncConfig();
         closeSettings();
         renderUI();
@@ -8154,7 +8288,10 @@ JOIE 乐行	JOIE
         }
 
         if (holidayData.loading) {
-            text.textContent = isEn ? 'Checking HK holidays…' : '查询香港假期中…';
+            const isMoMode = !!(window.TerminusDomain && window.TerminusDomain.modeId === 'mo');
+            text.textContent = isEn
+                ? ('Checking ' + (isMoMode ? 'Macau' : 'HK') + ' holidays…')
+                : ('查询' + (isMoMode ? '澳门' : '香港') + '假期中…');
             setHolidayDot(dot, 'gray', targetDate);
             return;
         }
@@ -8833,10 +8970,13 @@ JOIE 乐行	JOIE
     }
 
     function isTodaySchoolDay() {
-        if (holidayData.loading || warningData.loading) return false;
         const today = new Date();
+        // 用户手动覆盖为上学时（或覆盖后判定为上学且非默认休息日），不被天气/假期接口加载中状态卡死。
+        const manualSchool = (typeof calendarSchoolOverrideFor === 'function' && calendarSchoolOverrideFor(today) === true)
+            || (calendarHasDifferentSchool(today) && isSchoolDay(today));
+        if (!manualSchool && (holidayData.loading || warningData.loading)) return false;
         // 假期数据过期时，只有个人明确覆盖为“正常上学”才允许判定上学。
-        if (holidayData.stale && !calendarHasDifferentSchool(today)) return false;
+        if (holidayData.stale && !manualSchool && !calendarHasDifferentSchool(today)) return false;
         return isSchoolDay(today) && !warningData.suspended;
     }
 
@@ -9414,30 +9554,46 @@ JOIE 乐行	JOIE
         } catch (e) { return 0; }
     }
 
-    /* 冷启动时用历史档案批量回放预热：攒了几天档案的人，开引擎就已是「已学习 N 次」 */
-    // v2 使用本地 trip log 冷启动；旧档案没有特征快照，不回放。
-    function warmStartEngine() { return; }
+    /* 冷启动预热：仅当尚未训练过（samples===0）时回放最近最多 20 条早间日志一次，持久化计数后不再重复回放 */
+    function warmStartEngine() {
+        try {
+            if (!engineEnabled || engineSamples > 0) return;
+            const rows = (tripLogs || []).filter(function (l) {
+                return l && l.kind === 'commute' && l.dir === 'morning' && l.context && isFinite(l.actual) && l.actual > 0 && l.actual <= 300 && l.baseline != null && isFinite(l.baseline);
+            }).slice(-20);
+            if (!rows.length) return;
+            let count = 0;
+            rows.forEach(function (l) {
+                const target = l.actual - l.baseline;
+                if (Math.abs(target) > 60) return;
+                engine.train(buildAFeatures(l.context, l.baseline), target);
+                count++;
+            });
+            if (count > 0) {
+                engineSamples = count;
+                engine.saveWeights();
+                try { localStorage.setItem(window.TerminusDomain.keys.edgeMeta, JSON.stringify({ samples: engineSamples })); } catch (e) {}
+            }
+        } catch (e) {}
+    }
 
-    class LocalInferenceEngine {
-        constructor() { this.initWeights(); }
+    // A/B 共用的端侧 Tiny MLP：1 隐层 ReLU + 线性输出，在线 SGD；存储键运行时动态读取以跟随地区切换
+    class TinyMLP {
+        constructor(cfg) { this.cfg = cfg; this.initWeights(); }
         initWeights() {
-            // 近零初始化：W2/b2 从 0 起步 → 初始输出≈0，等同静态公式，逐步长出手感
-            this.W1 = new Float32Array(EDGE_IN * EDGE_HIDDEN);
-            this.b1 = new Float32Array(EDGE_HIDDEN);
-            this.W2 = new Float32Array(EDGE_HIDDEN);
+            this.W1 = new Float32Array(this.cfg.inSize * this.cfg.hiddenSize);
+            this.b1 = new Float32Array(this.cfg.hiddenSize);
+            this.W2 = new Float32Array(this.cfg.hiddenSize);
             this.b2 = new Float32Array(1);
             for (let i = 0; i < this.W1.length; i++) this.W1[i] = (Math.random() - 0.5) * 0.1;
-            for (let i = 0; i < this.W2.length; i++) this.W2[i] = 0;
-            for (let i = 0; i < this.b1.length; i++) this.b1[i] = 0;
-            this.b2[0] = 0;
         }
         loadWeights() {
             try {
-                const raw = JSON.parse(localStorage.getItem(window.TerminusDomain.keys.edgeWeights) || 'null');
-                if (!raw || raw.version !== '1.0') return false;
-                if (!Array.isArray(raw.W1) || raw.W1.length !== EDGE_IN * EDGE_HIDDEN) return false;
-                if (!Array.isArray(raw.b1) || raw.b1.length !== EDGE_HIDDEN) return false;
-                if (!Array.isArray(raw.W2) || raw.W2.length !== EDGE_HIDDEN) return false;
+                const raw = JSON.parse(localStorage.getItem(window.TerminusDomain.keys[this.cfg.keyName]) || 'null');
+                if (!raw || raw.version !== this.cfg.version) return false;
+                if (!Array.isArray(raw.W1) || raw.W1.length !== this.cfg.inSize * this.cfg.hiddenSize) return false;
+                if (!Array.isArray(raw.b1) || raw.b1.length !== this.cfg.hiddenSize) return false;
+                if (!Array.isArray(raw.W2) || raw.W2.length !== this.cfg.hiddenSize) return false;
                 if (!Array.isArray(raw.b2) || raw.b2.length !== 1) return false;
                 this.W1 = new Float32Array(raw.W1);
                 this.b1 = new Float32Array(raw.b1);
@@ -9448,51 +9604,52 @@ JOIE 乐行	JOIE
         }
         saveWeights() {
             try {
-                localStorage.setItem(window.TerminusDomain.keys.edgeWeights, JSON.stringify({
-                    version: '1.0',
+                localStorage.setItem(window.TerminusDomain.keys[this.cfg.keyName], JSON.stringify({
+                    version: this.cfg.version,
                     W1: Array.from(this.W1), b1: Array.from(this.b1),
                     W2: Array.from(this.W2), b2: Array.from(this.b2)
                 }));
             } catch (e) {}
         }
         forward(inputs) {
-            const h = new Float32Array(EDGE_HIDDEN);
-            for (let j = 0; j < EDGE_HIDDEN; j++) {
+            const h = new Float32Array(this.cfg.hiddenSize);
+            for (let j = 0; j < this.cfg.hiddenSize; j++) {
                 let sum = this.b1[j];
-                for (let i = 0; i < EDGE_IN; i++) sum += this.W1[i * EDGE_HIDDEN + j] * inputs[i];
+                for (let i = 0; i < this.cfg.inSize; i++) sum += this.W1[i * this.cfg.hiddenSize + j] * inputs[i];
                 h[j] = sum > 0 ? sum : 0;
             }
             let out = this.b2[0];
-            for (let j = 0; j < EDGE_HIDDEN; j++) out += this.W2[j] * h[j];
+            for (let j = 0; j < this.cfg.hiddenSize; j++) out += this.W2[j] * h[j];
             return out;
         }
         predict(inputs) {
             const raw = this.forward(inputs);
             if (!isFinite(raw)) return 0;
-            return Math.max(-15, Math.min(60, raw));
+            return Math.max(this.cfg.minOut, Math.min(this.cfg.maxOut, raw));
         }
         train(inputs, target) {
-            const pre = new Float32Array(EDGE_HIDDEN);
-            const h = new Float32Array(EDGE_HIDDEN);
-            for (let j = 0; j < EDGE_HIDDEN; j++) {
+            const pre = new Float32Array(this.cfg.hiddenSize);
+            const h = new Float32Array(this.cfg.hiddenSize);
+            for (let j = 0; j < this.cfg.hiddenSize; j++) {
                 let sum = this.b1[j];
-                for (let i = 0; i < EDGE_IN; i++) sum += this.W1[i * EDGE_HIDDEN + j] * inputs[i];
+                for (let i = 0; i < this.cfg.inSize; i++) sum += this.W1[i * this.cfg.hiddenSize + j] * inputs[i];
                 pre[j] = sum;
                 h[j] = sum > 0 ? sum : 0;
             }
             let out = this.b2[0];
-            for (let j = 0; j < EDGE_HIDDEN; j++) out += this.W2[j] * h[j];
+            for (let j = 0; j < this.cfg.hiddenSize; j++) out += this.W2[j] * h[j];
 
             const dOut = 2 * (out - target);
-            for (let j = 0; j < EDGE_HIDDEN; j++) {
-                const dh = dOut * this.W2[j] * (pre[j] > 0 ? 1 : 0);   // 用更新前的 W2 回传
-                this.W2[j] -= EDGE_LR * dOut * h[j];
-                this.b1[j] -= EDGE_LR * dh;
-                for (let i = 0; i < EDGE_IN; i++) {
-                    this.W1[i * EDGE_HIDDEN + j] -= EDGE_LR * dh * inputs[i];
+            for (let j = 0; j < this.cfg.hiddenSize; j++) {
+                const w2old = this.W2[j];
+                const dh = dOut * w2old * (pre[j] > 0 ? 1 : 0);
+                for (let i = 0; i < this.cfg.inSize; i++) {
+                    this.W1[i * this.cfg.hiddenSize + j] -= this.cfg.lr * dh * inputs[i];
                 }
+                this.b1[j] -= this.cfg.lr * dh;
+                this.W2[j] -= this.cfg.lr * dOut * h[j];
             }
-            this.b2[0] -= EDGE_LR * dOut;
+            this.b2[0] -= this.cfg.lr * dOut;
 
             if (this._hasNaN()) { this.initWeights(); return 0; }
             return out - target;
@@ -9504,6 +9661,12 @@ JOIE 乐行	JOIE
             return !isFinite(this.b2[0]);
         }
         reset() { this.initWeights(); }
+    }
+
+    class LocalInferenceEngine extends TinyMLP {
+        constructor() {
+            super({ inSize: EDGE_IN, hiddenSize: EDGE_HIDDEN, lr: EDGE_LR, minOut: -15, maxOut: 60, keyName: 'edgeWeights', version: '1.0' });
+        }
     }
 
     const engine = new LocalInferenceEngine();
@@ -9636,6 +9799,21 @@ JOIE 乐行	JOIE
         }
         return null;
     }
+    // 条件中位数只在匹配了对应特征层级时才自带该惩罚：weatherTier 未匹配 (level>=2) 补静态雨天惩罚；portLevel 未匹配 (level!==0) 补静态口岸惩罚
+    function commuteWeatherPenaltyForCtx(ctx) {
+        const t = (ctx && typeof ctx.weatherTier === 'number') ? ctx.weatherTier : 0;
+        return RAIN_TIER_PENALTY[t] || 0;
+    }
+    function commutePortPenaltyForLevel(levelCode) {
+        if (typeof levelCode !== 'number' || levelCode < 0) return 0;
+        return portStatus(levelCode).penalty || 0;
+    }
+    function effectiveCommuteBaseline(ctx, baseObj) {
+        if (!baseObj || baseObj.value == null || !isFinite(baseObj.value)) return null;
+        const wAdd = baseObj.level >= 2 ? commuteWeatherPenaltyForCtx(ctx) : 0;
+        const pAdd = baseObj.level !== 0 ? commutePortPenaltyForLevel(ctx ? ctx.portLevel : null) : 0;
+        return { value: baseObj.value + wAdd + pAdd, raw: baseObj.value, weatherAdd: wAdd, portAdd: pAdd, level: baseObj.level, sampleCount: baseObj.sampleCount };
+    }
     function captureCommuteDeparture(dir){
         try {
             const ctx = buildCommuteContext(dir, new Date());
@@ -9670,18 +9848,20 @@ JOIE 乐行	JOIE
     function alphaFor(n){
         return n > 0 ? Math.min(0.45, 0.45 * (1 - Math.exp(-n / 20))) : 0;
     }
-    function predictA(ctx, baseline){
+    function predictA(ctx, baseObj){
+        const eff = effectiveCommuteBaseline(ctx, baseObj);
+        const baseline = eff ? eff.value : null;
         const features = buildAFeatures(ctx, baseline);
         const residual = engine.predict(features);
         const alpha = alphaFor(engineSamples);
-        return { residual: residual, alpha: alpha, final: baseline + alpha * residual, features: features };
+        return { residual: residual, alpha: alpha, final: baseline == null ? null : baseline + alpha * residual, features: features, baseline: baseline };
     }
 
     // ============ MLP-B：口岸分段模型 + GPS 围栏（与 MLP-A 完全独立） ============
     // Plan C: one shared net, explicit direction interactions instead of two models.
     const PORT_IN = 11, PORT_HIDDEN = 6;
     const PORT_W_MAX_PER_DIR = 100;
-    // 原 0.01 相对 20–30 分钟的目标尺度过小，b2 每步只增约 0.5，几十条样本都追不上
+    // 学习率 0.05：目标是「实际 − 基线」残差（常在 ±20 分钟内），兼顾收敛速度与稳定
     const PORT_LR = 0.05;
     const PORT_TRIGGER_M = 300;
     const PORT_ACC_MAX = 300;
@@ -9694,75 +9874,9 @@ JOIE 乐行	JOIE
     // 已超时仍要给一个保底，避免明明还在路上却显示“现在”
     const PORT_REST_FLOOR_MIN = 2;
     // 当天关过定位后全天停算（跨天自动解除）
-    class PortInferenceEngine {
-        constructor() { this.initWeights(); }
-        initWeights() {
-            this.W1 = new Float32Array(PORT_IN * PORT_HIDDEN);
-            this.b1 = new Float32Array(PORT_HIDDEN);
-            this.W2 = new Float32Array(PORT_HIDDEN);
-            this.b2 = new Float32Array(1);
-            for (let i = 0; i < this.W1.length; i++) this.W1[i] = (Math.random() - 0.5) * 0.1;
-            for (let i = 0; i < this.W2.length; i++) this.W2[i] = 0;
-        }
-        loadWeights() {
-            try {
-                const raw = JSON.parse(localStorage.getItem(window.TerminusDomain.keys.portWeights) || 'null');
-                if (!raw || raw.version !== '2.0') return false;
-                if (!Array.isArray(raw.W1) || raw.W1.length !== PORT_IN * PORT_HIDDEN) return false;
-                if (!Array.isArray(raw.b1) || raw.b1.length !== PORT_HIDDEN) return false;
-                if (!Array.isArray(raw.W2) || raw.W2.length !== PORT_HIDDEN) return false;
-                if (!Array.isArray(raw.b2) || raw.b2.length !== 1) return false;
-                this.W1 = new Float32Array(raw.W1);
-                this.b1 = new Float32Array(raw.b1);
-                this.W2 = new Float32Array(raw.W2);
-                this.b2 = new Float32Array(raw.b2);
-                return true;
-            } catch (e) { return false; }
-        }
-        saveWeights() {
-            try {
-                localStorage.setItem(window.TerminusDomain.keys.portWeights, JSON.stringify({
-                    version: '2.0',
-                    W1: Array.from(this.W1), b1: Array.from(this.b1),
-                    W2: Array.from(this.W2), b2: Array.from(this.b2)
-                }));
-            } catch (e) {}
-        }
-        forward(inputs) {
-            const h = new Float32Array(PORT_HIDDEN);
-            for (let j = 0; j < PORT_HIDDEN; j++) {
-                let sum = this.b1[j];
-                for (let i = 0; i < PORT_IN; i++) sum += this.W1[i * PORT_HIDDEN + j] * inputs[i];
-                h[j] = sum > 0 ? sum : 0;
-            }
-            let out = this.b2[0];
-            for (let j = 0; j < PORT_HIDDEN; j++) out += this.W2[j] * h[j];
-            return out;
-        }
-        predict(inputs) {
-            const raw = this.forward(inputs);
-            return isFinite(raw) ? Math.max(0, Math.min(300, raw)) : 0;
-        }
-        train(inputs, target) {
-            const pre = new Float32Array(PORT_HIDDEN);
-            const h = new Float32Array(PORT_HIDDEN);
-            for (let j = 0; j < PORT_HIDDEN; j++) {
-                let sum = this.b1[j];
-                for (let i = 0; i < PORT_IN; i++) sum += this.W1[i * PORT_HIDDEN + j] * inputs[i];
-                pre[j] = sum;
-                h[j] = sum > 0 ? sum : 0;
-            }
-            let out = this.b2[0];
-            for (let j = 0; j < PORT_HIDDEN; j++) out += this.W2[j] * h[j];
-            const dOut = 2 * (out - target);
-            const oldW2 = Array.from(this.W2);
-            for (let j = 0; j < PORT_HIDDEN; j++) {
-                const dh = dOut * oldW2[j] * (pre[j] > 0 ? 1 : 0);
-                for (let i = 0; i < PORT_IN; i++) this.W1[i * PORT_HIDDEN + j] -= PORT_LR * dh * inputs[i];
-                this.b1[j] -= PORT_LR * dh;
-                this.W2[j] -= PORT_LR * dOut * h[j];
-            }
-            this.b2[0] -= PORT_LR * dOut;
+    class PortInferenceEngine extends TinyMLP {
+        constructor() {
+            super({ inSize: PORT_IN, hiddenSize: PORT_HIDDEN, lr: PORT_LR, minOut: 0, maxOut: 300, keyName: 'portWeights', version: '2.0' });
         }
     }
 
@@ -9964,6 +10078,9 @@ JOIE 乐行	JOIE
     }
 
     // 主/备口岸都参与；300m 内取最近的一个，避免近距口岸记错
+    function portModelEnabled() {
+        try { return !!(window.TerminusDomain && window.TerminusDomain.mode.ports && window.TerminusDomain.mode.ports.enabled); } catch (e) { return false; }
+    }
     function portFenceTargets() {
         const main = userConfig.mainPort || '深圳湾口岸';
         const list = [];
@@ -9974,8 +10091,8 @@ JOIE 乐行	JOIE
     }
 
     function checkPortGeofence(lat, lon, acc, speed, now) {
-        // 口岸属于学习引擎的子引擎：总开关关闭时整条链路不工作
-        if (!engineEnabled || !portFenceOn) return;
+        // 口岸属于学习引擎的子引擎：总开关关闭或非跨境模式时整条链路不工作
+        if (!engineEnabled || !portFenceOn || !portModelEnabled()) return;
         const trip = activePortTrip();
         if (!trip) return;
         // 精度必须是有效数字且 <300m；null 不再放行
@@ -9993,6 +10110,7 @@ JOIE 乐行	JOIE
     }
 
     function onPortArrival(port, now, acc, tripId, dir) {
+        if (!engineEnabled || !portModelEnabled()) return;
         const start = tripId;
         if (!start) return;
         if (portSampledTrip(tripId, dir)) return;
@@ -10110,16 +10228,6 @@ JOIE 乐行	JOIE
         else stopGlobalWatch();
     }
 
-    function portQueuePrediction(dir, dateObj) {
-        const port = userConfig.mainPort || '深圳湾口岸';
-        let cong = portCongestionNow(port, dir);
-        if (cong == null) cong = portTidalFallback(port, (dateObj || new Date()).getHours(), dir);
-        const ctx = buildPortContext(dir, port, dateObj || new Date(), cong);
-        const baseObj = conditionalMedian('port', ctx);
-        const baseline = baseObj ? baseObj.value : portColdEstimate(dir);
-        if (baseline == null) return null;
-        return baseline + portAlphaFor(dir) * portEngine.predict(portFeatureVec(port, cong, dir, dateObj));
-    }
     // 冷启动估值：只取「同口岸 + 同方向」的样本中位数，不足则返回 null
     function portColdEstimate(dir) {
         const port = userConfig.mainPort || '深圳湾口岸';
@@ -10132,7 +10240,7 @@ JOIE 乐行	JOIE
         return n % 2 ? arr[(n - 1) / 2] : (arr[n / 2 - 1] + arr[n / 2]) / 2;
     }
     function computePortEta() {
-        if (!engineEnabled || !portFenceOn) return null;
+        if (!engineEnabled || !portFenceOn || !portModelEnabled()) return null;
         if (portGpsOffToday()) return null;          // 当天关过定位：全天不再推算
         if (!isCommuting()) return null;             // 到校/到家后不再显示口岸 ETA
         const active = activePortTrip();
@@ -10378,31 +10486,35 @@ JOIE 乐行	JOIE
     // ===== 训练入口：保存记录时调用（优雅降级：数据不完整 → 静默跳过，绝不报错）=====
     function trainEngineOnTrip(duration, dateObj, isReturn, silent) {
         try {
+            if (!engineEnabled) { pendingCommute = null; return; }
             if (!isFinite(duration) || duration <= 0) return;
             const dir = isReturn ? 'evening' : 'morning';
             const pending = (pendingCommute && pendingCommute.dir === dir) ? pendingCommute : null;
             const ctx = pending ? pending.context : buildCommuteContext(dir, dateObj || new Date());
             const baseObj = pending ? pending.baseline : conditionalMedian('commute', ctx);
+            const eff = effectiveCommuteBaseline(ctx, baseObj);
+            const baselineVal = eff ? eff.value : null;
             const outTs = pending ? pending.outTs : ((dateObj ? dateObj.getTime() : Date.now()));
             const inTs = outTs + Math.max(1, duration) * 60000;
             let entry = {
                 version: 1, kind: 'commute', tripId: outTs, dir: dir,
                 outTs: outTs, inTs: inTs, actual: duration,
-                context: ctx, baseline: baseObj ? baseObj.value : null,
+                context: ctx, baseline: baselineVal, baselineRaw: baseObj ? baseObj.value : null,
                 baselineLevel: baseObj ? baseObj.level : -1,
                 baselineSamples: baseObj ? baseObj.sampleCount : 0,
                 mlpResidual: null, alpha: 0,
-                final: baseObj ? baseObj.value : null,
+                final: baselineVal,
                 modelVersion: 2, createdAt: inTs
             };
-            if (baseObj) {
-                const features = buildAFeatures(ctx, baseObj.value);
+            // 只有早间样本训练 MLP-A 并计入 alpha 样本数；晚间只沉淀基线日志，不推高早高峰权重混合比
+            if (!isReturn && dir === 'morning' && baselineVal != null) {
+                const features = buildAFeatures(ctx, baselineVal);
                 const predicted = engine.predict(features);
-                const target = duration - baseObj.value;
+                const target = duration - baselineVal;
                 const alpha = alphaFor(engineSamples);
                 entry.mlpResidual = predicted;
                 entry.alpha = alpha;
-                entry.final = baseObj.value + alpha * predicted;
+                entry.final = baselineVal + alpha * predicted;
                 if (Math.abs(target - predicted) <= 45) {
                     engine.train(features, target);
                     engine.saveWeights();
@@ -10601,22 +10713,23 @@ JOIE 乐行	JOIE
 
         // 条件中位数 + 45% MLP 残差；无基线时回退静态公式
         const isTodayPlan = getEffectiveDay() === 'today';
-        const weatherPenalty = isTodayPlan
-            ? RAIN_TIER_PENALTY[rainTier(weatherData.shenzhen && weatherData.shenzhen.weatherCode)]
-            : RAIN_TIER_PENALTY[rainTierFromProb(weatherData.szTomorrowRainProb)];
-        const portPenalty = isTodayPlan ? getPortPenalty() : 0;
-        const staticPenalty = weatherPenalty + portPenalty;
         const ctxA = buildCommuteContext('morning', targetDate);
+        const weatherPenalty = isTodayPlan
+            ? commuteWeatherPenaltyForCtx(ctxA)
+            : RAIN_TIER_PENALTY[rainTierFromProb(weatherData.szTomorrowRainProb)];
+        const portPenalty = isTodayPlan ? getPortPenalty() : commutePortPenaltyForLevel(ctxA.portLevel);
+        const staticPenalty = weatherPenalty + portPenalty;
         const baseObj = conditionalMedian('commute', ctxA);
+        const effBase = effectiveCommuteBaseline(ctxA, baseObj);
         let aiResidual = null;
         let totalCommuteTime;
-        if (baseObj) {
+        if (effBase) {
             if (engineEnabled && engineSamples > 0) {
-                const pred = predictA(ctxA, baseObj.value);
+                const pred = predictA(ctxA, baseObj);
                 aiResidual = pred.residual;
                 totalCommuteTime = pred.final;
             } else {
-                totalCommuteTime = baseObj.value;
+                totalCommuteTime = effBase.value;
             }
         } else {
             totalCommuteTime = Number(userConfig.baseTime) + staticPenalty;
@@ -10687,6 +10800,27 @@ JOIE 乐行	JOIE
         navDirection = 'back';
         switchView('view-' + lastMainTab);
     }
+
+    // Android 硬件返回：先关路径规划内部浮层，再关通用弹窗，再回主 Tab；首页返回 false 由原生最小化
+    window.__terminusHandleBack = function () {
+        try {
+            if (window.PathApp && typeof window.PathApp.closeOverlays === 'function' && window.PathApp.closeOverlays()) return true;
+        } catch (e) {}
+        var fp = document.getElementById('farePickerOverlay');
+        if (fp && fp.classList.contains('show')) { fp.click(); return true; }
+        var actives = Array.prototype.slice.call(document.querySelectorAll('.modal-overlay.active'));
+        if (actives.length) {
+            var top = actives[actives.length - 1];
+            if (top.id === 'checklist-action-modal') return true; // 强制打卡层不响应返回，避免漏记出门
+            top.click();
+            return true;
+        }
+        if (document.body.classList.contains('subview')) {
+            try { goBack(); } catch (e) {}
+            return true;
+        }
+        return false;
+    };
 
     /* Secondary headers: keep the page title when it fits completely; hide it
        only when measurement shows it would wrap, truncate or push controls out. */
@@ -11884,7 +12018,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const el = document.getElementById('bus-route-select');
         if (!el) return;
         const opLabel = busOpDisplay(busState.op);
-        el.innerHTML = `<span class="bus-route-op-dot" style="--c:${timetableOperatorColor(busState.op)}"></span><span class="bus-route-no">${escapeHtml(busState.route)}</span><span class="bus-route-op">${escapeHtml(opLabel)}</span><span class="bus-route-chev" aria-hidden="true">&gt;</span>`;
+        el.innerHTML = `<span class="bus-route-op-dot" style="--c:${timetableOperatorColor(busState.op)}"></span><span class="bus-route-no">${escapeHtml(busState.route)}</span><span class="bus-route-op">${escapeHtml(opLabel)}</span><span class="bus-route-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 7.1 L16.6 12 L7.2 16.9"/></svg></span>`;
         el.setAttribute('aria-label', busIsEn() ? `Select route, current ${opLabel} ${busState.route}` : `选择线路，当前 ${opLabel} ${busState.route}`);
     }
     function renderBusStation() {
@@ -12699,19 +12833,20 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     let currentNoteDate = null;
     let toastTimer = null;
 
-    function showToast(msg) {
+    function showToast(msg, ms) {
         const el = document.getElementById('tx-toast');
         if (!el) return;
         let s = String(msg == null ? '' : msg);
         if (LANG === 'en') s = translateText(s);
         if (window.TerminusRole) s = (LANG === 'en') ? TerminusRole.en(s) : TerminusRole.zh(s);
+        const dur = Number(ms);
         el.textContent = s;
         el.style.opacity = '1';
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
             el.style.opacity = '0';
             toastTimer = null;
-        }, 2000);
+        }, dur > 0 && isFinite(dur) ? dur : 2000);
     }
     window.__terminusStorageFail = function () {
         try { showToast('本机存储空间不足，本次修改未保存'); } catch (e) {}
@@ -14900,8 +15035,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     function loadRates() {
         if (!window.fetch) return;
-        fetch('https://api.frankfurter.dev/v1/latest?base=HKD&symbols=CNY,USD', { cache: 'no-store' })
-            .then(function (res) { return res.json(); })
+        window.fetchJSON('https://api.frankfurter.dev/v1/latest?base=HKD&symbols=CNY,USD', { cache: 'no-store' }, 10000)
             .then(function (json) {
                 if (!json || !json.rates) return;
                 if (typeof json.rates.CNY === 'number') HK_RATES.CNY = json.rates.CNY;
@@ -16087,10 +16221,7 @@ function readStopCache(){
 }
 function writeStopCache(o){ try{ localStorage.setItem(window.TerminusDomain.keys.pathBusStops, JSON.stringify(o)); }catch(e){} }
 function fetchJSON(url){
-  return fetch(url, { cache:'no-store' }).then(r => {
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  });
+  return window.fetchJSON(url, { cache:'no-store' }, 10000);
 }
 async function fetchKmbStops(route){
   const ids = [];
@@ -16662,19 +16793,26 @@ document.getElementById('segmentFareBtn').addEventListener('click', openSegmentF
   el.addEventListener('input', updateSegmentActions);
 });
 document.getElementById('backBtn').addEventListener('click', ()=>{ if(window.goBack) window.goBack(); else if(window.switchView) window.switchView('view-commute'); });
-let toastTimer = null;
 function toast(msg){
-  if(typeof window.showToast === 'function'){ window.showToast(msg); return; }
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+  if(typeof window.showToast === 'function') window.showToast(msg);
 }
 window.addEventListener('resize', function(){ if(document.getElementById('sheet').classList.contains('show')) animateSheetHeight(); });
 setInterval(tickLive, 1000);
 (function initPathMode(){ var m="outbound"; try{ if(localStorage.getItem(window.TerminusDomain.keys.pathMode)==="return") m="return"; }catch(e){} load(m); })();
 render();
 window.PathApp = {
+  closeOverlays: function(){
+    var closed = false;
+    var lm = document.getElementById('lineModal');
+    if (lm && lm.classList.contains('show')) { closeLineModal(); closed = true; }
+    var pk = document.getElementById('pathPicker');
+    if (pk && pk.classList.contains('show')) { closePicker(); closed = true; }
+    var sh = document.getElementById('sheet');
+    if (sh && sh.classList.contains('show')) { closeSheet(); closed = true; }
+    var ov = document.getElementById('overlay');
+    if (!closed && ov && ov.classList.contains('show')) { ov.classList.remove('show'); closed = true; }
+    return closed;
+  },
   enter: function(){ if(!live) load(pathMode); render(); syncPathModeUI(); },
   onRegionSwitch: function(){
     live = null;
@@ -16958,6 +17096,36 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   function lineBadge(name,color){
     return '<span class="fare-line"><span class="fare-line-dot" style="--c:' + (color||'#888') + '"></span>' + name + '</span>';
   }
+  // 分段乘车指引复用共享轨道图模块 TerminusRailItinerary（src/modules/rail-itinerary.js）
+  var metroItinGraphs = {};
+  function metroItinGraph(net){
+    if (metroItinGraphs[net]) return metroItinGraphs[net];
+    var RI = window.TerminusRailItinerary;
+    var src = (window.ROUTE_LINES && window.ROUTE_LINES[net === 'sz' ? 'sz' : 'hk']) || {};
+    var adj = RI.buildStationGraph(src, { walkLinks: net === 'sz' ? [] : [['中环', '香港']] });
+    metroItinGraphs[net] = adj;
+    return adj;
+  }
+  function findMetroLegs(net, from, to){
+    return window.TerminusRailItinerary.findLineLegs(metroItinGraph(net), from, to);
+  }
+  function metroItinBadge(line){
+    if (state.network === 'sz') return lineBadge(szLineName(line), SZ_COLORS[line] || '#888');
+    var lines = (typeof MTR_DATA !== 'undefined' && MTR_DATA.lines) || {};
+    for (var k in lines) {
+      if (lines[k].name === line) return lineBadge(isEn() ? (lines[k].en || line) : line, lines[k].color);
+    }
+    return lineBadge(line, '#888');
+  }
+  function metroItineraryHtml(net, fromName, toName){
+    var legs = findMetroLegs(net, fromName, toName);
+    if (!legs) return '<span>' + stationDisplay(fromName) + '</span><span class="arrow">→</span><span>' + stationDisplay(toName) + '</span>';
+    var html = '';
+    legs.forEach(function(leg, idx){
+      html += '<span>' + stationDisplay(idx === 0 ? fromName : leg.from) + '</span>' + metroItinBadge(leg.line) + '<span class="arrow">→</span>';
+    });
+    return html + '<span>' + stationDisplay(toName) + '</span>';
+  }
   function stationBadges(st){
     if(!st) return '';
     if(state.network === 'nlb'){
@@ -17229,12 +17397,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     }
     if(total == null){ renderEmpty(); return; }
     $('fareAmount').innerHTML = '<small>'+unit+'</small>'+fmt(total);
-    var f = byName(state.from), t = byName(state.to);
-    var AL = mtrLine('AEL');
-    var ab = lineBadge(AL.name, AL.color);
-    var fromBadges = (ael && (isAelExclusive(state.from) || AEL_NAMES.indexOf(state.from) >= 0)) ? ab : stationBadges(f);
-    var toBadges = (ael && (isAelExclusive(state.to) || AEL_NAMES.indexOf(state.to) >= 0)) ? ab : stationBadges(t);
-    $('fareRoute').innerHTML = '<span>'+stationDisplay(state.from)+'</span>'+fromBadges+'<span class="arrow">→</span>'+toBadges+'<span>'+stationDisplay(state.to)+'</span>';
+    $('fareRoute').innerHTML = metroItineraryHtml(state.network, state.from, state.to);
     rows.push({k:T('应付','Total'),v:unit+fmt(total),total:true});
     $('fareBreakdown').innerHTML = rows.map(function(r){
       return '<div class="fare-break-row'+(r.total?' total':'')+'"><span>'+r.k+'</span><b>'+r.v+'</b></div>';
@@ -17445,13 +17608,30 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   if (!('serviceWorker' in navigator)) return;
   var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!secure) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var swReloading = false;
+  // Reload once when an updating SW takes control so an upgraded app/PWA never stays on the
+  // old cached HTML for the whole session. First-time install (hadController=false) does not reload.
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) { hadController = true; return; }
+    if (swReloading) return;
+    try {
+      var key = 'terminus_sw_reloaded_' + (window.TERMINUS_SHELL_VERSION || '');
+      if (sessionStorage.getItem(key) === '1') return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) {}
+    swReloading = true;
+    window.location.reload();
+  });
   window.addEventListener('load', function () {
     try {
       if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(function () {});
       }
     } catch (e) {}
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      try { if (reg && typeof reg.update === 'function') reg.update().catch(function () {}); } catch (e) {}
+    }).catch(function () {});
   });
 })();
 </script>
@@ -17564,14 +17744,8 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     '9号线':33,'10号线':34,'11号线':46,'12号线':33,'13号线':40,
     '14号线':47,'16号线':34,'20号线':38
   };
-  var LINE_FORBIDDEN = {
-    '东铁线': [['罗湖','落马洲']],
-    '将军澳线': [['宝琳','康城']]
-  };
-  var LINE_EXTRA = {
-    '东铁线': [['上水','落马洲']],
-    '将军澳线': [['将军澳','康城']]
-  };
+  var LINE_FORBIDDEN = window.TerminusRailItinerary.FORBIDDEN;
+  var LINE_EXTRA = window.TerminusRailItinerary.EXTRA;
   function pairMatches(a,b,pair){ return (a===pair[0]&&b===pair[1])||(a===pair[1]&&b===pair[0]); }
   function linePairBlocked(line,a,b){
     var list=LINE_FORBIDDEN[line]||[];
@@ -18703,7 +18877,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       if(hd&&!RM.back){
         var bar=document.createElement('div');
         bar.className='subview-header';bar.id='routeHeader';
-        bar.innerHTML='<button class="back-btn" type="button" aria-label="返回">&lt;</button>'
+        bar.innerHTML='<button class="back-btn" type="button" aria-label="返回"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg></button>'
           +'<div class="subview-title" id="routeTitle"></div>'
           +'<span class="back-btn-spacer"></span>';
         bar.querySelector('.back-btn').addEventListener('click',function(){window.RouteMode.exit();});
@@ -18958,7 +19132,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     if (window.__wcHKOpenMeteo || hkLoading) return;
     hkLoading = true; hkError = false;
     render();
-    fetch(HK_URL).then(function(r){ return r.json(); }).then(function(data){
+    window.fetchJSON(HK_URL, { cache:'no-store' }, 10000).then(function(data){
       if (data && data.current) window.__wcHKOpenMeteo = data;
       else hkError = true;
       hkLoading = false;
@@ -18973,7 +19147,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     if (window.__wcMoOpenMeteo || moLoading) return;
     moLoading = true; moError = false;
     render();
-    fetch(MO_URL).then(function(r){ return r.json(); }).then(function(data){
+    window.fetchJSON(MO_URL, { cache:'no-store' }, 10000).then(function(data){
       if (data && data.current) { window.__wcMoOpenMeteo = data; window.__wxCityDaily = Object.assign(window.__wxCityDaily || {}, { mo: { high: data.daily && data.daily.temperature_2m_max ? data.daily.temperature_2m_max[0] : null, low: data.daily && data.daily.temperature_2m_min ? data.daily.temperature_2m_min[0] : null } }); }
       else moError = true;
       moLoading = false;
@@ -20583,6 +20757,21 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     }).join('') + '</div>';
   }
 
+  var lrtItinGraphCache = null;
+  function lrtItinGraph() {
+    if (lrtItinGraphCache) return lrtItinGraphCache;
+    var linesMap = {};
+    (lrtData().lines || []).forEach(function (ln) {
+      linesMap[ln.id] = (ln.stations || []).map(function (s) { return String(Number(s.num)); });
+    });
+    lrtItinGraphCache = window.TerminusRailItinerary.buildStationGraph(linesMap, { forbidden: {}, extra: {} });
+    return lrtItinGraphCache;
+  }
+  function lrtItineraryLegs(fromNum, toNum) {
+    return window.TerminusRailItinerary.findLineLegs(lrtItinGraph(), String(Number(fromNum)), String(Number(toNum)));
+  }
+  function lrtNumName(n) { return stName(findStation(Number(n))); }
+
   function renderFare() {
     var title = document.getElementById('mof-title');
     if (title) title.textContent = L('车费计算器', 'Fare calculator');
@@ -20615,14 +20804,12 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         });
         return out.join('');
       }
-      function stationLineIds(st) {
-        var ids = (st && st.lineIds && st.lineIds.length) ? st.lineIds : [lineOfStation(st.num)];
-        return ids;
-      }
+      var lrtItin = trip.same ? null : lrtItineraryLegs(from.num, to.num);
       var routeSummary = trip.same
         ? esc(L('出发站与到达站相同，请选择不同车站', 'Origin and destination are the same. Pick another station.'))
-        : '<span>' + esc(stName(from)) + '</span>' + moLineBadges(stationLineIds(from)) +
-          '<span class="arrow">→</span>' + moLineBadges(stationLineIds(to)) + '<span>' + esc(stName(to)) + '</span>';
+        : (lrtItin
+          ? lrtItin.map(function (l) { return '<span>' + esc(lrtNumName(l.from)) + '</span>' + moLineBadges([l.line]) + '<span class="arrow">→</span>'; }).join('') + '<span>' + esc(stName(to)) + '</span>'
+          : '<span>' + esc(stName(from)) + '</span><span class="arrow">→</span><span>' + esc(stName(to)) + '</span>');
 
       body =
         '<div class="card fare-route-card">' +
@@ -22197,6 +22384,7 @@ const LIVE_TTL = 8 * 60 * 1000;
 const LIVE_REFRESH_MS = 45000;
 const TICK_MS = 3000;
 const SILENT_AFTER_RESUME_MS = 6000;
+const NOTICE_KEEP_MS = 3 * 60 * 1000;
 const MAX_TRIP_MS = 10 * 60 * 60 * 1000;
 
 /* ===== ETA 回放 / 真实到达评分 / 影子模式 ===== */
@@ -22510,7 +22698,6 @@ function savedRouteSig(raw){
 }
 function buildSnapshot(trip, now){
   let raw = readSavedRoute();
-  const savedSig = savedRouteSig(raw);
   let source = 'saved';
   const hasPorts = !(window.TerminusDomain && window.TerminusDomain.mode && !window.TerminusDomain.mode.ports.enabled);
   let port = hasPorts ? (trip.checkin.morningPort || trip.config.mainPort || '') : '';
@@ -22519,6 +22706,7 @@ function buildSnapshot(trip, now){
     if (auto){ raw = auto.legs; if (hasPorts) port = auto.port || port; source = 'auto'; }
   }
   if (!raw.length) return null;
+  const savedSig = savedRouteSig(raw);
   if (source === 'saved' && hasPorts) port = inferSavedPort(raw, port, trip);
   const legs = normalizeLegs(raw, { trip: trip, port: port });
   if (!legs.length) return null;
@@ -22612,13 +22800,14 @@ function predictLeg(leg, startMs, ctx, now){
   if (leg.mode === 'metro' || leg.mode === 'lrt'){
     let cursor = startMs;
     let firstWait = null, firstSource = 'estimate', firstDep = null;
-    let rideTotal = 0, transferTotal = 0, anyLive = false;
+    let rideTotal = 0, transferTotal = 0, anyLive = false, transferTight = false, afterTransfer = false;
     const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to, plan: leg.plan }];
     for (let i = 0; i < subs.length; i++){
       const sub = subs[i];
       if (sub.kind === 'transfer'){
         cursor += (sub.plan || 0) * 60000;
         transferTotal += sub.plan || 0;
+        afterTransfer = true;
         continue;
       }
       const isLrt = sub.kind === 'lrt';
@@ -22629,13 +22818,15 @@ function predictLeg(leg, startMs, ctx, now){
       if (dep == null) dep = cursor + (isLrt ? WAIT_EST.lrt : WAIT_EST.metro) * 60000;
       const wait = Math.max(0, (dep - cursor) / 60000);
       if (firstWait == null){ firstWait = wait; firstSource = subLive ? 'live' : 'estimate'; firstDep = dep; }
+      if (afterTransfer && wait < 2) transferTight = true;
+      afterTransfer = false;
       if (subLive) anyLive = true;
       cursor = dep + (sub.plan || 0) * 60000;
       rideTotal += sub.plan || 0;
     }
     const ride = rideTotal + transferTotal;
     const src = (firstSource === 'live') ? 'live' : 'estimate';
-    const risk = (firstWait != null && firstWait < 2);
+    const risk = (firstWait != null && firstWait < 2) || transferTight;
     const detail = src === 'live'
       ? L(lang, '下一班 ' + fmtHM(firstDep) + ' · 等候 ' + roundMin(firstWait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
                  'Next ' + fmtHM(firstDep) + ' · wait ' + roundMin(firstWait) + ' min · ride ' + roundMin(ride) + ' min')
@@ -23244,31 +23435,48 @@ function nextInfo(st){
 }
 function deriveNotice(prevNext, curNext, prevState, curState, lang){
   if (!curNext) return null;
+  const legIdx = curNext.legIndex;
   if (!prevNext || prevNext.legIndex !== curNext.legIndex){
-    return curNext.risk ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn', kind:'tight' } : null;
+    return curNext.risk ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), title: L(lang, '换乘时间偏紧', 'Tight transfer'), body: '', tone:'warn', kind:'tight', legIndex: legIdx } : null;
   }
   const sameNext = prevNext.legIndex === curNext.legIndex;
   if (!sameNext) return null;
+  const riskZh = curNext.risk ? ' · 换乘偏紧' : '';
+  const riskEn = curNext.risk ? ' (tight transfer)' : '';
   if (prevNext.source !== curNext.source && curNext.source === 'live'){
-    return { text: L(lang, '实时班次已到 · 下一班改为 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), 'Live added · next at ' + curNext.depTime + (curNext.risk ? ' (tight transfer)' : '')), tone: curNext.risk ? 'warn' : 'ok', kind:'live' };
+    const title = L(lang, '实时班次已更新', 'Live departure updated');
+    const body = L(lang, '下一班 ' + curNext.depTime + riskZh, 'Next at ' + curNext.depTime + riskEn);
+    return { text: title + ' · ' + body, title: title, body: body, tone: curNext.risk ? 'warn' : 'ok', kind:'live', legIndex: legIdx };
   }
-  if (prevNext.depMs != null && curNext.depMs != null && prevNext.depMs !== curNext.depMs){
-    const late = curNext.depMs > prevNext.depMs;
-    return { text: L(lang, (late ? '赶不上 ' : '可搭 ' ) + prevNext.depTime + ' · 已改 ' + curNext.depTime + (curNext.risk ? '（换乘偏紧）' : ''), (late ? 'Missed ' : 'Now catch ') + prevNext.depTime + ' · now ' + curNext.depTime + (curNext.risk ? ' (tight)' : '')), tone: curNext.risk ? 'warn' : (late ? 'warn' : 'ok'), kind:'depart' };
+  const prevMin = (prevNext.depMs != null && isFinite(prevNext.depMs)) ? Math.round(prevNext.depMs / 60000) : null;
+  const curMin = (curNext.depMs != null && isFinite(curNext.depMs)) ? Math.round(curNext.depMs / 60000) : null;
+  const depChanged = prevNext.depTime !== curNext.depTime || (prevMin !== null && curMin !== null && prevMin !== curMin);
+  if (prevNext.depMs != null && curNext.depMs != null && depChanged){
+    const late = curMin !== null && prevMin !== null ? curMin > prevMin : curNext.depMs > prevNext.depMs;
+    const title = L(lang, (late ? '下一班推迟至 ' : '下一班提前至 ') + curNext.depTime, (late ? 'Next later: ' : 'Next earlier: ') + curNext.depTime);
+    const body = L(lang, '原定 ' + prevNext.depTime + riskZh, 'Was ' + prevNext.depTime + riskEn);
+    return { text: title + ' · ' + body, title: title, body: body, tone: curNext.risk ? 'warn' : (late ? 'warn' : 'ok'), kind:'depart', legIndex: legIdx };
   }
   const arriveShift = Math.abs((curNext.arriveMs || 0) - (prevNext.arriveMs || 0)) >= 2 * 60000;
   if (arriveShift){
     if (curNext.mode === 'port') {
       const late = curNext.arriveMs > prevNext.arriveMs;
-      return { text: L(lang, '口岸排队' + (late ? '变长' : '缓解') + ' · 预计 ' + curNext.arriveTime + ' 完成', 'Port queue ' + (late ? 'longer' : 'shorter') + ' · est. ' + curNext.arriveTime), tone: late ? 'warn' : 'ok', kind:'port' };
+      const title = L(lang, '口岸排队' + (late ? '变长' : '缓解'), late ? 'Port queue longer' : 'Port queue shorter');
+      const body = L(lang, '预计 ' + curNext.arriveTime + ' 完成', 'Est. done by ' + curNext.arriveTime);
+      return { text: title + ' · ' + body, title: title, body: body, tone: late ? 'warn' : 'ok', kind:'port', legIndex: legIdx };
     }
     if (curNext.mode === 'walk' && prevNext.rain !== curNext.rain){
-      return { text: L(lang, (curNext.rain ? '下雨 · 步行时间延长' : '雨停 · 步行时间缩短') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk longer' : 'Rain stopped · walk shorter') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop' };
+      const title = L(lang, curNext.rain ? '下雨，步行时间延长' : '雨停，步行时间缩短', curNext.rain ? 'Rain slows walking' : 'Rain stopped');
+      const body = L(lang, '预计 ' + curNext.arriveTime + ' 到达', 'Est. arrival ' + curNext.arriveTime);
+      return { text: title + ' · ' + body, title: title, body: body, tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop', legIndex: legIdx };
     }
-    return { text: L(lang, '预计到达时间调整至 ' + curNext.arriveTime, 'Arrival adjusted to ' + curNext.arriveTime), tone:'warn', kind:'eta' };
+    const body = L(lang, '原定 ' + prevNext.arriveTime + ' → 预计 ' + curNext.arriveTime, 'Was ' + prevNext.arriveTime + ' · now ' + curNext.arriveTime);
+    return { text: L(lang, '到达时间调整 · ', 'Arrival updated · ') + body, title: L(lang, '到达时间调整', 'Arrival updated'), body: body, tone:'warn', kind:'eta', legIndex: legIdx };
   }
   if (prevNext.rain !== curNext.rain && (curNext.mode === 'walk' || curNext.mode === 'port')){
-    return { text: L(lang, (curNext.rain ? '下雨 · 步行变慢' : '雨停 · 步行恢复') + '，预计 ' + curNext.arriveTime + ' 到达', (curNext.rain ? 'Rain · walk slower' : 'Rain stopped · walk normal') + ', est. ' + curNext.arriveTime), tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop' };
+    const title = L(lang, curNext.rain ? '下雨，步行变慢' : '雨停，步行恢复', curNext.rain ? 'Rain slows walking' : 'Rain stopped');
+    const body = L(lang, '预计 ' + curNext.arriveTime + ' 到达', 'Est. arrival ' + curNext.arriveTime);
+    return { text: title + ' · ' + body, title: title, body: body, tone: curNext.rain ? 'warn' : 'ok', kind: curNext.rain ? 'rain' : 'rain-stop', legIndex: legIdx };
   }
   return undefined; // 保持不变
 }
@@ -23295,7 +23503,7 @@ function nativeSyncActive(trip, st, opts){
     const legs = st.legs.map(function(r){
       return { name: nativeLegName(r.leg, lang), mode: (r.leg && r.leg.mode) || '', start: r.start, end: r.end };
     });
-    const noticePayload = notice ? { text: notice.text || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
+    const noticePayload = notice ? { text: notice.text || '', title: notice.title || '', body: notice.body || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
     const routeSig = (snapshot && snapshot.savedRouteSig) || '';
     const payload = {
       v: 1, active: true, routeSig: routeSig, lang: lang, role: trip.role || 'student',
@@ -23307,7 +23515,7 @@ function nativeSyncActive(trip, st, opts){
       showNext: !!st.showNext, legs: legs,
       notice: noticePayload
     };
-    const noticeSig = noticePayload ? (noticePayload.kind + ':' + noticePayload.text) : '';
+    const noticeSig = noticePayload ? (noticePayload.kind + ':' + noticePayload.title + ':' + noticePayload.body) : '';
     const sig = [trip.checkin.morningOut, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), st.next ? st.next.index + ':' + Math.round(st.next.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig].join('|');
     const force = !!(opts && (opts.reason === 'boot' || opts.reason === 'resume' || opts.reason === 'checkin' || opts.reason === 'pageshow'));
     if (force || sig !== nativeLastSig || !nativeWasActive){
@@ -23451,17 +23659,24 @@ function sync(opts){
     // 内部继续计算当前段/下一段/提示状态，但不产出任何页面；供后续原生通知/短信/灵动岛使用
     const lang = trip.lang || 'zh';
     const curInfo = nextInfo(st);
-    let newNotice = undefined;
     const silent = opts.silent || now < silentUntil || !wasActive;
-    if (silent){
-      newNotice = null;
-    } else if (curInfo){
-      newNotice = deriveNotice(prevNext, curInfo, prevState, st, lang);
-      if (newNotice === undefined) newNotice = notice;
-    } else {
-      newNotice = null;
+    const keepExistingNotice = function () {
+      if (!notice) return null;
+      if (notice.expiresAt && now >= notice.expiresAt) return null;
+      // Once the trip advances onto (or past) the leg a notice referred to, retire it.
+      if (notice.legIndex != null && st.currentIndex >= notice.legIndex) return null;
+      return notice;
+    };
+    let newNotice = keepExistingNotice();
+    if (!silent && curInfo){
+      const derived = deriveNotice(prevNext, curInfo, prevState, st, lang);
+      if (derived){
+        newNotice = Object.assign({ createdAt: now, expiresAt: now + NOTICE_KEEP_MS, legIndex: curInfo.legIndex }, derived);
+      }
     }
-    if (prevState && st.currentIndex !== prevState.currentIndex) newNotice = (curInfo && curInfo.risk) ? { text: L(lang, '换乘时间偏紧', 'Tight transfer'), tone:'warn' } : null;
+    if (!silent && prevState && st.currentIndex !== prevState.currentIndex && curInfo && curInfo.risk){
+      newNotice = { text: L(lang, '换乘时间偏紧', 'Tight transfer'), title: L(lang, '换乘时间偏紧', 'Tight transfer'), body: '', tone:'warn', kind:'tight', legIndex: curInfo.legIndex, createdAt: now, expiresAt: now + NOTICE_KEEP_MS };
+    }
     notice = newNotice || null;
     lastNext = curInfo;
     lastState = st;
@@ -25273,7 +25488,6 @@ else boot();
   var MAP_IDS = ['day', 'night', 'provence', 'tahiti'];
   var MAP_STYLE_IDS = ['blank', 'districts'];
   var MAP_STYLE_THEMES = { blank: ['day', 'night', 'provence'], districts: ['day', 'night', 'tahiti'] };
-  var toastTimer = null;
   var modalBusy = false;
   var lastFocus = null;
 
@@ -25938,12 +26152,7 @@ else boot();
   }
 
   function toast(msg, ms){
-    var el = document.getElementById('tx-toast');
-    if (!el) return;
-    el.textContent = String(msg == null ? '' : msg);
-    el.style.opacity = '1';
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.style.opacity = '0'; toastTimer = null; }, ms || 3200);
+    if (typeof window.showToast === 'function') window.showToast(msg, ms || 3200);
   }
 
   /* ---------- modal UI ---------- */
