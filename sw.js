@@ -1,8 +1,8 @@
 /* BUILD TEMPLATE — rendered per mode by build-data.mjs (do not deploy directly; root sw.js is generated).
    Mode tokens (cache prefix / runtime bundle / shell version) are rendered by build-data.mjs.
    Shell content refresh: 1.19-v354: add 1.19 changelog and new-feature usage guide; guide zh text punctuation-free; onboarding first screen unified to 360px with shorter EN title; early onboarding boot + in-place role switching; date strip shows official holiday/weather names with weekend wording; remove departure-checklist hint line and offline-map location status prompts; version v354; v357 adds region-first onboarding and settings commute-region page; v358 makes commute-region list minimal with one-tap direct switching and no chevrons/selection borders; v359 removes post-switch home flash, uses MTR black check, opens commute settings on region page exit, and sizes region step like later cards; v363 fixes HK map district labels/overlap and HK personalization preview, adds NLB/airport bus supplement with line-state transfer-aware HK routing, and cuts startup proxy/frankfurter/KMB requests; v364 removes map district-name labels (location area always shows district name), restores fixed-size home/school markers and route strokes on zoom, and replaces the HK bay badge slot with the ten-trip 十程 badge; v365 unifies marker scale to cross-border viewBox width 620 and scales dot stroke-width with r so inner fill and outer ring sizes match cross-border in all views; v366 unifies viewBox and scale-dependent layer refresh (route/footprint stroke widths stay stable across draw, clear and tab switches), unifies GPS button label into one localized writer, and completes EN translations for map legend, route card and back buttons; v367 defaults engine on unless manually disabled, reconciles GPS and port ETA on region switch, fixes port ETA row visibility outside commute, shortens first-run region title to Choose region, adapts settings region value to single line, and aligns badge grid spacing; v369 replaces upcoming Singapore with upcoming Macau in the commute region catalog; v369 restores full Chinese onboarding titles (选择通勤地区 / 选择你的身份); v370 decouples region capabilities (pathPlanning flag, singleCityId, fare provider registry, defaultCity weather, map projection hook, preview key by mode id) with zero cross-border/HK behaviour change; v371 enables Macau local mode with standalone storage, unified-style Macau OSM map with 12 district boundaries and visible OSM attribution, Open-Meteo Macau weather and gov.mo public holidays, Macau onboarding copy, and Macau tool/guide capability gating; v372 adds offline Macau DSAT bus stop/lane data and MLM LRT 3-line service/fare data in a unified Bus/LRT view with zero runtime external requests; v373 splits Macau into four separate native-styled pages: Bus timetable, LRT timetable (Star Ferry style static frequency), LRT route map (diagram + service hours + stations), and Fare calculator (LRT station fares + bus flat fares), with mtrTool slot relabeled LRT timetable and fareCalc enabled; v374 adds in-app DSAT live bus arrivals per stop (official stop-count/arrival status from routestation/bus, direct-first with CORS proxy race, auto-refresh and manual retry, no ETA external links); v375 promotes Macau LRT route map to a standalone home tool (轻轨线路图) with goBack navigation and strips status banner, typhoon note, dot separator, station count, walk-distance hints and bottom fare/external-link buttons from it; v376 switches port queue data to single no-store fetch of terminus-x-data port.json (removes 9-proxy race pool, keeps last good data on failure, adds >5min staleness note) and drops port pool from holiday fetch; v377 removes LRT frequency footnote and trip-length subtitle and rebuilds Macau bus timetable on the exact HK timetable layout (route pill picker, station card picker, direction seg, selected-stop live arrival card with refresh button); v378 simplifies Macau fare calculator to selected fare only (drops all-fare breakdown and notes, replaces generic LRT tag with origin/destination line badges like HK, removes bus fare footnote and cash same-price parenthetical); v379 removes port staleness age note and refreshes port.json immediately on entering commute tab then every 30s while on it (5min cadence elsewhere, inflight dedup). v386 fix: reload region checkInData before migrateTrips on in-place switch so previous-region checkins never leak into HK/MO trips; Macau LRT single tickets always charge full fare (student discount card-only) with explanatory note; remove first-settings-save auto popup of checklist editor so home check-in is immediately tappable. */
-const APP_VERSION = '1.20'; // big app version; must match index.html app-version
-const SHELL_VERSION = 'v403'; // unified small version: HTML meta / inline JS / SW cache
+const APP_VERSION = '1.20'; // rendered from version.json by build-data.mjs
+const SHELL_VERSION = 'v408'; // rendered from version.json by build-data.mjs
 const CACHE_PREFIX = 'terminus-shell-';
 const CACHE = CACHE_PREFIX + SHELL_VERSION;
 const INDEX = './index.html';
@@ -20,7 +20,7 @@ const ASSETS = [
   './icons/maskable-512.png'
 ];
 
-const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v403</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
+const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v408</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
 
 function fetchWithTimeout(input, init, ms) {
   const ctrl = new AbortController();
@@ -82,21 +82,10 @@ self.addEventListener('activate', function (event) {
         return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE;
       }).map(function (k) { return caches.delete(k); }));
     }
+    // Let controllerchange in open pages perform the single, guarded, form-safe reload.
+    // Do not navigate windows manually here: that double-reloads alongside controllerchange
+    // and bypassed unsaved form input protection.
     await self.clients.claim();
-    // Navigate open same-origin windows onto the new shell immediately, including pages
-    // running an older HTML version that predates the controllerchange reload listener.
-    try {
-      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      await Promise.all(clients.map(function (c) {
-        try {
-          if (!c || !c.url || c.url.indexOf(self.location.origin) !== 0) return Promise.resolve();
-          // Fire-and-forget: awaiting navigate() inside waitUntil deadlocks because the
-          // navigation itself waits for this service worker to finish activating.
-          Promise.resolve(c.navigate(c.url)).catch(function () {});
-          return Promise.resolve();
-        } catch (_) { return Promise.resolve(); }
-      }));
-    } catch (_) {}
   })());
 });
 
