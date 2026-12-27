@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#F5F5F7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -188,7 +188,7 @@
 /* ===== 地图主题：独立于页面主题；逐光默认极夜，浅色默认极昼；不再随日出切换 ===== */#view-map .land, #view-map .rg, #view-map .rs, #view-map .rk, #view-map .rt, #view-map .plate, #view-map .glass-btn {
             transition: fill .6s ease, stroke .6s ease, background .6s ease, color .6s ease;
         }* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-tap-highlight-color: transparent; }/* iOS Safari 默认按钮样式（蓝色文字 / 系统底色）重置 */
-        button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
+        button { -webkit-appearance: none; appearance: none; font-family: inherit; color: inherit; }body { background: linear-gradient(180deg, var(--bg-tint-a), var(--bg-tint-b)); background-attachment: fixed; color: var(--text-main); display: flex; justify-content: center; padding: max(20px, calc(env(safe-area-inset-top, 0px) - 6px)) 20px 20px; min-height: 100vh; min-height: 100dvh; transition: color 0.3s ease; }.app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; font-size: 16px; font-weight: 600; }.header-brand { display: flex; align-items: baseline; gap: 8px; }.header-sub { font-size: 10px; color: var(--text-sub); font-weight: 400; letter-spacing: 0.5px; }.settings-icon { color: var(--text-sub); cursor: pointer; display: flex; align-items: center; transition: color 0.2s, transform 0.3s; }.settings-icon:active { transform: rotate(45deg); }.header-actions { display: flex; align-items: center; gap: 14px; }.date-row { display: flex; align-items: center; justify-content: space-between; padding: 0 5px; margin-top: -8px; }.date-line { font-size: 13px; color: var(--text-sub); }.day-toggle { display: flex; gap: 4px; }.day-btn { padding: 3px 10px; border-radius: 10px; border: 1px solid var(--surface-field-border); background: var(--surface-chip); color: var(--text-sub); font-size: 11px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }.section-title { font-size: 12px; color: var(--text-sub); font-weight: 600; letter-spacing: 0.3px; padding-left: 8px; margin-bottom: -8px; }.card { border-radius: 24px; padding: 24px; }.hero-card { text-align: center; }.hero-title { font-size: 14px; color: var(--text-sub); margin-bottom: 8px; }.hero-time { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin-bottom: 12px; color: var(--text-main); transition: opacity 0.35s ease, transform 0.35s ease; }.hero-time.checkin-mode { font-size: 36px !important; letter-spacing: 0 !important; white-space: nowrap; margin-top: 16px; margin-bottom: 16px; }.action-card { display: block; width: 100%; padding: 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--surface-subtle-border); background: var(--surface-subtle); color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; text-align: center; }.action-card:active { opacity: 0.6; }.hero-sub { font-size: 13px; color: var(--text-sub); display: flex; justify-content: center; align-items: center; gap: 6px; }.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-press); display: inline-block; flex-shrink: 0; }.status-dot.green { background: var(--status-green); }.status-dot.yellow { background: var(--status-yellow); }.status-dot.red { background: var(--status-red); }.status-dot.gray { background: var(--surface-press); }.holiday-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }.holiday-icon { color: var(--text-sub); display: flex; align-items: center; }.holiday-text { flex: 1; font-size: 14px; font-weight: 600; }.port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }.port-card { padding: 18px 16px; text-align: center; }.port-name { font-size: 14px; font-weight: 600; margin-bottom: 10px; }.port-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }.weather-card { padding: 18px 24px; }.weather-row { display: flex; align-items: center; }.weather-city { flex: 1; text-align: center; }.weather-city-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }.weather-temp { font-size: 32px; font-weight: 700; letter-spacing: -1px; }.weather-temp span { font-size: 18px; font-weight: 500; color: var(--text-sub); }.weather-desc { font-size: 12px; color: var(--text-sub); margin-top: 4px; }.weather-divider { width: 1px; height: 48px; background: var(--surface-line); }.tool-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 18px 14px; border-radius: 24px; color: var(--text-main); font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }.tool-btn:active { transform: scale(0.97); }.tool-btn svg { color: var(--text-main); }.tool-btn:focus:not(:focus-visible) { outline: none; }.tool-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }.sz-port-link { border-radius: 24px; padding: 16px; text-align: center; cursor: pointer; text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; transition: transform 0.1s; }.sz-port-link:active { transform: scale(0.98); }.sz-port-link-row { display: flex; align-items: center; justify-content: center; gap: 6px; }.sz-port-link-row svg { color: var(--accent-color); }.sz-port-link-sub { font-size: 11px; color: var(--text-sub); font-weight: 400; }.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s var(--ease), visibility .22s; }.modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }.modal-content { background: var(--card-bg); width: 100%; max-width: 340px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .28s var(--ease), opacity .24s var(--ease); }.modal-overlay.active .modal-content { transform: none; opacity: 1; }.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; text-align: center; }.input-group { margin-bottom: 16px; }.input-group label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }.input-group input { width: 100%; box-sizing: border-box; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--surface-field-border); font-size: 16px; outline: none; background: var(--surface-field); }.input-group input:focus { border-color: var(--accent-color); }.coord-input-wrap { display: flex; align-items: center; gap: 8px; }.coord-input-wrap input { flex: 1; min-width: 0; width: auto; height: 44px; }.locate-btn { box-sizing: border-box; height: 44px; width: 64px; flex: 0 0 auto; padding: 0; background: rgba(150, 150, 150, 0.1); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--text-main); display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }.locate-btn.loading { width: 76px; opacity: 0.7; }body.theme-chase .locate-btn { background: rgba(255, 255, 255, 0.08); }body:not(.theme-chase) .locate-btn { background: var(--surface-subtle); border-color: rgba(0, 0, 0, 0.10); }body:not(.theme-chase) .locate-btn:active { background: rgba(0, 0, 0, 0.06); }input[type="number"]{-moz-appearance:textfield}
 input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type="time"]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 input[type="time"] {
@@ -435,7 +435,7 @@ body[data-map-theme="tahiti"] #omDot { stroke: #FFF7E8; }/* ===== 启程检查�
         #view-map #cyber-footprint polyline, #view-map #cyber-footprint circle { transition: opacity 0.5s ease; }/* ===== 彩蛋小游戏（末班车 / 守灯人） ===== */
         .game-stage { position: relative; width: 100%; aspect-ratio: 400 / 560; border-radius: 24px; overflow: hidden; background: var(--surface-chip); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }.game-stage canvas { display: block; width: 100%; height: 100%; }.game-timerbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--surface-subtle-border); }.game-timer-fill { height: 100%; width: 100%; background: #E8A44C; transition: width .1s linear; }.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: center; font-size: 12px; color: var(--text-sub); pointer-events: none; }.game-hud b { color: var(--text-main); font-variant-numeric: tabular-nums; }.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: rgba(245,245,247,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; transition: opacity .25s; }.game-overlay.dark { background: rgba(11,12,16,0.86); }.game-overlay.hide { opacity: 0; pointer-events: none; }.game-ov-title { font-size: 26px; font-weight: 700; letter-spacing: .06em; }.game-ov-sub { font-size: 12px; color: var(--text-sub); line-height: 1.8; }.game-ov-btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: none; background: var(--text-main); color: var(--bg-color); font-size: 14px; font-weight: 600; cursor: pointer; }.game-ov-btn.amber { background: #E8A44C; color: #1D1D1F; }.game-overlay.dark .game-ov-title { color: #F5E6C8; }.game-stage.chase { background: #1A1E38; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }.game-ov-btn:active { transform: scale(.96); }.game-hint { text-align: center; font-size: 11px; color: var(--text-sub); padding-top: 12px; letter-spacing: .06em; }/* ===== App 式底部 Tab ===== */
         .tabbar {
-            position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px);
+            position: fixed; left: 50%; bottom: 20px;
             transform: translateX(-50%);
             width: min(90vw, 400px);
             display: flex; gap: 2px; padding: 3px;
@@ -1602,15 +1602,28 @@ html[lang="en"] #view-guide .gw-en{display:block}
 #view-guide .gw-chip{display:inline-block;max-width:100%;padding:0 8px;margin:0 2px;border-radius:var(--radius-pill);background:var(--seg-glass-bg);border:1px solid transparent;box-shadow:var(--seg-glass-shadow);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font-size:14px;line-height:1.55;font-weight:600;color:var(--seg-active-text);white-space:normal;overflow-wrap:break-word;vertical-align:baseline}
 </style>
 <script data-terminus-module="src/modules/api-client.js">
-/* TerminusAPI: single transport adapter and data-source strategy table.
-   Default API_BASE is '' (empty): requests behave identically to direct/local pipeline calls.
-   When a backend server lands, call window.TerminusAPI.setBase('https://api.example.com') (or set
-   window.TERMINUS_API_BASE before boot) and the adapter tries serverPath first, falling back to
-   the direct/local endpoint on failure. API keys never live here. */
+/* TerminusAPI: single transport adapter, server origin and endpoint registry.
+   - Server-owned endpoints (port queue, holidays, Macau routes/ETA, future LLM proxy) all resolve
+     through serverUrl() against one serverOrigin (default https://terminusx.one, overridable with
+     window.TERMINUS_SERVER_ORIGIN before boot or TerminusAPI.setServerOrigin() at runtime).
+   - fetchJson() is the single JSON timeout/abort transport; window.fetchJSON delegates to it.
+   - API keys never live in the client. Future LLM features (e.g. DeepSeek) must call a server
+     proxy endpoint via TerminusAPI.serverPost('/api/ai/...', body) so keys stay on the server. */
 (function () {
   'use strict';
+  var DEFAULT_SERVER_ORIGIN = 'https://terminusx.one';
+  var serverOrigin = (typeof window.TERMINUS_SERVER_ORIGIN === 'string' && window.TERMINUS_SERVER_ORIGIN)
+    ? window.TERMINUS_SERVER_ORIGIN.replace(/\/+$/, '') : DEFAULT_SERVER_ORIGIN;
   var API_BASE = (typeof window.TERMINUS_API_BASE === 'string' && window.TERMINUS_API_BASE)
     ? window.TERMINUS_API_BASE.replace(/\/+$/, '') : '';
+
+  /* Server path table: logical endpoint id -> path on serverOrigin. */
+  var ENDPOINTS = Object.freeze({
+    portQueuePrimary: '/api/port.json',
+    holidaysPrimary: '/api/holidays.json',
+    macauRoutesPrimary: '/api/macau-routes.json',
+    macauEtaPrimary: '/api/macau/eta'
+  });
 
   var CONFIG = {
     portQueueUrl: 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/port.json',
@@ -1624,22 +1637,58 @@ html[lang="en"] #view-guide .gw-en{display:block}
     ],
     dsatProxies: ['https://corsproxy.net/?', 'https://proxy.corsfix.com/?url=']
   };
+  Object.keys(ENDPOINTS).forEach(function (id) {
+    Object.defineProperty(CONFIG, id, {
+      enumerable: true,
+      configurable: false,
+      get: function () { return serverUrl(id); }
+    });
+  });
+  Object.freeze(CONFIG);
 
-  /* Strategy table: endpoint id -> { serverPath, timeoutMs, method }.
-     serverPath is reserved for the future backend; unused while API_BASE is ''. */
+  /* Strategy table for request(serviceId, ...): optional API_BASE prefix tried first, then directUrl. */
   var STRATEGIES = {
-    portQueue:    { serverPath: '/api/port', timeoutMs: 7000 },
+    portQueue:    { serverPath: '/api/port.json', timeoutMs: 7000 },
     portOfficial: { serverPath: '/api/port-official', timeoutMs: 9000 },
-    macauBusEta:  { serverPath: '/api/macau/bus-eta', timeoutMs: 10000 },
+    macauBusEta:  { serverPath: '/api/macau/eta', timeoutMs: 10000, method: 'POST' },
+    macauRoutes:  { serverPath: '/api/macau-routes.json', timeoutMs: 8000 },
+    holidays:     { serverPath: '/api/holidays.json', timeoutMs: 8000 },
     mtrEta:       { serverPath: '/api/mtr/eta', timeoutMs: 8000 },
-    holidayMo:    { serverPath: '/api/holidays?region=mo', timeoutMs: 8000 },
-    aiBrief:      { serverPath: '/api/ai/brief', timeoutMs: 35000 }
+    aiBrief:      { serverPath: '/api/ai/brief', timeoutMs: 35000, method: 'POST' }
   };
+
+  var WEATHER_POINTS = Object.freeze({
+    hk: Object.freeze({ lat: 22.3193, lng: 114.1694, tz: 'Asia/Hong_Kong' }),
+    sz: Object.freeze({ lat: 22.547, lng: 114.086, tz: 'Asia/Hong_Kong' }),
+    mo: Object.freeze({ lat: 22.1592, lng: 113.5452, tz: 'Asia/Macau' })
+  });
+  var WX_SUMMARY_QUERY = 'current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,is_day'
+    + '&hourly=temperature_2m,weather_code&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2';
+
+  function openMeteoUrl(cityId, query, tz) {
+    var p = WEATHER_POINTS[cityId];
+    if (!p) throw new Error('unknown weather city: ' + cityId);
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lng
+      + '&' + query + '&timezone=' + encodeURIComponent(tz || p.tz);
+  }
+  function weatherSummaryUrl(cityId) {
+    return openMeteoUrl(cityId, WX_SUMMARY_QUERY);
+  }
 
   function getBase() { return API_BASE; }
   function setBase(url) {
     API_BASE = (typeof url === 'string' && url.trim()) ? url.trim().replace(/\/+$/, '') : '';
     return API_BASE;
+  }
+  function getServerOrigin() { return serverOrigin; }
+  function setServerOrigin(url) {
+    serverOrigin = (typeof url === 'string' && url.trim())
+      ? url.trim().replace(/\/+$/, '') : DEFAULT_SERVER_ORIGIN;
+    return serverOrigin;
+  }
+  function serverUrl(pathOrId) {
+    var path = Object.prototype.hasOwnProperty.call(ENDPOINTS, pathOrId) ? ENDPOINTS[pathOrId] : String(pathOrId || '');
+    return serverOrigin + (path.charAt(0) === '/' ? path : '/' + path);
   }
 
   /* Concurrency-limited map preserving input order, like Promise.all but with bounded parallelism. */
@@ -1662,35 +1711,145 @@ html[lang="en"] #view-guide .gw-en{display:block}
     return Promise.all(lanes).then(function () { return results; });
   }
 
-  function rawFetchJson(url, options, timeoutMs) {
-    if (typeof window.fetchJSON === 'function') return window.fetchJSON(url, options || {}, timeoutMs);
+  function unwrapProxyEnvelope(j) {
+    if (j && typeof j.contents === 'string') {
+      try {
+        var inner = JSON.parse(j.contents);
+        if (inner && typeof inner === 'object') return inner;
+      } catch (e) {}
+    }
+    return j;
+  }
+
+  /* Single timeout/abort/raw-fetch core. Forwards external options.signal; clears timer and listener. */
+  function fetchRaw(url, options, timeoutMs, asText) {
+    options = options || {};
+    var ms = timeoutMs || 8000;
     var ctrl = new AbortController();
-    var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
-    var opts = Object.assign({}, options || {}, { signal: ctrl.signal });
-    return fetch(url, opts).then(function (r) {
-      clearTimeout(t);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }, function (e) { clearTimeout(t); throw e; });
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
+    var ext = options.signal;
+    var onAbort = function () { try { ctrl.abort(); } catch (e) {} };
+    if (ext) {
+      if (ext.aborted) ctrl.abort();
+      else ext.addEventListener('abort', onAbort, { once: true });
+    }
+    var opts = Object.assign({}, options);
+    delete opts.signal;
+    opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (res) {
+      if (!res.ok) {
+        var err = new Error('HTTP ' + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return asText ? res.text() : res.json();
+    }).then(function (data) {
+      clearTimeout(timer);
+      if (ext) ext.removeEventListener('abort', onAbort);
+      return asText ? data : unwrapProxyEnvelope(data);
+    }, function (e) {
+      clearTimeout(timer);
+      if (ext) ext.removeEventListener('abort', onAbort);
+      throw e;
+    });
+  }
+
+  function fetchJson(url, options, timeoutMs) { return fetchRaw(url, options, timeoutMs, false); }
+  function fetchText(url, options, timeoutMs) { return fetchRaw(url, options, timeoutMs, true); }
+
+  function postJson(url, bodyObj, options, timeoutMs) {
+    var opts = Object.assign({}, options || {});
+    opts.method = opts.method || 'POST';
+    var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    opts.headers = headers;
+    if (bodyObj !== undefined && opts.body === undefined) {
+      opts.body = typeof bodyObj === 'string' ? bodyObj : JSON.stringify(bodyObj);
+    }
+    return fetchJson(url, opts, timeoutMs);
+  }
+  function serverPost(pathOrId, bodyObj, options, timeoutMs) {
+    return postJson(serverUrl(pathOrId), bodyObj, options, timeoutMs);
+  }
+
+  /* Race candidate URLs concurrently: first response passing valid(json) wins and aborts losers.
+     Per-request timeoutMs (default 8000), optional overallMs budget. Rejects when all candidates fail. */
+  function raceJson(urls, opts) {
+    opts = opts || {};
+    var list = (Array.isArray(urls) ? urls : []).filter(Boolean);
+    var perMs = opts.timeoutMs || 8000;
+    var valid = typeof opts.valid === 'function' ? opts.valid : function () { return true; };
+    return new Promise(function (resolve, reject) {
+      if (!list.length) { reject(new Error('race exhausted')); return; }
+      var ctrls = list.map(function () { return new AbortController(); });
+      var settled = false, failed = 0;
+      var overallTimer = null;
+      function cleanup() {
+        if (overallTimer) { clearTimeout(overallTimer); overallTimer = null; }
+        ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
+      }
+      function failOne() {
+        if (settled) return;
+        if (++failed >= list.length) {
+          settled = true;
+          cleanup();
+          reject(new Error('race exhausted'));
+        }
+      }
+      if (opts.overallMs > 0) {
+        overallTimer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('race timeout'));
+        }, opts.overallMs);
+      }
+      list.forEach(function (u, i) {
+        var reqOpts = Object.assign({}, opts.options || {}, { signal: ctrls[i].signal });
+        fetchJson(u, reqOpts, perMs).then(function (j) {
+          if (settled) return;
+          var ok = false;
+          try { ok = !!valid(j); } catch (e) { ok = false; }
+          if (ok) {
+            settled = true;
+            cleanup();
+            resolve(j);
+          } else failOne();
+        }, failOne);
+      });
+    });
   }
 
   function request(serviceId, directUrl, options, timeoutMs) {
     var st = STRATEGIES[serviceId] || {};
     var ms = timeoutMs || st.timeoutMs || 8000;
+    var opts = options || {};
+    if (!opts.method && st.method) {
+      opts = Object.assign({}, opts, { method: st.method });
+    }
     if (API_BASE && st.serverPath) {
-      var serverUrl = API_BASE + st.serverPath;
-      return rawFetchJson(serverUrl, options || {}, ms).catch(function () {
-        return rawFetchJson(directUrl, options || {}, ms);
+      return fetchJson(API_BASE + st.serverPath, opts, ms).catch(function () {
+        return fetchJson(directUrl, opts, ms);
       });
     }
-    return rawFetchJson(directUrl, options || {}, ms);
+    return fetchJson(directUrl, opts, ms);
   }
 
   window.TerminusAPI = Object.freeze({
     config: CONFIG,
+    endpoints: ENDPOINTS,
     strategies: STRATEGIES,
     getBase: getBase,
     setBase: setBase,
+    getServerOrigin: getServerOrigin,
+    setServerOrigin: setServerOrigin,
+    serverUrl: serverUrl,
+    openMeteoUrl: openMeteoUrl,
+    weatherSummaryUrl: weatherSummaryUrl,
+    fetchJson: fetchJson,
+    fetchText: fetchText,
+    postJson: postJson,
+    serverPost: serverPost,
+    raceJson: raceJson,
     mapLimit: mapLimit,
     request: request
   });
@@ -3250,6 +3409,18 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
   outline: none !important;
   box-shadow: none !important;
 }
+/* 原生壳整屏安全区：toast 避开灵动岛下缘，弹窗在可用安全区内居中并留足上下余量（PWA 不挂 native-shell，完全不变） */
+#tx-toast { top: 40px; }
+html.native-shell #tx-toast { top: max(40px, calc(env(safe-area-inset-top, 0px) + 22px)); }
+html.native-shell .modal-overlay {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+}
+html.native-shell .modal-overlay .modal-content {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 40px);
+}
+html.native-shell body.kb-open .modal-overlay { padding-top: 16px; padding-bottom: 16px; }
+html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(100dvh - 32px) !important; }
 </style>
 </head>
 <body class="launching">
@@ -3284,6 +3455,41 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
 /* Android 原生壳：关闭页面切换动画，避免 WebView 文字合成层渲染碎片 */
 (function () {
   if (window.Capacitor) document.documentElement.classList.add('native-shell');
+})();
+/* 统一顶层弹窗关闭栈：安卓返回键与桌面 Escape 共用，优先调用各弹窗自身的关闭函数（保留 aria-hidden、焦点还原等副作用） */
+(function () {
+  var closers = {
+    'settings-modal': function () { window.closeSettings(); },
+    'info-modal': function () { window.closeInfo(); },
+    'badgeDetailModal': function () { window.closeBadgeDetail(); },
+    'mtr-station-modal': function () { window.closeMtrStationModal(); },
+    'bus-station-modal': function () { window.busCloseStationPicker(); },
+    'note-modal': function () { window.closeNoteModal(); },
+    'checklist-modal': function () { window.closeChecklist(); }
+  };
+  window.TerminusModalClose = {
+    register: function (id, fn) { if (id && typeof fn === 'function') closers[id] = fn; },
+    top: function () {
+      var list = document.querySelectorAll('.modal-overlay.active');
+      return list.length ? list[list.length - 1] : null;
+    },
+    closeTop: function () {
+      var top = this.top();
+      if (!top) return false;
+      if (top.id === 'checklist-action-modal') return true; /* 强制打卡层：拦截返回/Escape 但不关闭，避免漏记出门 */
+      var fn = closers[top.id];
+      if (typeof fn === 'function') { try { fn(); } catch (e) {} }
+      else { try { top.click(); } catch (e) {} }
+      return true;
+    }
+  };
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (!window.TerminusModalClose.top()) return;
+    e.preventDefault();
+    e.stopPropagation(); /* capture 阶段拦截：避免底下模块各自的 Escape 监听同时关掉多层浮层 */
+    window.TerminusModalClose.closeTop();
+  }, true);
 })();
 </script>
 <script>
@@ -5269,7 +5475,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
             <div class="input-group">
                 <label>住宅坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="decimal" onblur="TerminusGeo.normalizeField('input-origin-coord')">
+                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" onblur="TerminusGeo.normalizeField('input-origin-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-origin-coord','err-origin-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-origin-coord"></div>
@@ -5283,7 +5489,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
             <div class="input-group">
                 <label>学校坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="decimal" onblur="TerminusGeo.normalizeField('input-destination-coord')">
+                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" onblur="TerminusGeo.normalizeField('input-destination-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-destination-coord','err-destination-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-destination-coord"></div>
@@ -6265,7 +6471,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
     const MO_HOLIDAY_FALLBACK_NAMES = {}, MO_HOLIDAY_FALLBACK_NAMES_EN = {};
     MO_HOLIDAY_ROWS.forEach(function (r) { MO_HOLIDAY_FALLBACK_NAMES[r[0]] = r[1]; MO_HOLIDAY_FALLBACK_NAMES_EN[r[0]] = r[2]; });
     const HOLIDAY_API = 'https://www.1823.gov.hk/common/ical/sc.json';
-    const HOLIDAY_SERVER_URL = ((window.TerminusAPI && window.TerminusAPI.config) || {}).holidaysPrimary || 'https://terminusx.one/api/holidays.json';
+    const HOLIDAY_SERVER_URL = window.TerminusAPI.serverUrl('holidaysPrimary');
     const HOLIDAY_FALLBACK = [
         "2026-01-01",
         "2026-02-17", "2026-02-18", "2026-02-19",
@@ -6561,7 +6767,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 行程进行中，请先完成或跳过当前段	Please finish or skip the current leg first
 行程已开始，请逐段点击「到达」	Trip started. Tap Arrive for each leg.
 站点加载失败，请手动填写上、下车站	Failed to load stops; enter boarding and alighting stops manually
-请填写 1–240 分钟的预计用时	Enter 1–240 minutes
+请填写合理的预计用时	Enter a valid duration
 请填写起点和终点	Enter origin and destination
 请选择始发站和到达站	Choose both stations
 始发站和到达站不能相同	Stations must differ
@@ -6664,7 +6870,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 请选择主口岸	Choose a main port
 请选择备选口岸	Choose a backup port
 备选口岸不能与主口岸相同	Backup port must differ from the main port
-坐标格式：纬度, 经度（或经度, 纬度，自动识别）	Coordinates: lat, lng or lng, lat (auto-detected)
+坐标格式：纬度, 经度	Coordinates: lat, lng
 行程进行中，不能切换去程/回程	Cannot switch direction during a trip
 已应用自动规划行程，请核对后再开始行程	Auto-planned route applied — review before starting
 行程进行中，不能重新规划	Cannot re-plan during a trip
@@ -6820,7 +7026,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 周末及公众假期	Weekend / holiday
 暂无专营巴士预计到站时间。	No franchised bus arrivals.
 停止定位	Stop locating
-本地文件无法调用定位，需 https 或 localhost	Location needs https or localhost
+本地文件无法调用定位	Location unavailable for local files
 车门在身后合上，末班车准点出发	The doors close behind you — the last train departs on time
 被挡在门外，下一班要等很久	Locked out — the next one is a long wait
 你追上了晨光，最后一扇门散成光	You caught the dawn — the last gate dissolves into light
@@ -6898,8 +7104,18 @@ JOIE 乐行	JOIE
         var p = line.indexOf('\t');
         if (p > 0) EN[line.slice(0, p)] = line.slice(p + 1);
     });
+    Object.assign(EN, {
+        '同步通勤日程': 'Sync commute days',
+        '同步公众假期': 'Sync public holidays',
+        '请先设置到校时间': 'Set arrival time first',
+        '未来暂无上学日程': 'No upcoming commute days',
+        '暂无未来公众假期': 'No upcoming holidays',
+        '已下载日历文件，打开即可导入': 'Calendar file downloaded — open to import',
+        '请在系统设置中允许日历权限': 'Allow Calendar access in Settings'
+    });
 
     var EN_PAT = [
+        
         [/^已出门 (\d+) 分钟$/, 'Out for $1 min'],
         [/^已放学 (\d+) 分钟$/, 'Out for $1 min'],
         [/^总耗时 (\d+) 分钟$/, 'Total $1 min'],
@@ -7293,7 +7509,7 @@ JOIE 乐行	JOIE
 
     // 口岸排队数据：自有 GitHub 管道静态 JSON（raw + jsDelivr 双源竞速，5 分钟一轮）；超 15 分钟未更新回退官方 JSON 公共代理直查
     const TAPI_CFG = (window.TerminusAPI && window.TerminusAPI.config) || {};
-    const PORT_QUEUE_PRIMARY = TAPI_CFG.portQueuePrimary || 'https://terminusx.one/api/port.json';
+    const PORT_QUEUE_PRIMARY = window.TerminusAPI.serverUrl('portQueuePrimary');
     const PORT_QUEUE_API = TAPI_CFG.portQueueUrl || 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/port.json';
     const PORT_QUEUE_MIRROR = TAPI_CFG.portQueueMirror || 'https://cdn.jsdelivr.net/gh/terminus-x-data-org/terminus-x-data@main/data/port.json';
     const PORT_OFFICIAL_API = TAPI_CFG.portOfficialUrl || 'https://secure1.info.gov.hk/immd/mobileapps/2bb9ae17/data/CPQueueTimeR.json';
@@ -7702,24 +7918,7 @@ JOIE 乐行	JOIE
 
     // ============ 统一直连请求（公交/港铁/天气，无代理） ============
     async function fetchJSON(url, options = {}, timeoutMs = 8000) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-        const ext = options && options.signal;
-        const onAbort = function () { try { ctrl.abort(); } catch (e) {} };
-        if (ext) {
-            if (ext.aborted) ctrl.abort();
-            else ext.addEventListener('abort', onAbort, { once: true });
-        }
-        try {
-            const opts = Object.assign({}, options);
-            delete opts.signal;
-            const res = await fetch(url, { ...opts, signal: ctrl.signal });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return await res.json();
-        } finally {
-            clearTimeout(timer);
-            if (ext) ext.removeEventListener('abort', onAbort);
-        }
+        return window.TerminusAPI.fetchJson(url, options, timeoutMs);
     }
 
     function minutesFromNow(dateOrString, hasTimezone) {
@@ -8154,9 +8353,9 @@ JOIE 乐行	JOIE
             else if (backupPort === mainPort) { errors.push('备选口岸不能与主口岸相同'); }
         }
         const originCoord = normCoord(originCoordRaw);
-        if (originCoordRaw && !originCoord) { errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别）'); }
+        if (originCoordRaw && !originCoord) { errors.push('坐标格式：纬度, 经度'); }
         const destinationCoord = normCoord(destinationCoordRaw);
-        if (destinationCoordRaw && !destinationCoord) { errors.push('坐标格式：纬度, 经度（或经度, 纬度，自动识别）'); }
+        if (destinationCoordRaw && !destinationCoord) { errors.push('坐标格式：纬度, 经度'); }
         if (originCoord) { const el = document.getElementById('input-origin-coord'); if (el) el.value = originCoord; }
         if (destinationCoord) { const el = document.getElementById('input-destination-coord'); if (el) el.value = destinationCoord; }
 
@@ -8781,18 +8980,7 @@ JOIE 乐行	JOIE
     }
 
     function fetchOnePortJson(url, ctrl, timeoutMs) {
-        return new Promise(function (resolve, reject) {
-            const timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
-            fetch(url, { cache: 'no-store', signal: ctrl.signal }).then(function (r) {
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                return r.text();
-            }).then(function (txt) {
-                clearTimeout(timer);
-                let j = JSON.parse(txt);
-                if (j && typeof j.contents === 'string') { try { j = JSON.parse(j.contents); } catch (e) {} }
-                resolve(j);
-            }).catch(function (e) { clearTimeout(timer); reject(e); });
-        });
+        return window.TerminusAPI.fetchJson(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }, timeoutMs);
     }
 
     // 返回 { queues, fetchedAt(秒) }；raw 与 jsDelivr 双源竞速，首个合法响应胜出
@@ -8814,24 +9002,10 @@ JOIE 乐行	JOIE
         };
         // 第 2 步回退：现有 raw + jsDelivr 双源竞速（逻辑原样保留）
         const raceMirrors = function () {
-            const ctrls = [new AbortController(), new AbortController()];
-            return new Promise(function (resolve) {
-                let done = false, failed = 0;
-                const finish = function (val) { if (!done) { done = true; resolve(val); } };
-                const onOk = function (val) {
-                    if (done) return;
-                    if (!isValidPortQueues(val && val.queues)) { onErr(); return; }
-                    done = true;
-                    ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                    resolve(toOut(val));
-                };
-                const onErr = function () {
-                    failed++;
-                    if (failed >= 2) finish(null);
-                };
-                fetchOnePortJson(PORT_QUEUE_API, ctrls[0], 7000).then(onOk, onErr);
-                fetchOnePortJson(PORT_QUEUE_MIRROR, ctrls[1], 7000).then(onOk, onErr);
-            });
+            return window.TerminusAPI.raceJson([PORT_QUEUE_API, PORT_QUEUE_MIRROR], {
+                timeoutMs: 7000,
+                valid: function (val) { return isValidPortQueues(val && val.queues); }
+            }).then(toOut, function () { return null; });
         };
 
         const primaryCtrl = new AbortController();
@@ -8861,32 +9035,10 @@ JOIE 乐行	JOIE
     function fetchPortOfficialFallback() {
         if (fetchPortOfficialFallback._inflight) return fetchPortOfficialFallback._inflight;
         const urls = [PORT_OFFICIAL_API].concat(PORT_FALLBACK_PROXIES.map(function (b) { return b + encodeURIComponent(PORT_OFFICIAL_API); }));
-        const ctrls = urls.map(function () { return new AbortController(); });
-        fetchPortOfficialFallback._inflight = new Promise(function (resolve) {
-            let settled = false, failed = 0;
-            const timer = setTimeout(function () {
-                if (settled) return;
-                settled = true;
-                ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                resolve(null);
-            }, 9000);
-            urls.forEach(function (u, i) {
-                fetchOnePortJson(u, ctrls[i], 9000).then(function (j) {
-                    if (settled) return;
-                    if (isValidPortQueues(j)) {
-                        settled = true;
-                        clearTimeout(timer);
-                        ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                        resolve(j);
-                    } else if (++failed >= urls.length) {
-                        settled = true; clearTimeout(timer); resolve(null);
-                    }
-                }).catch(function () {
-                    if (settled) return;
-                    if (++failed >= urls.length) { settled = true; clearTimeout(timer); resolve(null); }
-                });
-            });
-        }).then(function (res) {
+        fetchPortOfficialFallback._inflight = window.TerminusAPI.raceJson(urls, {
+            timeoutMs: 9000, overallMs: 9000,
+            valid: function (j) { return isValidPortQueues(j); }
+        }).catch(function () { return null; }).then(function (res) {
             fetchPortOfficialFallback._inflight = null;
             return res;
         });
@@ -9157,7 +9309,7 @@ JOIE 乐行	JOIE
             const lo = day0 && day0.forecastMintemp ? Number(day0.forecastMintemp.value) : NaN;
             if (isFinite(hi) && isFinite(lo)) return { high: Math.round(hi), low: Math.round(lo) };
         } catch (e) {}
-        const j2 = await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FHong_Kong');
+        const j2 = await fetchJSON(window.TerminusAPI.openMeteoUrl('hk', 'daily=temperature_2m_max,temperature_2m_min&forecast_days=1'));
         const d = j2 && j2.daily;
         const hi2 = d && Array.isArray(d.temperature_2m_max) ? Number(d.temperature_2m_max[0]) : NaN;
         const lo2 = d && Array.isArray(d.temperature_2m_min) ? Number(d.temperature_2m_min[0]) : NaN;
@@ -9180,10 +9332,10 @@ JOIE 乐行	JOIE
         } catch (e) {}
         return { temp, high, low, weatherCode: code, isRain: code !== null && RAIN_CODES.includes(code) };
     }
-    const MO_OPEN_METEO_URL = 'https://api.open-meteo.com/v1/forecast?latitude=22.1592&longitude=113.5452&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,is_day&hourly=temperature_2m,weather_code&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=Asia%2FMacau';
+    const MO_OPEN_METEO_URL = window.TerminusAPI.weatherSummaryUrl('mo');
 
     async function fetchSzWeather() {
-        const j = await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=22.547&longitude=114.086&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m&daily=precipitation_probability_max&forecast_days=2&timezone=Asia%2FHong_Kong');
+        const j = await fetchJSON(window.TerminusAPI.openMeteoUrl('sz', 'current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m&daily=precipitation_probability_max&forecast_days=2'));
         const cur = (j && j.current) ? j.current : null;
         const temp = (cur && typeof cur.temperature_2m === 'number') ? Math.round(cur.temperature_2m) : null;
         const code = cur ? cur.weather_code : null;
@@ -9279,7 +9431,7 @@ JOIE 乐行	JOIE
 
     async function fetchSzHourlyForecast() {
         try {
-            const j = await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=22.547&longitude=114.086&hourly=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&forecast_days=1&timezone=Asia%2FHong_Kong');
+            const j = await fetchJSON(window.TerminusAPI.openMeteoUrl('sz', 'hourly=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&forecast_days=1'));
             const hourly = (j && j.hourly) ? j.hourly : null;
             try {
                 window.__wxOpenMeteo = Object.assign(window.__wxOpenMeteo || {}, { hourly });
@@ -11073,6 +11225,31 @@ JOIE 乐行	JOIE
             } catch (e) {}
         }
     }
+    function computeCommuteMinutesForDate(targetDate, isTodayPlan) {
+        const ctxA = buildCommuteContext('morning', targetDate);
+        const weatherPenalty = isTodayPlan
+            ? commuteWeatherPenaltyForCtx(ctxA)
+            : RAIN_TIER_PENALTY[rainTierFromProb(weatherData.szTomorrowRainProb)];
+        const portPenalty = isTodayPlan ? getPortPenalty() : commutePortPenaltyForLevel(ctxA.portLevel);
+        const staticPenalty = weatherPenalty + portPenalty;
+        const baseObj = conditionalMedian('commute', ctxA);
+        const effBase = effectiveCommuteBaseline(ctxA, baseObj);
+        let aiResidual = null;
+        let minutes;
+        if (effBase) {
+            if (engineEnabled && engineSamples > 0) {
+                const pred = predictA(ctxA, baseObj);
+                aiResidual = pred.residual;
+                minutes = pred.final;
+            } else {
+                minutes = effBase.value;
+            }
+        } else {
+            minutes = Number(userConfig.baseTime) + staticPenalty;
+        }
+        return { minutes: minutes, aiResidual: aiResidual };
+    }
+
     function renderUIInner() {
         // Direction changes with check-in state: repaint labels and card data together.
         try { renderPorts(); } catch (e) {}
@@ -11213,27 +11390,9 @@ JOIE 乐行	JOIE
 
         // 条件中位数 + 45% MLP 残差；无基线时回退静态公式
         const isTodayPlan = getEffectiveDay() === 'today';
-        const ctxA = buildCommuteContext('morning', targetDate);
-        const weatherPenalty = isTodayPlan
-            ? commuteWeatherPenaltyForCtx(ctxA)
-            : RAIN_TIER_PENALTY[rainTierFromProb(weatherData.szTomorrowRainProb)];
-        const portPenalty = isTodayPlan ? getPortPenalty() : commutePortPenaltyForLevel(ctxA.portLevel);
-        const staticPenalty = weatherPenalty + portPenalty;
-        const baseObj = conditionalMedian('commute', ctxA);
-        const effBase = effectiveCommuteBaseline(ctxA, baseObj);
-        let aiResidual = null;
-        let totalCommuteTime;
-        if (effBase) {
-            if (engineEnabled && engineSamples > 0) {
-                const pred = predictA(ctxA, baseObj);
-                aiResidual = pred.residual;
-                totalCommuteTime = pred.final;
-            } else {
-                totalCommuteTime = effBase.value;
-            }
-        } else {
-            totalCommuteTime = Number(userConfig.baseTime) + staticPenalty;
-        }
+        const cm = computeCommuteMinutesForDate(targetDate, isTodayPlan);
+        const aiResidual = cm.aiResidual;
+        const totalCommuteTime = cm.minutes;
 
         const [schoolHour, schoolMinute] = userConfig.schoolTime.split(':').map(Number);
         const targetSchoolDate = new Date(targetDate.getTime());
@@ -11308,13 +11467,7 @@ JOIE 乐行	JOIE
         } catch (e) {}
         var fp = document.getElementById('farePickerOverlay');
         if (fp && fp.classList.contains('show')) { fp.click(); return true; }
-        var actives = Array.prototype.slice.call(document.querySelectorAll('.modal-overlay.active'));
-        if (actives.length) {
-            var top = actives[actives.length - 1];
-            if (top.id === 'checklist-action-modal') return true; // 强制打卡层不响应返回，避免漏记出门
-            top.click();
-            return true;
-        }
+        if (window.TerminusModalClose && window.TerminusModalClose.closeTop()) return true;
         if (document.body.classList.contains('subview')) {
             try { goBack(); } catch (e) {}
             return true;
@@ -13684,7 +13837,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     /* 坐标输入框“一键定位”：单次定位，不复用地图的持续定位 */
     function getCoord(inputId, errId, btnEl) {
         if (location.protocol === 'file:') {
-            showToast('本地文件无法调用定位，需 https 或 localhost');
+            showToast('本地文件无法调用定位');
             return;
         }
         if (!navigator.geolocation) {
@@ -14084,6 +14237,46 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (Math.abs(t.clientX - pressStartX) > 10 || Math.abs(t.clientY - pressStartY) > 10) endPress();
     }
     function endPress() { clearTimeout(pressTimer); pressTimer = null; }
+
+    /* ===== 官方假期特殊日期 → App 内「通勤日历」备注（单向：官方同步到我们；不碰手机系统日历） ===== */
+    (function () {
+        function syncOfficialNotes() {
+            var Core = window.CommuteCalendarCore;
+            if (!Core || !holidayData || !holidayData.names) return false;
+            var names = holidayData.names || {};
+            var namesEn = holidayData.namesEn || {};
+            var en = LANG === 'en';
+            var metaKey = window.TerminusDomain.keys.calendar + '_official_note_v1';
+            var lastMap = {};
+            try { lastMap = JSON.parse(localStorage.getItem(metaKey) || '{}') || {}; } catch (e) {}
+            var nextMap = Object.assign({}, lastMap);
+            var pairs = [];
+            Object.keys(names).forEach(function (ymd) {
+                if (ymd.indexOf('-') < 0) return;
+                var official = String(en ? (namesEn[ymd] || names[ymd] || '') : (names[ymd] || '')).trim();
+                if (!official) return;
+                var cur = Core.get(ymd) || {};
+                var curNote = cur.note ? String(cur.note) : '';
+                var prevAuto = lastMap[ymd] || '';
+                var canWrite = prevAuto ? (curNote === prevAuto) : (curNote === '');
+                if (canWrite) {
+                    if (curNote !== official) pairs.push([ymd, { note: official }]);
+                    nextMap[ymd] = official;
+                }
+            });
+            Object.keys(lastMap).forEach(function (ymd) {
+                if (names[ymd]) return;
+                var cur = Core.get(ymd) || {};
+                if (cur.note && String(cur.note) === lastMap[ymd]) pairs.push([ymd, { note: '' }]);
+                delete nextMap[ymd];
+            });
+            if (pairs.length) Core.setMany(pairs);
+            try { localStorage.setItem(metaKey, JSON.stringify(nextMap)); } catch (e) {}
+            return pairs.length > 0;
+        }
+        window.TerminusOfficialNotes = { sync: syncOfficialNotes };
+        setTimeout(function () { try { syncOfficialNotes(); } catch (e) {} }, 3500);
+    })();
 
 </script>
 
@@ -15037,7 +15230,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     </div>
 
 <!-- ===== 顶部 Toast 轻提示（自绘 · 替代 alert） ===== -->
-<div id="tx-toast" style="position:fixed;top:40px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 48px);box-sizing:border-box;background:var(--text-main);color:var(--bg-color);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;text-align:center;line-height:1.4;opacity:0;pointer-events:none;transition:opacity 0.3s ease;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);"></div>
+<div id="tx-toast" style="position:fixed;left:50%;transform:translateX(-50%);max-width:calc(100vw - 48px);box-sizing:border-box;background:var(--text-main);color:var(--bg-color);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;text-align:center;line-height:1.4;opacity:0;pointer-events:none;transition:opacity 0.3s ease;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);"></div>
 
 <!-- ===== 启程检查单 · 配置面板 ===== -->
 <div class="modal-overlay" id="checklist-modal">
@@ -17564,7 +17757,7 @@ document.getElementById('lmList').addEventListener('click', e => {
 });
 
 const PATH_ERR_EN = {
-  '请填写 1–240 分钟的预计用时':'Enter a duration from 1 to 240 minutes',
+  '请填写合理的预计用时':'Enter a valid duration',
   '请填写起点和终点':'Enter a start and end point',
   '请选择始发站和到达站':'Select an origin and destination station',
   '始发站和到达站不能相同':'Origin and destination cannot be the same',
@@ -17574,7 +17767,7 @@ const PATH_ERR_EN = {
   '上车站和下车站不能相同':'Boarding and alighting stops cannot be the same',
   '这两条线没有同站换乘，请换一组线路':'These lines have no shared interchange. Choose another pair of lines.',
   '转乘的两条线路不能相同':'The two transfer lines cannot be the same',
-  '转乘需同站，或选择中环 ↔ 香港、尖沙咀 ↔ 尖东出站换乘':'Transfers must share a station, or use Central ↔ Hong Kong / Tsim Sha Tsui ↔ East Tsim Sha Tsui out-of-station transfer'
+  '转乘需同站':'Transfers must share a station'
 };
 function orphanTransferIndices(list){
   const bad = [];
@@ -17610,7 +17803,7 @@ function validateAndSave(){
     document.getElementById('typeHint').style.display='none';
     animateSheetHeight();
   };
-  if(type !== 'portArrive' && (!plan || plan < 1 || plan > 240)) return err('请填写 1–240 分钟的预计用时');
+  if(type !== 'portArrive' && (!plan || plan < 1 || plan > 240)) return err('请填写合理的预计用时');
   const base = { type, region, plan };
   if(type === 'walk'){
     base.from = document.getElementById('walkFrom').value.trim();
@@ -17643,7 +17836,7 @@ function validateAndSave(){
     const exception = region === 'hk' && HK_TRANSFER_PAIRS.some(pair =>
       (base.station === pair[0] && base.toStation === pair[1]) ||
       (base.station === pair[1] && base.toStation === pair[0]));
-    if(!same && !exception) return err('转乘需同站，或选择中环 ↔ 香港、尖沙咀 ↔ 尖东出站换乘');
+    if(!same && !exception) return err('转乘需同站');
   }
   if(editingId){
     const idx = segments.findIndex(x=>x.id===editingId);
@@ -20254,8 +20447,8 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   var currentCity = (weatherCfg.cities && weatherCfg.cities.indexOf(weatherCfg.defaultCity) >= 0) ? weatherCfg.defaultCity : (weatherCfg.cities && weatherCfg.cities[0]) || 'sz';
   var hkLoading = false;
   var hkError = false;
-  var HK_URL = 'https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,is_day&hourly=temperature_2m,weather_code&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=Asia%2FHong_Kong';
-  var MO_URL = 'https://api.open-meteo.com/v1/forecast?latitude=22.1592&longitude=113.5452&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,is_day&hourly=temperature_2m,weather_code&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=Asia%2FMacau';
+  var HK_URL = window.TerminusAPI.weatherSummaryUrl('hk');
+  var MO_URL = window.TerminusAPI.weatherSummaryUrl('mo');
   var moLoading = false;
   var moError = false;
 
@@ -20976,9 +21169,13 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
   var MLM_URL = 'https://www.mlm.com.mo/sc/route.html';
   var DSAT_LIVE_API = 'https://bis.dsat.gov.mo/macauweb/routestation/bus';
-  var MACAU_ROUTES_PRIMARY_URL = 'https://terminusx.one/api/macau-routes.json';
   var MACAU_ROUTES_URL = 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/macau-routes.json';
-  var MACAU_ETA_PRIMARY_URL = 'https://terminusx.one/api/macau/eta';
+  function macauRoutesPrimaryUrl() {
+    return window.TerminusAPI ? window.TerminusAPI.serverUrl('macauRoutesPrimary') : 'https://terminusx.one/api/macau-routes.json';
+  }
+  function macauEtaPrimaryUrl() {
+    return window.TerminusAPI ? window.TerminusAPI.serverUrl('macauEtaPrimary') : 'https://terminusx.one/api/macau/eta';
+  }
   var BUS_IDX_LS_KEY = 'terminus_mo_routes_idx_v2';
   var BUS_IDX_TTL = 6 * 60 * 60 * 1000;
   var pipelineRoutes = null;
@@ -21095,16 +21292,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     } catch (e) {}
   }
   function fetchRoutesIndexNetwork(url, ms) {
-    return new Promise(function (resolve, reject) {
-      var ctrl = new AbortController();
-      var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
-      fetch(url, { cache: 'no-store', signal: ctrl.signal }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        clearTimeout(timer);
-        if (isValidRoutesIndex(j)) resolve(j); else reject(new Error('invalid index'));
-      }).catch(function (e) { clearTimeout(timer); reject(e); });
+    return window.TerminusAPI.fetchJson(url, { cache: 'no-store' }, ms).then(function (j) {
+      if (!isValidRoutesIndex(j)) throw new Error('invalid index');
+      return j;
     });
   }
   function ensureBusIndexLoaded(force) {
@@ -21116,7 +21306,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     } catch (e) {}
     if (!force && busIdxFetching) return busIdxFetching;
     if (!force && cachedT && Date.now() - cachedT < BUS_IDX_TTL && pipelineRoutes) return Promise.resolve(true);
-    busIdxFetching = fetchRoutesIndexNetwork(MACAU_ROUTES_PRIMARY_URL, 5000)
+    busIdxFetching = fetchRoutesIndexNetwork(macauRoutesPrimaryUrl(), 5000)
       .catch(function () {
         return fetchRoutesIndexNetwork(MACAU_ROUTES_URL, 5000);
       })
@@ -21384,51 +21574,20 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       stationCode: String(stationCode || ''),
       routeList: [{ routeCode: routeCode5(r), routeName: String(r.id), direction: String(dirStr) }]
     };
-    return new Promise(function (resolve, reject) {
-      var ctrl = new AbortController();
-      var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 5000);
-      fetch(MACAU_ETA_PRIMARY_URL, {
-        method: 'POST', cache: 'no-store', signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(bodyObj)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      }).then(function (j) {
-        clearTimeout(timer);
-        if (!validCollection(j)) { reject(new Error('primary invalid')); return; }
-        resolve({ collection: j, via: 'primary', out: collectionOut(j, stopIdx, nStops) });
-      }, function (e) { clearTimeout(timer); reject(e); }).catch(function (e) { clearTimeout(timer); reject(e); });
-    });
+    return window.TerminusAPI.postJson(macauEtaPrimaryUrl(), bodyObj, { cache: 'no-store' }, ms || 5000)
+      .then(function (j) {
+        if (!validCollection(j)) throw new Error('primary invalid');
+        return { collection: j, via: 'primary', out: collectionOut(j, stopIdx, nStops) };
+      });
   }
 
   function fetchViaProxyRace(bodyStr, headers, valid) {
     var dsatBases = (window.TerminusAPI && window.TerminusAPI.config && window.TerminusAPI.config.dsatProxies) || ['https://corsproxy.net/?', 'https://proxy.corsfix.com/?url='];
-    var list = dsatBases.map(function (b) { return { base: b, mode: 'encoded' }; });
-    if (typeof PORT_CORS_PROXIES !== 'undefined' && Array.isArray(PORT_CORS_PROXIES)) {
-      PORT_CORS_PROXIES.forEach(function (p) {
-        if (list.length < 6 && p && p.base && !list.some(function (x) { return x.base === p.base; })) list.push(p);
-      });
-    }
-    var reqOpts = { method: 'POST', headers: headers, body: bodyStr };
-    return new Promise(function (resolve, reject) {
-      var done = false;
-      var left = list.length;
-      if (!left) { reject(new Error('no proxies')); return; }
-      list.forEach(function (p) {
-        var url = p.base + (p.mode === 'raw' ? DSAT_LIVE_API : encodeURIComponent(DSAT_LIVE_API));
-        var ctrl = new AbortController();
-        var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 10000);
-        fetch(url, { method: 'POST', headers: reqOpts.headers, body: bodyStr, signal: ctrl.signal })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-          .then(function (j) {
-            clearTimeout(timer);
-            if (j && typeof j.contents === 'string') { try { j = JSON.parse(j.contents); } catch (e) {} }
-            if (done) return;
-            if (valid(j)) { done = true; resolve(j); } else if (--left === 0) reject(new Error('all failed'));
-          })
-          .catch(function () { clearTimeout(timer); if (!done && --left === 0) reject(new Error('all failed')); });
-      });
+    var urls = dsatBases.map(function (b) { return b + encodeURIComponent(DSAT_LIVE_API); });
+    return window.TerminusAPI.raceJson(urls, {
+      timeoutMs: 10000,
+      options: { method: 'POST', headers: headers, body: bodyStr },
+      valid: valid
     });
   }
 
@@ -22447,7 +22606,10 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     });
     ['mob-route-modal', 'mob-stop-modal'].forEach(function (id) {
       var ov = document.getElementById(id);
-      if (ov) ov.addEventListener('click', function (e) { if (e.target === ov) closeBusPicker(); });
+      if (ov) {
+        ov.addEventListener('click', function (e) { if (e.target === ov) closeBusPicker(); });
+        if (window.TerminusModalClose) window.TerminusModalClose.register(id, closeBusPicker);
+      }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closePicker(); closeBusPicker(); }
@@ -23877,11 +24039,22 @@ window.FerryTimetable = (() => {
             renderAll();
         }
     };
-    if (window.TerminusLifecycle) window.TerminusLifecycle.register('calendar-view', onRegionSwitch, 25);
+    (function wrapCalendarOfficialNotes() {
+        function syncNotes() {
+            try { if (window.TerminusOfficialNotes) window.TerminusOfficialNotes.sync(); } catch (e) {}
+        }
+        var baseOnShow = window.CommuteCalendar.onShow;
+        var baseApplyLang = window.CommuteCalendar.applyLang;
+        var baseRegion = window.CommuteCalendar.onRegionSwitch;
+        window.CommuteCalendar.onShow = function () { syncNotes(); return baseOnShow.apply(this, arguments); };
+        window.CommuteCalendar.applyLang = function () { syncNotes(); return baseApplyLang.apply(this, arguments); };
+        window.CommuteCalendar.onRegionSwitch = function () { syncNotes(); return baseRegion.apply(this, arguments); };
+    })();
+    if (window.TerminusLifecycle) window.TerminusLifecycle.register('calendar-view', window.CommuteCalendar.onRegionSwitch, 25);
     init();
 })();
 </script>
-<script id="reminder-script">
+<script id="reminder-script" data-terminus-module="src/modules/reminder-engine.js">
 (function(){
 'use strict';
 
@@ -24358,7 +24531,7 @@ function predictLeg(leg, startMs, ctx, now){
       if (subLive) anyLive = true;
       cursor = dep + (sub.plan || 0) * 60000;
       rideTotal += sub.plan || 0;
-      timings.push({ line: sub.line, kind: sub.kind, to: sub.to || '', segStart: segStart, segEnd: cursor, dep: dep, subLive: subLive });
+      timings.push({ line: sub.line, kind: sub.kind, to: sub.to || '', segStart: segStart, segEnd: cursor, dep: dep, subLive: subLive, wait: wait });
     }
     let nextSub = null;
     if (timings.length >= 2){
@@ -24369,7 +24542,7 @@ function predictLeg(leg, startMs, ctx, now){
           const remR = (timings[k].segEnd - now) / Math.max(60000, timings[k].segEnd - timings[k].segStart);
           if (!inRide || remR <= 0.2 + 1e-9){
             const target = inRide ? timings[k + 1] : timings[k];
-            if (target) nextSub = { line: target.line, kind: target.kind, to: target.to, departAt: target.dep, source: target.subLive ? 'live' : 'estimate' };
+            if (target) nextSub = { line: target.line, kind: target.kind, to: target.to, departAt: target.dep, source: target.subLive ? 'live' : 'estimate', wait: target.wait };
           }
           break;
         }
@@ -24493,13 +24666,7 @@ function scheduleUrl(lineCode, stationCode){
   return 'https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=' + encodeURIComponent(lineCode) + '&sta=' + encodeURIComponent(stationCode);
 }
 async function fetchJson(url, timeoutMs){
-  const ctrl = new AbortController();
-  const timer = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 8000);
-  try {
-    const r = await fetch(url, { signal: ctrl.signal });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return await r.json();
-  } finally { clearTimeout(timer); }
+  return window.TerminusAPI.fetchJson(url, {}, timeoutMs);
 }
 
 function pickMtrDirection(line, from, to, data){
@@ -25021,7 +25188,7 @@ function deriveNotice(prevNext, curNext, prevState, curState, lang){
   const prevMin = (prevNext.depMs != null && isFinite(prevNext.depMs)) ? Math.round(prevNext.depMs / 60000) : null;
   const curMin = (curNext.depMs != null && isFinite(curNext.depMs)) ? Math.round(curNext.depMs / 60000) : null;
   const depChanged = prevNext.depTime !== curNext.depTime || (prevMin !== null && curMin !== null && prevMin !== curMin);
-  if (prevNext.depMs != null && curNext.depMs != null && depChanged){
+  if (curNext.source === 'live' && prevNext.source === 'live' && prevNext.depMs != null && curNext.depMs != null && depChanged){
     const late = curMin !== null && prevMin !== null ? curMin > prevMin : curNext.depMs > prevNext.depMs;
     const title = L(lang, (late ? '下一班推迟至 ' : '下一班提前至 ') + curNext.depTime, (late ? 'Next later: ' : 'Next earlier: ') + curNext.depTime);
     const body = L(lang, '原定 ' + prevNext.depTime + riskZh, 'Was ' + prevNext.depTime + riskEn);
@@ -25077,9 +25244,14 @@ function nativeNextEtaText(nx, lang, nowMs){
     const mins = Math.max(1, roundMin(Math.max(0, (nx.end - nowMs) / 60000)));
     return L(lang, '过关约 ' + mins + ' 分', 'Border ~' + mins + ' min');
   }
-  if (nx.departAt && isFinite(nx.departAt)){
-    if (nx.source === 'live') return L(lang, '下一班 ' + fmtHM(nx.departAt), 'Next ' + fmtHM(nx.departAt));
-    return L(lang, '预计 ' + fmtHM(nx.departAt), 'Est. ' + fmtHM(nx.departAt));
+  if (nx.source === 'live' && nx.departAt && isFinite(nx.departAt)){
+    return L(lang, '下一班 ' + fmtHM(nx.departAt), 'Next ' + fmtHM(nx.departAt));
+  }
+  if (nx.source === 'estimate' || (nx.departAt && isFinite(nx.departAt))){
+    var w = Number(nx.wait);
+    if (!isFinite(w) || w <= 0) w = (nx.departAt && isFinite(nx.departAt)) ? (nx.departAt - nowMs) / 60000 : 3;
+    var wm = Math.max(1, roundMin(w));
+    return L(lang, '候车约 ' + wm + ' 分', 'Wait ~' + wm + ' min');
   }
   const mins = Math.max(1, roundMin(Math.max(0, (nx.end - nowMs) / 60000)));
   return L(lang, '约 ' + mins + ' 分', '~' + mins + ' min');
@@ -25134,7 +25306,7 @@ function nativeSyncActive(trip, st, opts){
         name: rawLine + (ns.to ? ' 往' + ns.to : ''),
         nameEn: enLine + (ns.to ? ' to ' + placeEn(ns.to) : '')
       };
-      nx = { index: st.currentIndex, leg: subLeg, departAt: ns.departAt, source: ns.source, end: cur.end };
+      nx = { index: st.currentIndex, leg: subLeg, departAt: ns.departAt, source: ns.source, wait: ns.wait, end: cur.end };
     }
     const curDepMs = (cur && cur.departAt && isFinite(cur.departAt)) ? Math.round(cur.departAt) : 0;
     const nextDepMs = (nx && nx.departAt && isFinite(nx.departAt)) ? Math.round(nx.departAt) : 0;
@@ -25494,7 +25666,7 @@ else boot();
 })();
 
 </script>
-<script id="personalization-script">
+<script id="personalization-script" data-terminus-module="src/modules/personalization.js">
 /* ===== 个性化：离线地图主题 / 赛博足迹颜色 ===== */
 (function () {
     'use strict';
@@ -26092,8 +26264,9 @@ else boot();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
 })();
+
 </script>
-<script id="export-data-script">
+<script id="export-data-script" data-terminus-module="src/modules/data-export.js">
 /* ===== 导出数据：本机生成 TXT 报告 ===== */
 (function () {
     'use strict';
@@ -27101,6 +27274,7 @@ else boot();
         });
         $('exResultDone').addEventListener('click', closeModal);
         el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
+        if (window.TerminusModalClose) window.TerminusModalClose.register('exModal', closeModal);
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && el.modal && el.modal.classList.contains('active')) closeModal();
         });
@@ -27135,9 +27309,10 @@ else boot();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
 })();
+
 </script>
 
-<script id="import-data-script">
+<script id="import-data-script" data-terminus-module="src/modules/data-import.js">
 /* ===== 导入数据（TXT 粘贴 · 合并：相同覆盖 / 新增追加 / 本机独有保留） =====
    UI: onboarding 胶囊 + 设置页入口 → 同一个类似通勤备注的弹窗；所有校验与结果统一用 toast。
    解析仅依赖 TXT 末尾的“原始数据附录”JSON；不修改导出格式。 */
@@ -28009,6 +28184,7 @@ else boot();
     if (cancel) cancel.addEventListener('click', closeModal);
     if (save) save.addEventListener('click', onSave);
     modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+    if (window.TerminusModalClose) window.TerminusModalClose.register('import-modal', closeModal);
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape' && modal.classList.contains('active')) { e.preventDefault(); closeModal(); }
     });
@@ -28025,6 +28201,7 @@ else boot();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
 </script>
 
 </body>
