@@ -6265,6 +6265,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
     const MO_HOLIDAY_FALLBACK_NAMES = {}, MO_HOLIDAY_FALLBACK_NAMES_EN = {};
     MO_HOLIDAY_ROWS.forEach(function (r) { MO_HOLIDAY_FALLBACK_NAMES[r[0]] = r[1]; MO_HOLIDAY_FALLBACK_NAMES_EN[r[0]] = r[2]; });
     const HOLIDAY_API = 'https://www.1823.gov.hk/common/ical/sc.json';
+    const HOLIDAY_SERVER_URL = ((window.TerminusAPI && window.TerminusAPI.config) || {}).holidaysPrimary || 'https://terminusx.one/api/holidays.json';
     const HOLIDAY_FALLBACK = [
         "2026-01-01",
         "2026-02-17", "2026-02-18", "2026-02-19",
@@ -8484,13 +8485,20 @@ JOIE 乐行	JOIE
         if (!parsed.dates.length) throw new Error('empty holiday payload');
         return parsed;
     }
+    async function fetchServerHolidayPart(key) {
+        const j = await fetchJSON(HOLIDAY_SERVER_URL, { cache: 'no-store' }, 6000);
+        const part = j && j[key];
+        if (!part || !Array.isArray(part.dates)) throw new Error('bad server holiday payload');
+        const dates = normalizeHolidayDates(part.dates);
+        if (!dates.length) throw new Error('empty server holiday dates');
+        return { dates: dates, names: normalizeHolidayNames(part.names), namesEn: normalizeHolidayNames(part.namesEn) };
+    }
     let holidayFetchGen = 0;
     async function fetchHoliday() {
         const holidayGen = ++holidayFetchGen;
         if (window.TerminusDomain.modeId === 'mo') {
             const cachedMo = loadCachedHolidays();
-            const listMo = mergeHolidayDates(MO_HOLIDAY_FALLBACK, cachedMo && cachedMo.dates);
-            holidayData.list = listMo;
+            holidayData.list = mergeHolidayDates(MO_HOLIDAY_FALLBACK, cachedMo && cachedMo.dates);
             holidayData.names = mergeHolidayNames(MO_HOLIDAY_FALLBACK_NAMES, cachedMo && cachedMo.names);
             holidayData.namesEn = mergeHolidayNames(MO_HOLIDAY_FALLBACK_NAMES_EN, cachedMo && cachedMo.namesEn);
             holidayData.loading = false;
@@ -8498,6 +8506,26 @@ JOIE 乐行	JOIE
             holidayData.coverageMax = holidayCoverageMax(holidayData.list);
             holidayData.stale = new Date().getFullYear() > holidayData.coverageMax;
             renderHoliday();
+            const moFresh = cachedMo && cachedMo.fetchedAt && (Date.now() - cachedMo.fetchedAt < 24 * 3600 * 1000) && holidayCoverageMax(cachedMo.dates) >= new Date().getFullYear();
+            if (moFresh) return;
+            try {
+                const mo = await fetchServerHolidayPart('mo');
+                if (holidayGen !== holidayFetchGen || window.TerminusDomain.modeId !== 'mo') return;
+                const mergedMo = mergeHolidayDates(MO_HOLIDAY_FALLBACK, mo.dates);
+                const mergedMoNames = mergeHolidayNames(MO_HOLIDAY_FALLBACK_NAMES, mo.names);
+                const mergedMoNamesEn = mergeHolidayNames(MO_HOLIDAY_FALLBACK_NAMES_EN, mo.namesEn);
+                holidayData.list = mergedMo;
+                holidayData.names = mergedMoNames;
+                holidayData.namesEn = mergedMoNamesEn;
+                holidayData.source = 'server-mo+fallback';
+                holidayData.coverageMax = holidayCoverageMax(mergedMo);
+                holidayData.stale = new Date().getFullYear() > holidayData.coverageMax;
+                holidayData.loading = false;
+                saveCachedHolidays(mergedMo, mergedMoNames, mergedMoNamesEn, 'server-mo');
+                renderHoliday();
+                renderUI();
+                try { renderHistory(); } catch (e) {}
+            } catch (e) {}
             return;
         }
         holidayData.loading = true;
@@ -8520,6 +8548,27 @@ JOIE 乐行	JOIE
         }
 
         try {
+            try {
+                const sv = await fetchServerHolidayPart('hk');
+                if (holidayGen !== holidayFetchGen) return;
+                const merged = mergeHolidayDates(base, sv.dates);
+                const mergedNames = mergeHolidayNames(baseNames, sv.names);
+                const mergedNamesEn = mergeHolidayNames(baseNamesEn, sv.namesEn);
+                holidayData.list = merged;
+                holidayData.names = mergedNames;
+                holidayData.namesEn = mergedNamesEn;
+                holidayData.source = 'server+fallback';
+                saveCachedHolidays(merged, mergedNames, mergedNamesEn, 'server-hk');
+                holidayData.coverageMax = holidayCoverageMax(merged);
+                holidayData.stale = new Date().getFullYear() > holidayData.coverageMax;
+                holidayData.loading = false;
+                renderHoliday();
+                renderUI();
+                try { renderHistory(); } catch (e) {}
+                return;
+            } catch (svErr) {
+                if (holidayGen !== holidayFetchGen) return;
+            }
             const results = await Promise.allSettled([
                 fetchHolidayViaProxy(HOLIDAY_API),
                 fetchHolidayViaProxy(HOLIDAY_API_EN)
