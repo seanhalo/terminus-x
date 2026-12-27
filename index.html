@@ -647,17 +647,12 @@ body.theme-chase .path-scope .seg .tag.sz,body.theme-chase .path-scope .seg .tag
 .path-scope .seg .plan{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .path-scope .seg .plan small{font-size:11px;color:var(--text-sub);font-weight:500;margin-left:2px}
 .path-scope .seg .marker{font-size:12px;color:var(--text-sub)}
-.path-scope .seg.live{border-color:rgba(0,113,227,.45);background:rgba(0,113,227,.06); box-shadow:0 0 0 3px rgba(0,113,227,.08),0 8px 22px rgba(0,0,0,.04)}
-body.theme-chase .path-scope .seg.live{border-color:rgba(94,156,255,.55);background:rgba(94,156,255,.10); box-shadow:0 0 0 3px rgba(94,156,255,.12),0 8px 22px rgba(0,0,0,.30)}
-body.theme-chase .path-scope .seg.live{border-color:rgba(232,164,76,.55);background:rgba(232,164,76,.10); box-shadow:0 0 0 3px rgba(232,164,76,.12),0 8px 22px rgba(0,0,0,.30)}
-.path-scope .seg.done .idx .idx-ring{fill:var(--text-main);stroke:var(--text-main)}.path-scope .seg.done .idx .idx-num{fill:var(--bg-color)}
-.path-scope .seg.done .plan{color:var(--text-sub)}
 .path-scope .seg .del{position:absolute;right:10px;top:8px;border:none;background:transparent;color:var(--text-sub); font-size:16px;cursor:pointer;padding:2px 4px;display:none}
 .path-scope .seg.editing .del{display:block}
 .path-scope .add{width:100%;height:51px;padding:0 14px;box-sizing:border-box;border-radius:16px;border:1px solid var(--glass-border); background:var(--glass-bg);color:var(--text-main);font-size:15px;font-weight:600;box-shadow:var(--glass-shadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);cursor:pointer;margin-top:2px; display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .14s var(--ease),opacity .14s}
 
 .path-scope .add.loose{height:51px;padding:0 14px;font-size:15px;border-radius:16px;margin-top:2px}
-.path-scope .path-actions{display:flex;gap:10px;margin-top:2px}.path-scope .path-actions .add,.path-scope .path-actions .btn{flex:1;width:auto;height:51px;margin:0;padding:0 14px}.path-scope .path-start{width:100%;flex:none;height:51px;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.path-scope .path-actions{display:flex;gap:10px;margin-top:2px}.path-scope .path-actions .add,.path-scope .path-actions .btn{flex:1;width:auto;height:51px;margin:0;padding:0 14px}
 .path-scope .actions{display:flex;gap:10px;margin-top:18px}
 .path-scope .btn{flex:1;border:1px solid var(--glass-border);border-radius:16px;padding:14px;font-size:15px;font-weight:600;cursor:pointer; font-family:inherit;background:var(--glass-bg);color:var(--text-main); box-shadow:var(--glass-shadow); backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%); transition:transform .14s var(--ease),opacity .14s}
 .path-scope .add:active,.cl-add-btn:active{transform:scale(.98)}.path-scope .btn:active{transform:scale(.97)}
@@ -665,16 +660,6 @@ body.theme-chase .path-scope .seg.live{border-color:rgba(232,164,76,.55);backgro
 
 .path-mode-toggle{flex:0 0 auto;margin-left:auto}.path-mode-toggle .day-btn{min-width:50px;padding:4px 12px;font-size:var(--fs-sm)}.path-mode-toggle .day-btn:disabled{opacity:.45;cursor:default}.path-scope .cum{margin-top:18px;text-align:center;font-size:14px;color:var(--text-sub)}
 .path-scope .cum b{font-size:17px;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;margin:0 3px}
-.path-scope.livebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px); width:min(92vw,380px);z-index:60;border-radius:22px;padding:12px 14px; background:var(--glass-float-bg);backdrop-filter:blur(30px) saturate(180%); -webkit-backdrop-filter:blur(30px) saturate(180%); border:1px solid var(--glass-border);box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.8); display:none;align-items:center;gap:10px}
-body.theme-chase .path-scope.livebar{box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.06)}
-.path-scope.livebar.show{display:flex}
-.path-scope.livebar .lb-main{flex:1;min-width:0}
-.path-scope.livebar .lb-k{font-size:10px;color:var(--text-sub);font-weight:600;letter-spacing:.06em}
-.path-scope.livebar .lb-t{font-size:14px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.path-scope.livebar .lb-time{font-size:12px;color:var(--text-sub);font-variant-numeric:tabular-nums;margin-top:2px}
-.path-scope.livebar button{border:none;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600; cursor:pointer;font-family:inherit;white-space:nowrap}
-.path-scope.livebar .arrive{background:var(--text-main);color:var(--bg-color)}
-.path-scope.livebar .skip{background:rgba(150,150,150,.12);color:var(--text-main)}
 .path-scope.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:80;display:block; backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s var(--ease),visibility .24s}
 .path-scope.sheet-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .path-scope.sheet{position:fixed;left:50%;bottom:var(--kb,0px);transform:translateX(-50%) translateY(100%); width:min(100vw,400px);max-height:88vh;overflow-y:auto;z-index:90; background:var(--glass-float-bg);backdrop-filter:blur(40px) saturate(180%); -webkit-backdrop-filter:blur(40px) saturate(180%); border-radius:26px 26px 0 0;border:1px solid var(--glass-border); box-shadow:0 -20px 60px rgba(0,0,0,.18);padding:18px 18px calc(20px + env(safe-area-inset-bottom)); visibility:hidden;pointer-events:none;transition:transform .32s var(--ease),height .3s var(--ease),visibility .32s}
@@ -1061,7 +1046,7 @@ body #view-map .glass-btn:focus-visible{outline:none!important}
   font-weight:600;
 }
 .btn-save{padding:0 18px}
-.btn.primary,.path-scope .btn.primary,.path-scope .path-start{
+.btn.primary,.path-scope .btn.primary{
   background:var(--glass-float-bg);
 }
 .cl-add-btn{border-radius:var(--ui-radius-card);min-height:48px}
@@ -2223,7 +2208,6 @@ html[lang="en"] #view-guide .gw-en{display:block}
     pathRouteReturn: 'terminus_path_route_return_v1',
     pathMode: 'terminus_path_mode_v1',
     pathBusStops: 'terminus_path_bus_stops_v1',
-    pathLive: 'terminus_path_live_v1',
     reminderTrip: 'terminus_reminder_trip_v1',
     reminderNlbResolve: 'terminus_reminder_nlb_resolve_v1',
     reminderNlbMeta: 'terminus_reminder_nlb_meta_v1',
@@ -4151,14 +4135,14 @@ body.theme-chase .lm-overlay.center-modal .lm-card input:focus {
         <section class="gw-card" data-guide-card="path-planning" data-cap="pathPlanning">
             <div class="gw-zh" lang="zh-CN">
  <h2>路径规划</h2>
- <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">演练路线 不做实时导航 </p></div>
- <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤 → 通勤路径规划</span> </li><li>手动加每一段 或点<span class="gw-chip">自动规划</span> </li><li>点<span class="gw-chip">开始行程</span> 走过点<span class="gw-chip">到达</span> 没走点<span class="gw-chip">跳过</span> </li></ol></div><p class="gw-note">只用于演练和记录 不影响首页建议出门时间 也不读取实时排队 </p>
+ <div class="gw-block"><div class="gw-label">这是什么</div><p class="gw-what">规划并保存通勤路线 供首页通勤提示使用 </p></div>
+ <div class="gw-block"><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤 → 通勤路径规划</span> </li><li>手动加每一段 或点<span class="gw-chip">自动规划</span> 点<span class="gw-chip">应用这条路线</span>保存 </li><li>首页点出门或我已放学后 按对应方向已保存的路线推送实时班次与下一段提示 </li></ol></div><p class="gw-note">去程和回程分开保存 手动路线优先于自动规划 转乘段需夹在两段地铁之间 </p>
  
  </div>
  <div class="gw-en" lang="en">
                 <h2>Route planning</h2>
-                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Rehearse a route; it is not live navigation.</p></div>
-                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> → <span class="gw-chip">Route planning</span> first.</li><li>Add each leg, or tap <span class="gw-chip">Plan automatically</span> to build one.</li><li>Tap <span class="gw-chip">Start trip</span> and then use <span class="gw-chip">Arrive</span> or <span class="gw-chip">Skip</span> for each leg.</li></ol></div><p class="gw-note">For rehearsal and records only. It does not affect your suggested leave time or read live queues.</p>
+                <div class="gw-block"><div class="gw-label">What it is</div><p class="gw-what">Save routes for Home commute prompts.</p></div>
+                <div class="gw-block"><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Commute</span> → <span class="gw-chip">Route planning</span>.</li><li>Add legs manually, or tap <span class="gw-chip">Auto plan</span> and <span class="gw-chip">Use this route</span>.</li><li>After tapping Out or School out on Home, live departures and next-leg ETAs follow the saved route for that direction.</li></ol></div><p class="gw-note">Outbound and return routes save separately. Saved routes take priority over auto plan. Keep transfers between metro legs.</p>
                 
             </div>
         </section>
@@ -5065,7 +5049,6 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
             <button class="add" id="addBtn">手动添加</button>
             <button class="btn auto-plan" id="autoPlanBtn" data-cap="autoPlan" type="button">自动规划</button>
         </div>
-        <button class="btn primary path-start" id="startBtn">开始行程</button>
         <div class="cum">累积时间 <b id="cumNum">0</b> 分钟</div>
     </div>
 
@@ -5263,16 +5246,6 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
       <button type="button" class="time-ok" id="timeOk">确定</button>
     </div>
   </div>
-</div>
-
-<div class="livebar path-scope" id="livebar">
-  <div class="lb-main">
-    <div class="lb-k" id="lbKicker">当前段</div>
-    <div class="lb-t" id="lbTitle">—</div>
-    <div class="lb-time" id="lbTime">—</div>
-  </div>
-  <button class="skip" id="skipBtn">跳过</button>
-  <button class="arrive" id="arriveBtn">到达</button>
 </div>
 
 
@@ -6059,8 +6032,8 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
       en: '<div class="gw-label">What it is</div><p class="gw-what">Change map style, theme and footprint colour.</p><div class="gw-label">How to use</div><ol class="gw-steps"><li>Open <span class="gw-chip">Settings → Personalization</span>.</li><li>Pick <span class="gw-chip">Boundless</span> or <span class="gw-chip">Clear Lines</span> (Hong Kong district boundary lines; the location area shows your district name).</li><li>Choose map themes and a <span class="gw-chip">cyber footprint</span> colour, then tap <span class="gw-chip">Save</span>.</li></ol>'
     },
     'path-planning': {
-      zh: '<div class="gw-label">这是什么</div><p class="gw-what">规划香港市内通勤路线 演练行程计时 </p><div class="gw-label">怎么用</div><ol class="gw-steps"><li>先在设置填好住宅和目的地的经纬度 再打开<span class="gw-chip">通勤 → 通勤路径规划</span> </li><li>点<span class="gw-chip">自动规划</span> 对比最快 少换乘 港铁优先或巴士优先方案 点<span class="gw-chip">应用这条路线</span>写入行程段 或<span class="gw-chip">在地图查看</span> </li><li>也可点<span class="gw-chip">手动添加</span>自己加地铁 轻铁 巴士或步行段 点<span class="gw-chip">开始行程</span>后逐段计时 </li></ol><p class="gw-note">去程和回程分开保存 行程计时只用于演练与记录 不影响首页建议出门时间 </p>',
-      en: '<div class="gw-label">What it is</div><p class="gw-what">Plan Hong Kong city routes and rehearse trip timing.</p><div class="gw-label">How to use</div><ol class="gw-steps"><li>Set home and destination coordinates in Settings, then open <span class="gw-chip">Commute → Route planning</span>.</li><li>Tap <span class="gw-chip">Auto plan</span> to compare fastest, fewer-transfer, MTR-first or bus-first options. Tap <span class="gw-chip">Apply</span> to save or <span class="gw-chip">Show on map</span> to preview.</li><li>Or add MTR, Light Rail, bus and walk legs manually, then tap <span class="gw-chip">Start trip</span>.</li></ol><p class="gw-note">Outbound and return templates save separately. Rehearsal timing does not change Home suggestions.</p>'
+      zh: '<div class="gw-label">这是什么</div><p class="gw-what">规划香港市内通勤路线 供首页通勤提示使用 </p><div class="gw-label">怎么用</div><ol class="gw-steps"><li>先在设置填好住宅和目的地的经纬度 再打开<span class="gw-chip">通勤 → 通勤路径规划</span> </li><li>点<span class="gw-chip">自动规划</span> 对比最快 少换乘 港铁优先或巴士优先方案 点<span class="gw-chip">应用这条路线</span>写入行程段 或<span class="gw-chip">在地图查看</span> </li><li>也可点<span class="gw-chip">手动添加</span>自己加地铁 轻铁 巴士或步行段 首页出门或放学后按已保存路线推送实时班次与下一段提示 </li></ol><p class="gw-note">去程和回程分开保存 手动添加的路线优先于自动规划 转乘段需夹在两段地铁之间 </p>',
+      en: '<div class="gw-label">What it is</div><p class="gw-what">Plan Hong Kong city routes for Home commute prompts.</p><div class="gw-label">How to use</div><ol class="gw-steps"><li>Set home and destination coordinates in Settings, then open <span class="gw-chip">Commute → Route planning</span>.</li><li>Tap <span class="gw-chip">Auto plan</span> to compare fastest, fewer-transfer, MTR-first or bus-first options. Tap <span class="gw-chip">Apply</span> to save or <span class="gw-chip">Show on map</span> to preview.</li><li>Or add MTR, Light Rail, bus and walk legs manually. After Out or School out on Home, live departures and next-leg ETAs follow the saved route.</li></ol><p class="gw-note">Outbound and return routes save separately. Saved routes take priority over auto plan. Keep transfers between metro legs.</p>'
     },
     fare: {
       zh: '<div class="gw-label">这是什么</div><p class="gw-what">估算单程车费 </p><div class="gw-label">怎么用</div><ol class="gw-steps"><li>打开<span class="gw-chip">通勤 → 车费计算器</span> </li><li>选<span class="gw-chip">香港地铁 / 新大屿山巴士</span> 填出发站和抵达站 </li><li>地铁选<span class="gw-chip">成人 / 学生</span> 新大屿山巴士选<span class="gw-chip">成人 / 小童</span> 香港地铁再选<span class="gw-chip">票种 / 头等</span> </li></ol>',
@@ -6544,7 +6517,7 @@ html[lang="en"] #view-mo-fare .fare-net-tabs button {flex: 1 1 auto !important;
 添加行程	Add leg
 + 添加行程	+ Add leg
 保存路线	Save route
-开始行程	Start trip
+部分转乘段未夹在地铁段之间，已保存但不计入通勤用时	Some transfer legs are not between two metro legs and will be skipped in commute timing
 累积时间	Cumulative
 分钟	min
 出行方式	Mode
@@ -7319,6 +7292,7 @@ JOIE 乐行	JOIE
 
     // 口岸排队数据：自有 GitHub 管道静态 JSON（raw + jsDelivr 双源竞速，5 分钟一轮）；超 15 分钟未更新回退官方 JSON 公共代理直查
     const TAPI_CFG = (window.TerminusAPI && window.TerminusAPI.config) || {};
+    const PORT_QUEUE_PRIMARY = TAPI_CFG.portQueuePrimary || 'https://terminusx.one/api/port.json';
     const PORT_QUEUE_API = TAPI_CFG.portQueueUrl || 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/port.json';
     const PORT_QUEUE_MIRROR = TAPI_CFG.portQueueMirror || 'https://cdn.jsdelivr.net/gh/terminus-x-data-org/terminus-x-data@main/data/port.json';
     const PORT_OFFICIAL_API = TAPI_CFG.portOfficialUrl || 'https://secure1.info.gov.hk/immd/mobileapps/2bb9ae17/data/CPQueueTimeR.json';
@@ -8777,27 +8751,55 @@ JOIE 乐行	JOIE
         if (fetchPortData._inflight) return fetchPortData._inflight;
         if (!force && fetchPortData._cache && Date.now() - fetchPortData._t < 5 * 60000) return fetchPortData._cache;
         if (!force && fetchPortData._failedAt && Date.now() - fetchPortData._failedAt < 60000) return null;
-        const ctrls = [new AbortController(), new AbortController()];
-        fetchPortData._inflight = new Promise(function (resolve) {
-            let done = false, failed = 0;
-            const finish = function (val) { if (!done) { done = true; resolve(val); } };
-            const onOk = function (val) {
-                if (done) return;
-                if (!isValidPortQueues(val && val.queues)) { onErr(); return; }
-                done = true;
-                ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                const out = { queues: val.queues, fetchedAt: Number(val.fetched_at) || 0 };
-                fetchPortData._cache = out;
-                fetchPortData._t = Date.now();
-                fetchPortData._failedAt = 0;
-                resolve(out);
-            };
-            const onErr = function () {
-                failed++;
-                if (failed >= 2) finish(null);
-            };
-            fetchOnePortJson(PORT_QUEUE_API, ctrls[0], 7000).then(onOk, onErr);
-            fetchOnePortJson(PORT_QUEUE_MIRROR, ctrls[1], 7000).then(onOk, onErr);
+        const toOut = function (val) {
+            return { queues: val.queues, fetchedAt: Number(val.fetched_at) || 0 };
+        };
+        const isFresh = function (out) {
+            return !!(out && out.fetchedAt && Date.now() - out.fetchedAt * 1000 <= PORT_STALE_MS);
+        };
+        const saveCache = function (out) {
+            fetchPortData._cache = out;
+            fetchPortData._t = Date.now();
+            fetchPortData._failedAt = 0;
+            return out;
+        };
+        // 第 2 步回退：现有 raw + jsDelivr 双源竞速（逻辑原样保留）
+        const raceMirrors = function () {
+            const ctrls = [new AbortController(), new AbortController()];
+            return new Promise(function (resolve) {
+                let done = false, failed = 0;
+                const finish = function (val) { if (!done) { done = true; resolve(val); } };
+                const onOk = function (val) {
+                    if (done) return;
+                    if (!isValidPortQueues(val && val.queues)) { onErr(); return; }
+                    done = true;
+                    ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
+                    resolve(toOut(val));
+                };
+                const onErr = function () {
+                    failed++;
+                    if (failed >= 2) finish(null);
+                };
+                fetchOnePortJson(PORT_QUEUE_API, ctrls[0], 7000).then(onOk, onErr);
+                fetchOnePortJson(PORT_QUEUE_MIRROR, ctrls[1], 7000).then(onOk, onErr);
+            });
+        };
+
+        const primaryCtrl = new AbortController();
+        fetchPortData._inflight = fetchOnePortJson(PORT_QUEUE_PRIMARY, primaryCtrl, 5000).then(function (val) {
+            if (isValidPortQueues(val && val.queues)) {
+                const out = toOut(val);
+                if (isFresh(out)) return saveCache(out);
+                // 主源 fetched_at 超 15 分钟：回退双源竞速；双源全失败则把主源过期合法数据交给下游现有兜底
+                return raceMirrors().then(function (mOut) {
+                    if (mOut) return saveCache(mOut);
+                    return out;
+                });
+            }
+            return raceMirrors().then(function (mOut) { return mOut ? saveCache(mOut) : null; });
+        }, function () {
+            // 主源请求失败：回退双源竞速
+            return raceMirrors().then(function (mOut) { return mOut ? saveCache(mOut) : null; });
         }).then(function (res) {
             if (!res) fetchPortData._failedAt = Date.now();
             fetchPortData._inflight = null;
@@ -13087,11 +13089,17 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             if (!meta) return;
             var candKeys = [];
             if (group.opId === 'MTRB' || group.opId === 'GMB') {
-                if (!explicit || explicit.id !== group.opId) return;
+                if (group.opId === 'MTRB' && (!explicit || explicit.id !== group.opId)) return;
                 if (group.opId === 'GMB') {
                     var rk = String(seg.routeKey || '').trim();
-                    if (rk && group.nums.indexOf(rk) >= 0) candKeys = [rk];
-                    else candKeys = group.nums.filter(function(n){ return n === route || String(n).slice(String(n).indexOf(':') + 1) === route; });
+                    if (rk) {
+                        if (explicit && explicit.id !== group.opId) return;
+                        if (group.nums.indexOf(rk) < 0) return;
+                        candKeys = [rk];
+                    } else {
+                        if (!explicit || explicit.id !== group.opId) return;
+                        candKeys = group.nums.filter(function(n){ return n === route || String(n).slice(String(n).indexOf(':') + 1) === route; });
+                    }
                 } else {
                     candKeys = group.nums.indexOf(route) >= 0 ? [route] : [];
                 }
@@ -13150,6 +13158,24 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             actions: { timetable: !!timetable, fare: !!fare }
         };
     }
+    function busFuzzyStationIndex(cat, name) {
+        if (!cat || !Array.isArray(cat.stations) || !name) return -1;
+        var q = busNormName(String(name).replace(/[（(][^）)]*[）)]/g, ''));
+        if (!q || q.length < 2) return -1;
+        var bestIdx = -1, bestDiff = Infinity;
+        for (var i = 0; i < cat.stations.length; i++) {
+            var st = cat.stations[i];
+            var cands = [busNormName(st.zh), busNormName(String(st.zh || '').replace(/[（(][^）)]*[）)]/g, '')), busNormName(st.en)].filter(function(x){ return x && x.length >= 2; });
+            for (var j = 0; j < cands.length; j++) {
+                var c = cands[j];
+                if (c.indexOf(q) >= 0 || q.indexOf(c) >= 0) {
+                    var diff = Math.abs(c.length - q.length);
+                    if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+                }
+            }
+        }
+        return bestIdx;
+    }
     function busFindStationIndex(cat, name) {
         if (!cat || !Array.isArray(cat.stations) || !name) return -1;
         var keys = busStopMatchKeys(name);
@@ -13160,6 +13186,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             stKeys = busStopMatchKeys(st.zh).concat(busStopMatchKeys(st.en));
             if (stKeys.some(function(k){ return keys.indexOf(k) >= 0; })) return i;
         }
+        var fuzzyHit = busFuzzyStationIndex(cat, name);
+        if (fuzzyHit >= 0) return fuzzyHit;
         try {
             var canonical = (window.FareCalc && window.FareCalc.nlbResolveStop)
                 ? window.FareCalc.nlbResolveStop(name) : null;
@@ -13247,6 +13275,88 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         operatorColor: timetableOperatorColor
     };
 
+    /* 通勤引擎专用：读取毫秒级预计到站时间戳，不改动巴士页 busState；站名支持简繁/括号/手填简称模糊匹配。 */
+    async function busFetchRawDeps(cat, dir, dirKey, stopId) {
+        var now = Date.now(), out = [];
+        var opId = cat.op, routeStr = cat.route;
+        if (opId === 'KMB') {
+            var jk = await busGetJSON('https://data.etabus.gov.hk/v1/transport/kmb/eta/' + encodeURIComponent(stopId) + '/' + encodeURIComponent(routeStr) + '/' + encodeURIComponent(dir.serviceType || '1'), 9000);
+            (jk.data || []).forEach(function(x){
+                if (!x || x.route !== routeStr || x.dir !== dirKey) return;
+                var ms = Date.parse(String(x.eta || ''));
+                if (isFinite(ms) && ms > now - 60000) out.push(ms);
+            });
+        } else if (opId === 'CTB') {
+            var jc = await busGetJSON('https://rt.data.gov.hk/v1/transport/citybus-nwfb/eta/CTB/' + encodeURIComponent(stopId) + '/' + encodeURIComponent(routeStr), 9000);
+            (jc.data || []).forEach(function(x){
+                if (!x || x.dir !== dirKey) return;
+                var ms = Date.parse(String(x.eta || ''));
+                if (isFinite(ms) && ms > now - 60000) out.push(ms);
+            });
+        } else if (opId === 'NLB') {
+            if (!dir.routeId) return null;
+            var jn = await busGetJSON('https://rt.data.gov.hk/v2/transport/nlb/stop.php?action=estimatedArrivals&routeId=' + encodeURIComponent(dir.routeId) + '&stopId=' + encodeURIComponent(stopId) + '&language=cn', 9000);
+            (jn.estimatedArrivals || []).forEach(function(x){
+                var raw = String(x.estimatedArrivalTime || x.eta || '').trim();
+                var ms = /[zZ]|[+-]\d\d:\d\d$/.test(raw) ? Date.parse(raw) : Date.parse(raw.replace(' ', 'T') + '+08:00');
+                if (isFinite(ms) && ms > now - 60000) out.push(ms);
+            });
+        } else if (opId === 'MTRB') {
+            var jm = await busFetchMtrbSchedule(routeStr);
+            var bs = ((jm && jm.busStop) || []).find(function(s){ return String(s.busStopId) === String(stopId); });
+            if (!bs || String(bs.isSuspended || '0') === '1' || !Array.isArray(bs.bus)) return null;
+            bs.bus.forEach(function(b){
+                if (!b || (dir.serviceType && String(b.lineRef || '') !== String(dir.serviceType))) return;
+                var arr = Number(b.arrivalTimeInSecond), dep = Number(b.departureTimeInSecond), sec = null;
+                if (b.arrivalTimeInSecond !== '' && b.arrivalTimeInSecond != null && isFinite(arr) && arr > 0 && arr < 3600) sec = arr;
+                else if (b.departureTimeInSecond !== '' && b.departureTimeInSecond != null && isFinite(dep) && dep >= 0 && dep < 3600) sec = dep;
+                if (sec !== null) out.push(now + sec * 1000);
+            });
+        } else if (opId === 'GMB') {
+            if (!dir.routeId || dir.serviceType == null) return null;
+            var jg = await busGetJSON('https://data.etagmb.gov.hk/eta/route-stop/' + encodeURIComponent(dir.routeId) + '/' + encodeURIComponent(stopId), 9000);
+            var arr = Array.isArray(jg && jg.data) ? jg.data : (jg && jg.data ? [jg.data] : []);
+            arr.forEach(function(item){
+                if (!item || item.enabled === false || Number(item.route_seq) !== Number(dir.serviceType) || !Array.isArray(item.eta)) return;
+                item.eta.forEach(function(e){
+                    var ms = Date.parse(String(e.timestamp || ''));
+                    if (isFinite(ms) && ms > now - 60000) out.push(ms);
+                });
+            });
+        } else {
+            return null;
+        }
+        out.sort(function(a, b){ return a - b; });
+        var uniq = [];
+        out.forEach(function(x){ if (!uniq.length || x - uniq[uniq.length - 1] > 10000) uniq.push(x); });
+        return uniq.slice(0, 6);
+    }
+
+    async function busFetchLegEta(seg) {
+        seg = seg || {};
+        var line = String(seg.line || '').trim();
+        if (!line || line.indexOf('接驳') >= 0) return null;
+        if (seg.region && seg.region !== 'hk') return null;
+        var info = busInspectSegment(seg);
+        if (!info || !info.timetable) return null;
+        var cat;
+        try { cat = await busEnsureCatalog(info.timetable.op, info.timetable.route); } catch (e) { return null; }
+        if (!cat || !Array.isArray(cat.stations)) return null;
+        var fromIdx = busFindStationIndex(cat, seg.from || '');
+        var toIdx = busFindStationIndex(cat, seg.to || '');
+        if (fromIdx < 0 && toIdx < 0) return null;
+        var dirKey = busDirForSegment(cat, fromIdx, toIdx);
+        var station = cat.stations[fromIdx >= 0 ? fromIdx : toIdx];
+        if (!station || !station.stops) return null;
+        if (!station.stops[dirKey]) {
+            var alt = dirKey === 'O' ? 'I' : 'O';
+            if (station.stops[alt]) dirKey = alt; else return null;
+        }
+        var deps = await busFetchRawDeps(cat, cat.dirs[dirKey] || {}, dirKey, station.stops[dirKey].id);
+        if (!deps || !deps.length) return null;
+        return { at: Date.now(), deps: deps };
+    }
+
     window.BusTimetable = {
         onShow: busOnShow,
         onHide: busOnHide,
@@ -13256,6 +13366,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         closeStationPicker: busCloseStationPicker,
         pickRoute: busPickRoute,
         ensureCatalog: busEnsureCatalog,
+        fetchLegEta: busFetchLegEta,
         inspect: busInspectSegment,
         focus: busFocusSegment,
         city: function () { return busState.city; },
@@ -16302,8 +16413,6 @@ const REGION_META = { sz:{label:'深圳',en:'Shenzhen',cls:'sz'}, hk:{label:'香
 let pathMode = 'outbound';
 let segments = [];
 let editingId = null;
-let live = null;
-let demoSpeed = 1; // 实时计时
 let sheetLine = '';       // 当前编辑中的线路号
 let sheetOp = '';         // 香港运营方：九巴/城巴/屿巴/港铁巴士/专线小巴
 let sheetRouteKey = '';   // 专线小巴内部路由键（如 NT:75），展示与 line 字段只存纯线号
@@ -16365,36 +16474,6 @@ function cnNum(n){
   return d[Math.floor(n/10)] + '十' + (n % 10 ? d[n % 10] : '');
 }
 function routeStoreKey(){ return pathMode === 'return' ? window.TerminusDomain.keys.pathRouteReturn : window.TerminusDomain.keys.pathRoute; }
-function liveStoreKey(){ return (window.TerminusDomain.keys && window.TerminusDomain.keys.pathLive) || 'terminus_path_live_v1'; }
-function persistLiveState(){
-  try{
-    if(live){
-      localStorage.setItem(liveStoreKey(), JSON.stringify({ index: live.index, start: live.start, results: live.results, mode: live.mode || pathMode, savedAt: Date.now() }));
-    } else {
-      localStorage.removeItem(liveStoreKey());
-    }
-  }catch(e){}
-}
-function restoreLiveState(){
-  live = null;
-  try{
-    const raw = JSON.parse(localStorage.getItem(liveStoreKey()) || 'null');
-    if(!raw || typeof raw !== 'object' || raw.mode !== pathMode) return false;
-    const age = Date.now() - Number(raw.savedAt || 0);
-    if(!isFinite(age) || age > 24 * 3600 * 1000) return false;
-    const idx = Number(raw.index);
-    if(!Number.isInteger(idx) || idx < 0 || idx >= segments.length || !Array.isArray(raw.results) || raw.results.length !== idx) return false;
-    const ids = {}; segments.forEach(s => { ids[s.id] = true; });
-    for(const r of raw.results){ if(!r || !ids[r.id]) return false; }
-    live = { index: idx, start: Number(raw.start) || Date.now(), results: raw.results, mode: pathMode };
-    return true;
-  }catch(e){ live = null; return false; }
-}
-function showLiveChrome(){
-  const lb = document.getElementById('livebar'); if(lb) lb.classList.add('show');
-  const btn = document.getElementById('startBtn'); if(btn){ btn.disabled = true; btn.textContent = pt('行程进行中','Trip in progress'); }
-  syncPathModeUI();
-}
 function singleCityId(){ return (window.TerminusDomain && window.TerminusDomain.singleCityId) ? window.TerminusDomain.singleCityId() : null; }
 function hkSingleCity(){ return singleCityId() === 'hk'; }
 function load(mode){
@@ -16410,13 +16489,11 @@ function syncPathModeUI(){
     var on = b.getAttribute('data-path-mode') === pathMode;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
-    b.disabled = !!live;
   });
 }
 function setPathMode(mode){
   mode = mode === 'return' ? 'return' : 'outbound';
   if(mode === pathMode) return;
-  if(live){ toast('行程进行中，不能切换去程/回程'); return; }
   saveTemplate();
   pathMode = mode;
   try{ localStorage.setItem(window.TerminusDomain.keys.pathMode, pathMode); }catch(e){}
@@ -16479,9 +16556,7 @@ function render(){
     }
     const region = REGION_META[s.region] || {label:'',cls:''};
     const plan = segPlan(s);
-    const liveCls = live && live.index === i ? ' live' : '';
-    const doneCls = live && i < live.index ? ' done' : '';
-    html += `<div class="seg${liveCls}${doneCls}" data-id="${s.id}" data-i="${i}">
+    html += `<div class="seg" data-id="${s.id}" data-i="${i}">
       <svg class="idx" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle class="idx-ring" cx="13" cy="13" r="12.5"></circle><text class="idx-num" x="13" y="13">${String(i+1).padStart(2,'0')}</text></svg>
       <div class="body">
         <div class="top"><span class="type">${typeLabelOut(s)}</span><span class="tag ${region.cls}">${pt(region.label, region.en || region.label)}</span></div>
@@ -17452,6 +17527,27 @@ const PATH_ERR_EN = {
   '转乘的两条线路不能相同':'The two transfer lines cannot be the same',
   '转乘需同站，或选择中环 ↔ 香港、尖沙咀 ↔ 尖东出站换乘':'Transfers must share a station, or use Central ↔ Hong Kong / Tsim Sha Tsui ↔ East Tsim Sha Tsui out-of-station transfer'
 };
+function orphanTransferIndices(list){
+  const bad = [];
+  for (let i = 0; i < list.length; i++){
+    if (list[i].type !== 'transfer') continue;
+    let p = i - 1; while (p >= 0 && list[p].type === 'transfer') p--;
+    let n = i + 1; while (n < list.length && list[n].type === 'transfer') n++;
+    const prevOk = p >= 0 && list[p].type === 'metro';
+    const nextOk = n < list.length && list[n].type === 'metro';
+    if (!prevOk || !nextOk) bad.push(i + 1);
+  }
+  return bad;
+}
+function warnOrphanTransfers(){
+  const bad = orphanTransferIndices(segments);
+  if (!bad.length) return;
+  if (typeof window.showToast === 'function') {
+    window.showToast(window.LANG === 'en'
+      ? 'Some transfer legs are not between two metro legs and will be skipped in commute timing'
+      : '部分转乘段未夹在地铁段之间，已保存但不计入通勤用时');
+  }
+}
 function validateAndSave(){
   const type = document.querySelector('#typeChips .chip.on')?.dataset.type;
   const region = (type === 'portArrive' || type === 'port') ? 'port' : (document.querySelector('#regionChips .chip.on')?.dataset.region || singleCityId() || 'sz');
@@ -17509,6 +17605,7 @@ function validateAndSave(){
   saveTemplate();
   closeSheet();
   render();
+  warnOrphanTransfers();
 }
 function deleteSegment(){
   if(!editingId) return;
@@ -17518,91 +17615,6 @@ function deleteSegment(){
   render();
 }
 
-/* ---------- 实测 ---------- */
-function startLive(){
-  if(live) return;
-  if(!segments.length) return toast('至少添加一段行程');
-  live = { index: 0, start: Date.now(), results: [], mode: pathMode };
-  persistLiveState();
-  syncPathModeUI();
-  render();
-  updateLiveBar();
-  document.getElementById('livebar').classList.add('show');
-  const btn = document.getElementById('startBtn');
-  btn.disabled = true; btn.textContent = pt('行程进行中','Trip in progress');
-  focusLive();
-}
-function focusLive(){
-  const el = document.querySelector('.seg.live');
-  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
-}
-function currentSeg(){ return live ? segments[live.index] : null; }
-function updateLiveBar(){
-  const s = currentSeg();
-  if(!s){ finishLive(); return; }
-  document.getElementById('lbKicker').textContent = pt('第 ' + (live.index+1) + ' / ' + segments.length + ' 段','Leg ' + (live.index+1) + ' / ' + segments.length);
-  document.getElementById('lbTitle').textContent = typeLabelOut(s) + ' · ' + segText(s);
-  const arr = document.getElementById('arriveBtn');
-  arr.textContent = s.type === 'portArrive' ? pt('到达口岸','Arrive at port') : pt('到达','Arrive');
-  tickLive();
-}
-function tickLive(){
-  if(!live || !currentSeg()) return;
-  const s = currentSeg();
-  const sec = Math.floor((Date.now() - live.start) / 1000 * demoSpeed);
-  const mm = Math.floor(sec/60), ss = sec%60;
-  document.getElementById('lbTime').textContent = s.type === 'portArrive' ? pt('记录时刻','Record time') : pt('本段 ' + mm + ' 分 ' + String(ss).padStart(2,'0') + ' 秒','This leg ' + mm + ' min ' + String(ss).padStart(2,'0') + ' sec');
-}
-function arriveLive(){
-  const s = currentSeg();
-  if(!s) return;
-  let actual = null;
-  if(s.type !== 'portArrive'){
-    actual = Math.max(1, Math.round((Date.now() - live.start) / 1000 * demoSpeed / 60));
-  }
-  live.results.push({ ...s, actual });
-  live.index++;
-  live.start = Date.now();
-  persistLiveState();
-  render();
-  if(live.index >= segments.length){ finishLive(); }
-  else { updateLiveBar(); focusLive(); }
-}
-function skipLive(){
-  const s = currentSeg();
-  if(!s) return;
-  live.results.push({ ...s, actual: null });
-  live.index++;
-  live.start = Date.now();
-  persistLiveState();
-  render();
-  if(live.index >= segments.length) finishLive();
-  else { updateLiveBar(); focusLive(); }
-}
-function finishLive(){
-  const results = live ? live.results : [];
-  let changed = 0;
-  results.forEach(r => {
-    const idx = segments.findIndex(x => x.id === r.id);
-    if(idx > -1 && r.actual != null && r.type !== 'portArrive'){
-      const prev = Number(segments[idx].plan);
-      // 单次实测与历史基线平滑合并（0.65 旧基线 + 0.35 新样本），避免堵车等偶发样本直接把计划值拉飞
-      segments[idx].plan = (isFinite(prev) && prev > 0) ? Math.max(1, Math.round(prev * 0.65 + r.actual * 0.35)) : Math.max(1, Math.round(r.actual));
-      segments[idx].lastActual = r.actual;
-      changed++;
-    }
-  });
-  if(changed) saveTemplate();
-  live = null;
-  persistLiveState();
-  document.getElementById('livebar').classList.remove('show');
-  const btn = document.getElementById('startBtn');
-  btn.disabled = false; btn.textContent = pt('开始行程','Start trip');
-  syncPathModeUI();
-  render();
-  toast(changed ? pt('已按实测更新 ' + changed + ' 段用时','Updated ' + changed + ' legs from timing') : pt('行程已完成','Trip complete'));
-}
-
 /* ---------- 事件 ---------- */
 document.getElementById('list').addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
@@ -17610,10 +17622,9 @@ document.getElementById('list').addEventListener('click', e => {
     segments = segments.filter(x=>x.id!==id); saveTemplate(); render(); return; }
   const card = e.target.closest('.seg');
   if(!card) return;
-  if(live) return toast('行程进行中，请先完成或跳过当前段');
   openSheet(card.getAttribute('data-id'));
 });
-document.getElementById('addBtn').addEventListener('click', ()=>{ if(live) return toast('行程进行中'); openSheet(null); });
+document.getElementById('addBtn').addEventListener('click', ()=>{ openSheet(null); });
 document.getElementById('typeChips').addEventListener('click', e => {
   const b = e.target.closest('[data-type]'); if(!b) return;
   const type = b.dataset.type;
@@ -17655,9 +17666,6 @@ document.getElementById('toLineSel').addEventListener('change', ()=>{
 document.getElementById('cancelBtn').addEventListener('click', closeSheet);
 document.getElementById('okBtn').addEventListener('click', validateAndSave);
 document.getElementById('delBtn').addEventListener('click', deleteSegment);
-document.getElementById('startBtn').addEventListener('click', startLive);
-document.getElementById('arriveBtn').addEventListener('click', arriveLive);
-document.getElementById('skipBtn').addEventListener('click', skipLive);
 document.getElementById('segmentTimetableBtn').addEventListener('click', openSegmentTimetable);
 document.getElementById('segmentFareBtn').addEventListener('click', openSegmentFare);
 /* 编辑表单内站点/上下车站变化时，实时重算时刻表 / 车费快捷入口 */
@@ -17672,13 +17680,10 @@ function toast(msg){
   if(typeof window.showToast === 'function') window.showToast(msg);
 }
 window.addEventListener('resize', function(){ if(document.getElementById('sheet').classList.contains('show')) animateSheetHeight(); });
-setInterval(tickLive, 1000);
-(function initPathMode(){ var m="outbound"; try{ if(localStorage.getItem(window.TerminusDomain.keys.pathMode)==="return") m="return"; }catch(e){} load(m); restoreLiveState(); })();
+(function initPathMode(){ var m="outbound"; try{ if(localStorage.getItem(window.TerminusDomain.keys.pathMode)==="return") m="return"; localStorage.removeItem('terminus_path_live_v1'); }catch(e){} load(m); })();
 render();
-if(live){ showLiveChrome(); updateLiveBar(); }
 window.addEventListener('terminus-external-storage', function(e){
   try{
-    if(live) return;
     const ks = (e && e.detail && e.detail.keys) || [];
     if(ks.indexOf(routeStoreKey()) !== -1 || ks.indexOf(window.TerminusDomain.keys.pathRoute) !== -1 || ks.indexOf(window.TerminusDomain.keys.pathRouteReturn) !== -1){
       load(pathMode); render();
@@ -17698,16 +17703,13 @@ window.PathApp = {
     if (!closed && ov && ov.classList.contains('show')) { ov.classList.remove('show'); closed = true; }
     return closed;
   },
-  enter: function(){ if(!live){ load(pathMode); if(restoreLiveState()) showLiveChrome(); } render(); syncPathModeUI(); },
+  enter: function(){ load(pathMode); render(); syncPathModeUI(); },
   onRegionSwitch: function(){
-    live = null;
-    var lb = document.getElementById('livebar'); if (lb) lb.classList.remove('show');
-    var sb = document.getElementById('startBtn'); if (sb){ sb.disabled = false; sb.textContent = pt('开始行程','Start trip'); }
     var m = 'outbound'; try{ if (localStorage.getItem(window.TerminusDomain.keys.pathMode) === 'return') m = 'return'; }catch(e){}
     load(m); render(); syncPathModeUI();
   },
   getMode: function(){ return pathMode; },
-  isLive: function(){ return !!live; },
+  routeLint: function(){ return { orphanTransfers: orphanTransferIndices(segments) }; },
   actionModel: function(){ return segmentActionModel(); },
   applyPlan: function(legs){
     if(!Array.isArray(legs) || !legs.length) return false;
@@ -20184,7 +20186,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     body.querySelectorAll('[data-plan-map]').forEach(function(btn){btn.addEventListener('click',function(){var r=result.routes.find(function(x){return x.port===btn.getAttribute('data-plan-map');});if(!r||!r.ok)return;close();setTimeout(function(){window.RouteMode.enter(r,direction);},80);});});
   }
   document.getElementById('autoPlanBtn').addEventListener('click',function(){
-    if(window.PathApp&&PathApp.isLive&&PathApp.isLive()){showToast('行程进行中，不能重新规划');return;}
     var cfg=window.TerminusBootstrap.readConfig()||{};
     if(!cfg.originCoord||!cfg.destinationCoord){showToast(roleL('请先在设置中定位住宅和学校坐标','Locate home and school in Settings first'));return;}
     var mode=(window.PathApp&&PathApp.getMode)?PathApp.getMode():'outbound';
@@ -20926,7 +20927,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
   var MLM_URL = 'https://www.mlm.com.mo/sc/route.html';
   var DSAT_LIVE_API = 'https://bis.dsat.gov.mo/macauweb/routestation/bus';
+  var MACAU_ROUTES_PRIMARY_URL = 'https://terminusx.one/api/macau-routes.json';
   var MACAU_ROUTES_URL = 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/macau-routes.json';
+  var MACAU_ETA_PRIMARY_URL = 'https://terminusx.one/api/macau/eta';
   var BUS_IDX_LS_KEY = 'terminus_mo_routes_idx_v2';
   var BUS_IDX_TTL = 6 * 60 * 60 * 1000;
   var pipelineRoutes = null;
@@ -21064,7 +21067,10 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     } catch (e) {}
     if (!force && busIdxFetching) return busIdxFetching;
     if (!force && cachedT && Date.now() - cachedT < BUS_IDX_TTL && pipelineRoutes) return Promise.resolve(true);
-    busIdxFetching = fetchRoutesIndexNetwork(MACAU_ROUTES_URL, 5000)
+    busIdxFetching = fetchRoutesIndexNetwork(MACAU_ROUTES_PRIMARY_URL, 5000)
+      .catch(function () {
+        return fetchRoutesIndexNetwork(MACAU_ROUTES_URL, 5000);
+      })
       .catch(function () {
         return fetchRoutesIndexNetwork('https://corsproxy.net/?' + encodeURIComponent(MACAU_ROUTES_URL), 8000);
       })
@@ -21295,6 +21301,58 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     box.innerHTML = moBusEtaBoxHtml(r, d, currentBusStopIdx(d));
   }
 
+  /* 主源 /api/macau/eta（DSAT collection/info 协议）：JSON {stationCode, routeList:[{routeCode, routeName, direction}]} */
+  function routeCode5(r) {
+    var rc = String((r && r.routeCode) || '');
+    if (rc.length !== 5) rc = ('00000' + String((r && r.id) || '')).slice(-5);
+    return rc;
+  }
+  function validCollection(j) {
+    return !!(j && j.header && String(j.header.status) === '000' && Array.isArray(j.data) && j.data.length > 0);
+  }
+  function collectionOut(j, stopIdx, nStops) {
+    var found = null;
+    for (var i = 0; i < j.data.length; i++) {
+      if (Array.isArray(j.data[i].runningBusInfoList)) { found = j.data[i]; break; }
+    }
+    if (!found) found = j.data[0];
+    var buses = (found && Array.isArray(found.runningBusInfoList)) ? found.runningBusInfoList.slice() : [];
+    buses.sort(function (a, b) { return (parseInt(a.stopCounts, 10) || 0) - (parseInt(b.stopCounts, 10) || 0); });
+    var items = [];
+    buses.forEach(function (b) {
+      var n = parseInt(b.stopCounts, 10);
+      if (!isFinite(n) || n < 0) return;
+      items.push({ plate: b.numberPlate || '', sc: n === 0 ? 'x' : String(n), sortPos: -n });
+    });
+    if (items.length > 2) items = items.slice(0, 2);
+    var slots = [];
+    for (var k = 0; k < nStops; k++) slots.push([]);
+    if (stopIdx >= 0 && stopIdx < nStops) slots[stopIdx] = items;
+    return { slots: slots, totalBuses: items.length };
+  }
+  function fetchMacauPrimaryEta(stationCode, r, dirStr, stopIdx, nStops, ms) {
+    var bodyObj = {
+      stationCode: String(stationCode || ''),
+      routeList: [{ routeCode: routeCode5(r), routeName: String(r.id), direction: String(dirStr) }]
+    };
+    return new Promise(function (resolve, reject) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 5000);
+      fetch(MACAU_ETA_PRIMARY_URL, {
+        method: 'POST', cache: 'no-store', signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function (j) {
+        clearTimeout(timer);
+        if (!validCollection(j)) { reject(new Error('primary invalid')); return; }
+        resolve({ collection: j, via: 'primary', out: collectionOut(j, stopIdx, nStops) });
+      }, function (e) { clearTimeout(timer); reject(e); }).catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
   function fetchViaProxyRace(bodyStr, headers, valid) {
     var dsatBases = (window.TerminusAPI && window.TerminusAPI.config && window.TerminusAPI.config.dsatProxies) || ['https://corsproxy.net/?', 'https://proxy.corsfix.com/?url='];
     var list = dsatBases.map(function (b) { return { base: b, mode: 'encoded' }; });
@@ -21354,18 +21412,27 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     eta.err = '';
     renderEtaDom();
 
-    var directPromise = (typeof fetchJSON === 'function')
-      ? fetchJSON(DSAT_LIVE_API, { method: 'POST', headers: headers, body: bodyStr }, 4500)
-      : Promise.reject(new Error('no fetchJSON'));
+    var reqStopIdx = currentBusStopIdx(d);
+    var reqStopCode = decodeStop(d.stops && d.stops[reqStopIdx] ? d.stops[reqStopIdx] : null).code || '';
+    eta.stopCode = reqStopCode;
 
-    return directPromise.then(function (j) {
-      if (!valid(j)) throw new Error('direct invalid');
-      return { j: j, via: 'direct' };
-    }).catch(function () {
-      return fetchViaProxyRace(bodyStr, headers, valid).then(function (j) { return { j: j, via: 'proxy' }; });
-    }).then(function (res) {
+    var legacyChain = function () {
+      var directPromise = (typeof fetchJSON === 'function')
+        ? fetchJSON(DSAT_LIVE_API, { method: 'POST', headers: headers, body: bodyStr }, 4500)
+        : Promise.reject(new Error('no fetchJSON'));
+      return directPromise.then(function (j) {
+        if (!valid(j)) throw new Error('direct invalid');
+        return { j: j, via: 'direct' };
+      }).catch(function () {
+        return fetchViaProxyRace(bodyStr, headers, valid).then(function (j) { return { j: j, via: 'proxy' }; });
+      });
+    };
+
+    return fetchMacauPrimaryEta(reqStopCode, r, d.dir, reqStopIdx, (d.stops || []).length, 5000)
+      .catch(legacyChain)
+      .then(function (res) {
       if (mySeq !== eta.seq) return false;
-      var out = deriveStopEta(res.j.data, d.stops || []);
+      var out = res.out || deriveStopEta(res.j.data, d.stops || []);
       eta.loading = false;
       eta.err = '';
       eta.via = res.via;
@@ -21406,6 +21473,12 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     }
     startEtaTimer();
     if (isBusDetailVisible() && !eta.data && !eta.loading) fetchBusEta(false);
+    // 主源按单站查询：若用户切换到同方向其它站，补拉新站数据（回退全线接口的数据覆盖所有站，无需补拉）
+    if (isBusDetailVisible() && eta.data && !eta.loading && eta.via === 'primary') {
+      var curIdx = currentBusStopIdx(d);
+      var curCode = decodeStop(d.stops && d.stops[curIdx] ? d.stops[curIdx] : null).code || '';
+      if (curCode && curCode !== eta.stopCode) fetchBusEta(true);
+    }
   }
 
   /* ---- LRT official fare & station counting (mirrors mlm.com.mo route inquiry) ---- */
@@ -22342,6 +22415,105 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     });
   }
 
+
+  /* ---- 通勤引擎专用：按段查询澳门巴士实时到站并换算预计候车时间戳（独立缓存，不影响巴士页 UI 状态） ---- */
+  var legEtaCache = {};
+  function moNormStopName(s) {
+    return String(s || '').toLowerCase().replace(/[\s\u3000（）()·\-—\.,，。]/g, '');
+  }
+  function moMatchStopIndex(stops, name) {
+    var q = moNormStopName(name);
+    if (!q || q.length < 2) return -1;
+    var i, arr, zh, en;
+    for (i = 0; i < (stops || []).length; i++) {
+      arr = decodeStop(stops[i]);
+      zh = moNormStopName(stops[i] && stops[i][1]);
+      en = moNormStopName(stops[i] && stops[i][2]);
+      if ((arr.code && q === arr.code.toLowerCase()) || (zh && zh === q) || (en && en === q)) return i;
+    }
+    for (i = 0; i < (stops || []).length; i++) {
+      zh = moNormStopName(stops[i] && stops[i][1]);
+      en = moNormStopName(stops[i] && stops[i][2]);
+      if ((zh && zh.length >= 2 && (zh.indexOf(q) >= 0 || q.indexOf(zh) >= 0)) ||
+          (en && en.length >= 4 && (en.indexOf(q) >= 0 || q.indexOf(en) >= 0))) return i;
+    }
+    return -1;
+  }
+  function fetchLegEtaForCommute(leg) {
+    leg = leg || {};
+    var line = String(leg.line || '').replace(/[^0-9A-Za-z]/g, '');
+    if (!line) return Promise.resolve(null);
+    var routes = busData().routes || [];
+    var r = null;
+    for (var i = 0; i < routes.length; i++) if (String(routes[i].id) === line) { r = routes[i]; break; }
+    if (!r || !r.dirs || !r.dirs.length) return Promise.resolve(null);
+    var dirs = r.dirs, chosen = null, fromIdx = -1;
+    for (var k = 0; k < dirs.length; k++) {
+      var d = dirs[k], fi = moMatchStopIndex(d.stops, leg.from), ti = moMatchStopIndex(d.stops, leg.to);
+      if (fi >= 0 && (ti < 0 || ti > fi)) { chosen = d; fromIdx = fi; break; }
+    }
+    if (!chosen) {
+      for (var k2 = 0; k2 < dirs.length; k2++) {
+        var d2 = dirs[k2], fi2 = moMatchStopIndex(d2.stops, leg.from);
+        if (fi2 >= 0) { chosen = d2; fromIdx = fi2; break; }
+      }
+    }
+    if (!chosen) { chosen = dirs[0]; fromIdx = moMatchStopIndex(chosen.stops, leg.from); }
+    var stopIdx = fromIdx >= 0 ? fromIdx : 0;
+    var key = String(r.id) + '|' + String(chosen.dir) + '|' + stopIdx;
+    var now = Date.now();
+    var hit = legEtaCache[key];
+    if (hit && now - hit.ts < 40000) return hit.promise;
+
+    var params = {
+      action: 'dy', routeName: String(r.id), dir: String(chosen.dir),
+      lang: 'zh-cn', routeType: String(r.routeType || '0'), device: 'web'
+    };
+    var bodyStr = Object.keys(params).map(function (k) { return k + '=' + params[k]; }).join('&');
+    var headers = { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'token': dsatToken(bodyStr) };
+    function valid(j) { return !!(j && j.header === '000' && j.data && Array.isArray(j.data.routeInfo)); }
+
+    var legStopIdx = stopIdx;
+    var legStopCode = decodeStop(chosen.stops[legStopIdx] || null).code || '';
+    var legacyChain = function () {
+      var directPromise = (typeof fetchJSON === 'function')
+        ? fetchJSON(DSAT_LIVE_API, { method: 'POST', headers: headers, body: bodyStr }, 4500)
+        : Promise.reject(new Error('no fetchJSON'));
+      return directPromise.then(function (j) {
+        if (!valid(j)) throw new Error('direct invalid');
+        return { j: j, via: 'direct' };
+      }).catch(function () {
+        return fetchViaProxyRace(bodyStr, headers, valid).then(function (j) { return { j: j, via: 'proxy' }; });
+      });
+    };
+    var entry = { ts: now, promise: null };
+    entry.promise = fetchMacauPrimaryEta(legStopCode, r, chosen.dir, legStopIdx, (chosen.stops || []).length, 5000)
+      .catch(legacyChain)
+      .then(function (res) {
+      var at = Date.now();
+      var out = res.out || deriveStopEta(res.j.data, chosen.stops || []);
+      var list = (out.slots && out.slots[stopIdx]) || [];
+      var deps = [];
+      list.forEach(function (b) {
+        var mins;
+        if (b.sc === '0') mins = 1;
+        else if (b.sc === 'x') mins = 2;
+        else if (b.sc === 'f') mins = 3;
+        else { var n = parseInt(b.sc, 10); if (!isFinite(n) || n <= 0) return; mins = Math.max(3, n * 2); }
+        deps.push(at + mins * 60000);
+      });
+      deps.sort(function (a, b) { return a - b; });
+      var uniq = [];
+      deps.forEach(function (x) { if (!uniq.length || x - uniq[uniq.length - 1] >= 60000) uniq.push(x); });
+      return uniq.length ? { at: at, deps: uniq.slice(0, 5) } : null;
+    }).catch(function () {
+      if (legEtaCache[key] === entry) delete legEtaCache[key];
+      return null;
+    });
+    legEtaCache[key] = entry;
+    return entry.promise;
+  }
+
   window.MoTransit = Object.freeze({
     onShow: onShow, render: render, applyLang: applyLang, syncToolLabels: syncToolLabels,
     openRoutePicker: function () { openBusPicker('route'); },
@@ -22350,6 +22522,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     refreshBus: refreshBusEta,
     focusBus: focusBus, focusLrt: focusLrt, focusFare: focusFare,
     calcTrip: calcTrip, officialCalc: officialCalc,
+    fetchLegEta: fetchLegEtaForCommute,
     _deriveStopEta: deriveStopEta,
     _etaDebug: function () { return { key: eta.key, loading: eta.loading, err: eta.err, via: eta.via, updatedAt: eta.updatedAt, timerActive: !!eta.timer, totalBuses: eta.data ? eta.data.totalBuses : null, hasSlots: !!eta.data }; },
     _busIndexInfo: function () { var b = builtinBusData(); return { fromPipeline: !!(pipelineRoutes && pipelineRoutes.length), count: busData().routes.length, builtCount: (b.routes || []).length }; }
@@ -23782,7 +23955,8 @@ function lineEn(name){
   } catch (e) {}
   return raw;
 }
-function destLabels(trip){
+function destLabels(trip, dir){
+  if (dir === 'return') return { zh: '家', en: 'Home' };
   const worker = trip && trip.role === 'worker';
   return {
     zh: worker ? '公司' : '学校',
@@ -23795,7 +23969,7 @@ function knownPorts(trip){
     const pm = window.TerminusDomain && window.TerminusDomain.portMap;
     if (pm) Object.keys(pm).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); });
   } catch (e) {}
-  [trip && trip.config && trip.config.mainPort, trip && trip.config && trip.config.backupPort, trip && trip.checkin && trip.checkin.morningPort].forEach(function(k){
+  [trip && trip.config && trip.config.mainPort, trip && trip.config && trip.config.backupPort, trip && trip.checkin && trip.checkin.morningPort, trip && trip.checkin && trip.checkin.eveningPort].forEach(function(k){
     if (k && out.indexOf(k) < 0) out.push(k);
   });
   return out;
@@ -23829,8 +24003,9 @@ function inferSavedPort(rawLegs, fallback, trip){
 function normalizeLegs(rawLegs, opts){
   const trip = opts.trip;
   const lang = trip.lang || 'zh';
-  const dest = destLabels(trip);
-  const portName = opts.port || trip.checkin.morningPort || trip.config.mainPort || '';
+  const dir = opts.dir === 'return' ? 'return' : 'outbound';
+  const dest = destLabels(trip, dir);
+  const portName = opts.port || (dir === 'return' ? (trip.checkin.eveningPort || trip.checkin.morningPort) : trip.checkin.morningPort) || trip.config.mainPort || '';
   const portLabel = portName ? portLabelOf(portName) : '';
   const portEnName = portName ? portEnOf(portName) : '';
   const destZh = dest.zh, destEn = dest.en;
@@ -23869,8 +24044,9 @@ function normalizeLegs(rawLegs, opts){
       const total = sub.reduce(function(a, x){ return a + (x.plan || 0); }, 0);
       const allLrt = sub.filter(function(x){ return x.kind !== 'transfer'; }).every(function(x){ return x.kind === 'lrt'; });
       const mode = allLrt ? 'lrt' : 'metro';
-      const labelZh = allLrt ? '轻铁' : '地铁';
-      const labelEn = allLrt ? 'Light Rail' : 'Metro';
+      const isMoLrt = !allLrt && (sub[0] && sub[0].region) === 'mo';
+      const labelZh = allLrt ? '轻铁' : (isMoLrt ? '轻轨' : '地铁');
+      const labelEn = allLrt ? 'Light Rail' : (isMoLrt ? 'LRT' : 'Metro');
       const linesEn = lines.map(lineEn);
       let nameZh, nameEn;
       if (lines.length === 1){
@@ -23920,7 +24096,7 @@ function normalizeLegs(rawLegs, opts){
       items.push({
         mode:'bus', modeLabel:'巴士', modeLabelEn:'Bus', short:'巴士', shortEn:'Bus',
         name: line + (to ? ' 往' + to : ''), nameEn: line + (to ? ' to ' + placeEn(to) : ''),
-        plan: r.plan || 5, line: line, from: r.from || '', to: to, region: r.region || ''
+        plan: r.plan || 5, line: line, from: r.from || '', to: to, region: r.region || '', op: r.op || '', routeKey: r.routeKey || ''
       });
       i++;
       continue;
@@ -23967,19 +24143,21 @@ function normalizeLegs(rawLegs, opts){
   return items;
 }
 
-function readSavedRoute(){
+function readSavedRoute(dir){
   try {
-    const arr = JSON.parse(localStorage.getItem(window.TerminusDomain.keys.pathRoute) || 'null');
+    const key = dir === 'return' ? window.TerminusDomain.keys.pathRouteReturn : window.TerminusDomain.keys.pathRoute;
+    const arr = JSON.parse(localStorage.getItem(key) || 'null');
     return Array.isArray(arr) ? arr : [];
   } catch (e) { return []; }
 }
 
-function routeFromAutoPlan(trip){
+function routeFromAutoPlan(trip, dir){
   try {
     if (!window.RoutePlanner || typeof window.RoutePlanner.planRoutes !== 'function') return null;
     const cfg = trip.config || {};
     if (!cfg.originCoord || !cfg.destinationCoord) return null;
-    const res = window.RoutePlanner.planRoutes(cfg, 'outbound');
+    const d = dir === 'return' ? 'return' : 'outbound';
+    const res = window.RoutePlanner.planRoutes(cfg, d);
     let routes = (res && res.routes) || [];
     routes = routes.filter(function(r){ return r && r.ok && Array.isArray(r.legs) && r.legs.length; });
     if (!routes.length) return null;
@@ -23991,29 +24169,39 @@ function routeFromAutoPlan(trip){
 function savedRouteSig(raw){
   try { return JSON.stringify(Array.isArray(raw) ? raw : []); } catch (e) { return ''; }
 }
-function buildSnapshot(trip, now){
-  let raw = readSavedRoute();
+function buildSnapshot(trip, now, dir){
+  const d = dir === 'return' ? 'return' : 'outbound';
+  const rawSaved = readSavedRoute(d);
+  let raw = rawSaved;
   let source = 'saved';
   const hasPorts = !(window.TerminusDomain && window.TerminusDomain.mode && !window.TerminusDomain.mode.ports.enabled);
-  let port = hasPorts ? (trip.checkin.morningPort || trip.config.mainPort || '') : '';
+  let port = hasPorts ? ((d === 'return' ? (trip.checkin.eveningPort || trip.checkin.morningPort) : trip.checkin.morningPort) || trip.config.mainPort || '') : '';
   if (!raw.length){
-    const auto = routeFromAutoPlan(trip);
-    if (auto){ raw = auto.legs; if (hasPorts) port = auto.port || port; source = 'auto'; }
+    const auto = routeFromAutoPlan(trip, d);
+    if (auto){
+      raw = auto.legs;
+      if (hasPorts) port = ((d === 'return' ? trip.checkin.eveningPort : trip.checkin.morningPort) || auto.port || port);
+      source = 'auto';
+    }
   }
   if (!raw.length) return null;
   const savedSig = savedRouteSig(raw);
   if (source === 'saved' && hasPorts) port = inferSavedPort(raw, port, trip);
-  const legs = normalizeLegs(raw, { trip: trip, port: port });
+  const legs = normalizeLegs(raw, { trip: trip, port: port, dir: d });
   if (!legs.length) return null;
+  const startMs = d === 'return' ? (trip.checkin.eveningOut || 0) : (trip.checkin.morningOut || 0);
+  if (!startMs) return null;
   return {
     v: 1,
     date: trip.date,
-    morningOut: trip.checkin.morningOut,
+    morningOut: startMs,
+    direction: d,
     source: source,
     port: port || '',
     legs: legs,
-    dest: destLabels(trip),
+    dest: destLabels(trip, d),
     savedRouteSig: savedSig,
+    savedKeySig: savedRouteSig(rawSaved),
     createdAt: now
   };
 }
@@ -24064,7 +24252,8 @@ function predictLeg(leg, startMs, ctx, now){
   }
   if (leg.mode === 'port'){
     const q = ctx.portQueue;
-    const hk = hkQueueInfo(q && typeof q.arr === 'number' ? q.arr : null);
+    const qc = q ? ((ctx.direction === 'return' && q.dep != null) ? q.dep : q.arr) : null;
+    const hk = hkQueueInfo(typeof qc === 'number' ? qc : null);
     const dur = SZ_PORT_MIN + hk.min;
     return {
       start: startMs, end: startMs + dur * 60000, departAt: null, wait: 0, ride: dur,
@@ -24096,6 +24285,7 @@ function predictLeg(leg, startMs, ctx, now){
     let cursor = startMs;
     let firstWait = null, firstSource = 'estimate', firstDep = null;
     let rideTotal = 0, transferTotal = 0, anyLive = false, transferTight = false, afterTransfer = false;
+    const timings = [];
     const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to, plan: leg.plan }];
     for (let i = 0; i < subs.length; i++){
       const sub = subs[i];
@@ -24105,6 +24295,7 @@ function predictLeg(leg, startMs, ctx, now){
         afterTransfer = true;
         continue;
       }
+      const segStart = cursor;
       const isLrt = sub.kind === 'lrt';
       const key = (isLrt ? 'lrt' : 'mtr') + '|' + sub.line + '|' + sub.from + '|' + sub.to;
       const entry = liveEntry(isLrt ? (ctx.live && ctx.live.lrt) : (ctx.live && ctx.live.mtr), key, now);
@@ -24118,6 +24309,22 @@ function predictLeg(leg, startMs, ctx, now){
       if (subLive) anyLive = true;
       cursor = dep + (sub.plan || 0) * 60000;
       rideTotal += sub.plan || 0;
+      timings.push({ line: sub.line, kind: sub.kind, to: sub.to || '', segStart: segStart, segEnd: cursor, dep: dep, subLive: subLive });
+    }
+    let nextSub = null;
+    if (timings.length >= 2){
+      for (let k = 0; k < timings.length; k++){
+        if (now < timings[k].segEnd){
+          const inRide = now >= timings[k].dep;
+          if (k === 0 && !inRide) break;
+          const remR = (timings[k].segEnd - now) / Math.max(60000, timings[k].segEnd - timings[k].segStart);
+          if (!inRide || remR <= 0.2 + 1e-9){
+            const target = inRide ? timings[k + 1] : timings[k];
+            if (target) nextSub = { line: target.line, kind: target.kind, to: target.to, departAt: target.dep, source: target.subLive ? 'live' : 'estimate' };
+          }
+          break;
+        }
+      }
     }
     const ride = rideTotal + transferTotal;
     const src = (firstSource === 'live') ? 'live' : 'estimate';
@@ -24129,7 +24336,7 @@ function predictLeg(leg, startMs, ctx, now){
                  'Est. ' + fmtHM(firstDep) + ' · wait ' + roundMin(firstWait) + ' min · ride ' + roundMin(ride) + ' min');
     return {
       start: startMs, end: cursor, departAt: firstDep, wait: firstWait || 0, ride: ride,
-      source: src, live: src === 'live' || anyLive, rain: false, risk: risk, detail: detail
+      source: src, live: src === 'live' || anyLive, rain: false, risk: risk, detail: detail, nextSub: nextSub
     };
   }
   return { start: startMs, end: startMs + 60000, departAt: null, wait: 0, ride: 1, source: 'estimate', live: false, rain: false, risk: false, detail: '' };
@@ -24150,7 +24357,8 @@ function computeState(snap, now, ctx){
   // 若上次计算时口岸排队还没加载（portLevel=null），本次已拿到排队数据，则从该口岸段起
   // 丢弃旧锚点并用真实排队重算，避免把“加载中兜底 5 分钟”永久冻结。
   let ignoreAnchorsFrom = Infinity;
-  if (ctx && ctx.portQueue && typeof ctx.portQueue.arr === 'number'){
+  const portCodeNow = (ctx && ctx.portQueue) ? ((ctx.direction === 'return' && ctx.portQueue.dep != null) ? ctx.portQueue.dep : ctx.portQueue.arr) : null;
+  if (typeof portCodeNow === 'number'){
     for (let i = 0; i < snap.legs.length; i++){
       if (snap.legs[i].mode === 'port' && prevAnchors[i] && prevAnchors[i].portLevel == null){ ignoreAnchorsFrom = i; break; }
     }
@@ -24179,7 +24387,7 @@ function computeState(snap, now, ctx){
       index: i, leg: leg,
       start: cursor, end: pred.end, departAt: pred.departAt, wait: pred.wait, ride: pred.ride,
       source: pred.source, live: pred.live, detail: pred.detail, risk: pred.risk, rain: pred.rain,
-      portLevel: pred.portLevel, portHk: pred.portHk
+      portLevel: pred.portLevel, portHk: pred.portHk, nextSub: pred.nextSub || null
     };
     legs.push(row);
     pending.push(anchorFromLeg(row));
@@ -24204,7 +24412,7 @@ function computeState(snap, now, ctx){
     now: now, legs: legs, currentIndex: currentIndex, current: current,
     arrived: arrived, remaining: remaining, total: total, ratio: ratio,
     showNext: showNext, next: next, nextNext: nextNext, eta: eta,
-    rain: rainFlag, portQueue: (ctx.portQueue && typeof ctx.portQueue.arr === 'number') ? ctx.portQueue.arr : null,
+    rain: rainFlag, portQueue: (typeof portCodeNow === 'number' ? portCodeNow : null),
     anchors: anchors
   };
 }
@@ -24333,10 +24541,10 @@ async function fetchLrtSchedule(lineName, from, to){
 }
 
 async function ensureRailLive(leg, now){
-  if (!leg || leg.mode !== 'metro') return;
-  const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to }];
+  if (!leg || (leg.mode !== 'metro' && leg.mode !== 'lrt')) return;
+  const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode === 'lrt' ? 'lrt' : 'metro', line: leg.line, from: leg.from, to: leg.to, region: leg.region || '' }];
   for (const sub of subs){
-    if (sub.kind === 'transfer') continue;
+    if (sub.kind === 'transfer' || (sub.region || leg.region) === 'mo') continue;
     const isLrt = sub.kind === 'lrt';
     const key = (isLrt ? 'lrt' : 'mtr') + '|' + sub.line + '|' + sub.from + '|' + sub.to;
     const cache = isLrt ? live.lrt : live.mtr;
@@ -24416,14 +24624,20 @@ async function fetchNlbEta(leg){
 }
 async function ensureBusLive(leg, now){
   if (!leg || leg.mode !== 'bus') return;
+  if (!leg.line || leg.line.indexOf('接驳') >= 0) return;
   const key = 'bus|' + leg.line + '|' + leg.from + '|' + leg.to;
   const cur = live.bus[key];
   if (cur && now - cur.at < 40000) return;
-  // 首版实时：屿巴 B2P；其他巴士用保守预估
-  if (leg.line !== 'B2P') return;
+  // 香港五家巴士/小巴与澳门 DSAT 全部接入实时到站；深圳公交及接驳段暂用保守预估
   try {
-    const res = await fetchNlbEta(leg);
-    if (res) live.bus[key] = res;
+    let res = null;
+    if (leg.region === 'mo') {
+      if (window.MoTransit && typeof window.MoTransit.fetchLegEta === 'function') res = await window.MoTransit.fetchLegEta(leg);
+    } else if (leg.region !== 'sz') {
+      if (window.BusTimetable && typeof window.BusTimetable.fetchLegEta === 'function') res = await window.BusTimetable.fetchLegEta(leg);
+      if (!res && leg.line === 'B2P') res = await fetchNlbEta(leg);
+    }
+    if (res && Array.isArray(res.deps) && res.deps.length) live.bus[key] = res;
   } catch (e) {}
 }
 
@@ -24666,17 +24880,28 @@ let booted = false;
 let timer = null;
 let refreshTimer = null;
 
-function tripActive(trip){
-  if (!trip) return false;
-  const ci = trip.checkin || {};
-  if (trip.effectiveDay !== 'today') return false;
-  if (trip.isRest || trip.suspended) return false;
-  if (ci.date !== trip.date) return false;
-  if (!ci.morningOut || ci.morningIn || ci.morningSaved) return false;
-  const elapsed = trip.now - ci.morningOut;
-  if (!(elapsed >= -60000 && elapsed < MAX_TRIP_MS)) return false;
-  return true;
+function tripStartMs(trip, dir){
+  if (!trip || !trip.checkin) return 0;
+  return dir === 'return' ? (trip.checkin.eveningOut || 0) : (trip.checkin.morningOut || 0);
 }
+function tripDirection(trip){
+  if (!trip) return '';
+  const ci = trip.checkin || {};
+  if (trip.effectiveDay !== 'today') return '';
+  if (trip.isRest || trip.suspended) return '';
+  if (ci.date !== trip.date) return '';
+  const nowMs = Number(trip.now) || Date.now();
+  if (ci.eveningOut && !ci.eveningIn && !ci.eveningSaved){
+    const eEl = nowMs - ci.eveningOut;
+    if (eEl >= -60000 && eEl < MAX_TRIP_MS) return 'return';
+  }
+  if (ci.morningOut && !ci.morningIn && !ci.morningSaved){
+    const elapsed = nowMs - ci.morningOut;
+    if (elapsed >= -60000 && elapsed < MAX_TRIP_MS) return 'outbound';
+  }
+  return '';
+}
+function tripActive(trip){ return !!tripDirection(trip); }
 
 function refreshTrip(){
   try { currentTrip = (window.TerminusTrip && window.TerminusTrip.get) ? window.TerminusTrip.get() : null; } catch (e) { currentTrip = null; }
@@ -24684,15 +24909,16 @@ function refreshTrip(){
 }
 
 function buildOrLoadSnapshot(trip, now){
-  if (!trip || !trip.checkin || !trip.checkin.morningOut) return null;
-  const mind = trip.checkin.morningOut;
-  const savedSig = savedRouteSig(readSavedRoute());
+  const dir = tripDirection(trip) || 'outbound';
+  const outMs = tripStartMs(trip, dir);
+  if (!outMs) return null;
+  const storedSig = savedRouteSig(readSavedRoute(dir));
   let snap = snapshot || loadSnapshot();
-  // 出门快照通常复用；但用户途中改了已保存路线时，必须重建并按新路线重算。
-  const sameTrip = !!(snap && snap.date === trip.date && snap.morningOut === mind);
-  const routeSame = sameTrip && typeof snap.savedRouteSig === 'string' && snap.savedRouteSig === savedSig;
+  // 出门快照通常复用；仅当方向/起点时间变化或手动已保存路线被修改时才重建，避免自动规划兜底路线每次 tick 清掉已观测锚点。
+  const sameTrip = !!(snap && snap.date === trip.date && snap.morningOut === outMs && (snap.direction || 'outbound') === dir);
+  const routeSame = sameTrip && typeof snap.savedKeySig === 'string' && snap.savedKeySig === storedSig;
   if (!routeSame){
-    snap = buildSnapshot(trip, now);
+    snap = buildSnapshot(trip, now, dir);
     if (snap) saveSnapshot(snap); else clearSnapshot();
   }
   snapshot = snap;
@@ -24707,7 +24933,7 @@ function computeCtx(trip, now){
   return {
     now: now, lang: (trip && trip.lang) || 'zh',
     weather: (trip && trip.weather) || { szRain:false, hkRain:false },
-    portQueue: portQueue, live: live
+    portQueue: portQueue, live: live, direction: (snapshot && snapshot.direction) || 'outbound'
   };
 }
 function computeNow(snap, now, trip){
@@ -24790,28 +25016,114 @@ function nativeLegName(leg, lang){
   if (!leg) return '';
   return (lang === 'en' && leg.nameEn) ? leg.nameEn : (leg.name || '');
 }
+// 下一段 ETA 短文案：与通勤提示同一套实时/预估口径，供灵动岛、小组件、Android 原生通知直接展示
+function nativeNextEtaText(nx, lang, nowMs){
+  if (!nx || !nx.leg) return '';
+  const mode = nx.leg.mode;
+  if (mode === 'walk'){
+    const dur = nx.ride || ((nx.end - nx.start) / 60000);
+    return L(lang, '步行约 ' + roundMin(dur) + ' 分', 'Walk ~' + roundMin(dur) + ' min');
+  }
+  if (mode === 'port'){
+    const mins = Math.max(1, roundMin(Math.max(0, (nx.end - nowMs) / 60000)));
+    return L(lang, '过关约 ' + mins + ' 分', 'Border ~' + mins + ' min');
+  }
+  if (nx.departAt && isFinite(nx.departAt)){
+    if (nx.source === 'live') return L(lang, '下一班 ' + fmtHM(nx.departAt), 'Next ' + fmtHM(nx.departAt));
+    return L(lang, '预计 ' + fmtHM(nx.departAt), 'Est. ' + fmtHM(nx.departAt));
+  }
+  const mins = Math.max(1, roundMin(Math.max(0, (nx.end - nowMs) / 60000)));
+  return L(lang, '约 ' + mins + ' 分', '~' + mins + ' min');
+}
+// 灵动岛 / 小组件左上角短标签：口岸段用口岸短名，轨交用首条线名，巴士用线路号
+function nativeShortLabel(cur, lang){
+  if (!cur || !cur.leg) return '';
+  const leg = cur.leg;
+  if (leg.mode === 'port'){
+    const pn = leg.port || (snapshot && snapshot.port) || '';
+    const pl = pn ? (lang === 'en' ? (portEnOf(pn) || portLabelOf(pn)) : portLabelOf(pn)) : '';
+    return pl || leg.short || (lang === 'en' ? 'Port' : '口岸');
+  }
+  if (leg.mode === 'walk'){
+    const target = String(leg.to || String(leg.name || '').replace(/^步行到/, '') || '').replace(/站$/, '');
+    if (target) return lang === 'en' ? (placeEn(target) || target) : (target.indexOf('口岸') >= 0 ? portLabelOf(target) : target);
+  }
+  if (leg.lines && leg.lines.length) return lang === 'en' ? lineEn(leg.lines[0]) : leg.lines[0];
+  if (leg.line) return String(leg.line);
+  return lang === 'en' ? (leg.shortEn || leg.modeLabelEn || '') : (leg.short || leg.modeLabel || '');
+}
+function nativeStageText(cur, nowMs, lang){
+  if (!cur || !cur.leg) return L(lang, '通勤中', 'En route');
+  const mode = cur.leg.mode;
+  if (mode === 'port') return L(lang, '过关候检', 'Border check');
+  if (mode === 'walk') return L(lang, '步行前往', 'Walking');
+  if (cur.departAt && nowMs < cur.departAt) return L(lang, '候车', 'Waiting');
+  return L(lang, '车上行进', 'On board');
+}
+function nativePortLevelValue(st, cur){
+  if (!cur || !cur.leg || cur.leg.mode !== 'port') return 0;
+  const q = st && typeof st.portQueue === 'number' ? st.portQueue : null;
+  if (q === 0) return 0;
+  if (q === 2) return 2;
+  return 1;
+}
 function nativeSyncActive(trip, st, opts){
   try {
     const b = window.TerminusNative;
     if (!b || typeof b.syncTrip !== 'function' || !trip || !trip.checkin || !st || !st.legs) return;
     const lang = trip.lang || 'zh';
+    const nowMs = Date.now();
+    const dir = (snapshot && snapshot.direction) || 'outbound';
+    const cur = st.current || null;
+    let nx = st.showNext ? (st.next || null) : null;
+    if (!nx && cur && cur.nextSub){
+      const ns = cur.nextSub;
+      const rawLine = String(ns.line || '');
+      const enLine = lineEn(rawLine);
+      const subLeg = {
+        mode: ns.kind === 'lrt' ? 'lrt' : 'metro',
+        name: rawLine + (ns.to ? ' 往' + ns.to : ''),
+        nameEn: enLine + (ns.to ? ' to ' + placeEn(ns.to) : '')
+      };
+      nx = { index: st.currentIndex, leg: subLeg, departAt: ns.departAt, source: ns.source, end: cur.end };
+    }
+    const curDepMs = (cur && cur.departAt && isFinite(cur.departAt)) ? Math.round(cur.departAt) : 0;
+    const nextDepMs = (nx && nx.departAt && isFinite(nx.departAt)) ? Math.round(nx.departAt) : 0;
+    const showNext = !!nx;
+    const nextEtaText = showNext ? nativeNextEtaText(nx, lang, nowMs) : '';
+    const nextName = nx ? nativeLegName(nx.leg, lang) : '';
+    const nextHint = !nextEtaText ? '' : ((nx.leg.mode !== 'walk' && nextName && nextEtaText.indexOf(nextName) < 0) ? nextName + ' · ' + nextEtaText : nextEtaText);
     const legs = st.legs.map(function(r){
       return { name: nativeLegName(r.leg, lang), mode: (r.leg && r.leg.mode) || '', start: r.start, end: r.end };
     });
     const noticePayload = notice ? { text: notice.text || '', title: notice.title || '', body: notice.body || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
     const routeSig = (snapshot && snapshot.savedRouteSig) || '';
+    const outTs = (dir === 'return' ? (trip.checkin.eveningOut || 0) : (trip.checkin.morningOut || 0)) || trip.checkin.morningOut;
     const payload = {
       v: 1, active: true, routeSig: routeSig, lang: lang, role: trip.role || 'student',
-      origin: (trip.config && trip.config.origin) || '',
-      destination: (trip.config && trip.config.destination) || '',
-      morningOut: trip.checkin.morningOut, eta: Math.round(st.eta), now: Date.now(),
-      currentIndex: st.currentIndex, currentName: nativeLegName(st.current && st.current.leg, lang),
-      nextIndex: st.next ? st.next.index : -1, nextName: st.next ? nativeLegName(st.next.leg, lang) : '',
-      showNext: !!st.showNext, legs: legs,
-      notice: noticePayload
+      direction: dir,
+      origin: (dir === 'return' ? (trip.config && trip.config.destination) : (trip.config && trip.config.origin)) || '',
+      destination: (dir === 'return' ? (trip.config && trip.config.origin) : (trip.config && trip.config.destination)) || '',
+      morningOut: outTs, eta: Math.round(st.eta), now: nowMs,
+      currentIndex: st.currentIndex, currentName: nativeLegName(cur && cur.leg, lang),
+      nextIndex: nx ? nx.index : -1, nextName: nextName,
+      showNext: showNext, legs: legs,
+      notice: noticePayload,
+      legRatio: Math.round(Math.max(0, Math.min(1, st.ratio || 0)) * 1000) / 1000,
+      currentMode: (cur && cur.leg) ? cur.leg.mode : '',
+      currentDepMs: curDepMs, currentLive: !!(cur && cur.source === 'live'),
+      currentWaitMin: cur ? Math.max(0, Math.round(cur.wait || 0)) : 0,
+      nextMode: (nx && nx.leg) ? nx.leg.mode : '',
+      nextDepMs: nextDepMs, nextArriveMs: nx ? Math.round(nx.end) : 0,
+      nextLive: !!(nx && nx.source === 'live'),
+      nextHint: nextHint,
+      legProgress: Math.round(Math.max(0, Math.min(1, 1 - (st.ratio || 0))) * 1000) / 1000,
+      stage: nativeStageText(cur, nowMs, lang),
+      portLabel: nativeShortLabel(cur, lang),
+      portLevel: nativePortLevelValue(st, cur)
     };
     const noticeSig = noticePayload ? (noticePayload.kind + ':' + noticePayload.title + ':' + noticePayload.body) : '';
-    const sig = [trip.checkin.morningOut, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), st.next ? st.next.index + ':' + Math.round(st.next.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig].join('|');
+    const sig = [outTs, dir, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), nx ? nx.index + ':' + Math.round(nx.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig, Math.round(curDepMs / 60000), nextHint].join('|');
     const force = !!(opts && (opts.reason === 'boot' || opts.reason === 'resume' || opts.reason === 'checkin' || opts.reason === 'pageshow'));
     if (force || sig !== nativeLastSig || !nativeWasActive){
       nativeLastSig = sig;
@@ -24858,8 +25170,8 @@ async function refreshLive(silent){
     idxs.forEach(function(i){
       if (seen[i]) return; seen[i] = 1;
       const leg = snapshot.legs[i];
-      if (leg.mode === 'bus' && leg.line === 'B2P') jobs.push(ensureBusLive(leg, now));
-      if (leg.mode === 'metro') jobs.push(ensureRailLive(leg, now));
+      if (leg.mode === 'bus') jobs.push(ensureBusLive(leg, now));
+      if (leg.mode === 'metro' || leg.mode === 'lrt') jobs.push(ensureRailLive(leg, now));
     });
     await Promise.allSettled(jobs);
     live.lastRefreshAt = Date.now();
@@ -24895,9 +25207,10 @@ function sync(opts){
       if (trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn) etaRecordTruth(trip, now);
       // 撤销出门：丢弃本次未到达的预测草稿
       if (prevCi && prevCi.morningOut && trip && trip.checkin && !trip.checkin.morningOut) etaDiscardDraft(prevCi);
-      if (trip && trip.checkin && !trip.checkin.morningOut && snapshot){ snapshot = null; clearSnapshot(); }
-      // 原生常驻通知：到达时发到校/到岗提醒；撤出/无行程时收起
-      const arrivedNow = !!(nativeWasActive && prevCi && trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn
+      const wasReturn = !!(snapshot && snapshot.direction === 'return');
+      if (snapshot && ((!trip.checkin || !trip.checkin.morningOut) || wasReturn)){ snapshot = null; clearSnapshot(); }
+      // 原生常驻通知：去程到校时发到校提醒；回程到家或撤销出门时收起常驻提示
+      const arrivedNow = !wasReturn && !!(nativeWasActive && prevCi && trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn
         && prevCi.morningOut === trip.checkin.morningOut && !prevCi.morningIn);
       if (arrivedNow) nativeNotifyArrival(trip);
       else if (nativeWasActive) nativeStopTrip();
@@ -24914,7 +25227,7 @@ function sync(opts){
       return;
     }
     snapshot = snap;
-    const routeChanged = !!(prevSnap && prevSnap.morningOut === snap.morningOut && prevSnap.savedRouteSig !== snap.savedRouteSig);
+    const routeChanged = !!(prevSnap && prevSnap.morningOut === snap.morningOut && (prevSnap.savedRouteSig !== snap.savedRouteSig || (prevSnap.direction || 'outbound') !== (snap.direction || 'outbound')));
     const portLoading = !!(trip.port && trip.port.loading);
     const hadAnchors = !!(snap.anchors && Object.keys(snap.anchors).length);
     if (portLoading && !hadAnchors) snap.anchors = null;
@@ -24938,7 +25251,7 @@ function sync(opts){
     // 到达补全（由主应用 autoCheckinTick 执行；这里触发一次，避免等 30 秒）
     try { if (window.TerminusTrip && window.TerminusTrip.runAutoCheckin) window.TerminusTrip.runAutoCheckin(); } catch (e) {}
     const tripAfter = refreshTrip();
-    if (tripAfter && tripAfter.checkin && tripAfter.checkin.morningIn){
+    if (tripAfter && tripAfter.checkin && tripAfter.checkin.morningIn && (snap.direction || 'outbound') !== 'return'){
       etaRecordTruth(tripAfter, now);
       if (nativeWasActive) nativeNotifyArrival(tripAfter);
       active = false; lastState = null; lastNext = null; notice = null;
@@ -24948,8 +25261,8 @@ function sync(opts){
 
     // 撤销到岗：撤销上一笔到达真值；本次行程继续记录预测
     if (prevMorningIn && !trip.checkin.morningIn) etaClearTruth(trip);
-    // 记录预测快照（用于回放 / 评分 / 影子规则）
-    etaMaybeLogPrediction(trip, st, opts);
+    // 记录预测快照（用于回放 / 评分 / 影子规则）；只记录早上到校预测，傍晚回家不污染早间模型
+    if ((snap.direction || 'outbound') !== 'return') etaMaybeLogPrediction(trip, st, opts);
 
     // 内部继续计算当前段/下一段/提示状态，但不产出任何页面；供后续原生通知/短信/灵动岛使用
     const lang = trip.lang || 'zh';
@@ -25031,7 +25344,8 @@ function boot(){
 function getArrivalEta(){
   try {
     const trip = refreshTrip();
-    if (!tripActive(trip)) return null;
+    // 仅供早上自动到校使用：傍晚回程出门后不再向早上到校计划返回回程 ETA
+    if (!trip || tripDirection(trip) !== 'outbound' || (trip.checkin && trip.checkin.eveningOut)) return null;
     let snap = snapshot || loadSnapshot();
     if (!snap || snap.date !== trip.date || snap.morningOut !== trip.checkin.morningOut){
       snap = buildOrLoadSnapshot(trip, Date.now());
@@ -25066,6 +25380,8 @@ function arrivalPlan(opts){
 }
 
 function onRegionSwitch(){
+  // 切地区时无条件清理原生提示/灵动岛（不依赖内存 nativeWasActive，防止状态不同步导致残留）
+  try { nativeStopTrip(); } catch (e) {}
   snapshot = null;
   currentTrip = null;
   lastTrip = null;
@@ -25106,6 +25422,10 @@ window.TerminusReminder = {
     deriveNotice: deriveNotice,
     nextInfo: nextInfo,
     tripActive: tripActive,
+    tripDirection: tripDirection,
+    tripStartMs: tripStartMs,
+    readSavedRoute: readSavedRoute,
+    routeFromAutoPlan: routeFromAutoPlan,
     arrivalPlan: arrivalPlan,
     live: live,
     getSnapshot: function(){ return snapshot; },
