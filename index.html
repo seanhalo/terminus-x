@@ -209,7 +209,7 @@ input[type="time"] {
         .view { display: flex; flex-direction: column; gap: 16px; }.view-enter { animation: view-in .32s var(--ease) both; }@keyframes view-in {
             from { opacity: 0; transform: translateY(10px) scale(.995); }
             to { opacity: 1; transform: none; }
-        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { position: relative; width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn svg { width: 22px; height: 22px; display: block; flex: none; }.back-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--surface-line); }.bus-line:last-child { border-bottom: none; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-dest { flex: 1; font-size: 13px; color: var(--text-sub); }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-etas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-remark { font-size: 11px; color: var(--text-sub); font-weight: 400; }.bus-gmb { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 500; line-height: 14px; color: var(--text-sub); vertical-align: 1px; }.bus-line.minibus-first { margin-top: 4px; padding-top: 12px; }.bus-port-title { cursor: default; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }#bus-cards { display: flex; flex-direction: column; gap: 16px; }.bus-note { font-size: 11px; color: var(--text-sub); text-align: center; opacity: 0.7; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
+        }.subview-header { display: flex; align-items: center; gap: 8px; padding: 6px 0; }.back-btn { position: relative; width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--text-main); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }.back-btn:active { background: var(--surface-press); }.back-btn svg { width: 22px; height: 22px; display: block; flex: none; }.back-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }.back-btn-spacer { width: 32px; }.card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }#mtr-cards { display: flex; flex-direction: column; gap: 16px; }.bus-route { font-weight: 700; font-size: 15px; min-width: 80px; white-space: nowrap; }.bus-eta { font-size: 14px; font-weight: 600; color: var(--text-main); }.bus-eta.dim { color: var(--text-sub); font-weight: 400; }.bus-no-service { text-align: center; font-size: 13px; color: var(--text-sub); padding: 12px 0; }.progress-container { width: 100%; height: 4px; background: var(--surface-line); border-radius: 2px; margin-bottom: 12px; overflow: hidden; }.progress-bar { height: 100%; border-radius: 2px; width: 0%; background: var(--status-green); transition: width 0.4s ease, background-color 0.3s ease; }/* ===== 深色模式专属细节 ===== */
         body.theme-chase .progress-container { background: #333333; }body.theme-chase .hero-time {
             color: #FFFFFF;
             text-shadow: 0 0 30px rgba(94, 156, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.2);
@@ -414,7 +414,8 @@ body[data-map-theme="tahiti"] #omDot { stroke: #FFF7E8; }/* ===== 启程检查�
             left: 3px;
             height: calc(100% - 6px);
             border-radius: var(--radius-pill);
-            transition: transform var(--t-norm) var(--ease), width var(--t-norm) var(--ease);
+            transition: transform var(--t-norm) var(--ease);
+            will-change: transform;
             pointer-events: none;
             z-index: 0;
         }.tab-btn.active .tab-inner { color: var(--seg-active-text); }.app-container { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }/* ===== 通勤工具卡片（与时刻表同规格） ===== */
@@ -446,8 +447,8 @@ body[data-map-theme="tahiti"] #omDot { stroke: #FFF7E8; }/* ===== 启程检查�
             border: 1px solid transparent !important;
             color: var(--seg-active-text) !important;
             box-shadow: var(--seg-glass-shadow) !important;
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }/* ===== 统一排版与组件（token 驱动） ===== */
         .header { min-height: var(--header-h); padding: var(--sp-2) 0; }.header-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.header-sub { font-size: var(--fs-xs); color: var(--text-sub); }.subview-header { min-height: var(--header-h); padding: var(--sp-2) 0; gap: var(--sp-2); }.subview-title { flex: 1; text-align: left; font-size: var(--fs-lg); font-weight: var(--fw-semibold); }.section-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }.modal-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.info-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); }.card-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); }.setting-row { font-size: var(--fs-lg); padding: var(--sp-4) 0; }.hero-title { font-size: var(--fs-md); }.hero-sub { font-size: var(--fs-sm); }.chip { font-size: var(--fs-md); border-radius: var(--radius-sm); }.cl-chip { border-radius: var(--radius-pill); }.cl-add-btn { border-radius: var(--radius-md); }.btn-save { border-radius: var(--radius-md); font-size: var(--fs-md); }.action-card { border-radius: var(--radius-md); font-size: var(--fs-md); }.glass-btn { border-radius: var(--radius-md); }.input-group input { border-radius: var(--radius-sm); border-color: var(--line); }.engine-switch { border-radius: var(--radius-pill); }.port-name { font-size: var(--fs-md); }.port-status { font-size: var(--fs-lg); }.weather-city-name { font-size: var(--fs-md); }.weather-temp { font-size: var(--fs-3xl); }.weather-desc { font-size: var(--fs-sm); }.game-ov-title { font-size: var(--fs-2xl); }.game-ov-sub, .game-hint { font-size: var(--fs-sm); }
 #view-fleet{--fleet-ice:rgba(248,160,96,.18);--fleet-ice-press:rgba(248,160,96,.10);--fleet-ice-line:rgba(248,160,96,.34);--fleet-ice-shadow:none;--fleet-top:rgba(255,255,255,.90);--fleet-sheen-a:rgba(255,255,255,.55);--fleet-sheen-b:rgba(255,255,255,.26);--fleet-off-bg:rgba(29,29,31,.06);--fleet-off-text:rgba(29,29,31,.34);--fleet-seg-inactive:#8A8A8F;--fleet-mark:rgba(248,160,96,.82);--fleet-press-line:rgba(248,160,96,.22);font-variant-numeric:tabular-nums}
@@ -750,10 +751,6 @@ body.theme-chase #view-fare .fare-line,body.theme-chase #farePickerOverlay .fare
 #view-fare .fare-break-row b{font-size:13px;color:var(--text-main);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #view-fare .fare-break-row.total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;color:var(--text-main);font-weight:600}
 #view-fare .fare-break-row.total b{font-size:15px}
-#view-fare .fare-break-route{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-#view-fare .fare-break-route .fare-line{flex:0 0 auto}
-#view-fare .fare-break-route-name{font-size:12px;color:var(--text-sub)}
-#view-fare .fare-unavailable{color:var(--text-sub);font-weight:500}
 #view-fare .fare-note{font-size:11px;line-height:1.5;color:var(--text-sub);margin-top:2px}
 /* picker */
 .path-scope #fareSearch{width:100%;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:var(--surface-subtle);padding:0 14px;font-size:16px;color:var(--text-main);font-family:inherit;outline:none}
@@ -860,7 +857,7 @@ body.launching #launch-splash .ls-mark{width:min(44vw,250px);height:min(44vw,250
 #launch-splash .ls-warm{stroke:url(#lsWarm);animation-delay:.06s}
 #launch-splash .ls-cool{stroke:url(#lsCool);animation-delay:.16s}
 #launch-splash .ls-node{fill:#14162A;stroke:#FFECC8;stroke-width:7;transform-origin:512px 512px;animation:ls-node .30s cubic-bezier(.22,1,.36,1) .30s both}
-#launch-splash.ls-reduced .ls-line,#launch-splash.ls-reduced .ls-node,#launch-splash.ls-reduced .ls-word,#launch-splash.ls-reduced .ls-sub,#launch-splash.ls-reduced .ls-bar,#launch-splash.ls-reduced .ls-bar i{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;width:100%}
+#launch-splash.ls-reduced .ls-line, #launch-splash.ls-reduced .ls-node{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;width:100%}
 @keyframes ls-draw{to{stroke-dashoffset:0}}
 @keyframes ls-node{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 
@@ -1260,7 +1257,6 @@ body.theme-chase .wc-view{
 @keyframes wc-twinkle{0%,100%{opacity:.3}50%{opacity:.9}}
 .wc-copy{position:absolute;left:22px;right:22px;bottom:20px;z-index:5;transition:opacity .25s ease,transform .25s ease}
 .wc-copy.switching{opacity:0;transform:translateY(6px)}
-.wc-eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;opacity:.72}
 .wc-temp{font-size:112px;line-height:.84;letter-spacing:-.075em;font-weight:760;margin:13px 0 12px -7px;font-variant-numeric:tabular-nums}
 .wc-temp sup{font-size:43px;line-height:1;vertical-align:top;position:relative;top:10px;margin-left:2px;font-weight:500}
 .wc-cond{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:650}
@@ -1268,7 +1264,7 @@ body.theme-chase .wc-view{
 .wc-range{display:flex;gap:14px;margin-top:10px;font-size:11px;opacity:.68}
 .wc-range b{font-weight:650;opacity:1}
 
-.wc-panel,.wc-metric,.wc-hk{
+.wc-panel, .wc-metric{
   background:var(--wc-panel);border:1px solid var(--wc-panel-line);
   backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
   color:var(--wc-ink)
@@ -1286,14 +1282,6 @@ body.theme-chase .wc-view{
 .wc-metric{border-radius:18px;padding:13px 15px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;box-shadow:0 8px 20px rgba(30,34,42,.05)}
 .wc-metric span{font-size:11px;color:var(--wc-muted)}
 .wc-metric b{font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-weight:680}
-.wc-hk{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;box-shadow:0 8px 22px rgba(30,34,42,.05)}
-.wc-hk-dot{width:8px;height:8px;border-radius:50%;background:#6b9dd8;box-shadow:0 0 0 5px rgba(107,157,216,.13);flex:0 0 auto}
-.wc-hk-main{flex:1;min-width:0}
-.wc-hk-main b{display:block;font-size:13px;font-weight:700}
-.wc-hk-main span{display:block;margin-top:2px;font-size:11px;color:var(--wc-muted)}
-.wc-hk-temp{font-size:24px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.wc-hk-temp small{font-size:12px;color:var(--wc-muted);font-weight:500;margin-left:6px;letter-spacing:0}
-.wc-foot{text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--wc-muted);opacity:.62;padding:2px 0 0}
 #wc-source{display:none!important}
 @media (prefers-reduced-motion:reduce){.wc-rain i,.wc-stars i,.wc-cloud{animation:none!important}}
 @media (max-width:360px){.wc-temp{font-size:98px}.wc-hero{min-height:288px}}
@@ -1322,7 +1310,7 @@ body.theme-chase .wc-view::before{
     inset 0 1px 0 rgba(255,255,255,.68),
     inset 0 -1px 0 rgba(255,255,255,.10);
 }
-.wc-panel,.wc-metric,.wc-hk{
+.wc-panel, .wc-metric{
   position:relative;overflow:hidden;
   background:
     linear-gradient(135deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.18) 42%, rgba(255,255,255,.30) 100%);
@@ -1334,16 +1322,16 @@ body.theme-chase .wc-view::before{
   backdrop-filter:blur(38px) saturate(190%);
   -webkit-backdrop-filter:blur(38px) saturate(190%);
 }
-.wc-panel::before,.wc-metric::before,.wc-hk::before{
+.wc-panel::before, .wc-metric::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background:
     radial-gradient(120% 85% at 10% -5%, rgba(255,255,255,.62), transparent 42%),
     linear-gradient(125deg, rgba(255,255,255,.16) 0%, transparent 32%, transparent 68%, rgba(255,255,255,.10) 100%);
   opacity:.66;
 }
-.wc-panel > *,.wc-metric > *,.wc-hk > *{position:relative;z-index:1}
+.wc-panel > *, .wc-metric > *{position:relative;z-index:1}
 .wc-panel-head h2{letter-spacing:-.01em}
-body.theme-chase .wc-panel,body.theme-chase .wc-metric,body.theme-chase .wc-hk{
+body.theme-chase .wc-panel, body.theme-chase .wc-metric{
   background:
     linear-gradient(135deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.045) 44%, rgba(255,255,255,.11) 100%),
     rgba(17,24,38,.48);
@@ -1353,7 +1341,7 @@ body.theme-chase .wc-panel,body.theme-chase .wc-metric,body.theme-chase .wc-hk{
     inset 0 1px 0 rgba(255,255,255,.26),
     inset 0 -1px 0 rgba(255,255,255,.05);
 }
-body.theme-chase .wc-panel::before,body.theme-chase .wc-metric::before,body.theme-chase .wc-hk::before{
+body.theme-chase .wc-panel::before, body.theme-chase .wc-metric::before{
   background:
     radial-gradient(120% 85% at 10% -5%, rgba(255,255,255,.22), transparent 42%),
     linear-gradient(125deg, rgba(255,255,255,.08) 0%, transparent 34%, transparent 66%, rgba(255,255,255,.05) 100%);
@@ -1550,13 +1538,12 @@ html[lang="en"] #operationGuide .imp-en{display:inline}
 #operationGuide .og-role-icon svg{width:22px;height:22px;display:block}
 #operationGuide .og-role-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
 #operationGuide .og-role-title{font-size:18px;font-weight:650;line-height:1.25;letter-spacing:0}
-#operationGuide .og-role-sub{font-size:12px;color:var(--text-sub);line-height:1.35}
 #operationGuide .og-btn:disabled{opacity:.38;pointer-events:none}
 #operationGuide .og-title{margin:11px 0 12px;font-size:30px;line-height:1.18;letter-spacing:0;font-weight:720;color:var(--text-main)}
 #operationGuide .og-body{margin:0;flex:1;font-size:15.5px;line-height:1.75;letter-spacing:0;color:var(--text-sub)}
 #operationGuide .og-btn{margin-top:18px;width:100%;height:50px;min-height:50px;flex:0 0 auto;border:0;border-radius:14px;background:var(--text-main);color:var(--bg-color);font:inherit;font-size:15px;font-weight:650;letter-spacing:0;cursor:pointer;transition:transform .18s var(--ease),opacity .18s var(--ease)}
 #operationGuide .og-btn:active{transform:scale(.985);opacity:.86}
-@media (max-width:380px), (max-height:620px){#operationGuide{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}#operationGuide .og-shell{transform:none;margin:auto;gap:12px}#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}#operationGuide .og-role{padding:9px 11px;border-radius:14px}#operationGuide .og-role-icon{width:34px;height:34px;border-radius:10px}#operationGuide .og-role-title{font-size:15px}#operationGuide .og-role-sub{font-size:11.5px}#operationGuide .og-card.og-role-step .og-icon{width:56px;height:56px;border-radius:22px}#operationGuide .og-card.og-role-step .og-icon svg{width:56px;height:56px}#operationGuide .og-card.og-role-step .og-title{font-size:25px;margin:8px 0 8px}#operationGuide .og-card.og-role-step .og-body{font-size:14.5px;line-height:1.65}#operationGuide .og-card.og-role-step .og-roles{gap:8px}}
+@media (max-width:380px), (max-height:620px){#operationGuide{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}#operationGuide .og-shell{transform:none;margin:auto;gap:12px}#operationGuide .og-card{height:auto;min-height:0;padding:22px 20px 18px}#operationGuide .og-title{font-size:26px;margin:10px 0 10px}#operationGuide .og-body{font-size:15px;line-height:1.7}#operationGuide .og-btn{margin-top:18px;height:46px}#operationGuide .og-role{padding:9px 11px;border-radius:14px}#operationGuide .og-role-icon{width:34px;height:34px;border-radius:10px}#operationGuide .og-role-title{font-size:15px}#operationGuide .og-card.og-role-step .og-icon{width:56px;height:56px;border-radius:22px}#operationGuide .og-card.og-role-step .og-icon svg{width:56px;height:56px}#operationGuide .og-card.og-role-step .og-title{font-size:25px;margin:8px 0 8px}#operationGuide .og-card.og-role-step .og-body{font-size:14.5px;line-height:1.65}#operationGuide .og-card.og-role-step .og-roles{gap:8px}}
 @media (min-width:381px) and (min-height:621px){
   #operationGuide .og-card.og-role-step .og-title{margin-top:14px;margin-bottom:16px}
   #operationGuide .og-card.og-role-step .og-roles{margin-top:10px;gap:14px}
@@ -1577,7 +1564,6 @@ html[lang="en"] #operationGuide .imp-en{display:inline}
 #operationGuide .og-rg-opt:disabled{opacity:.48;cursor:not-allowed}
 #operationGuide .og-rg-opt:disabled:active{transform:none}
 #operationGuide .og-rg-opt-title{min-width:0}
-#operationGuide .og-rg-chev{color:var(--text-sub);display:inline-flex;flex:0 0 auto}
 #operationGuide .og-region-tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(120,120,128,.12);color:var(--text-sub);flex:0 0 auto}
 #operationGuide .og-back-link{position:relative;z-index:1;margin:10px auto 0;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--text-sub);font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:block}
 #operationGuide .og-back-link:active{background:var(--surface-subtle)}
@@ -2156,158 +2142,83 @@ html[lang="en"] #view-guide .gw-en{display:block}
 (function () {
   'use strict';
 
-  var COPY = {
-    'cross-border': {
-      zh: {
-        role: {
-          title: '选择你的身份',
-          options: [
-            { id: 'student', label: '学生党' },
-            { id: 'worker', label: '上班族' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: '出发前', body: '填写家、学校、上课时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。' },
-            { title: '到校与学习', body: '点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '放学回家', body: '放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ],
-          worker: [
-            { title: '出发前', body: '填写家、公司、上班时间、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整上班、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。' },
-            { title: '到岗与工作', body: '点「我已到岗」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '下班回家', body: '下班、到家分别打卡，记录写入通勤档案并参与徽章判定。上班安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ]
-        },
-        brand: '晨昏线 Terminus X', next: '继续', start: '开始设置', done: '完成'
-      },
-      en: {
-        role: {
-          title: 'Choose role',
-          options: [
-            { id: 'student', label: 'Student' },
-            { id: 'worker', label: 'Worker' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: 'Before you go', body: 'Enter home, school, class time, fallback commute and ports. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.' },
-            { title: 'At school', body: 'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.' }
-          ],
-          worker: [
-            { title: 'Before you go', body: 'Enter home, company, work start time, fallback commute and ports. Home suggests a leave time. Set workdays and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.' },
-            { title: 'At work', body: 'Tap “I’ve arrived at work” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at work and check in at home. Records enter the commute log and count toward badges. Change workdays in Settings → Commute calendar.' }
-          ]
-        },
-        brand: 'Terminus X', next: 'Continue', start: 'Start setup', done: 'Done'
-      }
+  var PROFILES = {
+    zh: {
+      role: { title: '选择你的身份', options: [{ id: 'student', label: '学生党' }, { id: 'worker', label: '上班族' }] },
+      brand: '晨昏线 Terminus X', next: '继续', start: '开始设置', done: '完成'
     },
-    hk: {
-      zh: {
-        role: {
-          title: '选择你的身份',
-          options: [
-            { id: 'student', label: '学生党' },
-            { id: 'worker', label: '上班族' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: '出发前', body: '填写家、学校、上课时间和保底时间，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，按检查单逐项确认后开始计时。路上可查港铁、巴士和渡轮时刻表，并用车费计算器估算票价。' },
-            { title: '到校与学习', body: '点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '放学回家', body: '放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ],
-          worker: [
-            { title: '出发前', body: '填写家、公司、上班时间和保底时间，首页据此给出建议出门时间。通勤日历可按天调整上班、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，按检查单逐项确认后开始计时。路上可查港铁、巴士和渡轮时刻表，并用车费计算器估算票价。' },
-            { title: '到岗与工作', body: '点「我已到岗」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '下班回家', body: '下班、到家分别打卡，记录写入通勤档案并参与徽章判定。上班安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ]
-        },
-        brand: '晨昏线 Terminus X', next: '继续', start: '开始设置', done: '完成'
-      },
-      en: {
-        role: {
-          title: 'Choose role',
-          options: [
-            { id: 'student', label: 'Student' },
-            { id: 'worker', label: 'Worker' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: 'Before you go', body: 'Enter home, school, class time and fallback commute. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out” and confirm each checklist item to start timing. Check MTR, bus and ferry times along the way, and estimate fares with the fare calculator.' },
-            { title: 'At school', body: 'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.' }
-          ],
-          worker: [
-            { title: 'Before you go', body: 'Enter home, company, work start time and fallback commute. Home suggests a leave time. Set workdays and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out” and confirm each checklist item to start timing. Check MTR, bus and ferry times along the way, and estimate fares with the fare calculator.' },
-            { title: 'At work', body: 'Tap “I’ve arrived at work” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at work and check in at home. Records enter the commute log and count toward badges. Change workdays in Settings → Commute calendar.' }
-          ]
-        },
-        brand: 'Terminus X', next: 'Continue', start: 'Start setup', done: 'Done'
-      }
-    },
-    mo: {
-      zh: {
-        role: {
-          title: '选择你的身份',
-          options: [
-            { id: 'student', label: '学生党' },
-            { id: 'worker', label: '上班族' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: '出发前', body: '填写家、学校、上课时间和保底时间，首页据此给出建议出门时间。通勤日历可按天调整上学、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，按检查单逐项确认后开始计时。离线地图可看澳门分区界线，首页可查看澳门今日最高和最低温。' },
-            { title: '到校与学习', body: '点「我已到校」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '放学回家', body: '放学、到家分别打卡，记录写入通勤档案并参与徽章判定。上学安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ],
-          worker: [
-            { title: '出发前', body: '填写家、公司、上班时间和保底时间，首页据此给出建议出门时间。通勤日历可按天调整上班、备注和颜色。设置与记录只存本机。' },
-            { title: '出门打卡', body: '点「我已出门」，按检查单逐项确认后开始计时。离线地图可看澳门分区界线，首页可查看澳门今日最高和最低温。' },
-            { title: '到岗与工作', body: '点「我已到岗」保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
-            { title: '下班回家', body: '下班、到家分别打卡，记录写入通勤档案并参与徽章判定。上班安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
-          ]
-        },
-        brand: '晨昏线 Terminus X', next: '继续', start: '开始设置', done: '完成'
-      },
-      en: {
-        role: {
-          title: 'Choose role',
-          options: [
-            { id: 'student', label: 'Student' },
-            { id: 'worker', label: 'Worker' }
-          ]
-        },
-        steps: {
-          student: [
-            { title: 'Before you go', body: 'Enter home, school, class time and fallback commute. Home suggests a leave time. Set school days and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out” and confirm each checklist item to start timing. The offline map shows Macau district boundaries, and Home shows today’s high and low temperatures.' },
-            { title: 'At school', body: 'Tap “I’ve arrived” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at school and check in at home. Records enter the commute log and count toward badges. Change school days in Settings → Commute calendar.' }
-          ],
-          worker: [
-            { title: 'Before you go', body: 'Enter home, company, work start time and fallback commute. Home suggests a leave time. Set workdays and colours in the commute calendar. Data stays local.' },
-            { title: 'Leaving', body: 'Tap “I’m out” and confirm each checklist item to start timing. The offline map shows Macau district boundaries, and Home shows today’s high and low temperatures.' },
-            { title: 'At work', body: 'Tap “I’ve arrived at work” to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
-            { title: 'Heading home', body: 'Check out at work and check in at home. Records enter the commute log and count toward badges. Change workdays in Settings → Commute calendar.' }
-          ]
-        },
-        brand: 'Terminus X', next: 'Continue', start: 'Start setup', done: 'Done'
-      }
+    en: {
+      role: { title: 'Choose role', options: [{ id: 'student', label: 'Student' }, { id: 'worker', label: 'Worker' }] },
+      brand: 'Terminus X', next: 'Continue', start: 'Start setup', done: 'Done'
     }
   };
+
+  var HK_INTRO_ZH = '填写家、{dest}、{time}和保底时间，首页据此给出建议出门时间。通勤日历可按天调整{adj}、备注和颜色。设置与记录只存本机。';
+  var HK_INTRO_EN = 'Enter home, {dest}, {time} and fallback commute. Home suggests a leave time. Set {days} and colours in the commute calendar. Data stays local.';
+  var MODES = {
+    'cross-border': {
+      introZh: '填写家、{dest}、{time}、保底时间和主备口岸，首页据此给出建议出门时间。通勤日历可按天调整{adj}、备注和颜色。设置与记录只存本机。',
+      introEn: 'Enter home, {dest}, {time}, fallback commute and ports. Home suggests a leave time. Set {days} and colours in the commute calendar. Data stays local.',
+      outZh: '点「我已出门」，检查单默认 3 项，逐项确认后开始计时。过关可查口岸、港铁和巴士时刻表，离线地图断网可用。',
+      outEn: 'Tap “I’m out”. The checklist has 3 default items; confirm each one, then timing starts. On the way, check ports, MTR/bus times and the offline map.'
+    },
+    hk: {
+      introZh: HK_INTRO_ZH, introEn: HK_INTRO_EN,
+      outZh: '点「我已出门」，按检查单逐项确认后开始计时。路上可查港铁、巴士和渡轮时刻表，并用车费计算器估算票价。',
+      outEn: 'Tap “I’m out” and confirm each checklist item to start timing. Check MTR, bus and ferry times along the way, and estimate fares with the fare calculator.'
+    },
+    mo: {
+      introZh: HK_INTRO_ZH, introEn: HK_INTRO_EN,
+      outZh: '点「我已出门」，按检查单逐项确认后开始计时。离线地图可看澳门分区界线，首页可查看澳门今日最高和最低温。',
+      outEn: 'Tap “I’m out” and confirm each checklist item to start timing. The offline map shows Macau district boundaries, and Home shows today’s high and low temperatures.'
+    }
+  };
+
+  var ROLES = {
+    zh: {
+      student: { dest: '学校', time: '上课时间', adj: '上学', placeTitle: '到校与学习', arrAct: '点「我已到校」', homeTitle: '放学回家', homeAct: '放学、到家' },
+      worker: { dest: '公司', time: '上班时间', adj: '上班', placeTitle: '到岗与工作', arrAct: '点「我已到岗」', homeTitle: '下班回家', homeAct: '下班、到家' }
+    },
+    en: {
+      student: { dest: 'school', time: 'class time', days: 'school days', placeTitle: 'At school', arrAct: 'Tap “I’ve arrived”', homeOut: 'school' },
+      worker: { dest: 'company', time: 'work start time', days: 'workdays', placeTitle: 'At work', arrAct: 'Tap “I’ve arrived at work”', homeOut: 'work' }
+    }
+  };
+
+  function fill(tpl, map) {
+    return tpl.replace(/\{(\w+)\}/g, function (_, k) { return map[k]; });
+  }
+
+  function stepsFor(profile, lang, roleId) {
+    var m = MODES[profile], r = ROLES[lang][roleId];
+    if (lang === 'zh') {
+      return [
+        { title: '出发前', body: fill(m.introZh, r) },
+        { title: '出门打卡', body: m.outZh },
+        { title: r.placeTitle, body: r.arrAct + '保存记录。自学习引擎开启时用记录校准建议时间；关闭时按历史中位数或保底时间计算。' },
+        { title: r.homeTitle, body: r.homeAct + '分别打卡，记录写入通勤档案并参与徽章判定。' + r.adj + '安排可在设置 → 通勤日历调整。点「开始设置」进入通勤设置。' }
+      ];
+    }
+    return [
+      { title: 'Before you go', body: fill(m.introEn, r) },
+      { title: 'Leaving', body: m.outEn },
+      { title: r.placeTitle, body: r.arrAct + ' to save. With the self-learning engine on, records calibrate the suggested time; with it off, the median or fallback is used.' },
+      { title: 'Heading home', body: 'Check out at ' + r.homeOut + ' and check in at home. Records enter the commute log and count toward badges. Change ' + r.days + ' in Settings → Commute calendar.' }
+    ];
+  }
+
+  var COPY = {};
+  Object.keys(MODES).forEach(function (profile) {
+    COPY[profile] = {};
+    ['zh', 'en'].forEach(function (lang) {
+      var base = PROFILES[lang];
+      COPY[profile][lang] = {
+        role: { title: base.role.title, options: base.role.options.map(function (o) { return { id: o.id, label: o.label }; }) },
+        steps: { student: stepsFor(profile, lang, 'student'), worker: stepsFor(profile, lang, 'worker') },
+        brand: base.brand, next: base.next, start: base.start, done: base.done
+      };
+    });
+  });
 
   window.TerminusGuideSteps = Object.freeze({
     copy: function (profile, lang) {
@@ -3428,6 +3339,86 @@ html.native-shell .modal-overlay .modal-content {
 html.native-shell body.kb-open .modal-overlay { padding-top: 16px; padding-bottom: 16px; }
 html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(100dvh - 32px) !important; }
 </style>
+<style id="offline-full-map-style">
+#view-map .plate { position: relative; }
+body[data-map-style="full"] #view-map .plate { aspect-ratio: 620 / 548.75; width: 100%; background: #E8EDF3; }
+body[data-map-style="full"] #view-map #omMap { display: none !important; }
+body[data-map-style="full"] #view-map #omFullMap { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#omFullMap .maplibregl-canvas-container.maplibregl-interactive { touch-action: none; }
+#pzFullPreviewWrap { position: relative; aspect-ratio: 620 / 548.75; border-radius: 10px; overflow: hidden; background: #E8EDF3; box-shadow: inset 0 0 0 1px rgba(29,29,31,0.05); }
+#pzFullPreviewWrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#pzFullPreviewWrap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#view-offline-map {
+    position: fixed !important; inset: 0 !important; width: 100%; height: 100%;
+    z-index: 80; padding: 0 !important; margin: 0 !important; gap: 0 !important;
+    background: #E8EDF3; overflow: hidden; box-sizing: border-box;
+}
+#view-offline-map[class*="view-enter"] { animation: none !important; transform: none !important; }
+#view-offline-map .omf-map { position: absolute; inset: 0; z-index: 0; }
+.omf-top-left { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px) + 8px)); left: 16px; z-index: 5; }
+.omf-back-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    color: #1D1D1F; background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
+}
+.omf-back-btn:active { background: rgba(245, 245, 247, 0.95); transform: scale(0.96); }
+.omf-top-right { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px) + 8px)); right: 16px; z-index: 5; }
+.omf-lang-seg {
+    width: 92px; margin: 0; padding: 3px; border-radius: 999px; border: 0;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
+}
+.omf-lang-seg button { font-size: 12px; font-weight: 600; height: 26px; color: #6E6E73; border-radius: 999px; }
+.omf-lang-seg button.active { color: #1D1D1F; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.omf-side-col { position: absolute; right: 14px; bottom: calc(var(--omf-sheet-h, 54px) + 14px); display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+.omf-side-btn {
+    width: 40px; height: 40px; border-radius: 13px; border: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    color: #1D1D1F; font-size: 22px; font-weight: 400; line-height: 1; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
+}
+.omf-side-btn:active { transform: scale(0.95); background: #F2F3F5; }
+.omf-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+    height: var(--omf-sheet-h, 54px); overflow: hidden;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -4px 24px rgba(20, 30, 45, 0.08), inset 0 0.5px 0 rgba(0,0,0,0.05);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    box-sizing: border-box;
+}
+.omf-sheet-head {
+    height: 54px; display: flex; align-items: center; justify-content: center;
+    touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; position: relative;
+}
+.omf-sheet-head:active { cursor: grabbing; }
+.omf-sheet-title { font-size: 14px; font-weight: 600; color: #1D1D1F; letter-spacing: 0.2px; }
+.omf-pack-list { width: 100%; }
+.omf-pack-row {
+    height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 0.5px solid rgba(60, 60, 67, 0.12); box-sizing: border-box;
+}
+.omf-pack-name { font-size: 14.5px; font-weight: 500; color: #1D1D1F; }
+.omf-pack-actions { display: flex; align-items: center; gap: 14px; }
+.omf-dl-btn {
+    height: 32px; min-width: 64px; padding: 0 16px; border-radius: 999px; border: 0;
+    background: #EEF1F5; color: #1D1D1F; font-size: 13px; font-weight: 600; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-sizing: border-box;
+}
+.omf-dl-btn:active:not(:disabled) { background: #E2E7EE; }
+.omf-dl-btn:disabled { opacity: 1; cursor: default; transform: none; }
+.omf-spin-btn { background: transparent; min-width: 44px; padding: 0; width: 44px; }
+.omf-rm-btn { border: 0; background: transparent; color: #6E6E73; font-size: 13px; font-weight: 500; padding: 6px 0; cursor: pointer; font-family: inherit; }
+.omf-rm-btn:active { color: #1D1D1F; }
+.omf-spinner { animation: omf-spin 1s linear infinite; display: block; }
+@keyframes omf-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
 </head>
 <body class="launching">
 <div id="app-bg" aria-hidden="true"></div>
@@ -3505,10 +3496,10 @@ html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(
         var t = localStorage.getItem(window.TerminusDomain.keys.theme);
         if (t === 'dark' || t === 'chase') document.body.classList.add('theme-chase');
         var ms = localStorage.getItem(window.TerminusDomain.keys.mapStyle);
-        if (ms !== 'blank' && ms !== 'districts') ms = 'blank';
+        if (ms !== 'blank' && ms !== 'districts' && ms !== 'full') ms = 'blank';
         document.body.setAttribute('data-map-style', ms);
-        var defTheme = (t === 'chase' || t === 'dark') ? 'night' : 'day';
-        var allowedThemes = ms === 'districts' ? ['day', 'night', 'tahiti'] : ['day', 'night', 'provence'];
+        var defTheme = ms === 'full' ? 'offline-full' : ((t === 'chase' || t === 'dark') ? 'night' : 'day');
+        var allowedThemes = ms === 'full' ? ['offline-full'] : (ms === 'districts' ? ['day', 'night', 'tahiti'] : ['day', 'night', 'provence']);
         var mt = localStorage.getItem(window.TerminusDomain.keys.mapTheme);
         if (allowedThemes.indexOf(mt) < 0) {
             if (mt) { try { localStorage.removeItem(window.TerminusDomain.keys.mapTheme); } catch (e) {} }
@@ -4132,6 +4123,7 @@ html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(
                 </div>
             </div>
             <button type="button" class="setting-row" onclick="switchView('view-personalize')"><span>个性化</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <button type="button" class="setting-row" id="openOfflineFullMapRow" data-cap="mapTab" onclick="switchView('view-offline-map')"><span>离线全量地图</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" id="regionSettingRow" onclick="switchView('view-region')"><span>通勤地区</span><span class="region-row-right"><span class="region-row-value" id="regionRowValue"></span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></span></button>
             <button type="button" class="setting-row" onclick="openSettings()"><span>通勤设置</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
             <button type="button" class="setting-row" onclick="openHistory()"><span>通勤档案</span><span class="setting-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
@@ -4582,6 +4574,15 @@ html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(
                 <div class="card-title">地图效果预览</div>
             </div>
             <div class="pz-preview" id="pzPreview" data-pz-theme="day">
+                <div id="pzFullPreviewWrap" style="display:none;">
+                    <img src="./maps/full-preview.jpg" alt="" decoding="async">
+                    <svg viewBox="0 0 620 548.75" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <polyline points="136.6,257.8 179.0,271.7 222.7,293.9 268.9,305.0 316.4,313.4 363.9,327.2 412.8,330.0" fill="none" stroke="#FF3B30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" data-pz-fp="1"/>
+                        <polyline points="136.6,257.8 179.0,271.7 222.7,293.9 268.9,305.0 316.4,313.4 363.9,327.2 412.8,330.0" fill="none" stroke="#FF3B30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" data-pz-fp="1"/>
+                        <circle cx="412.8" cy="330.0" r="24" fill="#E4693C" opacity="0.12"/>
+                        <circle cx="412.8" cy="330.0" r="8" fill="#E4693C" stroke="#FFFFFF" stroke-width="2.5"/>
+                    </svg>
+                </div>
                 <div class="pz-map" id="pzMapWrap">
                     <svg id="pzMap" viewBox="-10 -10 620 548.75" preserveAspectRatio="xMidYMid meet" role="img" aria-label="地图效果预览"></svg>
                 </div>
@@ -4871,10 +4872,6 @@ body.theme-chase #view-mo-fare .fare-line {background:rgba(255,255,255,.1);borde
 #view-mo-fare .fare-break-row b {font-size:13px;color:var(--text-main);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #view-mo-fare .fare-break-row.total {border-top:1px solid var(--line);padding-top:8px;margin-top:2px;color:var(--text-main);font-weight:600}
 #view-mo-fare .fare-break-row.total b {font-size:15px}
-#view-mo-fare .fare-break-route {display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-#view-mo-fare .fare-break-route .fare-line {flex:0 0 auto}
-#view-mo-fare .fare-break-route-name {font-size:12px;color:var(--text-sub)}
-#view-mo-fare .fare-unavailable {color:var(--text-sub);font-weight:500}
 #view-mo-fare .fare-note {font-size:11px;line-height:1.5;color:var(--text-sub);margin-top:2px}
 #view-mo-fare .fare-pick-main {flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
 #view-mo-fare .fare-pick-main b {font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4891,7 +4888,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
 #view-mo-fare .fare-route-card {padding:12px}
 
 
-        #mob-shell, #mob-bus-results, #mol-content, #mol-map-content, #mof-content { display: flex; flex-direction: column; gap: 14px; }
+        #mol-content, #mol-map-content, #mof-content { display: flex; flex-direction: column; gap: 14px; }
         #mof-content { gap: 14px; }
         .mob-card, .mol-card { padding: 18px; }
         .mob-card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text-main); }
@@ -4907,30 +4904,18 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
         .mob-stop.sus .mob-stop-name { opacity: .5; text-decoration: line-through; }
         .mob-stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--text-sub); margin-top: 3px; }
         .mob-stop-subnote { font-size: 11px; color: var(--text-sub); }
-        .mob-tag-transfer { background: rgba(0,122,255,.11); color: #0066d6; border-radius: 6px; padding: 1px 6px; font-size: 10.5px; font-weight: 600; }
-        body.theme-chase .mob-tag-transfer { color: #64a8ff; }
-        .mol-line-seg { width: 100%; display: flex; }
+.mol-line-seg { width: 100%; display: flex; }
         .mol-line-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
         html[lang="en"] .mol-line-btn{white-space:normal;line-height:1.2;padding:0 4px}
         .mol-line-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
         .mol-dir-seg { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }        
-        .mol-map-entry-card { padding: 0 !important; overflow: hidden; }
-        .mol-map-entry { width: 100%; display: flex; align-items: center; gap: 12px; padding: 15px 18px; border: 0; background: transparent; color: var(--text-main); cursor: pointer; font-family: inherit; text-align: left; }
-        .mol-map-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--surface-subtle); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--text-main); }
-        .mol-map-entry-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-        .mol-map-entry-txt b { font-size: 14.5px; font-weight: 600; }
-        .mol-map-entry-txt small { font-size: 11.5px; color: var(--text-sub); font-weight: 400; }
-        .mol-foot-note { font-size: 11.5px; color: var(--text-sub); line-height: 1.6; padding: 0 6px; margin: -2px 0 0; }
-        .mol-map-card { padding: 16px 12px 10px; }
+.mol-map-card { padding: 16px 12px 10px; }
         .mol-net-svg { width: 100%; height: auto; display: block; }
-        .mol-status-line { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); margin-bottom: 6px; color: var(--text-main); }
-        .mol-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.mol-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
         .mol-kv:last-child { border-bottom: 0; }
         .mol-kv span { color: var(--text-sub); }
         .mol-kv b { font-weight: 600; color: var(--text-main); text-align: right; }
-        .mol-go-fare-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px solid var(--surface-field-border); background: var(--surface-subtle); color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
-        html[lang="en"] .mol-taipa-label {}
-        /* 车费选站弹窗：与港铁 #farePickerOverlay 完全同款 */
+/* 车费选站弹窗：与港铁 #farePickerOverlay 完全同款 */
         #mof-picker.lm-overlay { padding-bottom: 0; }
         #mof-picker.center-modal .lm-card { width: min(92vw, 340px); height: min(78vh, 660px); max-height: 90dvh; border-radius: 24px; padding: 20px; transform: translateY(12px) scale(.985); opacity: 0; transition: transform .24s var(--ease-out), opacity .22s var(--ease-out); }
         #mof-picker.center-modal.show .lm-card { transform: none; opacity: 1; }
@@ -5174,6 +5159,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
                         <g id="omPersonal"></g>
                     </g>
                 </svg>
+                <div id="omFullMap" style="display:none;"></div>
             </div>
             <div class="legend">
                 <span class="lg" id="legendSz"><i class="sw sz"></i>深圳</span>
@@ -5192,6 +5178,35 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
             <div class="kv" id="omDistRow" style="display:none;"><span id="omDistLabel">直线距离</span><b id="omDist">—</b></div>
             <div class="kv" id="portEtaRow" style="display:none;"><span>预计到达口岸</span><b id="portEta">—</b></div>
             <button class="glass-btn" id="omBtnStart">获取定位</button>
+        </div>
+    </div>
+
+    <!-- ============ 离线全量地图下载页 ============ -->
+    <div id="view-offline-map" class="view" style="display:none;" data-i18n-custom="1" aria-label="离线全量地图">
+        <div class="omf-map" id="map-full"></div>
+        <div class="omf-top-left">
+            <button type="button" class="omf-back-btn" id="omfBackBtn" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg>
+            </button>
+        </div>
+        <div class="omf-top-right">
+            <div class="ui-seg omf-lang-seg" id="omfLangSeg" role="group" aria-label="语言">
+                <button type="button" data-lang="zh" class="active">中</button>
+                <button type="button" data-lang="en">EN</button>
+            </div>
+        </div>
+        <div class="omf-side-col">
+            <button type="button" class="omf-side-btn" id="omfZoomIn" aria-label="放大">+</button>
+            <button type="button" class="omf-side-btn" id="omfZoomOut" aria-label="缩小">−</button>
+            <button type="button" class="omf-side-btn" id="omfSideDownload" aria-label="下载">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            </button>
+        </div>
+        <div class="omf-sheet" id="omfSheet">
+            <div class="omf-sheet-head" id="omfSheetHead">
+                <span class="omf-sheet-title">离线全量地图</span>
+            </div>
+            <div class="omf-pack-list" id="omfPackList"></div>
         </div>
     </div>
 
@@ -5524,14 +5539,6 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
                 <button type="button" class="chip" data-value="莲塘口岸">莲塘口岸</button>
             </div>
             <div class="input-error" id="err-backup-port"></div>
-        </div>
-
-        <div class="input-group">
-            <label>根据位置修正通勤提示</label>
-            <div class="chip-group" id="geo-commute-group">
-                <button type="button" class="chip" data-geo-commute="1" onclick="selectGeoCommute(true)">按位置</button>
-                <button type="button" class="chip" data-geo-commute="0" onclick="selectGeoCommute(false)">按时间</button>
-            </div>
         </div>
 
         <button class="btn-save" onclick="saveSettings()">建立通勤协议</button>
@@ -6170,6 +6177,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
   /* Declarative view -> required capability. Single table replaces per-view if-chains. */
   var VIEW_CAPABILITY = Object.freeze({
     'view-map': 'mapTab',
+    'view-offline-map': 'mapTab',
     'view-path': 'pathPlanning',
     'view-mtr': 'mtrTool',
     'view-bus': 'busTool',
@@ -6811,9 +6819,6 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
 没有找到车站	No stations found
 选择起点和终点后计算	Choose origin and destination
 通勤设置	Commute setup
-根据位置修正通勤提示	Location-adjusted commute
-按位置	GPS-adjusted
-按时间	Time-based
 通勤档案	Commute log
 通勤日历	Commute calendar
 通勤徽章	Badges
@@ -7216,7 +7221,8 @@ JOIE 乐行	JOIE
         '未来暂无上学日程': 'No upcoming commute days',
         '暂无未来公众假期': 'No upcoming holidays',
         '已下载日历文件，打开即可导入': 'Calendar file downloaded — open to import',
-        '请在系统设置中允许日历权限': 'Allow Calendar access in Settings'
+        '请在系统设置中允许日历权限': 'Allow Calendar access in Settings',
+        '离线全量地图': 'Offline Full Maps'
     });
 
     var EN_PAT = [
@@ -7574,6 +7580,7 @@ JOIE 乐行	JOIE
         applyStaticI18n();
         try { renderWeather(); } catch (e) {}
         try { if (window.Personalization && window.Personalization.applyLang) window.Personalization.applyLang(); } catch (e) {}
+        try { if (window.OfflineMaps && window.OfflineMaps.applyLang) window.OfflineMaps.applyLang(); } catch (e) {}
         try { if (window.OmMap && window.OmMap.refreshRegionDisplay) window.OmMap.refreshRegionDisplay(); } catch (e) {}
         try { if (window.DataExport && window.DataExport.applyLang) window.DataExport.applyLang(); } catch (e) {}
         scheduleAdaptiveHeaderTitles();
@@ -7642,8 +7649,7 @@ JOIE 乐行	JOIE
         mainPort: "",
         backupPort: "",
         originCoord: "",
-        destinationCoord: "",
-        geoCommuteEnabled: true
+        destinationCoord: ""
     };
 
     let userConfig = { ...defaultConfig };
@@ -8233,12 +8239,6 @@ JOIE 乐行	JOIE
                 try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { return false; }
                 return true;
             },
-            setGeoCommuteEnabled: function (on) {
-                userConfig.geoCommuteEnabled = (on !== false);
-                try { localStorage.setItem(window.TerminusDomain.keys.config, JSON.stringify(userConfig)); } catch (e) {}
-                if (typeof syncGeoCommuteChips === 'function') syncGeoCommuteChips();
-                return userConfig.geoCommuteEnabled;
-            },
             autoDiag: function () {
                 try {
                     const catchupEnd = new Date(); catchupEnd.setHours(AUTO_CATCHUP_END_HOUR, 0, 0, 0);
@@ -8291,7 +8291,6 @@ JOIE 乐行	JOIE
             syncPortChips();
         }
         syncRoleChips();
-        syncGeoCommuteChips();
         if (window.TerminusCapabilitiesUI) window.TerminusCapabilitiesUI.apply();
         document.getElementById('settings-modal').classList.add('active');
     }
@@ -8525,10 +8524,10 @@ JOIE 乐行	JOIE
             return;
         }
 
-        var geoCommuteEnabled = (userConfig && userConfig.geoCommuteEnabled !== false);
         var nextConfig = portsRequired
-            ? { origin, destination, schoolTime, baseTime, mainPort, backupPort, originCoord, destinationCoord, geoCommuteEnabled }
-            : { origin, destination, schoolTime, baseTime, originCoord, destinationCoord, geoCommuteEnabled };
+            ? { origin, destination, schoolTime, baseTime, mainPort, backupPort, originCoord, destinationCoord }
+            : { origin, destination, schoolTime, baseTime, originCoord, destinationCoord };
+        if (userConfig) delete userConfig.geoCommuteEnabled;
         try {
             localStorage.setItem(window.TerminusDomain.keys.config, JSON.stringify(nextConfig));
         } catch (e) {
@@ -8567,25 +8566,6 @@ JOIE 乐行	JOIE
     }
     window.selectUserRole = selectUserRole;
     window.syncRoleChips = syncRoleChips;
-    function syncGeoCommuteChips() {
-        var on = !(userConfig && userConfig.geoCommuteEnabled === false);
-        document.querySelectorAll('#geo-commute-group [data-geo-commute]').forEach(function (b) {
-            var sel = (b.getAttribute('data-geo-commute') === '1') === on;
-            b.classList.toggle('selected', sel);
-            b.setAttribute('aria-pressed', sel ? 'true' : 'false');
-        });
-    }
-    function selectGeoCommute(on) {
-        var enabled = (on !== false);
-        if (window.TerminusGeoCommute && window.TerminusGeoCommute.setEnabled) {
-            window.TerminusGeoCommute.setEnabled(enabled);
-        } else if (window.TerminusTrip && window.TerminusTrip.setGeoCommuteEnabled) {
-            window.TerminusTrip.setGeoCommuteEnabled(enabled);
-        }
-        syncGeoCommuteChips();
-    }
-    window.selectGeoCommute = selectGeoCommute;
-    window.syncGeoCommuteChips = syncGeoCommuteChips;
     /* Live role switch for the first-run identity screen (no page reload). */
     function refreshRoleUI() {
         if (!window.TerminusRole) return;
@@ -9985,6 +9965,14 @@ JOIE 乐行	JOIE
         return false;
     }
 
+    function clearMorningAutoFlags() {
+        checkInData.autoIn = false;
+        checkInData.autoInAt = null;
+        checkInData.autoDue = null;
+        checkInData.autoLate = false;
+        checkInData.autoGeo = false;
+    }
+
     function checkIn(action) {
         if (action === 'morningOut') {
             // 不直接记录时间戳：先弹启程检查单，全部点亮后由 commitMorningOut() 落表
@@ -9993,11 +9981,7 @@ JOIE 乐行	JOIE
         } else if (action === 'morningIn') {
             checkInData.morningIn = Date.now();
             checkInData.autoCanceled = false;
-            checkInData.autoIn = false;
-            checkInData.autoInAt = null;
-            checkInData.autoDue = null;
-            checkInData.autoLate = false;
-            checkInData.autoGeo = false;
+            clearMorningAutoFlags();
             if (window.OmMap && window.OmMap.footprintDissolve) window.OmMap.footprintDissolve();
         } else if (action === 'saveMorning') {
             if (!checkInData.morningOut || !checkInData.morningIn || !tripValid(checkInData.morningOut, checkInData.morningIn)) {
@@ -10027,11 +10011,7 @@ JOIE 乐行	JOIE
             // 之后若要重新获得自动兜底，需撤销出门开始新行程（resetMorningOut 会清掉 autoCanceled）。
             checkInData.autoCanceled = true;
             checkInData.morningIn = null;
-            checkInData.autoIn = false;
-            checkInData.autoInAt = null;
-            checkInData.autoDue = null;
-            checkInData.autoLate = false;
-            checkInData.autoGeo = false;
+            clearMorningAutoFlags();
         } else if (action === 'eveningOut') {
             checkInData.eveningOut = Date.now();
             checkInData.eveningIn = null;
@@ -10359,12 +10339,8 @@ JOIE 乐行	JOIE
         const portsOn = !!(window.TerminusDomain && window.TerminusDomain.mode.ports.enabled);
         checkInData.morningPort = portsOn ? (userConfig.mainPort || '') : null;
         checkInData.morningPortRole = portsOn ? 'exit' : null;
-        checkInData.autoIn = false;
-        checkInData.autoInAt = null;
-        checkInData.autoDue = null;
-        checkInData.autoLate = false;
+        clearMorningAutoFlags();
         checkInData.autoCanceled = false;
-        checkInData.autoGeo = false;
         checkInData.geoInFence = false;
         checkInData.geoFixAt = null;
         checkInData.date = todayYMD();
@@ -11592,18 +11568,19 @@ JOIE 乐行	JOIE
     function moveIndicator() {
         var bar = document.getElementById('tabbar');
         var ind = document.getElementById('tabIndicator');
-        if (!bar || !ind) return;
-        if (bar.offsetWidth === 0) return;
+        if (!bar || !ind || bar.offsetWidth === 0) return;
         var active = bar.querySelector('.tab-btn.active');
         if (!active) return;
-        var barRect = bar.getBoundingClientRect();
-        var r = active.getBoundingClientRect();
-        var pad = 3;
-        var extra = -6;
+        // offsetLeft/offsetWidth 相对于 tabbar 内边距盒，不受 tabbar 自身位移动画影响；
+        // 等宽 Tab 下只在宽度真的变化时才写 width，避免每次切换都触发宽度过渡。
+        var cssLeft = parseFloat(getComputedStyle(ind).left) || 0;
+        var inset = 2;
+        var w = active.offsetWidth - inset * 2;
+        if (w <= 0) return;
         var first = !ind.dataset.placed;
         if (first) ind.style.transition = 'none';
-        ind.style.width = (r.width + extra) + 'px';
-        ind.style.transform = 'translateX(' + (r.left - barRect.left - pad - extra / 2) + 'px)';
+        if (Math.abs((parseFloat(ind.style.width) || 0) - w) > 0.5) ind.style.width = w + 'px';
+        ind.style.transform = 'translateX(' + (active.offsetLeft - cssLeft + inset) + 'px)';
         if (first) {
             void ind.offsetWidth;
             ind.style.transition = '';
@@ -11707,6 +11684,7 @@ JOIE 乐行	JOIE
         if (currentViewId === 'view-region' && targetId !== 'view-region' && window.RegionUI && window.RegionUI.onExit) { try { window.RegionUI.onExit(); } catch (e) {} }
         if (targetId !== 'view-fare' && window.FareCalc && window.FareCalc.close) window.FareCalc.close();
         currentViewId = targetId;
+        if (window.OfflineMaps) { try { window.OfflineMaps.onViewChange(targetId); } catch (e) {} }
 
         var MAIN_TABS = ['view-home', 'view-map', 'view-commute', 'view-settings'];
         var isMain = MAIN_TABS.indexOf(targetId) > -1;
@@ -11745,6 +11723,9 @@ JOIE 乐行	JOIE
             if (window.fleetOnEnter) window.fleetOnEnter();
         } else if (targetId === 'view-map') {
             if (window.OmMap && window.OmMap.onShow) window.OmMap.onShow();
+            if (window.OfflineMaps && window.OfflineMaps.onMapTabShow) window.OfflineMaps.onMapTabShow();
+        } else if (targetId === 'view-offline-map') {
+            if (window.OfflineMaps && window.OfflineMaps.onShow) window.OfflineMaps.onShow();
         } else if (targetId === 'view-game-train') {
             if (window.__gameTrain) window.__gameTrain.start();
         } else if (targetId === 'view-game-chase') {
@@ -14654,7 +14635,8 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         catch (e) { return document.documentElement.lang === 'en'; }
     }
     function currentMapStyle() {
-        return document.body.getAttribute('data-map-style') === 'districts' ? 'districts' : 'blank';
+        var s = document.body.getAttribute('data-map-style');
+        return s === 'districts' ? 'districts' : (s === 'full' ? 'full' : 'blank');
     }
     function districtPath(d) {
         var parts = [];
@@ -14842,6 +14824,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         updateDistance(z, lat, lon);
         placeLabels(p);
         try { if (typeof compassRefresh === 'function') compassRefresh(); } catch (e) {}
+        notifyFullMap();
     }
 
     /* ---------- 定位：仅页面在前台时读取 ---------- */
@@ -14976,6 +14959,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         if (lhk) lhk.style.display = (single && singleCity === 'mo') ? 'none' : '';
         var lmo = document.getElementById('legendMo');
         if (lmo) lmo.style.display = (singleCity === 'mo') ? '' : 'none';
+        notifyFullMap();
     }
     function syncConfig() {
         var cfg = appCfg();
@@ -14990,6 +14974,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         renderMarks();
         placeLabels(null);
         if (LAST) paintFix(LAST.lat, LAST.lon, LAST.acc);
+        notifyFullMap();
     }
 
     /* ---------- 赛博足迹（Cyber Footprint · 红色连线版）---------- */
@@ -15171,7 +15156,10 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         else svg.appendChild(g);
         return g;
     }
-    var routePolylines = null, routeTargetVb = null;
+    var routePolylines = null, routeTargetVb = null, lastGeoLegs = null;
+    function notifyFullMap() {
+        try { if (window.OfflineMaps && window.OfflineMaps.onOmMapUpdate) window.OfflineMaps.onOmMapUpdate(); } catch (e) {}
+    }
     function renderRoutePolylines() {
         var g = document.getElementById('omRoute');
         if (!routePolylines) { if (g && g.parentNode) g.parentNode.removeChild(g); return; }
@@ -15208,12 +15196,17 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         }
         routePolylines = raw;
         routeTargetVb = targetVb;
+        lastGeoLegs = legs.map(function (l) {
+            return (l.pts || []).map(function (p) { return [p[1], p[0]]; });
+        }).filter(function (arr) { return arr.length >= 2; });
         applyMapViewport();
+        notifyFullMap();
         return true;
     }
     function clearRoute() {
         routePolylines = null;
         routeTargetVb = null;
+        lastGeoLegs = null;
         applyMapViewport();
     }
 
@@ -15243,6 +15236,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             if (LAST) paintFix(LAST.lat, LAST.lon, LAST.acc);
             PLAN_PREV = null;
         }
+        notifyFullMap();
     }
     function isPlanMode() { return PLAN_MODE; }
 
@@ -15273,7 +15267,11 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
             if (!/^#[0-9A-F]{6}$/.test(v)) return false;
             FP_COLOR = v;
             if (footprintPoints.length) fpRenderLine();
+            notifyFullMap();
             return true;
+        },
+        getGeoOverlay: function () {
+            return { last: LAST, fp: footprintPoints, fpColor: FP_COLOR, planMode: PLAN_MODE, ports: PORTS, personal: PERSONAL, legs: lastGeoLegs };
         },
         drawRoute: drawRoute,
         clearRoute: clearRoute,
@@ -18639,40 +18637,34 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var v = fares[i*AEL_NAMES.length+j];
     return v > 0 ? v/10 : null;
   }
-  function mtrAelThrough(a,b,ticket){
+  function aelThroughKey(a,b){
     var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
-    if(aEp === bEp) return null;
-    var endpoint=aEp?a:b, other=aEp?b:a;
-    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
-    var i=FARE_DATA.mtrNames.indexOf(other);
-    if(epIdx<0 || i<0 || i>=96) return null;
+    if(aEp === bEp) return -1;
+    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(aEp?a:b);
+    var i=FARE_DATA.mtrNames.indexOf(aEp?b:a);
+    return (epIdx<0 || i<0 || i>=96) ? -1 : i*2+epIdx;
+  }
+  function mtrAelThrough(a,b,ticket){
+    var k=aelThroughKey(a,b);
+    if(k<0) return null;
     var through = ticket === 'octopus' ? (FARE_DATA.mtrAelThroughOctopus || []) : (FARE_DATA.mtrAelThrough || []);
-    var v=through[i*2+epIdx];
+    var v=through[k];
     return v ? v/10 : null;
   }
   function mtrAelParts(a,b,ticket){
-    var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
-    if(aEp === bEp) return null;
-    var endpoint=aEp?a:b, other=aEp?b:a;
-    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
-    var i=FARE_DATA.mtrNames.indexOf(other);
-    if(epIdx<0 || i<0 || i>=96) return null;
-    var k=i*2+epIdx;
+    var k=aelThroughKey(a,b);
+    if(k<0) return null;
     var dom = ticket === 'octopus' ? (FARE_DATA.mtrAelDomesticOctopus || []) : (FARE_DATA.mtrAelDomestic || []);
     var seg = ticket === 'octopus' ? (FARE_DATA.mtrAelSegmentOctopus || []) : (FARE_DATA.mtrAelSegment || []);
     return { domestic:dom[k]/10, ael:seg[k]/10 };
   }
   function mtrAelFirst(a,b,type,ticket){
-    var aEp=isAelExclusive(a), bEp=isAelExclusive(b);
-    if(aEp === bEp) return null;
-    var endpoint=aEp?a:b, other=aEp?b:a;
-    var epIdx=(FARE_DATA.mtrAelEndpoints||[]).indexOf(endpoint);
-    var i=FARE_DATA.mtrNames.indexOf(other);
-    if(epIdx<0 || i<0 || i>=96) return null;
+    var k=aelThroughKey(a,b);
+    if(k<0) return null;
     var arr;
     if(ticket === 'octopus') arr = type==='student' ? FARE_DATA.mtrAelFirstOctopusStudent : FARE_DATA.mtrAelFirstOctopusAdult;
     else arr = type==='student' ? FARE_DATA.mtrAelFirstStudent : FARE_DATA.mtrAelFirstAdult;
-    var v=(arr||[])[i*2+epIdx];
+    var v=(arr||[])[k];
     return v ? v/10 : null;
   }
   function mtrFare(a,b,type,ticket){
@@ -19981,21 +19973,64 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     HK_CITY_BASE = { g:g, N:N, mtrByZh:mtrByZh, lrtGrid:lrtGrid, busGrid:busGrid, busStops:cityBusStops, busRoutes:cityBusRoutes };
     return HK_CITY_BASE;
   }
-  function planHkRoutes(cfg, direction){
+  function makeCityRouteCtx(cfg, direction, base, region, walkMinFn, directKmMax){
     var home = cfg.originCoord ? parseCoord(cfg.originCoord) : null, school = cfg.destinationCoord ? parseCoord(cfg.destinationCoord) : null;
-    if (!home || !school) return { ok:false, routes:[], error:roleL('请先在设置中填写住宅和学校的经纬度','Enter home and school coordinates in Settings first') };
-    var base = hkCityBase();
+    if (!home || !school) return null;
     var isReturn = direction === 'return';
     var startPt = isReturn ? school : home, endPt = isReturn ? home : school;
     var startLabel = isReturn ? (cfg.destination || roleL('学校','school')) : (cfg.origin || roleL('家','home'));
     var endLabel = isReturn ? (cfg.origin || roleL('家','home')) : (cfg.destination || roleL('学校','school'));
     var endN = { 'A':{ id:'A', name:startLabel, lat:startPt.lat, lon:startPt.lon }, 'B':{ id:'B', name:endLabel, lat:endPt.lat, lon:endPt.lon } };
-    function nd(id){ return endN[id] || base.N[id]; }
     var extra = {};
+    function nd(id){ return endN[id] || base.N[id]; }
     function addEndWalk(from, to, minutes, fromName, toName){
-      addEdge(extra, from, to, { kind:'walk', region:'hk', minutes:minutes, access:true, fromName:fromName, toName:toName });
-      addEdge(extra, to, from, { kind:'walk', region:'hk', minutes:minutes, access:true, fromName:toName, toName:fromName });
+      addEdge(extra, from, to, { kind:'walk', region:region, minutes:minutes, access:true, fromName:fromName, toName:toName });
+      addEdge(extra, to, from, { kind:'walk', region:region, minutes:minutes, access:true, fromName:toName, toName:fromName });
     }
+    function connectDirect(){
+      var directKm = distKm(startPt, endPt);
+      if (directKm <= directKmMax) addEndWalk('A', 'B', Math.max(1, walkMinFn(directKm)), startLabel, endLabel);
+    }
+    return { startPt:startPt, endPt:endPt, startLabel:startLabel, endLabel:endLabel, extra:extra, nd:nd, addEndWalk:addEndWalk, connectDirect:connectDirect };
+  }
+  function searchCityProfiles(base, extra, nd, profiles, lineKeyFn, legFromEdgeFn, region, idPrefix){
+    var rawRoutes = [], seenSigs = {};
+    profiles.forEach(function(prof){
+      var edges = runLineStateSearch(base.g, extra, 'A', 'B', prof, lineKeyFn, null, null);
+      if (!edges) return;
+      var legs = [];
+      edges.forEach(function(e){
+        var u = nd(e.source), v = nd(e.target);
+        if (!u || !v) return;
+        if (e.kind === 'transfer') {
+          legs.push({ type:'transfer', region:region, station:e.station, toStation:e.toStation || e.station, fromLine:e.fromLine, toLine:e.toLine, plan:Number(e.minutes) || 0 });
+          return;
+        }
+        var l = legFromEdgeFn(e, u, v);
+        if (l) {
+          if (u.lat != null) l.fromCoord = [u.lat, u.lon];
+          if (v.lat != null) l.toCoord = [v.lat, v.lon];
+          legs.push(l);
+        }
+      });
+      var merged = mergeAdjacentLegs(legs).filter(function(l){ return Number(l.plan) > 0.4; });
+      merged.forEach(function(l){ l.plan = Math.max(1, Math.round(Number(l.plan) || 0)); });
+      if (!merged.length) return;
+      if (prof.needBus && !merged.some(function(l){ return l.type === 'bus'; })) return;
+      var sig = legPatternSig(merged);
+      if (seenSigs[sig]) return;
+      seenSigs[sig] = 1;
+      rawRoutes.push({ ok:true, id:idPrefix + rawRoutes.length, port:prof.label, title:prof.label, total:sumLegPlans(merged), legs:merged });
+    });
+    rawRoutes.sort(function(a, b){ return a.total - b.total; });
+    return { ok:rawRoutes.length > 0, routes:rawRoutes.slice(0, 4), error:rawRoutes.length ? undefined : '没有生成路线' };
+  }
+
+  function planHkRoutes(cfg, direction){
+    var base = hkCityBase();
+    var ctx = makeCityRouteCtx(cfg, direction, base, 'hk', walkMin, 4);
+    if (!ctx) return { ok:false, routes:[], error:roleL('请先在设置中填写住宅和学校的经纬度','Enter home and school coordinates in Settings first') };
+    var addEndWalk = ctx.addEndWalk;
     function connectEndpoint(id, pt, label){
       var mtrAll = [], mtrCands = [];
       Object.keys(base.mtrByZh).forEach(function(zh){
@@ -20017,10 +20052,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       busNear.slice(0, 6).forEach(function(c){ addEndWalk(id, c.n.id, Math.max(2, walkMin(c.d)), label, c.n.name); });
       lrtNear.slice(0, 3).forEach(function(c){ addEndWalk(id, c.n.id, Math.max(2, walkMin(c.d)), label, c.n.name); });
     }
-    connectEndpoint('A', startPt, startLabel);
-    connectEndpoint('B', endPt, endLabel);
-    var directKm = distKm(startPt, endPt);
-    if (directKm <= 4) addEndWalk('A', 'B', Math.max(1, walkMin(directKm)), startLabel, endLabel);
+    connectEndpoint('A', ctx.startPt, ctx.startLabel);
+    connectEndpoint('B', ctx.endPt, ctx.endLabel);
+    ctx.connectDirect();
 
     var profiles = [
       { label:roleL('最快方案','Fastest'), xfer:5, first:3, walkAdd:0, walkScale:1, longWalk:10, mf:function(){ return 1; } },
@@ -20028,45 +20062,19 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       { label:roleL('港铁优先方案','MTR first'), xfer:6.5, first:3, walkAdd:0.8, walkScale:1.15, longWalk:10, mf:function(e){ return (e.kind === 'metro' || e.kind === 'lrt') ? 0.72 : (e.kind === 'bus' ? 1.35 : 1.15); } },
       { label:roleL('巴士优先方案','Bus first'), needBus:true, xfer:8, first:3, walkAdd:0.2, walkScale:1.05, longWalk:10, mf:function(e){ return e.kind === 'bus' ? 0.88 : ((e.kind === 'metro' || e.kind === 'lrt') ? 2.2 : 1.1); } }
     ];
-    function hkLineKey(e){ return genericLineKey(e); }
-    var rawRoutes = [], seenSigs = {};
-    profiles.forEach(function(prof){
-      var edges = runLineStateSearch(base.g, extra, 'A', 'B', prof, hkLineKey, null, null);
-      if (!edges) return;
-      var legs = [];
-      edges.forEach(function(e){
-        var u = nd(e.source), v = nd(e.target);
-        if (!u || !v) return;
-        if (e.kind === 'transfer') {
-          legs.push({ type:'transfer', region:'hk', station:e.station, toStation:e.toStation || e.station, fromLine:e.fromLine, toLine:e.toLine, plan:Number(e.minutes) || 0 });
-          return;
-        }
-        var fromName = hkT2s(e.fromName || u.name), toName = hkT2s(e.toName || v.name), l = null;
-        if (e.kind === 'walk') l = { type:'walk', region:'hk', from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        else if (e.kind === 'metro') l = { type:'metro', region:'hk', line:e.line, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        else if (e.kind === 'lrt') l = { type:'metro', region:'hk', line:'轻铁 ' + e.route, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        else if (e.kind === 'bus') {
-          l = { type:'bus', region:'hk', line:e.route, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-          var op = planOpLabel(e.operator) || planOpByRoute(e.route);
-          if (op) l.op = op;
-        }
-        if (l) {
-          if (u.lat != null) l.fromCoord = [u.lat, u.lon];
-          if (v.lat != null) l.toCoord = [v.lat, v.lon];
-          legs.push(l);
-        }
-      });
-      var merged = mergeAdjacentLegs(legs).filter(function(l){ return Number(l.plan) > 0.4; });
-      merged.forEach(function(l){ l.plan = Math.max(1, Math.round(Number(l.plan) || 0)); });
-      if (!merged.length) return;
-      if (prof.needBus && !merged.some(function(l){ return l.type === 'bus'; })) return;
-      var sig = legPatternSig(merged);
-      if (seenSigs[sig]) return;
-      seenSigs[sig] = 1;
-      rawRoutes.push({ ok:true, id:'hk-r' + rawRoutes.length, port:prof.label, title:prof.label, total:sumLegPlans(merged), legs:merged });
-    });
-    rawRoutes.sort(function(a, b){ return a.total - b.total; });
-    return { ok:rawRoutes.length > 0, routes:rawRoutes.slice(0, 4), error:rawRoutes.length ? undefined : '没有生成路线' };
+    function hkLegFromEdge(e, u, v){
+      var fromName = hkT2s(e.fromName || u.name), toName = hkT2s(e.toName || v.name), l = null;
+      if (e.kind === 'walk') l = { type:'walk', region:'hk', from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      else if (e.kind === 'metro') l = { type:'metro', region:'hk', line:e.line, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      else if (e.kind === 'lrt') l = { type:'metro', region:'hk', line:'轻铁 ' + e.route, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      else if (e.kind === 'bus') {
+        l = { type:'bus', region:'hk', line:e.route, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+        var op = planOpLabel(e.operator) || planOpByRoute(e.route);
+        if (op) l.op = op;
+      }
+      return l;
+    }
+    return searchCityProfiles(base, ctx.extra, ctx.nd, profiles, genericLineKey, hkLegFromEdge, 'hk', 'hk-r');
   }
 
   /* ---------- 澳门市内自动规划：轻轨 3 线 + 非夜间巴士离线网络，线路状态 Dijkstra（与香港/跨境同一内核） ---------- */
@@ -20151,20 +20159,10 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     return MO_CITY_BASE;
   }
   function planMoRoutes(cfg, direction){
-    var home = cfg.originCoord ? parseCoord(cfg.originCoord) : null, school = cfg.destinationCoord ? parseCoord(cfg.destinationCoord) : null;
-    if (!home || !school) return { ok:false, routes:[], error:roleL('请先在设置中填写住宅和学校的经纬度','Enter home and school coordinates in Settings first') };
     var base = moCityBase();
-    var isReturn = direction === 'return';
-    var startPt = isReturn ? school : home, endPt = isReturn ? home : school;
-    var startLabel = isReturn ? (cfg.destination || roleL('学校','school')) : (cfg.origin || roleL('家','home'));
-    var endLabel = isReturn ? (cfg.origin || roleL('家','home')) : (cfg.destination || roleL('学校','school'));
-    var endN = { 'A':{ id:'A', name:startLabel, lat:startPt.lat, lon:startPt.lon }, 'B':{ id:'B', name:endLabel, lat:endPt.lat, lon:endPt.lon } };
-    function nd(id){ return endN[id] || base.N[id]; }
-    var extra = {};
-    function addEndWalk(from, to, minutes, fromName, toName){
-      addEdge(extra, from, to, { kind:'walk', region:'mo', minutes:minutes, access:true, fromName:fromName, toName:toName });
-      addEdge(extra, to, from, { kind:'walk', region:'mo', minutes:minutes, access:true, fromName:toName, toName:fromName });
-    }
+    var ctx = makeCityRouteCtx(cfg, direction, base, 'mo', moWalkMin, 2.2);
+    if (!ctx) return { ok:false, routes:[], error:roleL('请先在设置中填写住宅和学校的经纬度','Enter home and school coordinates in Settings first') };
+    var addEndWalk = ctx.addEndWalk;
     function connectEndpoint(id, pt, label){
       var lrtAll = [];
       Object.keys(base.lrtByPhys).forEach(function(zh){
@@ -20183,10 +20181,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       if (!busNear.length) busNear = base.busGrid.near(pt, 6.0);
       busNear.slice(0, 8).forEach(function(c){ addEndWalk(id, c.n.id, Math.max(2, moWalkMin(c.d)), label, c.n.name); });
     }
-    connectEndpoint('A', startPt, startLabel);
-    connectEndpoint('B', endPt, endLabel);
-    var directKm = distKm(startPt, endPt);
-    if (directKm <= 2.2) addEndWalk('A', 'B', Math.max(1, moWalkMin(directKm)), startLabel, endLabel);
+    connectEndpoint('A', ctx.startPt, ctx.startLabel);
+    connectEndpoint('B', ctx.endPt, ctx.endLabel);
+    ctx.connectDirect();
 
     var profiles = [
       { label:roleL('最快方案','Fastest'), xfer:5, first:4, walkAdd:0, walkScale:1, longWalk:8, mf:function(){ return 1; } },
@@ -20199,39 +20196,14 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       if (e.kind === 'bus') return 'B:' + e.route;
       return genericLineKey(e);
     }
-    var rawRoutes = [], seenSigs = {};
-    profiles.forEach(function(prof){
-      var edges = runLineStateSearch(base.g, extra, 'A', 'B', prof, moLineKey, null, null);
-      if (!edges) return;
-      var legs = [];
-      edges.forEach(function(e){
-        var u = nd(e.source), v = nd(e.target);
-        if (!u || !v) return;
-        if (e.kind === 'transfer') {
-          legs.push({ type:'transfer', region:'mo', station:e.station, toStation:e.toStation || e.station, fromLine:e.fromLine, toLine:e.toLine, plan:Number(e.minutes) || 0 });
-          return;
-        }
-        var fromName = e.fromName || u.name, toName = e.toName || v.name, l = null;
-        if (e.kind === 'walk') l = { type:'walk', region:'mo', from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        else if (e.kind === 'metro') l = { type:'metro', region:'mo', line:e.line, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        else if (e.kind === 'bus') l = { type:'bus', region:'mo', line:e.route, op:e.operator || undefined, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
-        if (l) {
-          if (u.lat != null) l.fromCoord = [u.lat, u.lon];
-          if (v.lat != null) l.toCoord = [v.lat, v.lon];
-          legs.push(l);
-        }
-      });
-      var merged = mergeAdjacentLegs(legs).filter(function(l){ return Number(l.plan) > 0.4; });
-      merged.forEach(function(l){ l.plan = Math.max(1, Math.round(Number(l.plan) || 0)); });
-      if (!merged.length) return;
-      if (prof.needBus && !merged.some(function(l){ return l.type === 'bus'; })) return;
-      var sig = legPatternSig(merged);
-      if (seenSigs[sig]) return;
-      seenSigs[sig] = 1;
-      rawRoutes.push({ ok:true, id:'mo-r' + rawRoutes.length, port:prof.label, title:prof.label, total:sumLegPlans(merged), legs:merged });
-    });
-    rawRoutes.sort(function(a, b){ return a.total - b.total; });
-    return { ok:rawRoutes.length > 0, routes:rawRoutes.slice(0, 4), error:rawRoutes.length ? undefined : '没有生成路线' };
+    function moLegFromEdge(e, u, v){
+      var fromName = e.fromName || u.name, toName = e.toName || v.name;
+      if (e.kind === 'walk') return { type:'walk', region:'mo', from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      if (e.kind === 'metro') return { type:'metro', region:'mo', line:e.line, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      if (e.kind === 'bus') return { type:'bus', region:'mo', line:e.route, op:e.operator || undefined, from:fromName, to:toName, plan:Number(e.minutes) || 0 };
+      return null;
+    }
+    return searchCityProfiles(base, ctx.extra, ctx.nd, profiles, moLineKey, moLegFromEdge, 'mo', 'mo-r');
   }
 
   function planRoutes(cfg, direction){
@@ -26366,9 +26338,7 @@ function carryObsOnRouteChange(prevSnap, nextSnap){
   } catch (e) {}
 }
 
-function geoCommuteEnabledFor(trip){
-  return !trip || !trip.config || trip.config.geoCommuteEnabled !== false;
-}
+/* 位置修正始终开启：无新鲜观测（超过 OBS_FRESH_MS 或无 obs）时 computeState 自动回退保底时间模型 */
 
 function computeGeoRouteForSnap(snap, trip){
   if (!snap || !snap.legs || !snap.legs.length) return null;
@@ -26393,7 +26363,7 @@ function computeGeoRouteForSnap(snap, trip){
   const isRet = (route.direction || snap.direction) === 'return';
   route.autoCanceled = isRet ? !!ck.eveningAutoCanceled : !!ck.autoCanceled;
   route.schoolDay = isRet ? true : !(trip && trip.isRest === true);
-  route.enabled = geoCommuteEnabledFor(trip);
+  route.enabled = true;
   snap.geoSig = route.geoSig || '';
   return route;
 }
@@ -26401,7 +26371,7 @@ function computeGeoRouteForSnap(snap, trip){
 function syncGeoRouteDownlink(snap, trip, force){
   const b = window.TerminusNative;
   if (!b || typeof b.setRouteGeometry !== 'function') return false;
-  if (!snap || !trip || !tripActive(trip) || !geoCommuteEnabledFor(trip)) return false;
+  if (!snap || !trip || !tripActive(trip)) return false;
   const geo = computeGeoRouteForSnap(snap, trip);
   if (!geo || !geo.geoSig) return false;
   // autoCanceled / schoolDay 不在几何 geoSig 内，纳入下发缓存键保证撤销状态变化一定同步到原生
@@ -26617,6 +26587,14 @@ function nativeSyncActive(trip, st, opts){
     const legs = st.legs.map(function(r){
       return { name: nativeLegName(r.leg, lang), mode: (r.leg && r.leg.mode) || '', start: r.start, end: r.end };
     });
+    const ci = trip.checkin || {};
+    const isRetDir = (dir === 'return');
+    let fenceLat = null, fenceLon = null;
+    try {
+      const rawFence = isRetDir ? trip.config.originCoord : trip.config.destinationCoord;
+      const fp = (rawFence && window.TerminusGeo && typeof window.TerminusGeo.parse === 'function') ? window.TerminusGeo.parse(rawFence) : null;
+      if (fp && isFinite(fp.lat) && isFinite(fp.lon)) { fenceLat = Number(fp.lat); fenceLon = Number(fp.lon); }
+    } catch (e) {}
     const noticePayload = notice ? { text: notice.text || '', title: notice.title || '', body: notice.body || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
     const routeSig = (snapshot && snapshot.savedRouteSig) || '';
     const outTs = (dir === 'return' ? (trip.checkin.eveningOut || 0) : (trip.checkin.morningOut || 0)) || trip.checkin.morningOut;
@@ -26642,10 +26620,14 @@ function nativeSyncActive(trip, st, opts){
       obsAt: (obsInfo && isFinite(obsInfo.at)) ? obsInfo.at : 0,
       stage: nativeStageText(cur, nowMs, lang),
       portLabel: nativeShortLabel(cur, lang),
-      portLevel: nativePortLevelValue(st, cur)
+      portLevel: nativePortLevelValue(st, cur),
+      fenceLat: fenceLat, fenceLon: fenceLon, fenceRadiusM: 200, fenceKind: isRetDir ? 'home' : 'school',
+      schoolDay: isRetDir ? true : !(trip.isRest === true),
+      autoCanceled: isRetDir ? !!ci.eveningAutoCanceled : !!ci.autoCanceled,
+      tripArrived: isRetDir ? !!(ci.eveningIn || ci.eveningSaved) : !!(ci.morningIn || ci.morningSaved)
     };
     const noticeSig = noticePayload ? (noticePayload.kind + ':' + noticePayload.title + ':' + noticePayload.body) : '';
-    const sig = [outTs, dir, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), nx ? nx.index + ':' + Math.round(nx.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig, Math.round(curDepMs / 60000), nextHint].join('|');
+    const sig = [outTs, dir, routeSig, lang, trip.role || 'student', st.currentIndex, Math.round(st.eta / 60000), nx ? nx.index + ':' + Math.round(nx.end / 60000) : '', Math.round(Date.now() / 15000), legs.length, noticeSig, Math.round(curDepMs / 60000), nextHint, payload.tripArrived ? 1 : 0, payload.autoCanceled ? 1 : 0].join('|');
     const force = !!(opts && (opts.reason === 'boot' || opts.reason === 'resume' || opts.reason === 'checkin' || opts.reason === 'pageshow' || opts.reason === 'routeEdit' || opts.reason === 'obs' || opts.reason === 'geoLeg'));
     if (force || sig !== nativeLastSig || !nativeWasActive){
       nativeLastSig = sig;
@@ -27178,7 +27160,7 @@ window.TerminusGeoCommute = {
   drainAsync: function(timeoutMs){
     const wait = Number(timeoutMs) > 0 ? Number(timeoutMs) : 1500;
     const b = window.TerminusNative;
-    const hasReq = !!(b && b.geoEventsPushV === 1 && typeof b.requestCommuteEvents === 'function');
+    const hasReq = !!(b && typeof b.requestCommuteEvents === 'function');
     if (!hasReq) return null;
     return new Promise(function(resolve){
       let settled = false;
@@ -27215,31 +27197,7 @@ window.TerminusGeoCommute = {
       return true;
     } catch (e) { return false; }
   },
-  setEnabled: function(on){
-    const next = !!on;
-    try { if (window.TerminusTrip && window.TerminusTrip.setGeoCommuteEnabled) window.TerminusTrip.setGeoCommuteEnabled(next); } catch (e) {}
-    if (next){
-      nativeCall('requestGeoPermission');
-      geoRouteLastSentSig = '';
-      geoCache = null;
-      try { sync({ reason: 'obs', silent: true }); } catch (e) {}
-      try { syncGeoRouteDownlink(snapshot, refreshTrip(), true); } catch (e) {}
-    } else {
-      if (snapshot){ snapshot.obs = null; saveSnapshot(snapshot); }
-      geoRouteLastSentSig = '';
-      geoCache = null;
-      if (window.TerminusNative && typeof window.TerminusNative.setRouteGeometry === 'function'){
-        nativeCall('setRouteGeometry', JSON.stringify({
-          v: 1, enabled: false, geoSig: '',
-          morningOut: snapshot ? snapshot.morningOut : 0, legs: []
-        }));
-      }
-    }
-    return next;
-  },
-  isEnabled: function(){
-    try { const t = refreshTrip(); return geoCommuteEnabledFor(t); } catch (e) { return true; }
-  },
+  isEnabled: function(){ return true; },
   getState: function(){
     return { enabled: this.isEnabled(), obs: (snapshot && snapshot.obs) || null, geoSig: (snapshot && snapshot.geoSig) || '', geoRouteLastSentSig: geoRouteLastSentSig, seenCount: geoEventSeen.size };
   }
@@ -27295,6 +27253,922 @@ else boot();
 })();
 
 </script>
+<script id="offline-maps-script" data-terminus-module="src/modules/offline-maps.js">
+/* ===== 离线全量地图：按需下载区域包（IndexedDB 二进制存储）+ 本地矢量引擎（按需懒加载） ===== */
+(function () {
+  'use strict';
+
+  var LS_META_KEY = 'terminus_offline_packs_v1';
+  var LS_BASE_KEY = 'terminus_offline_map_base';
+  var DEFAULT_PACK_BASE = 'https://terminusx.one/maps/';
+  var DB_NAME = 'terminus-offline-maps';
+  var DB_STORE = 'packs';
+  var PEEK_H = 54;
+  var MAX_ZOOM = 15.5;
+  var SHELL_V = (typeof window.TERMINUS_SHELL_VERSION !== 'undefined') ? window.TERMINUS_SHELL_VERSION : '1';
+
+  var PACKS = [
+    {
+      id: 'hk-north', zh: '港岛北岸', en: 'HK North Shore', file: 'hk-north.pmtiles',
+      size: 12278256, bounds: [114.08, 22.215, 114.245, 22.365], center: [114.1645, 22.2828]
+    },
+    {
+      id: 'sz-all', zh: '深圳全市', en: 'Shenzhen', file: 'sz-all.pmtiles',
+      size: 41400197, bounds: [113.75, 22.42, 114.66, 22.88], center: [114.0579, 22.5431]
+    },
+    {
+      id: 'hk-all', zh: '香港全境', en: 'Hong Kong', file: 'hk-all.pmtiles',
+      size: 37585877, bounds: [113.82, 22.13, 114.45, 22.57], center: [114.135, 22.35]
+    },
+    {
+      id: 'mo-all', zh: '澳门', en: 'Macau', file: 'mo-all.pmtiles',
+      size: 5095707, bounds: [113.50, 22.09, 113.63, 22.23], center: [113.557, 22.165]
+    }
+  ];
+  var PACK_MAP = {};
+  PACKS.forEach(function (p) { PACK_MAP[p.id] = p; });
+
+  /* 每个通勤地区模式下，可用于解锁「全量地图」并作为其矢量数据源的包集合 */
+  function candidatePackIds(modeId) {
+    var m = modeId || currentModeId();
+    if (m === 'mo') return ['mo-all'];
+    if (m === 'hk') return ['hk-north', 'hk-all'];
+    return ['hk-north', 'hk-all', 'sz-all'];
+  }
+
+  function currentModeId() {
+    try { return (window.TerminusDomain && window.TerminusDomain.mode && window.TerminusDomain.mode.id) || 'cross-border'; }
+    catch (e) { return 'cross-border'; }
+  }
+  function isEn() {
+    try { return localStorage.getItem(window.TerminusDomain.keys.lang) === 'en' || document.documentElement.lang === 'en'; }
+    catch (e) { return false; }
+  }
+  function L(zh, en) { return isEn() ? en : zh; }
+  function toast(zh, en) {
+    try { if (typeof window.showToast === 'function') window.showToast(L(zh, en)); } catch (e) {}
+  }
+
+  /* ---------- 下载状态（localStorage 同步镜像 + IndexedDB Blob 实体） ---------- */
+  var metaMap = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(LS_META_KEY) || '{}');
+    if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach(function (k) {
+        if (PACK_MAP[k] && raw[k] && typeof raw[k].size === 'number') metaMap[k] = raw[k];
+      });
+    }
+  } catch (e) {}
+  function saveMeta() {
+    try { localStorage.setItem(LS_META_KEY, JSON.stringify(metaMap)); } catch (e) {}
+  }
+  function isDownloaded(id) { return !!(PACK_MAP[id] && metaMap[id]); }
+
+  var idbPromise = null;
+  function openDb() {
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('idb open failed')); };
+    });
+    idbPromise.catch(function () { idbPromise = null; });
+    return idbPromise;
+  }
+  function idbRun(mode, fn) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(DB_STORE, mode);
+        var store = tx.objectStore(DB_STORE);
+        var req = fn(store);
+        tx.oncomplete = function () { resolve(req ? req.result : undefined); };
+        tx.onerror = function () { reject(tx.error || new Error('idb tx error')); };
+        tx.onabort = function () { reject(tx.error || new Error('idb tx abort')); };
+      });
+    });
+  }
+  function idbGetBlob(id) { return idbRun('readonly', function (s) { return s.get(id); }).then(function (r) { return (r && r.blob) ? r.blob : null; }); }
+  function idbPutBlob(id, blob) { return idbRun('readwrite', function (s) { return s.put({ blob: blob, size: blob.size, updatedAt: Date.now() }, id); }); }
+  function idbDel(id) { return idbRun('readwrite', function (s) { return s.delete(id); }); }
+
+  var blobCache = {};
+  function getPackBlob(id) {
+    if (blobCache[id]) return Promise.resolve(blobCache[id]);
+    if (!isDownloaded(id)) return Promise.resolve(null);
+    return idbGetBlob(id).then(function (b) {
+      if (b) blobCache[id] = b;
+      return b;
+    }).catch(function () { return null; });
+  }
+
+  /* 启动后异步核对 IndexedDB 实体仍在（防系统清理空间后本地标记残留） */
+  function verifyStoredBlobs() {
+    var ids = Object.keys(metaMap);
+    if (!ids.length) return Promise.resolve(false);
+    var changed = false;
+    return Promise.all(ids.map(function (id) {
+      return idbGetBlob(id).then(function (b) {
+        if (!b || b.size !== metaMap[id].size) {
+          delete metaMap[id];
+          delete blobCache[id];
+          changed = true;
+        }
+      }).catch(function () {});
+    })).then(function () {
+      if (changed) {
+        saveMeta();
+        onPacksChanged(false);
+      }
+      return changed;
+    });
+  }
+
+  /* ---------- 地区解锁与回退 ---------- */
+  function downloadedPackIdsForMode(modeId) {
+    return candidatePackIds(modeId).filter(isDownloaded);
+  }
+  function isUnlockedForCurrentMode() {
+    return downloadedPackIdsForMode(currentModeId()).length > 0;
+  }
+  function ensureStyleUnlocked() {
+    try {
+      if (localStorage.getItem(window.TerminusDomain.keys.mapStyle) === 'full' && !isUnlockedForCurrentMode()) {
+        var st = window.TerminusDomain && window.TerminusDomain.storage;
+        if (st) st.remove('mapStyle'); else localStorage.removeItem(window.TerminusDomain.keys.mapStyle);
+        localStorage.removeItem(window.TerminusDomain.keys.mapTheme);
+        if (window.Personalization && window.Personalization.syncPageTheme) window.Personalization.syncPageTheme();
+        else document.body.setAttribute('data-map-style', 'blank');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function unionBounds(ids) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    ids.forEach(function (id) {
+      var p = PACK_MAP[id];
+      if (!p) return;
+      b[0] = Math.min(b[0], p.bounds[0]); b[1] = Math.min(b[1], p.bounds[1]);
+      b[2] = Math.max(b[2], p.bounds[2]); b[3] = Math.max(b[3], p.bounds[3]);
+    });
+    return isFinite(b[0]) ? b : null;
+  }
+  function boundsArea(id) {
+    var b = PACK_MAP[id].bounds;
+    return (b[2] - b[0]) * (b[3] - b[1]);
+  }
+  function expandBounds(b, ratio) {
+    var dx = (b[2] - b[0]) * ratio, dy = (b[3] - b[1]) * ratio;
+    return [b[0] - dx, b[1] - dy, b[2] + dx, b[3] + dy];
+  }
+  function minZoomForBounds(el, b) {
+    var cw = (el && el.clientWidth) || 360, ch = (el && el.clientHeight) || 300;
+    var spanLng = Math.max(0.004, b[2] - b[0]);
+    var cosLat = Math.cos(((b[1] + b[3]) / 2) * Math.PI / 180);
+    var spanLat = Math.max(0.004, b[3] - b[1]) / Math.max(0.2, cosLat);
+    var zW = Math.log2((cw * 360) / (512 * spanLng));
+    var zH = Math.log2((ch * 360) / (512 * spanLat));
+    var z = Math.max(zW, zH) + 0.05;
+    return Math.max(8.5, Math.min(13.4, Math.round(z * 100) / 100));
+  }
+
+  /* ---------- 引擎懒加载（本地 maps/ 文件，不随 index.html 内联） ---------- */
+  var enginePromise = null;
+  var glyphMap = null;
+  var workerBlobUrl = null;
+  var protocolReady = false;
+  var pmInstances = {};
+  var cardTileIds = [];
+  var dlTileIds = [];
+  var EMPTY_TILE = (function () {
+    return new Uint8Array([0x1f, 0x8b, 0x08, 0x00, 0, 0, 0, 0, 0, 0xff, 0x03, 0x00, 0, 0, 0, 0, 0, 0, 0, 0]);
+  })();
+
+  function assetUrl(name) {
+    var u = new URL('maps/' + name, location.href);
+    u.searchParams.set('v', SHELL_V);
+    return u.href;
+  }
+  function loadScriptOnce(src, globalKey) {
+    return new Promise(function (resolve, reject) {
+      if (globalKey && window[globalKey]) { resolve(); return; }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      var timer = setTimeout(function () { reject(new Error('script timeout: ' + src)); }, 30000);
+      s.onload = function () { clearTimeout(timer); resolve(); };
+      s.onerror = function () { clearTimeout(timer); reject(new Error('script failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadCssOnce(href, id) {
+    if (document.getElementById(id)) return;
+    var l = document.createElement('link');
+    l.id = id; l.rel = 'stylesheet'; l.href = href;
+    document.head.appendChild(l);
+  }
+  function b64ToU8(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function ensureEngine() {
+    if (enginePromise) return enginePromise;
+    enginePromise = (async function () {
+      loadCssOnce(assetUrl('maplibre-gl.css'), 'maplibre-gl-css');
+      await loadScriptOnce(assetUrl('pmtiles.min.js'), 'pmtiles');
+      await loadScriptOnce(assetUrl('basemaps.min.js'), 'basemaps');
+      if (!window.maplibregl) await loadScriptOnce(assetUrl('maplibre-gl.min.js'), 'maplibregl');
+      if (!window.maplibregl) await loadScriptOnce(assetUrl('maplibre-gl.min.js'), null);
+      if (!glyphMap) {
+        glyphMap = await fetch(assetUrl('glyphs.json')).then(function (r) {
+          if (!r.ok) throw new Error('glyphs http ' + r.status);
+          return r.json();
+        });
+      }
+      if (!workerBlobUrl) {
+        var workerCode = await fetch(assetUrl('maplibre-worker.min.js')).then(function (r) {
+          if (!r.ok) throw new Error('worker http ' + r.status);
+          return r.text();
+        });
+        workerBlobUrl = URL.createObjectURL(new Blob([workerCode], { type: 'text/javascript' }));
+        var NativeWorker = window.Worker;
+        function MapLibreWorkerBridge(url, opts) {
+          if (typeof url === 'string' && (url === workerBlobUrl || url.indexOf('maplibre') !== -1)) {
+            return new NativeWorker(workerBlobUrl);
+          }
+          return new NativeWorker(url, opts);
+        }
+        MapLibreWorkerBridge.prototype = NativeWorker.prototype;
+        window.Worker = MapLibreWorkerBridge;
+        window.maplibregl.setWorkerUrl(workerBlobUrl);
+      }
+      if (!protocolReady) {
+        var fontCache = {};
+        window.maplibregl.addProtocol('offmap', function (params) {
+          var m = params.url.match(/^offmap:\/\/(card|dl)\/(\d+)\/(\d+)\/(\d+)/);
+          if (!m) return Promise.resolve({ data: EMPTY_TILE });
+          var ids = (m[1] === 'card' ? cardTileIds : dlTileIds).slice().sort(function (a, b) { return boundsArea(a) - boundsArea(b); });
+          var chain = Promise.resolve(null);
+          ids.forEach(function (pid) {
+            chain = chain.then(function (found) {
+              if (found) return found;
+              var inst = getPmInstance(pid);
+              if (!inst) return null;
+              return inst.getZxy(Number(m[2]), Number(m[3]), Number(m[4])).then(function (t) { return t || null; }, function () { return null; });
+            });
+          });
+          return chain.then(function (tile) { return { data: tile && tile.data ? tile.data : EMPTY_TILE }; });
+        });
+        window.maplibregl.addProtocol('offfont', function (params) {
+          var m = params.url.match(/^offfont:\/\/(.+)\/(\d+-\d+)$/);
+          if (!m) return Promise.resolve({ data: new Uint8Array(0) });
+          var key = decodeURIComponent(m[1]) + '/' + m[2];
+          if (!fontCache[key]) fontCache[key] = (glyphMap && glyphMap[key]) ? b64ToU8(glyphMap[key]) : new Uint8Array(0);
+          return Promise.resolve({ data: fontCache[key] });
+        });
+        protocolReady = true;
+      }
+    })();
+    enginePromise.catch(function (err) { enginePromise = null; throw err; });
+    return enginePromise;
+  }
+
+  function getPmInstance(id) {
+    if (!isDownloaded(id)) return null;
+    if (pmInstances[id]) return pmInstances[id];
+    var src = {
+      getKey: function () { return 'pack-' + id + '-' + metaMap[id].ts; },
+      getBytes: function (offset, length) {
+        return getPackBlob(id).then(function (blob) {
+          if (!blob) return { data: new ArrayBuffer(0) };
+          return blob.slice(offset, offset + length).arrayBuffer().then(function (ab) { return { data: ab }; });
+        });
+      }
+    };
+    pmInstances[id] = new window.pmtiles.PMTiles(src);
+    return pmInstances[id];
+  }
+
+  /* ---------- 矢量图层（冰岛极昼配色，中文走本地系统字形，英文走内嵌字形） ---------- */
+  var FULL_COLORS = {
+    background: '#E8EDF3', earth: '#FFFFFF',
+    park_a: '#EDF3EE', park_b: '#EBF2EC', wood_a: '#EDF3EE', wood_b: '#EBF2EC', scrub_a: '#EFF4F0', scrub_b: '#EDF3EE',
+    hospital: '#F5F7FA', industrial: '#F6F8FB', school: '#F5F7FA', zoo: '#F3F6F4', military: '#F6F8FB', aerodrome: '#F2F5F9',
+    pedestrian: '#F6F7F9', sand: '#F5F3EE', beach: '#F5F3EE', glacier: '#FFFFFF',
+    water: '#E8EDF3', runway: '#DFE7F0', pier: '#FFFFFF', buildings: '#ECEFF5',
+    tunnel_other_casing: '#E9EEF5', tunnel_minor_casing: '#EDF1F7', tunnel_link_casing: '#E8EEF6', tunnel_major_casing: '#E6ECF4', tunnel_highway_casing: '#E4EAF3',
+    tunnel_other: '#F8FAFC', tunnel_minor: '#F8FAFC', tunnel_link: '#F8FAFC', tunnel_major: '#FFFFFF', tunnel_highway: '#F7F9FC',
+    minor_service_casing: '#E8EDF4', minor_casing: '#E2E8F1', link_casing: '#D9E3F0', major_casing_late: '#D5E0EE', highway_casing_late: '#CBD8EA',
+    other: '#FFFFFF', minor_service: '#FFFFFF', minor_a: '#FFFFFF', minor_b: '#FFFFFF', link: '#FFFFFF', minor: '#FFFFFF',
+    major_casing_early: '#D5E0EE', major: '#FFFFFF', highway_casing_early: '#CDDAEB', highway: '#FBFCFE',
+    railway: '#95A3B5', boundaries: '#C4CEDA', bridges_other_casing: '#EAEFF5', bridges_minor_casing: '#EAEFF5', bridges_link_casing: '#E5ECF5', bridges_major_casing: '#E3EAF4', bridges_highway_casing: '#DCE5F2',
+    bridges_other: '#FFFFFF', bridges_minor: '#FFFFFF', bridges_link: '#FFFFFF', bridges_major: '#FFFFFF', bridges_highway: '#F8FAFD',
+    roads_label_minor: '#8E97A4', roads_label_minor_halo: '#FFFFFF', roads_label_major: '#6E7885', roads_label_major_halo: '#FFFFFF',
+    ocean_label: '#8FA6BF', subplace_label: '#7D8896', subplace_label_halo: '#FFFFFF', city_label: '#4A5565', city_label_halo: '#FFFFFF',
+    state_label: '#8E97A4', state_label_halo: '#FFFFFF', country_label: '#8E97A4', address_label: '#8E97A4', address_label_halo: '#FFFFFF'
+  };
+  var LABEL_PRIMARY = '#3D4654', LABEL_HALO = '#FFFFFF', ACCENT = '#E4693C', RING = 'rgba(228,105,60,0.58)';
+
+  function buildBaseLayers(lang) {
+    var flavor = Object.assign({}, window.basemaps.namedFlavor('white'), FULL_COLORS);
+    var raw = window.basemaps.layers('protomaps', flavor, { lang: lang === 'zh' ? 'zh' : 'en' });
+    var skip = { roads_oneway: 1, roads_shields: 1, places_locality: 1, places_region: 1 };
+    var nameExpr = lang === 'zh'
+      ? ['coalesce', ['get', 'name:zh'], ['get', 'name'], ['get', 'name:en']]
+      : ['coalesce', ['get', 'name:en'], ['get', 'name']];
+    var out = [];
+    raw.forEach(function (l) {
+      if (skip[l.id]) return;
+      var c = JSON.parse(JSON.stringify(l));
+      if (c.type === 'symbol' && c.layout && c.layout['text-field']) {
+        c.layout['text-field'] = nameExpr;
+        c.layout['text-max-width'] = 8;
+        c.layout['text-transform'] = 'none';
+      }
+      if (c.layout && c.layout['text-font']) {
+        var fix = function (val) {
+          if (typeof val === 'string') return val === 'Noto Sans Italic' ? 'Noto Sans Medium' : val;
+          if (Array.isArray(val)) return val.map(fix);
+          return val;
+        };
+        var tf = fix(c.layout['text-font']);
+        if (Array.isArray(tf) && tf[0] === 'literal' && Array.isArray(tf[1])) tf = [tf[1][0]];
+        c.layout['text-font'] = tf;
+      }
+      out.push(c);
+    });
+    out.push(
+      { id: 'ov-route-glow', type: 'line', source: 'ov-route', paint: { 'line-color': '#FF3B30', 'line-opacity': 0.25, 'line-width': 6.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
+      { id: 'ov-route', type: 'line', source: 'ov-route', paint: { 'line-color': '#FF3B30', 'line-opacity': 0.85, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
+      { id: 'ov-fp-glow', type: 'line', source: 'ov-fp', paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.25, 'line-width': 6 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
+      { id: 'ov-fp', type: 'line', source: 'ov-fp', paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
+      { id: 'ov-mark-dot', type: 'circle', source: 'ov-marks', paint: { 'circle-color': '#FFFFFF', 'circle-radius': 4.2, 'circle-stroke-color': LABEL_PRIMARY, 'circle-stroke-width': 1.6 } },
+      { id: 'ov-mark-label', type: 'symbol', source: 'ov-marks',
+        layout: { 'text-field': lang === 'zh' ? ['get', 'zh'] : ['get', 'en'], 'text-font': ['Noto Sans Medium'], 'text-size': 11.5, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 8 },
+        paint: { 'text-color': LABEL_PRIMARY, 'text-halo-color': LABEL_HALO, 'text-halo-width': 2 } },
+      { id: 'ov-me-acc', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-opacity': 0.08, 'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 10, 1, 15, 32] } },
+      { id: 'ov-me-halo', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-opacity': 0.14, 'circle-radius': 24, 'circle-stroke-width': 0 } },
+      { id: 'ov-me-dot', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-radius': 6.5, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } }
+    );
+    return out;
+  }
+
+  function emptyFc() { return { type: 'FeatureCollection', features: [] }; }
+  function makeStyle(scope, packIds) {
+    var b = unionBounds(packIds) || [113.75, 22.1, 114.5, 22.8];
+    var src = {
+      type: 'vector',
+      tiles: ['offmap://' + scope + '/{z}/{x}/{y}'],
+      minzoom: 0, maxzoom: 15,
+      bounds: b
+    };
+    return {
+      version: 8,
+      glyphs: 'offfont://{fontstack}/{range}',
+      sources: {
+        protomaps: src,
+        'ov-route': { type: 'geojson', data: emptyFc() },
+        'ov-fp': { type: 'geojson', data: emptyFc() },
+        'ov-marks': { type: 'geojson', data: emptyFc() },
+        'ov-me': { type: 'geojson', data: emptyFc() }
+      },
+      layers: buildBaseLayers(isEn() ? 'en' : 'zh')
+    };
+  }
+
+  /* ---------- 通用地图实例构造 ---------- */
+  function createVectorMap(el, packIds) {
+    var ids = packIds.slice();
+    var b = unionBounds(ids);
+    var opts = {
+      container: el,
+      style: makeStyle(el.id === 'map-full' ? 'dl' : 'card', ids),
+      renderWorldCopies: false,
+      attributionControl: false,
+      localIdeographFontFamily: '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
+      dragRotate: false,
+      pitchWithRotate: false,
+      maxZoom: MAX_ZOOM
+    };
+    if (b) {
+      opts.maxBounds = expandBounds(b, 0.06);
+      opts.minZoom = minZoomForBounds(el, b);
+      opts.bounds = b;
+      opts.fitBoundsOptions = { padding: 16, duration: 0, maxZoom: 14.5 };
+    } else {
+      var m = window.TerminusDomain && window.TerminusDomain.mode && window.TerminusDomain.mode.geo && window.TerminusDomain.mode.geo.bounds;
+      var mb = m ? [m.lonMin, m.latMin, m.lonMax, m.latMax] : [114.08, 22.215, 114.245, 22.365];
+      opts.maxBounds = expandBounds(mb, 0.04);
+      opts.minZoom = 10;
+      opts.center = [(mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2];
+      opts.zoom = Math.min(12, minZoomForBounds(el, mb) + 0.5);
+    }
+    var map = new window.maplibregl.Map(opts);
+    map.touchZoomRotate.disableRotation();
+    map.dragRotate.disable();
+    return map;
+  }
+
+  function setSourceData(map, id, data) {
+    if (!map) return;
+    var s = map.getSource(id);
+    if (s && s.setData) s.setData(data);
+  }
+
+  /* ---------- 地图 tab 的全量地图（替换底图，保留定位/足迹/路线/图例/指南针逻辑） ---------- */
+  var cardMap = null;
+  var cardPackKey = '';
+  var cardOverlaysTimer = 0;
+  var pendingFlyToMe = false;
+
+  function cardPackIds() { return downloadedPackIdsForMode(currentModeId()); }
+
+  function ensureCardMap() {
+    if (document.body.getAttribute('data-map-style') !== 'full') return;
+    var host = document.getElementById('omFullMap');
+    if (!host) return;
+    var ids = cardPackIds();
+    if (!ids.length) return;
+    var key = currentModeId() + ':' + ids.join(',');
+    if (cardMap && cardPackKey === key) { cardMap.resize(); syncCardOverlays(); return; }
+    if (cardMap) { try { cardMap.remove(); } catch (e) {} cardMap = null; }
+
+    ensureEngine().then(function () {
+      if (document.body.getAttribute('data-map-style') !== 'full' || !host.isConnected) return;
+      if (!cardMap || cardPackKey !== key) {
+        if (cardMap) { try { cardMap.remove(); } catch (e) {} cardMap = null; }
+        cardPackIds(); // keep read consistent
+        cardTileIds = ids.slice();
+        cardMap = createVectorMap(host, ids);
+        cardPackKey = key;
+        window.__omCardFullMap = cardMap;
+        cardMap.on('moveend', function () { syncCardOverlays(); });
+        cardMap.on('load', function () {
+          applyRouteViewportIfAny(cardMap);
+          syncCardOverlays();
+          setTimeout(function () { cardMap && cardMap.resize(); }, 60);
+        });
+      } else {
+        cardMap.resize();
+        syncCardOverlays();
+      }
+    }).catch(function (e) { console.warn('[OfflineMaps] card map init failed', e); });
+  }
+
+  function applyRouteViewportIfAny(map) {
+    var ov = getOverlay();
+    if (ov && ov.legs && ov.legs.length) {
+      var bb = [[Infinity, Infinity], [-Infinity, -Infinity]];
+      ov.legs.forEach(function (line) {
+        line.forEach(function (pt) {
+          bb[0][0] = Math.min(bb[0][0], pt[0]); bb[0][1] = Math.min(bb[0][1], pt[1]);
+          bb[1][0] = Math.max(bb[1][0], pt[0]); bb[1][1] = Math.max(bb[1][1], pt[1]);
+        });
+      });
+      if (isFinite(bb[0][0])) map.fitBounds(bb, { padding: 38, duration: 0, maxZoom: 14.8 });
+    }
+  }
+
+  function getOverlay() {
+    try { return (window.OmMap && window.OmMap.getGeoOverlay) ? window.OmMap.getGeoOverlay() : null; }
+    catch (e) { return null; }
+  }
+
+  function syncCardOverlays() {
+    if (!cardMap || !cardMap.loaded()) return;
+    var ov = getOverlay();
+    if (!ov) return;
+    var routeFc = { type: 'FeatureCollection', features: [] };
+    (ov.legs || []).forEach(function (line) {
+      routeFc.features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } });
+    });
+    setSourceData(cardMap, 'ov-route', routeFc);
+
+    var fpFc = { type: 'FeatureCollection', features: [] };
+    if (!ov.planMode && ov.fp && ov.fp.length) {
+      var col = ov.fpColor || '#FF3B30';
+      if (ov.fp.length >= 2) {
+        fpFc.features.push({ type: 'Feature', properties: { color: col }, geometry: { type: 'LineString', coordinates: ov.fp.map(function (p) { return [p.lon, p.lat]; }) } });
+      }
+    }
+    setSourceData(cardMap, 'ov-fp', fpFc);
+
+    var marksFc = { type: 'FeatureCollection', features: [] };
+    var langEn = isEn();
+    var portEn = { '深圳湾口岸': 'Shenzhen Bay', '福田口岸': 'Futian / Lok Ma Chau', '罗湖口岸': 'Lo Wu', '文锦渡口岸': 'Man Kam To', '莲塘口岸': 'Liantang / Heung Yuen Wai' };
+    (ov.ports || []).forEach(function (p) {
+      marksFc.features.push({ type: 'Feature', properties: { zh: p.name || '', en: portEn[p.name] || p.en || p.name || '' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
+    });
+    (ov.personal || []).forEach(function (p) {
+      var nm = p.name || '';
+      var enNm = nm === '家' ? 'Home' : (nm.indexOf('学校') !== -1 ? 'School' : nm);
+      marksFc.features.push({ type: 'Feature', properties: { zh: nm, en: enNm, sub: 1 }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
+    });
+    setSourceData(cardMap, 'ov-marks', marksFc);
+
+    var meFc = { type: 'FeatureCollection', features: [] };
+    if (!ov.planMode && ov.last && isFinite(ov.last.lat) && isFinite(ov.last.lon)) {
+      meFc.features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [ov.last.lon, ov.last.lat] } });
+      if (pendingFlyToMe) {
+        pendingFlyToMe = false;
+        try { cardMap.easeTo({ center: [ov.last.lon, ov.last.lat], zoom: Math.max(cardMap.getZoom(), 14.2), duration: 450 }); } catch (e) {}
+      }
+    } else {
+      pendingFlyToMe = false;
+    }
+    setSourceData(cardMap, 'ov-me', meFc);
+    // 标记点文字随语言刷新（样式已加载图层 text-field 引用属性名无需重设）
+  }
+
+  function scheduleOverlaySync() {
+    if (cardOverlaysTimer) return;
+    cardOverlaysTimer = requestAnimationFrame(function () {
+      cardOverlaysTimer = 0;
+      syncCardOverlays();
+    });
+  }
+
+  /* ---------- 下载管理页（离线全量地图二级页） ---------- */
+  var dlMap = null;
+  var dlMapKey = '';
+  var dlGen = 0;
+  var dlState = {}; // packId -> 'loading'
+  var dlControllers = {};
+  var sheetOpen = false;
+  var sheetH = PEEK_H;
+  var openH = PEEK_H;
+  var currentView = '';
+
+  function getDownloadBase() {
+    try { return localStorage.getItem(LS_BASE_KEY) || DEFAULT_PACK_BASE; } catch (e) { return DEFAULT_PACK_BASE; }
+  }
+
+  function SPINNER_HTML() {
+    var spokes = '';
+    for (var i = 0; i < 12; i++) {
+      var a = (i * 30) * Math.PI / 180;
+      var x1 = (10 + Math.sin(a) * 5.6).toFixed(2), y1 = (10 - Math.cos(a) * 5.6).toFixed(2);
+      var x2 = (10 + Math.sin(a) * 8.2).toFixed(2), y2 = (10 - Math.cos(a) * 8.2).toFixed(2);
+      spokes += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke-opacity="' + (0.22 + (i / 12) * 0.78).toFixed(2) + '"/>';
+    }
+    return '<svg class="omf-spinner" viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + spokes + '</svg>';
+  }
+
+  function packRowHtml(p) {
+    var right = '';
+    if (dlState[p.id] === 'loading') {
+      right = '<button type="button" class="omf-dl-btn omf-spin-btn" data-cancel="' + p.id + '" aria-label="' + L('下载中，点按取消', 'Downloading, tap to cancel') + '">' + SPINNER_HTML() + '</button>';
+    } else if (isDownloaded(p.id)) {
+      right = '<button type="button" class="omf-dl-btn" disabled>' + L('已下载', 'Downloaded') + '</button>' +
+              '<button type="button" class="omf-rm-btn" data-rm="' + p.id + '">' + L('移除', 'Remove') + '</button>';
+    } else {
+      right = '<button type="button" class="omf-dl-btn" data-dl="' + p.id + '">' + L('下载', 'Download') + '</button>';
+    }
+    return '<div class="omf-pack-row" data-pack="' + p.id + '"><span class="omf-pack-name">' + L(p.zh, p.en) + '</span><span class="omf-pack-actions">' + right + '</span></div>';
+  }
+
+  function measureOpenH() {
+    var sheet = document.getElementById('omfSheet');
+    var head = document.getElementById('omfSheetHead');
+    var list = document.getElementById('omfPackList');
+    if (!sheet || !head || !list) return PEEK_H;
+    var cs = getComputedStyle(sheet);
+    var padB = parseFloat(cs.paddingBottom) || 0;
+    openH = Math.round(head.offsetHeight + list.offsetHeight + padB);
+    if (openH < PEEK_H) openH = PEEK_H;
+    return openH;
+  }
+
+  function applySheetH(h, animate) {
+    var sheet = document.getElementById('omfSheet');
+    if (!sheet) return;
+    sheet.style.transition = animate ? 'height .3s cubic-bezier(.2,.8,.2,1)' : 'none';
+    sheetH = Math.max(PEEK_H, Math.min(openH, h));
+    sheet.style.height = sheetH + 'px';
+    var view = document.getElementById('view-offline-map');
+    if (view) view.style.setProperty('--omf-sheet-h', sheetH + 'px');
+  }
+
+  function setSheetOpen(open, animate) {
+    sheetOpen = !!open;
+    measureOpenH();
+    applySheetH(sheetOpen ? openH : PEEK_H, animate !== false);
+  }
+
+  function renderPackList() {
+    var list = document.getElementById('omfPackList');
+    if (!list) return;
+    list.innerHTML = PACKS.map(packRowHtml).join('');
+    var keep = sheetOpen ? openH : sheetH;
+    measureOpenH();
+    applySheetH(sheetOpen ? openH : Math.min(keep, openH), false);
+  }
+
+  function downloadPack(id) {
+    var p = PACK_MAP[id];
+    if (!p || dlState[id] === 'loading' || isDownloaded(id)) return;
+    var url = getDownloadBase() + p.file;
+    var ctrl = new AbortController();
+    dlState[id] = 'loading';
+    dlControllers[id] = ctrl;
+    renderPackList();
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
+
+    fetch(url, { signal: ctrl.signal, cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.body || !res.body.getReader) return res.arrayBuffer().then(function (ab) { return [new Uint8Array(ab)]; });
+      var reader = res.body.getReader();
+      var chunks = [];
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) return chunks;
+          if (r.value && r.value.length) chunks.push(r.value);
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (chunks) {
+      var blob = new Blob(chunks, { type: 'application/octet-stream' });
+      if (blob.size < 1024 * 100) return Promise.reject(new Error('pack too small'));
+      return blob.slice(0, 7).arrayBuffer().then(function (ab) {
+        var magic = String.fromCharCode.apply(null, new Uint8Array(ab));
+        if (magic !== 'PMTiles') throw new Error('invalid PMTiles archive');
+        return idbPutBlob(id, blob).then(function () { return blob; });
+      });
+    }).then(function (blob) {
+      blobCache[id] = blob;
+      delete pmInstances[id];
+      metaMap[id] = { size: blob.size, ts: Date.now() };
+      saveMeta();
+      dlState[id] = null;
+      delete dlControllers[id];
+      renderPackList();
+      onPacksChanged(true, id);
+    }).catch(function (err) {
+      dlState[id] = null;
+      delete dlControllers[id];
+      renderPackList();
+      if (err && err.name === 'AbortError') return;
+      toast('下载失败，请检查网络后重试', 'Download failed. Check connection and retry.');
+    });
+  }
+
+  function removePack(id) {
+    if (dlControllers[id]) { try { dlControllers[id].abort(); } catch (e) {} }
+    dlState[id] = null;
+    delete dlControllers[id];
+    delete metaMap[id];
+    delete blobCache[id];
+    delete pmInstances[id];
+    saveMeta();
+    var idbP = idbDel(id).catch(function () {});
+    renderPackList();
+    idbP.then(function () { onPacksChanged(false); });
+    onPacksChanged(false);
+  }
+
+  function onPacksChanged(fitNew, fitPackId) {
+    if (window.Personalization && window.Personalization.refreshStyleOptions) {
+      try { window.Personalization.refreshStyleOptions(); } catch (e) {}
+    }
+    ensureStyleUnlocked();
+    if (currentView === 'view-offline-map') refreshDlMap(fitNew ? fitPackId : null);
+    if (document.body.getAttribute('data-map-style') === 'full') {
+      cardPackKey = '';
+      if (currentView === 'view-map') ensureCardMap();
+    }
+  }
+
+  function allDownloadedIds() {
+    return PACKS.map(function (p) { return p.id; }).filter(isDownloaded);
+  }
+
+  function refreshDlMap(fitPackId) {
+    var host = document.getElementById('map-full');
+    if (!host) return;
+    var ids = allDownloadedIds();
+    dlTileIds = ids.slice();
+    var key = ids.join(',');
+    if (!key) {
+      if (dlMap) {
+        try { dlMap.remove(); } catch (e) {}
+        dlMap = null; dlMapKey = '';
+      }
+      host.style.background = '#E8EDF3';
+      return;
+    }
+    host.style.background = '#E8EDF3';
+    var focusBounds = fitPackId && PACK_MAP[fitPackId] ? PACK_MAP[fitPackId].bounds : null;
+    if (dlMap && dlMapKey === key) {
+      dlMap.resize();
+      if (focusBounds) { try { dlMap.fitBounds(focusBounds, { padding: 28, duration: 450, maxZoom: 14 }); } catch (e) {} }
+      return;
+    }
+    if (dlMap) { try { dlMap.remove(); } catch (e) {} dlMap = null; dlMapKey = ''; }
+    var gen = ++dlGen;
+    ensureEngine().then(function () {
+      if (gen !== dlGen || currentView !== 'view-offline-map') return;
+      var latestIds = allDownloadedIds();
+      if (!latestIds.length) return;
+      dlTileIds = latestIds.slice();
+      if (dlMap) { try { dlMap.remove(); } catch (e) {} }
+      dlMap = createVectorMap(host, latestIds);
+      dlMapKey = latestIds.join(',');
+      window.__omDlFullMap = dlMap;
+      dlMap.on('load', function () {
+        if (focusBounds) { try { dlMap.fitBounds(focusBounds, { padding: 28, duration: 0, maxZoom: 14 }); } catch (e) {} }
+        setTimeout(function () { if (dlMap) dlMap.resize(); }, 60);
+      });
+    }).catch(function (e) { console.warn('[OfflineMaps] dl map init failed', e); });
+  }
+
+  function bindDownloadView() {
+    var back = document.getElementById('omfBackBtn');
+    if (back) back.addEventListener('click', function () {
+      try { switchView('view-settings'); } catch (e) { if (typeof window.goBack === 'function') window.goBack(); }
+    });
+    var langSeg = document.getElementById('omfLangSeg');
+    if (langSeg) langSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lang]');
+      if (!b) return;
+      try { if (typeof window.applyLang === 'function') window.applyLang(b.dataset.lang); } catch (e2) {}
+    });
+
+    document.getElementById('omfZoomIn').addEventListener('click', function () { if (dlMap) dlMap.zoomIn({ duration: 220 }); });
+    document.getElementById('omfZoomOut').addEventListener('click', function () { if (dlMap) dlMap.zoomOut({ duration: 220 }); });
+    document.getElementById('omfSideDownload').addEventListener('click', function () { setSheetOpen(!sheetOpen, true); });
+
+    var head = document.getElementById('omfSheetHead');
+    var dragging = false, startY = 0, startH = PEEK_H, moved = false;
+    head.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = false; startY = e.clientY; measureOpenH(); startH = sheetH;
+      try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      applySheetH(sheetH, false);
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dy = e.clientY - startY;
+      if (Math.abs(dy) > 4) moved = true;
+      applySheetH(startH - dy, false);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!moved) setSheetOpen(!sheetOpen, true);
+      else setSheetOpen(sheetH > (PEEK_H + openH) / 2, true);
+    }
+    head.addEventListener('pointerup', endDrag);
+    head.addEventListener('pointercancel', endDrag);
+
+    var list = document.getElementById('omfPackList');
+    list.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.hasAttribute('data-dl')) downloadPack(t.getAttribute('data-dl'));
+      else if (t.hasAttribute('data-cancel')) {
+        var id = t.getAttribute('data-cancel');
+        if (dlControllers[id]) dlControllers[id].abort();
+      } else if (t.hasAttribute('data-rm')) {
+        removePack(t.getAttribute('data-rm'));
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (currentView === 'view-offline-map') {
+        measureOpenH();
+        applySheetH(sheetOpen ? openH : PEEK_H, false);
+        if (dlMap) dlMap.resize();
+      }
+      if (cardMap && currentView === 'view-map') cardMap.resize();
+    });
+  }
+
+  function syncLangButtons() {
+    var seg = document.getElementById('omfLangSeg');
+    if (!seg) return;
+    var en = isEn();
+    seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', (b.dataset.lang === 'en') === en); });
+  }
+
+  function onDownloadViewShow() {
+    currentView = 'view-offline-map';
+    document.body.style.overflow = 'hidden';
+    syncLangButtons();
+    renderPackList();
+    setSheetOpen(false, false);
+    refreshDlMap(null);
+    setTimeout(function () {
+      measureOpenH();
+      applySheetH(sheetOpen ? openH : PEEK_H, false);
+      if (dlMap) dlMap.resize();
+    }, 80);
+  }
+
+  function onMapTabShow() {
+    if (document.body.getAttribute('data-map-style') === 'full') {
+      if (cardMap) { setTimeout(function () { cardMap && cardMap.resize(); }, 40); }
+      ensureCardMap();
+    }
+  }
+
+  /* ---------- 对外接口与生命周期 ---------- */
+  function init() {
+    bindDownloadView();
+    renderPackList();
+
+    var btn = document.getElementById('omBtnStart');
+    if (btn) btn.addEventListener('click', function () {
+      if (document.body.getAttribute('data-map-style') !== 'full') return;
+      setTimeout(function () { pendingFlyToMe = true; scheduleOverlaySync(); }, 60);
+    });
+
+    new MutationObserver(function () { onBodyMapStyleChange(); }).observe(document.body, {
+      attributes: true, attributeFilter: ['data-map-style', 'data-map-theme']
+    });
+
+    if (window.TerminusLifecycle) window.TerminusLifecycle.register('offline-maps', function () {
+      ensureStyleUnlocked();
+      if (window.Personalization && window.Personalization.refreshStyleOptions) {
+        try { window.Personalization.refreshStyleOptions(); } catch (e) {}
+      }
+      if (document.body.getAttribute('data-map-style') === 'full') {
+        cardPackKey = '';
+        if (currentView === 'view-map') ensureCardMap();
+      }
+    }, 65);
+
+    verifyStoredBlobs();
+    ensureStyleUnlocked();
+    if (window.Personalization && window.Personalization.refreshStyleOptions) {
+      try { window.Personalization.refreshStyleOptions(); } catch (e) {}
+    }
+  }
+
+  function onBodyMapStyleChange() {
+    if (document.body.getAttribute('data-map-style') === 'full') {
+      if (currentView === 'view-map') ensureCardMap();
+    }
+  }
+
+  window.OfflineMaps = {
+    isUnlockedForCurrentMode: isUnlockedForCurrentMode,
+    isDownloaded: isDownloaded,
+    ensureStyleUnlocked: ensureStyleUnlocked,
+    onOmMapUpdate: scheduleOverlaySync,
+    onViewChange: function (targetId) {
+      var prev = currentView;
+      currentView = targetId;
+      if (targetId !== 'view-offline-map' && prev === 'view-offline-map') {
+        document.body.style.overflow = '';
+        if (dlMap) { try { dlMap.remove(); } catch (e) {} dlMap = null; dlMapKey = ''; }
+      }
+      if (targetId === 'view-map' && document.body.getAttribute('data-map-style') === 'full') {
+        setTimeout(onMapTabShow, 30);
+      }
+    },
+    onShow: onDownloadViewShow,
+    onMapTabShow: onMapTabShow,
+    applyLang: function () {
+      syncLangButtons();
+      var title = document.querySelector('#view-offline-map .omf-sheet-title');
+      if (title) title.textContent = L('离线全量地图', 'Offline Full Maps');
+      renderPackList();
+      // MapLibre 对相同 tiles URL 的 setStyle 会复用已按旧语言排版的符号分桶；用本地 Blob 缓存直接重建实例最干净
+      if (cardMap && document.body.getAttribute('data-map-style') === 'full' && currentView === 'view-map') {
+        var center = cardMap.getCenter(), zoom = cardMap.getZoom();
+        try { cardMap.remove(); } catch (e) {}
+        cardMap = null; cardPackKey = '';
+        ensureCardMap();
+        setTimeout(function () { if (cardMap) { try { cardMap.jumpTo({ center: center, zoom: zoom }); } catch (e) {} } }, 700);
+      }
+      if (dlMap && currentView === 'view-offline-map') {
+        var dc = dlMap.getCenter(), dz = dlMap.getZoom();
+        try { dlMap.remove(); } catch (e) {}
+        dlMap = null; dlMapKey = ''; dlGen++;
+        refreshDlMap(null);
+        setTimeout(function () { if (dlMap) { try { dlMap.jumpTo({ center: dc, zoom: dz }); } catch (e) {} } }, 700);
+      }
+    },
+    getState: function () {
+      return { downloaded: Object.keys(metaMap), cardReady: !!(cardMap && cardMap.loaded()), dlReady: !!(dlMap && dlMap.loaded()) };
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
+</script>
 <script id="personalization-script" data-terminus-module="src/modules/personalization.js">
 /* ===== 个性化：离线地图主题 / 赛博足迹颜色 ===== */
 (function () {
@@ -27318,10 +28192,10 @@ else boot();
         '#FFBE98': '#F5B48E', '#A47864': '#9A6E5A', '#F0EEE9': '#FAF8F3',
         '#85CED1': '#7BC4C7', '#92A8D1': '#889EC7', '#88B04B': '#7EA641'
     };
-    var MAP_IDS = ['day', 'night', 'provence', 'tahiti'];
-    var MAP_STYLE_IDS = ['blank', 'districts'];
-    /* 第三个主题按样式区分：无界留白=普罗旺斯，经纬分明=大溪地；冰岛两个主题两套通用 */
-    var MAP_STYLE_THEMES = { blank: ['day', 'night', 'provence'], districts: ['day', 'night', 'tahiti'] };
+    var MAP_IDS = ['day', 'night', 'provence', 'tahiti', 'offline-full'];
+    var MAP_STYLE_IDS = ['blank', 'districts', 'full'];
+    /* 第三个主题按样式区分：无界留白=普罗旺斯，经纬分明=大溪地；冰岛两个主题两套通用；全量地图固定离线全量主题 */
+    var MAP_STYLE_THEMES = { blank: ['day', 'night', 'provence'], districts: ['day', 'night', 'tahiti'], full: ['offline-full'] };
     /* 深港高铁演示路径（深圳北 → 福田 → 落马洲 → 上水 → 大埔墟 → 沙田 → 九龙塘 → 西九龙） */
     var HSR_WAYPOINTS = [
         [193.8, 190.4], [207.8, 243.0], [223.0, 258.4], [259.1, 268.0],
@@ -27395,10 +28269,14 @@ else boot();
         var v = st ? st.get('mapTheme') : null;
         return MAP_IDS.indexOf(v) > -1 ? v : '';
     }
+    function isFullUnlocked() {
+        try { return !!(window.OfflineMaps && window.OfflineMaps.isUnlockedForCurrentMode && window.OfflineMaps.isUnlockedForCurrentMode()); } catch (e) { return false; }
+    }
     function getStoredMapStyle() {
         var st = storage();
         var v = st ? st.get('mapStyle') : null;
-        return MAP_STYLE_IDS.indexOf(v) > -1 ? v : '';
+        if (v === 'full') return isFullUnlocked() ? 'full' : '';
+        return (v === 'blank' || v === 'districts') ? v : '';
     }
     function pageTheme() {
         return document.body.classList.contains('theme-chase') ? 'chase' : 'light';
@@ -27414,6 +28292,7 @@ else boot();
     }
     function resolveMapTheme(style) {
         style = style || state.mapStyle || 'blank';
+        if (style === 'full') return 'offline-full';
         var st = getStoredMapTheme();
         if (st && themeAllowed(style, st)) return st;
         var def = defaultMapForPage();
@@ -27454,15 +28333,53 @@ else boot();
         if (!el.themeSeg) return;
         var btns = el.themeSeg.querySelectorAll('button');
         if (btns.length < 3) return;
-        var third = btns[2];
-        var isDist = state.mapStyle === 'districts';
         var en = currentLang() === 'en';
-        third.dataset.pzTheme = isDist ? 'tahiti' : 'provence';
-        third.textContent = en ? (isDist ? 'Tahiti' : 'Provence') : (isDist ? '大溪地' : '普罗旺斯');
+        var isFull = state.mapStyle === 'full';
+        if (isFull) {
+            btns[0].dataset.pzTheme = 'offline-full';
+            btns[0].textContent = en ? 'Offline Full' : '离线全量地图';
+            btns[0].style.display = '';
+            btns[1].style.display = 'none';
+            btns[2].style.display = 'none';
+        } else {
+            var isDist = state.mapStyle === 'districts';
+            btns[0].dataset.pzTheme = 'day';
+            btns[0].textContent = en ? 'Iceland Sun' : '冰岛极昼';
+            btns[1].dataset.pzTheme = 'night';
+            btns[1].textContent = en ? 'Iceland Night' : '冰岛极夜';
+            btns[2].dataset.pzTheme = isDist ? 'tahiti' : 'provence';
+            btns[2].textContent = en ? (isDist ? 'Tahiti' : 'Provence') : (isDist ? '大溪地' : '普罗旺斯');
+            btns[0].style.display = '';
+            btns[1].style.display = '';
+            btns[2].style.display = '';
+        }
+    }
+    function syncStyleButtons() {
+        if (!el.styleSeg) return;
+        var en = currentLang() === 'en';
+        var fullBtn = el.styleSeg.querySelector('button[data-pz-style="full"]');
+        if (isFullUnlocked()) {
+            if (!fullBtn) {
+                fullBtn = document.createElement('button');
+                fullBtn.type = 'button';
+                fullBtn.dataset.pzStyle = 'full';
+                fullBtn.addEventListener('click', function () { selectMapStyle('full'); });
+                el.styleSeg.appendChild(fullBtn);
+            }
+            fullBtn.textContent = en ? 'Full Map' : '全量地图';
+        } else if (fullBtn && fullBtn.parentNode) {
+            fullBtn.parentNode.removeChild(fullBtn);
+        }
+        var blankBtn = el.styleSeg.querySelector('button[data-pz-style="blank"]');
+        var distBtn = el.styleSeg.querySelector('button[data-pz-style="districts"]');
+        if (blankBtn) blankBtn.textContent = en ? 'Boundless' : '无界留白';
+        if (distBtn) distBtn.textContent = en ? 'Clear Lines' : '经纬分明';
     }
     function applyMapStyle() {
         document.body.setAttribute('data-map-style', state.mapStyle);
         if (el.preview) el.preview.setAttribute('data-pz-style', state.mapStyle);
+        if (el.pzMapWrap) el.pzMapWrap.style.display = state.mapStyle === 'full' ? 'none' : '';
+        if (el.fullPreviewWrap) el.fullPreviewWrap.style.display = state.mapStyle === 'full' ? '' : 'none';
         syncThemeButtons();
         try { if (window.OmMap && window.OmMap.refreshRegionDisplay) window.OmMap.refreshRegionDisplay(); } catch (e) {}
     }
@@ -27605,6 +28522,7 @@ else boot();
 
     function render() {
         if (!el.view) return;
+        syncStyleButtons();
         syncThemeButtons();
         var lang = currentLang();
         var meta = colorMeta(state.color);
@@ -27643,6 +28561,9 @@ else boot();
         if (el.legendLine) el.legendLine.style.background = state.color;
         if (el.preview) el.preview.setAttribute('data-pz-theme', state.mapTheme);
         renderPreviewRoute();
+        if (el.fullPreviewWrap) {
+            el.fullPreviewWrap.querySelectorAll('[data-pz-fp]').forEach(function (n) { n.setAttribute('stroke', state.color); });
+        }
     }
 
     function selectColor(hex, btn) {
@@ -27669,13 +28590,16 @@ else boot();
 
     function selectMapStyle(id) {
         if (MAP_STYLE_IDS.indexOf(id) === -1) return;
+        if (id === 'full' && !isFullUnlocked()) return;
         state.mapStyle = id;
         persistMapStyle(id);
         /* 样式切换：当前第三个主题不适用于新样式时，重置为当前页面主题的默认主题（浅色=极昼，逐光=极夜） */
-        if (!themeAllowed(state.mapStyle, state.mapTheme)) {
+        if (id === 'full') {
+            state.mapTheme = 'offline-full';
+        } else if (!themeAllowed(state.mapStyle, state.mapTheme)) {
             state.mapTheme = defaultMapForPage();
-            persistMapTheme(state.mapTheme);
         }
+        persistMapTheme(state.mapTheme);
         applyMapStyle();
         applyMapTheme();
         render();
@@ -27691,6 +28615,16 @@ else boot();
         if (el.styleSeg) el.styleSeg.setAttribute('aria-label', tt('离线地图样式', 'Offline map style'));
         if (el.colors) el.colors.setAttribute('aria-label', tt('赛博足迹颜色', 'Footprint color'));
         syncThemeButtons();
+        syncStyleButtons();
+        render();
+    }
+
+    function refreshStyleOptions() {
+        if (!el.view) return;
+        state.mapStyle = resolveMapStyle();
+        state.mapTheme = resolveMapTheme(state.mapStyle);
+        applyMapStyle();
+        applyMapTheme();
         render();
     }
 
@@ -27801,10 +28735,14 @@ else boot();
     function bind() {
         el.themeSeg = document.getElementById('pzThemeSeg');
         el.styleSeg = document.getElementById('pzStyleSeg');
+        if (el.themeSeg) el.themeSeg.setAttribute('data-i18n-custom', '1');
+        if (el.styleSeg) el.styleSeg.setAttribute('data-i18n-custom', '1');
         el.colors = document.getElementById('pzColors');
         el.picked = document.getElementById('pzPickedName');
         el.preview = document.getElementById('pzPreview');
         el.pzMap = document.getElementById('pzMap');
+        el.pzMapWrap = document.getElementById('pzMapWrap');
+        el.fullPreviewWrap = document.getElementById('pzFullPreviewWrap');
         el.pzRoute = document.getElementById('pzRoute');
         el.legendLine = document.getElementById('pzLegendLine');
         el.resetBtn = document.getElementById('pzResetBtn');
@@ -27887,7 +28825,8 @@ else boot();
     window.Personalization = {
         onShow: onShow,
         applyLang: applyLang,
-        syncPageTheme: syncPageTheme
+        syncPageTheme: syncPageTheme,
+        refreshStyleOptions: refreshStyleOptions
     };
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
@@ -27931,11 +28870,13 @@ else boot();
         day: ['冰岛极昼', 'Iceland Sun'],
         night: ['冰岛极夜', 'Iceland Night'],
         provence: ['普罗旺斯', 'Provence'],
-        tahiti: ['大溪地', 'Tahiti']
+        tahiti: ['大溪地', 'Tahiti'],
+        'offline-full': ['离线全量地图', 'Offline Full']
     };
     var MAP_STYLE_NAMES = {
         blank: ['无界留白', 'Boundless'],
-        districts: ['经纬分明', 'Clear Lines']
+        districts: ['经纬分明', 'Clear Lines'],
+        full: ['全量地图', 'Full Map']
     };
     var THEME_NAMES = { light: ['浅色', 'Light'], chase: ['逐光', 'Chase'] };
     var PATH_TYPE = {
@@ -28107,10 +29048,10 @@ else boot();
         var theme = document.body && document.body.classList.contains('theme-chase') ? 'chase' : 'light';
         var mapStyleStored = getRaw('mapStyle') || '';
         if (!MAP_STYLE_NAMES[mapStyleStored]) mapStyleStored = 'blank';
-        var allowedThemes = mapStyleStored === 'districts' ? ['day', 'night', 'tahiti'] : ['day', 'night', 'provence'];
+        var allowedThemes = mapStyleStored === 'full' ? ['offline-full'] : (mapStyleStored === 'districts' ? ['day', 'night', 'tahiti'] : ['day', 'night', 'provence']);
         var mapStored = getRaw('mapTheme') || '';
         if (!MAP_NAMES[mapStored] || allowedThemes.indexOf(mapStored) < 0) mapStored = '';
-        var mapId = mapStored || (theme === 'chase' ? 'night' : 'day');
+        var mapId = mapStored || (mapStyleStored === 'full' ? 'offline-full' : (theme === 'chase' ? 'night' : 'day'));
         var colorHex = normHex(getRaw('footprintColor')) || DEFAULT_COLOR;
         if (LEGACY_COLOR[colorHex]) colorHex = LEGACY_COLOR[colorHex];
 
@@ -28952,9 +29893,9 @@ else boot();
   var MAX_CHARS = 2000000;
   var STORAGE_LIMIT = 4800000;
   var CAL_COLORS = ['#8E7CC3', '#5E8CE6', '#E5B84F', '#E58A62', '#D97888', '#63A98C'];
-  var MAP_IDS = ['day', 'night', 'provence', 'tahiti'];
-  var MAP_STYLE_IDS = ['blank', 'districts'];
-  var MAP_STYLE_THEMES = { blank: ['day', 'night', 'provence'], districts: ['day', 'night', 'tahiti'] };
+  var MAP_IDS = ['day', 'night', 'provence', 'tahiti', 'offline-full'];
+  var MAP_STYLE_IDS = ['blank', 'districts', 'full'];
+  var MAP_STYLE_THEMES = { blank: ['day', 'night', 'provence'], districts: ['day', 'night', 'tahiti'], full: ['offline-full'] };
   var modalBusy = false;
   var lastFocus = null;
 
@@ -29250,7 +30191,7 @@ else boot();
       var incomingTheme = MAP_IDS.indexOf(s.mapTheme) >= 0 ? s.mapTheme : null;
       var localTheme = lsGet(key('mapTheme')) || '';
       var mergedPageTheme = (s.theme === 'light' || s.theme === 'chase') ? s.theme : (document.body && document.body.classList.contains('theme-chase') ? 'chase' : 'light');
-      var defMapTheme = mergedPageTheme === 'chase' ? 'night' : 'day';
+      var defMapTheme = finalMapStyle === 'full' ? 'offline-full' : (mergedPageTheme === 'chase' ? 'night' : 'day');
       var allowedMapThemes = MAP_STYLE_THEMES[finalMapStyle] || MAP_STYLE_THEMES.blank;
       var desiredTheme = incomingTheme !== null ? incomingTheme : localTheme;
       var themeNormalized = false;

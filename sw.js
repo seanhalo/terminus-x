@@ -89,16 +89,6 @@ self.addEventListener('activate', function (event) {
   })());
 });
 
-async function revalidateNavigation(req) {
-  try {
-    const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 12000);
-    if (await isAppHtml(res)) {
-      const cache = await caches.open(CACHE);
-      await cache.put(INDEX, res);
-    }
-  } catch (_) {}
-}
-
 async function revalidateAsset(req) {
   try {
     const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 8000);
@@ -116,33 +106,29 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   // Let the browser handle service-worker script updates itself.
   if (url.pathname.endsWith('/sw.js')) return;
+  // Offline vector packs are stored in IndexedDB after explicit user download; never cache or intercept them here.
+  if (req.headers.has('range') || url.pathname.toLowerCase().endsWith('.pmtiles')) return;
 
   const scopePath = new URL('./', self.location.href).pathname;
   const isAppNavigation = url.pathname === scopePath || url.pathname === scopePath + 'index.html';
 
-  // Navigation: only the app shell is served cache-first. Other same-origin navigations
-  // (e.g. a direct manifest / standalone page request) are left to the browser.
+  // Navigation: network-first so one refresh always gets the latest deployed shell;
+  // cached shell is used only on network failure, timeout (4s) or portal/non-app HTML.
+  // Other same-origin navigations are left to the browser.
   if (req.mode === 'navigate') {
     if (!isAppNavigation) return;
-    const cachePromise = caches.open(CACHE);
-    const hitPromise = cachePromise.then(function (cache) {
-      return cache.match(INDEX, { ignoreSearch: true });
-    });
-    event.waitUntil(hitPromise.then(function (hit) {
-      return hit ? revalidateNavigation(req) : null;
-    }).catch(function () {}));
     event.respondWith((async function () {
-      const cache = await cachePromise;
-      const hit = await hitPromise;
-      if (hit) return hit;
+      const cache = await caches.open(CACHE);
       try {
-        const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 9000);
+        const res = await fetchWithTimeout(new Request(req.url, { cache: 'no-store' }), null, 4000);
         if (await isAppHtml(res)) {
-          await cache.put(INDEX, res.clone());
+          try { await cache.put(INDEX, res.clone()); } catch (_) {}
           return res;
         }
-        return offlinePage();
+        throw new Error('navigation response is not app shell');
       } catch (_) {
+        const cached = await cache.match(INDEX, { ignoreSearch: true });
+        if (cached) return cached;
         return offlinePage();
       }
     })());
