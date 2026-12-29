@@ -1642,11 +1642,9 @@ html[lang="en"] #view-guide .gw-en{display:block}
   /* Strategy table for request(serviceId, ...): optional API_BASE prefix tried first, then directUrl. */
   var STRATEGIES = {
     portQueue:    { serverPath: '/api/port.json', timeoutMs: 7000 },
-    portOfficial: { serverPath: '/api/port-official', timeoutMs: 9000 },
     macauBusEta:  { serverPath: '/api/macau/eta', timeoutMs: 10000, method: 'POST' },
     macauRoutes:  { serverPath: '/api/macau-routes.json', timeoutMs: 8000 },
     holidays:     { serverPath: '/api/holidays.json', timeoutMs: 8000 },
-    mtrEta:       { serverPath: '/api/mtr/eta', timeoutMs: 8000 },
     aiBrief:      { serverPath: '/api/ai/brief', timeoutMs: 35000, method: 'POST' }
   };
 
@@ -2482,7 +2480,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
   /* Mode data manifests (runtime bundle, cache prefix, dataset list) are injected from
      src/mode-manifest.json at build time. Add a mode in both places; business code reads
      mode.data / flags instead of hardcoding bundle names or cache prefixes. */
-  var MODE_DATA = {"cross-border":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-shell-","datasets":["lrtData","mtrData","busViewData","mtrBusData","nlbFare","szFare","mtrFare","busData","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData"]},"hk":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-hk-shell-","datasets":["lrtData","mtrData","busViewData","mtrBusData","mtrFare","nlbFare","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData"]},"mo":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-mo-shell-","datasets":["lrtData","mtrData","busViewData","nlbFare","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData"]}};
+  var MODE_DATA = {"cross-border":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-shell-","datasets":["lrtData","mtrData","busViewData","mtrBusData","nlbFare","szFare","mtrFare","busData","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData","railGeometry"]},"hk":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-hk-shell-","datasets":["lrtData","mtrData","busViewData","mtrBusData","mtrFare","nlbFare","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData","railGeometry"]},"mo":{"runtime":"data/runtime/all-data.js","cachePrefix":"terminus-mo-shell-","datasets":["lrtData","mtrData","busViewData","nlbFare","routeData","transitNetwork","commonBus","ferryData","mapData","hkPlannerExtra","moBusData","moLrtData","railGeometry"]}};
   Object.keys(MODE_DATA).forEach(function (id) {
     Object.freeze(MODE_DATA[id]);
     if (Array.isArray(MODE_DATA[id].datasets)) Object.freeze(MODE_DATA[id].datasets);
@@ -2736,6 +2734,12 @@ html[lang="en"] #view-guide .gw-en{display:block}
 /* 经纬度顺序自动识别：输入「纬度,经度」或「经度,纬度」都接受，内部统一保存为「纬度,经度」。 */
 (function(){
   'use strict';
+  /* 坐标合法性与经纬顺序识别使用统一的深港澳宽边界，避免切换地区模式后原有合法坐标被判越界。
+     纬度范围 (21.5~23.8) 与经度范围 (113~115.2) 互不重叠，保证两种顺序仍能可靠区分。 */
+  var COORD_BOUNDS = { latMin: 21.5, latMax: 23.8, lonMin: 113.0, lonMax: 115.2 };
+  function coordBounds(){
+    return COORD_BOUNDS;
+  }
   function bounds(){
     return (window.TerminusDomain && window.TerminusDomain.mode && window.TerminusDomain.mode.geo && window.TerminusDomain.mode.geo.bounds)
       || { latMin: 21.8, latMax: 23.2, lonMin: 113.4, lonMax: 114.9 };
@@ -2757,7 +2761,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
   function parse(v){
     var p = extract(v);
     if (!p) return null;
-    var a = p[0], b = p[1], bd = bounds();
+    var a = p[0], b = p[1], bd = coordBounds();
     var aLat = a >= bd.latMin && a <= bd.latMax, bLon = b >= bd.lonMin && b <= bd.lonMax;
     var aLon = a >= bd.lonMin && a <= bd.lonMax, bLat = b >= bd.latMin && b <= bd.latMax;
     if (aLat && bLon) return { lat: a, lon: b, order: 'latlon' };
@@ -2781,7 +2785,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     if (n) el.value = n;
   }
   window.TerminusGeo = Object.freeze({
-    bounds: bounds, extract: extract, parse: parse, normalize: normalize, format: format, normalizeField: normalizeField
+    bounds: bounds, coordBounds: coordBounds, extract: extract, parse: parse, normalize: normalize, format: format, normalizeField: normalizeField
   });
 })();
 </script>
@@ -3344,6 +3348,23 @@ html.native-shell body.kb-open .modal-overlay .modal-content { max-height: calc(
 body[data-map-style="full"] #view-map .plate { aspect-ratio: 620 / 548.75; width: 100%; background: #E8EDF3; }
 body[data-map-style="full"] #view-map #omMap { display: none !important; }
 body[data-map-style="full"] #view-map #omFullMap { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+/* 全量地图点位标记：与离线地图（SVG）同源的点径/灰点白边/字号/字重/配色，固定屏幕像素不随缩放变化 */
+.omf-pmark { position: relative; width: 0; height: 0; pointer-events: none; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+.omf-pmark-dot { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; box-sizing: border-box; background: var(--m-key, #8E97A4); border-style: solid; border-color: var(--m-key-stroke, #FFF); }
+.omf-pmark-lbl {
+    position: absolute; white-space: nowrap; line-height: 1;
+    color: var(--m-label, #6E6E73); font-weight: 400;
+    text-shadow: 1px 0 0 var(--m-label-stroke, rgba(255,255,255,.9)), -1px 0 0 var(--m-label-stroke, rgba(255,255,255,.9)), 0 1px 0 var(--m-label-stroke, rgba(255,255,255,.9)), 0 -1px 0 var(--m-label-stroke, rgba(255,255,255,.9)), 0 0 3px var(--m-label-stroke, rgba(255,255,255,.9));
+}
+.omf-pmark.is-key .omf-pmark-lbl { color: var(--m-text, #1D1D1F); font-weight: 600; }
+/* 当前位置标记：与离线地图 #omHalo / #omRing / #omDot 三层一致（柔光晕 + 虚线精度环 + 白边小橙点） */
+.omf-mepin { width: 0; height: 0; pointer-events: none; }
+.omf-mepin-halo { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; background: var(--m-accent, #E4693C); opacity: var(--m-halo-op, .13); }
+.omf-mepin-ring { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; box-sizing: border-box; background: transparent; border-style: dashed; border-color: var(--m-ring, rgba(228,105,60,.58)); }
+.omf-mepin-dot { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; box-sizing: border-box; background: var(--m-accent, #E4693C); border-style: solid; border-color: #FFF; }
+body[data-map-theme="night"] .omf-mepin-dot { border-color: #12161D; }
+body[data-map-theme="provence"] .omf-mepin-dot { border-color: #FBF6EE; }
+body[data-map-theme="tahiti"] .omf-mepin-dot { border-color: #FFF7E8; }
 #omFullMap .maplibregl-canvas-container.maplibregl-interactive { touch-action: none; }
 #pzFullPreviewWrap { position: relative; aspect-ratio: 620 / 548.75; border-radius: 10px; overflow: hidden; background: #E8EDF3; box-shadow: inset 0 0 0 1px rgba(29,29,31,0.05); }
 #pzFullPreviewWrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -3357,67 +3378,112 @@ body[data-map-style="full"] #view-map #omFullMap { display: block !important; po
 #view-offline-map .omf-map { position: absolute; inset: 0; z-index: 0; }
 .omf-top-left { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px) + 8px)); left: 16px; z-index: 5; }
 .omf-back-btn {
-    width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0;
+    width: 38px; height: 38px; border-radius: 50%; border: 0.5px solid rgba(255, 255, 255, 0.65); padding: 0;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    color: #1D1D1F; background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
+    color: var(--text-main); background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: none;
 }
-.omf-back-btn:active { background: rgba(245, 245, 247, 0.95); transform: scale(0.96); }
-.omf-top-right { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px) + 8px)); right: 16px; z-index: 5; }
-.omf-lang-seg {
-    width: 92px; margin: 0; padding: 3px; border-radius: 999px; border: 0;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
-}
-.omf-lang-seg button { font-size: 12px; font-weight: 600; height: 26px; color: #6E6E73; border-radius: 999px; }
-.omf-lang-seg button.active { color: #1D1D1F; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-.omf-side-col { position: absolute; right: 14px; bottom: calc(var(--omf-sheet-h, 54px) + 14px); display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+.omf-back-btn:active { background: rgba(255, 255, 255, 0.86); transform: scale(0.96); }
+body.theme-chase .omf-back-btn { background: rgba(24, 28, 38, 0.62); border-color: rgba(255, 255, 255, 0.12); }
+body.theme-chase .omf-back-btn:active { background: rgba(36, 42, 56, 0.82); }
+.omf-side-col { position: absolute; right: 14px; bottom: calc(var(--omf-sheet-h, 66px) + 14px); display: flex; flex-direction: column; gap: 8px; z-index: 5; }
 .omf-side-btn {
-    width: 40px; height: 40px; border-radius: 13px; border: 0; padding: 0;
+    width: 40px; height: 40px; border-radius: var(--radius-sm, 12px); border: 0.5px solid rgba(255, 255, 255, 0.65); padding: 0;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    color: #1D1D1F; font-size: 22px; font-weight: 400; line-height: 1; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 2px 12px rgba(20, 30, 45, 0.08), 0 0 0 0.5px rgba(20, 30, 45, 0.06);
+    color: var(--text-main); font-size: 21px; font-weight: 400; line-height: 1; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: none;
 }
-.omf-side-btn:active { transform: scale(0.95); background: #F2F3F5; }
+.omf-side-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.88); }
+body.theme-chase .omf-side-btn { background: rgba(24, 28, 38, 0.62); border-color: rgba(255, 255, 255, 0.12); }
+body.theme-chase .omf-side-btn:active { background: rgba(36, 42, 56, 0.82); }
+/* 半屏外框直接复用 .plan-card 雾面玻璃材质（背景/模糊/圆角/padding 均不覆写）；
+   外层 .omf-sheet-layer 只在半屏圆角范围内垫 var(--ui-overlay) 压暗底，对齐 .plan-overlay 的光学环境 */
+.omf-sheet-layer {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: var(--omf-sheet-h, 66px);
+    z-index: 6;
+    background: var(--ui-overlay);
+    border-radius: var(--ui-radius-sheet) var(--ui-radius-sheet) 0 0;
+}
+#view-offline-map.omf-anim .omf-sheet-layer { transition: height .3s cubic-bezier(.2,.8,.2,1); }
 .omf-sheet {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
-    height: var(--omf-sheet-h, 54px); overflow: hidden;
-    background: rgba(255, 255, 255, 0.93);
-    backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border-radius: 22px 22px 0 0;
-    box-shadow: 0 -4px 24px rgba(20, 30, 45, 0.08), inset 0 0.5px 0 rgba(0,0,0,0.05);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    position: relative; z-index: 1;
+    width: auto; max-height: none; height: 100%;
+    margin: 0; overflow: hidden;
     box-sizing: border-box;
 }
 .omf-sheet-head {
-    height: 54px; display: flex; align-items: center; justify-content: center;
+    height: 24px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center;
     touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; position: relative;
 }
 .omf-sheet-head:active { cursor: grabbing; }
-.omf-sheet-title { font-size: 14px; font-weight: 600; color: #1D1D1F; letter-spacing: 0.2px; }
-.omf-pack-list { width: 100%; }
+.omf-sheet-title { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text-main); letter-spacing: 0; }
+/* 内框恢复为单张 .plan-route 白玻璃内卡包住列表行，行内分割线 */
+.omf-pack-list {
+    width: 100%; box-sizing: border-box; overflow: hidden;
+    padding: 0; margin: 0;
+}
 .omf-pack-row {
-    height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
-    border-top: 0.5px solid rgba(60, 60, 67, 0.12); box-sizing: border-box;
+    min-height: 52px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 1px solid var(--line); box-sizing: border-box;
 }
-.omf-pack-name { font-size: 14.5px; font-weight: 500; color: #1D1D1F; }
-.omf-pack-actions { display: flex; align-items: center; gap: 14px; }
-.omf-dl-btn {
-    height: 32px; min-width: 64px; padding: 0 16px; border-radius: 999px; border: 0;
-    background: #EEF1F5; color: #1D1D1F; font-size: 13px; font-weight: 600; font-family: inherit;
-    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-sizing: border-box;
+.omf-pack-row:first-child { border-top: 0; }
+.omf-pack-name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+.omf-pack-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+/* 按钮外形保留胶囊，材质直接复用 .plan-apply 的白玻璃方案 */
+.omf-dl-btn, .omf-rm-btn {
+    height: 32px; padding: 0 15px; border-radius: var(--radius-pill); box-sizing: border-box;
+    font-size: 12px; font-weight: 600; font-family: inherit; line-height: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .14s var(--ease), background .18s ease;
 }
-.omf-dl-btn:active:not(:disabled) { background: #E2E7EE; }
-.omf-dl-btn:disabled { opacity: 1; cursor: default; transform: none; }
-.omf-spin-btn { background: transparent; min-width: 44px; padding: 0; width: 44px; }
-.omf-rm-btn { border: 0; background: transparent; color: #6E6E73; font-size: 13px; font-weight: 500; padding: 6px 0; cursor: pointer; font-family: inherit; }
-.omf-rm-btn:active { color: #1D1D1F; }
+body:not(.theme-chase) .omf-dl-btn {
+    min-width: 66px;
+    background: var(--glass-float-bg);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+body.theme-chase .omf-dl-btn {
+    min-width: 66px;
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 45%, rgba(255,255,255,.06)), rgba(29,36,50,.62);
+    color: #EEF0F5;
+    box-shadow: 0 12px 30px rgba(0,0,0,.38);
+    backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+.omf-dl-btn:active:not(:disabled) { transform: scale(.96); }
+.omf-dl-btn:disabled { opacity: .72; color: var(--text-sub); cursor: default; transform: none; }
+.omf-spin-btn { background: transparent !important; box-shadow: none !important; border-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; min-width: 34px; width: 34px; padding: 0; opacity: 1 !important; }
+.omf-rm-btn { background: var(--surface-subtle, rgba(120,120,128,.12)); box-shadow: none; color: var(--text-sub); min-width: 58px; padding: 0 12px; }
+body.theme-chase .omf-rm-btn { background: rgba(255,255,255,.08); }
+.omf-rm-btn:active { transform: scale(.96); color: var(--text-main); }
 .omf-spinner { animation: omf-spin 1s linear infinite; display: block; }
 @keyframes omf-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+<style id="half-sheet-flat">
+/* 两个半屏弹窗（自动规划行程 #planOverlay、离线全量地图 #omfSheet）仅外框扁平化；内部卡片、按钮、背景遮罩保持原样 */
+body:not(.theme-chase) #planOverlay .plan-card,
+body:not(.theme-chase) #omfSheet.plan-card {
+    background: #F5F5F7 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+body.theme-chase #planOverlay .plan-card,
+body.theme-chase #omfSheet.plan-card {
+    background: #1B1E28 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
 </style>
 </head>
 <body class="launching">
@@ -5189,24 +5255,20 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.8 7.1 L7.4 12 L16.8 16.9"/></svg>
             </button>
         </div>
-        <div class="omf-top-right">
-            <div class="ui-seg omf-lang-seg" id="omfLangSeg" role="group" aria-label="语言">
-                <button type="button" data-lang="zh" class="active">中</button>
-                <button type="button" data-lang="en">EN</button>
-            </div>
-        </div>
         <div class="omf-side-col">
             <button type="button" class="omf-side-btn" id="omfZoomIn" aria-label="放大">+</button>
             <button type="button" class="omf-side-btn" id="omfZoomOut" aria-label="缩小">−</button>
-            <button type="button" class="omf-side-btn" id="omfSideDownload" aria-label="下载">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            <button type="button" class="omf-side-btn" id="omfSideDownload" aria-label="收起" data-state="open">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
         </div>
-        <div class="omf-sheet" id="omfSheet">
-            <div class="omf-sheet-head" id="omfSheetHead">
-                <span class="omf-sheet-title">离线全量地图</span>
+        <div class="omf-sheet-layer" id="omfSheetLayer">
+            <div class="omf-sheet plan-card" id="omfSheet">
+                <div class="omf-sheet-head plan-head" id="omfSheetHead">
+                    <b class="omf-sheet-title">离线全量地图</b>
+                </div>
+                <div class="omf-pack-list plan-route" id="omfPackList"></div>
             </div>
-            <div class="omf-pack-list" id="omfPackList"></div>
         </div>
     </div>
 
@@ -5482,7 +5544,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
             <div class="input-group">
                 <label>住宅坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" onblur="TerminusGeo.normalizeField('input-origin-coord')">
+                    <input type="text" id="input-origin-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" oninput="this.setAttribute('data-touched','1')" onblur="TerminusGeo.normalizeField('input-origin-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-origin-coord','err-origin-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-origin-coord"></div>
@@ -5496,7 +5558,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
             <div class="input-group">
                 <label>学校坐标（选填）</label>
                 <div class="coord-input-wrap">
-                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" onblur="TerminusGeo.normalizeField('input-destination-coord')">
+                    <input type="text" id="input-destination-coord" placeholder="纬度, 经度（两种顺序均可）" inputmode="text" oninput="this.setAttribute('data-touched','1')" onblur="TerminusGeo.normalizeField('input-destination-coord')">
                     <button type="button" class="locate-btn" onclick="getCoord('input-destination-coord','err-destination-coord',this)">定位</button>
                 </div>
                 <div class="input-error" id="err-destination-coord"></div>
@@ -5960,7 +6022,8 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
     ferryData: { operators: [], routes: [], schedules: {} },
     mapData: { cities: {}, districts: [] },
     moBusData: { routes: [], companies: [] },
-    moLrtData: { lines: [], service: {}, prices: {} }
+    moLrtData: { lines: [], service: {}, prices: {} },
+    railGeometry: { v: 1, polys: [] }
   };
   var present = {};
   /* Snapshot real bundle keys before injecting stubs, so keys absent from DEFAULTS
@@ -6181,13 +6244,17 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
     'view-path': 'pathPlanning',
     'view-mtr': 'mtrTool',
     'view-bus': 'busTool',
-    'view-mo-bus': 'busTool',
-    'view-mo-lrt': 'mtrTool',
-    'view-mo-lrt-map': 'mtrTool',
-    'view-mo-fare': 'fareCalc',
     'view-fleet': 'taxiTool',
     'view-ferry': 'ferryTool',
     'view-fare': 'fareCalc'
+  });
+
+  /* Macau-only views are restricted to mode id 'mo'; generic flags are shared with HK/Cross-border. */
+  var MO_ONLY_VIEWS = Object.freeze({
+    'view-mo-bus': 'busTool',
+    'view-mo-lrt': 'mtrTool',
+    'view-mo-lrt-map': 'moLrtMap',
+    'view-mo-fare': 'fareCalc'
   });
 
   function hasFlag(name) {
@@ -6373,6 +6440,10 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
   }
 
   function canOpenView(id) {
+    if (Object.prototype.hasOwnProperty.call(MO_ONLY_VIEWS, id)) {
+      var m = mode();
+      return !!(m && m.id === 'mo' && hasFlag(MO_ONLY_VIEWS[id]));
+    }
     var flag = VIEW_CAPABILITY[id];
     return flag ? hasFlag(flag) : true;
   }
@@ -6388,6 +6459,494 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
+})();
+
+</script>
+<script data-terminus-module="src/modules/place-autocomplete.js">
+/* TerminusPlaceSearch: 纯本地离线索引联想（学校库 + 住宅库 + 公司库）+ 精确唯一命中自动填坐标。
+   - 学校库：data/school-index.json（scripts/build-school-index.mjs 生成）；供学生「学校名称」框。
+   - 住宅库：data/residential-index.json（scripts/build-residential-index.mjs 生成）；供「住宅名称」框。
+   - 公司库：data/company-index.json（scripts/build-company-index.mjs 生成）；供上班族「公司名称」框。
+   - 范围：按当前通勤地区限定——跨境模式学校只查香港、住宅只查深圳；香港本地模式只查香港；澳门本地模式只查澳门。
+   - 时机：连续打字过程中不查不弹，停止输入满 IDLE_MS 或按下 Enter 才执行搜索与自动填。
+   - 加载：预拉一次并缓存原始文本到 localStorage；fetch 失败回退缓存，二次使用可完全离线。
+   - 自动填坐标唯一条件：过滤地区后 score === 100 的记录恰好 1 条，否则只弹候选下拉。
+   - 只管理自己自动填入的坐标：用户改名字且未手改坐标时清掉自动坐标；用户手改坐标后绝不覆盖或清除。 */
+(function () {
+  'use strict';
+
+  var IDLE_MS = 650;
+  var HINT_MS = 4000;
+  var DATASET_DEFS = {
+    school: { url: 'data/school-index.json', lsKey: 'terminus_school_index_cache_v1' },
+    res: { url: 'data/residential-index.json', lsKey: 'terminus_res_index_cache_v1' },
+    work: { url: 'data/company-index.json', lsKey: 'terminus_company_index_cache_v1' }
+  };
+  var FIELD_DEFS = [
+    { inputId: 'input-origin', coordId: 'input-origin-coord', ds: 'res' },
+    { inputId: 'input-destination', coordId: 'input-destination-coord', ds: 'school' }
+  ];
+  var KIND_ZH = ['学校', '学院', '大学'];
+  var KIND_EN = ['School', 'College', 'University'];
+
+  var TS = null;
+  var store = {
+    school: { rows: null, aliases: {}, loadPromise: null },
+    res: { rows: null, aliases: {}, loadPromise: null },
+    work: { rows: null, aliases: {}, loadPromise: null }
+  };
+  var instances = [];
+  var inited = false;
+  var styleInjected = false;
+
+  function stripBracket(s) { return String(s || '').replace(/[（(][^）)]*[）)]/g, ''); }
+  function normQ(s) {
+    TS = window.TerminusScript || TS;
+    var base = TS && TS.toSimp ? TS.toSimp(String(s == null ? '' : s)) : String(s == null ? '' : s);
+    return base.toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g, '');
+  }
+  function isEn() {
+    try {
+      if (window.LANG === 'en') return true;
+      if (window.LANG) return false;
+      return localStorage.getItem('terminus_lang') === 'en';
+    } catch (e) { return false; }
+  }
+  function fieldRegionScope(inputId) {
+    var modeId = '';
+    try { modeId = (window.TerminusDomain && window.TerminusDomain.mode && window.TerminusDomain.mode.id) || ''; } catch (e) {}
+    if (modeId === 'hk') return { regFilter: 0, preferReg: 0 };
+    if (modeId === 'mo') return { regFilter: 2, preferReg: 2 };
+    // 跨境模式（cross-border）：家在内地深圳、学校在香港
+    if (inputId === 'input-origin') return { regFilter: 1, preferReg: 1 };
+    return { regFilter: 0, preferReg: 0 };
+  }
+  function dsOf(name) { return (name && DATASET_DEFS[name]) ? name : 'school'; }
+  function currentRole() {
+    try { if (window.TerminusRole && typeof window.TerminusRole.id === 'function') return window.TerminusRole.id(); } catch (e) {}
+    try { var r = document.body.getAttribute('data-app-role'); if (r) return r; } catch (e) {}
+    try { return localStorage.getItem('terminus_role') || 'student'; } catch (e) { return 'student'; }
+  }
+  function datasetForField(inputId) {
+    if (inputId === 'input-origin') return 'res';
+    if (currentRole() === 'worker') return 'work';
+    return 'school';
+  }
+
+  function prepare(dsKey, json) {
+    if (!json || json.v !== 1 || !Array.isArray(json.rows)) return null;
+    TS = window.TerminusScript || TS;
+    var st = store[dsKey];
+    st.aliases = json.aliases || {};
+    var out = [];
+    for (var i = 0; i < json.rows.length; i++) {
+      var r = json.rows[i];
+      var name = String(r[4] || '');
+      if (!name) continue;
+      var en = String(r[5] || '') || (/^[\x20-\x7E]+$/.test(name) ? name : '');
+      out.push({
+        lat: r[0] / 1e5,
+        lon: r[1] / 1e5,
+        kind: r[2] || 0,
+        reg: r[3] || 0,
+        name: name,
+        en: en,
+        norm: normQ(name),
+        base: normQ(stripBracket(name)),
+        enCompact: en ? normQ(en) : '',
+        enLower: en.toLowerCase(),
+        _score: 0,
+        _sort: 0
+      });
+    }
+    st.rows = out;
+    return out;
+  }
+
+  function ensureLoaded(dsName) {
+    var dsKey = dsOf(dsName);
+    var def = DATASET_DEFS[dsKey], st = store[dsKey];
+    if (st.rows) return Promise.resolve(st.rows);
+    if (st.loadPromise) return st.loadPromise;
+    st.loadPromise = fetch(def.url, { cache: 'force-cache' }).then(function (r) {
+      if (!r || !r.ok) throw new Error(dsKey + '-index http ' + (r && r.status));
+      return r.text();
+    }).then(function (txt) {
+      try { localStorage.setItem(def.lsKey, txt); } catch (e) {}
+      var prepared = prepare(dsKey, JSON.parse(txt));
+      if (!prepared) throw new Error(dsKey + '-index invalid');
+      return prepared;
+    }).catch(function () {
+      try {
+        var cached = localStorage.getItem(def.lsKey);
+        if (cached) {
+          var prepared = prepare(dsKey, JSON.parse(cached));
+          if (prepared) return prepared;
+        }
+      } catch (e) {}
+      st.loadPromise = null;
+      return null;
+    });
+    return st.loadPromise;
+  }
+
+  function escapeReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function searchIn(dsName, query, opts) {
+    var dsKey = dsOf(dsName), st = store[dsKey];
+    var rows = st.rows, aliases = st.aliases;
+    var rawQ = String(query == null ? '' : query).trim();
+    var qNorm = normQ(rawQ);
+    var qLower = rawQ.toLowerCase().replace(/\s+/g, ' ');
+    var res = { loaded: !!rows, ds: dsKey, items: [], auto: null, exactCount: 0 };
+    if (!rows || !qNorm) return res;
+
+    var tNorm = aliases[qNorm] || '';
+    var cjk = (qNorm.match(/[\u3400-\u9fff]/g) || []).length;
+    if (!tNorm) {
+      if (cjk > 0 ? qNorm.length < 2 : qNorm.length < 3) return res;
+    }
+
+    var preferReg = (opts && opts.preferReg !== undefined) ? opts.preferReg : (opts && opts.reg !== undefined ? opts.reg : null);
+    var regFilter = opts && opts.regFilter !== undefined && opts.regFilter !== null ? opts.regFilter : null;
+    if (regFilter !== null && typeof regFilter !== 'function' && !(regFilter instanceof Array)) regFilter = [regFilter];
+    var qEnRe = null;
+    if (cjk === 0 && qLower) {
+      try { qEnRe = new RegExp('(^|[\\s\\-\\(\\./])' + escapeReg(qLower)); } catch (e) { qEnRe = null; }
+    }
+
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var s = 0;
+      if (tNorm) {
+        if (r.norm === tNorm) s = 100;
+        else if (r.base === tNorm) s = 92;
+      }
+      if (r.norm === qNorm || (r.enCompact && r.enCompact === qNorm && qNorm.length >= 3)) {
+        if (s < 100) s = 100;
+      } else if (s < 80 && cjk > 0) {
+        var pos = r.norm.indexOf(qNorm);
+        if (pos === 0) {
+          var ps = 80 - Math.min(12, r.norm.length - qNorm.length);
+          if (ps > s) s = ps;
+        } else if (pos > 0) {
+          var cs = 55 - Math.min(8, Math.max(0, r.norm.length - qNorm.length));
+          if (cs > s) s = cs;
+        }
+      } else if (s < 60 && cjk === 0) {
+        if (qLower.length >= 3 && r.enLower) {
+          var es = 0;
+          if (r.enLower.indexOf(qLower) === 0) es = 82 - Math.min(12, r.enLower.length - qLower.length);
+          else if (qEnRe && qEnRe.test(r.enLower)) es = 60;
+          else if (qLower.indexOf(' ') < 0 && r.enCompact.indexOf(qNorm) === 0) es = 76;
+          if (es > s) s = es;
+        }
+      }
+      if (s > 0) {
+        r._score = s;
+        r._sort = s + (preferReg !== null && r.reg === preferReg ? 4 : 0);
+      } else {
+        r._score = 0;
+      }
+    }
+
+    var matched = [];
+    for (var j = 0; j < rows.length; j++) {
+      if (rows[j]._score <= 0) continue;
+      if (regFilter !== null) {
+        var okReg = typeof regFilter === 'function' ? regFilter(rows[j].reg) : regFilter.indexOf(rows[j].reg) >= 0;
+        if (!okReg) continue;
+      }
+      matched.push(rows[j]);
+    }
+    matched.sort(function (a, b) {
+      if (b._sort !== a._sort) return b._sort - a._sort;
+      if (a._score !== b._score) return b._score - a._score;
+      if (a.name.length !== b.name.length) return a.name.length - b.name.length;
+      return a.reg - b.reg;
+    });
+    for (var k = 0; k < matched.length; k++) {
+      if (matched[k]._score === 100) {
+        res.exactCount++;
+        res.auto = res.exactCount === 1 ? publicItem(matched[k]) : null;
+      }
+    }
+    if (res.exactCount !== 1) res.auto = null;
+    var limit = (opts && opts.limit) || 5;
+    res.items = matched.slice(0, limit).map(publicItem);
+    return res;
+  }
+
+  function publicItem(r) {
+    return { name: r.name, en: r.en, lat: r.lat, lon: r.lon, kind: r.kind, reg: r.reg, score: r._score };
+  }
+
+  /* ==================== UI ==================== */
+  function injectStyle() {
+    if (styleInjected) return;
+    styleInjected = true;
+    var st = document.createElement('style');
+    st.id = 'terminus-pa-style';
+    st.textContent = [
+      '.pa-anchor{position:relative;}',
+      '.pa-drop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:var(--card-bg);border:1px solid var(--line,rgba(0,0,0,.08));border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.14);overflow:hidden;display:none;}',
+      '.pa-drop.open{display:block;}',
+      '.pa-item{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line,rgba(0,0,0,.07));}',
+      '.pa-item:last-child{border-bottom:0;}',
+      '.pa-item:active{background:rgba(150,150,150,.12);}',
+      '.pa-item-name{font-size:14px;font-weight:500;color:var(--text-main);line-height:1.35;}',
+      '.pa-item-meta{font-size:11px;color:var(--text-sub);margin-top:2px;}',
+      '.pa-hint{display:none;font-size:11px;color:var(--text-sub);margin-top:5px;cursor:pointer;}',
+      '.pa-hint.show{display:block;}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function coordStr(item) { return item.lat.toFixed(5) + ',' + item.lon.toFixed(5); }
+  function haptic() { try { if (window.TerminusHaptics) window.TerminusHaptics.select(); } catch (e) {} }
+
+  function hideHint(inst) {
+    if (inst.hintTimer) { clearTimeout(inst.hintTimer); inst.hintTimer = null; }
+    if (inst.hintEl) inst.hintEl.classList.remove('show');
+  }
+  function showHint(inst, nameText) {
+    if (!inst.hintEl) return;
+    if (inst.hintTimer) { clearTimeout(inst.hintTimer); inst.hintTimer = null; }
+    inst.hintEl.textContent = isEn() ? ('Located: ' + nameText) : ('已定位：' + nameText);
+    inst.hintEl.classList.add('show');
+    inst.hintTimer = setTimeout(function () {
+      inst.hintTimer = null;
+      if (inst.hintEl) inst.hintEl.classList.remove('show');
+    }, HINT_MS);
+  }
+  function closeDrop(inst) {
+    if (inst.dropEl) {
+      inst.dropEl.classList.remove('open');
+      inst.dropEl.innerHTML = '';
+    }
+    inst.items = [];
+    inst.open = false;
+  }
+
+  function fillCoord(inst, item) {
+    var c = coordStr(item);
+    inst.coordInput.value = c;
+    inst.coordInput.setAttribute('data-touched', '1');
+    inst.autoCoord = c;
+    inst.manualCoord = false;
+    inst.autoForText = inst.input.value;
+    showHint(inst, isEn() ? (item.en || item.name) : item.name);
+  }
+
+  function selectCandidate(inst, item) {
+    inst.input.value = item.name;
+    fillCoord(inst, item);
+    inst.autoForText = inst.input.value;
+    closeDrop(inst);
+    haptic();
+  }
+
+  function renderDrop(inst, list) {
+    closeDrop(inst);
+    if (!list.length) return;
+    var en = isEn();
+    inst.items = list;
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        var div = document.createElement('div');
+        div.className = 'pa-item';
+        div.setAttribute('data-idx', String(i));
+        var title = en ? (item.en || item.name) : item.name;
+        var meta = inst.ds === 'res' ? (en ? 'Residential' : '住宅') : (inst.ds === 'work' ? (en ? 'Office' : '办公') : (en ? KIND_EN[item.kind] : KIND_ZH[item.kind]));
+        var n = document.createElement('div');
+        n.className = 'pa-item-name';
+        n.textContent = title;
+        var m = document.createElement('div');
+        m.className = 'pa-item-meta';
+        m.textContent = meta;
+        div.appendChild(n);
+        div.appendChild(m);
+        inst.dropEl.appendChild(div);
+      })(list[i]);
+    }
+    inst.dropEl.classList.add('open');
+    inst.open = true;
+  }
+
+  function runQuery(inst, opts) {
+    if (inst.timer) { clearTimeout(inst.timer); inst.timer = null; }
+    var seq = ++inst.qSeq;
+    var val = inst.input.value;
+    var allowWithoutFocus = !!(opts && opts.allowWithoutFocus);
+    var ds = datasetForField(inst.input.id);
+    inst.ds = ds;
+    ensureLoaded(ds).then(function () {
+      if (seq !== inst.qSeq) return;
+      if (!allowWithoutFocus && document.activeElement !== inst.input) return;
+      var scope = fieldRegionScope(inst.input.id);
+      var res = searchIn(ds, val, scope);
+      var blockedByManual = !!(inst.manualCoord && inst.coordInput.value.trim());
+      if (res.auto && !blockedByManual) {
+        fillCoord(inst, res.auto);
+        closeDrop(inst);
+        haptic();
+      } else if (res.items.length) {
+        renderDrop(inst, res.items);
+      } else {
+        closeDrop(inst);
+      }
+    });
+  }
+
+  function setupField(def) {
+    var input = document.getElementById(def.inputId);
+    var coordInput = document.getElementById(def.coordId);
+    if (!input || !coordInput || input.getAttribute('data-pa-bound') === '1') return;
+    input.setAttribute('data-pa-bound', '1');
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('enterkeyhint', 'search');
+
+    injectStyle();
+    var anchor = document.createElement('div');
+    anchor.className = 'pa-anchor';
+    input.parentNode.insertBefore(anchor, input);
+    anchor.appendChild(input);
+
+    var dropEl = document.createElement('div');
+    dropEl.className = 'pa-drop';
+    dropEl.setAttribute('data-for', def.inputId);
+    anchor.appendChild(dropEl);
+
+    var hintEl = document.createElement('div');
+    hintEl.className = 'pa-hint';
+    anchor.appendChild(hintEl);
+
+    var inst = {
+      ds: def.ds,
+      input: input, coordInput: coordInput, anchor: anchor,
+      dropEl: dropEl, hintEl: hintEl, items: [], open: false,
+      autoCoord: '', autoForText: '', manualCoord: false, timer: null, hintTimer: null, qSeq: 0
+    };
+    instances.push(inst);
+
+    input.addEventListener('input', function () {
+      if (inst.autoCoord && input.value !== inst.autoForText) {
+        if (coordInput.value === inst.autoCoord) coordInput.value = '';
+        inst.autoCoord = '';
+        inst.autoForText = '';
+        hideHint(inst);
+      }
+      if (inst.timer) { clearTimeout(inst.timer); inst.timer = null; }
+      inst.qSeq++;
+      if (!input.value.trim()) { closeDrop(inst); return; }
+      inst.timer = setTimeout(function () { runQuery(inst); }, IDLE_MS);
+    });
+    input.addEventListener('focusin', function () { ensureLoaded(inst.ds); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runQuery(inst, { allowWithoutFocus: true });
+      } else if (e.key === 'Escape') {
+        if (inst.timer) { clearTimeout(inst.timer); inst.timer = null; }
+        inst.qSeq++;
+        closeDrop(inst);
+      }
+    });
+    coordInput.addEventListener('input', function () {
+      if (inst.autoCoord && coordInput.value !== inst.autoCoord) {
+        inst.autoCoord = '';
+        inst.autoForText = '';
+        hideHint(inst);
+      }
+      inst.manualCoord = !!(coordInput.value.trim() && coordInput.value !== inst.autoCoord);
+    });
+    dropEl.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var node = e.target;
+      while (node && node !== dropEl && !node.classList.contains('pa-item')) node = node.parentNode;
+      if (node && node !== dropEl) {
+        var idx = parseInt(node.getAttribute('data-idx'), 10);
+        if (inst.items[idx]) selectCandidate(inst, inst.items[idx]);
+      }
+    });
+    hintEl.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var ds = datasetForField(inst.input.id);
+      inst.ds = ds;
+      ensureLoaded(ds).then(function () {
+        var res = searchIn(ds, inst.input.value, fieldRegionScope(inst.input.id));
+        if (res.items.length) renderDrop(inst, res.items);
+      });
+    });
+  }
+
+  function init() {
+    if (inited) return;
+    inited = true;
+    for (var i = 0; i < FIELD_DEFS.length; i++) setupField(FIELD_DEFS[i]);
+
+    document.addEventListener('pointerdown', function (e) {
+      for (var j = 0; j < instances.length; j++) {
+        if (instances[j].open && !instances[j].anchor.contains(e.target)) closeDrop(instances[j]);
+      }
+    }, false);
+
+    var modal = document.getElementById('settings-modal');
+    if (modal && window.MutationObserver) {
+      var obs = new MutationObserver(function () {
+        if (modal.classList.contains('active')) {
+          ensureLoaded('school');
+          ensureLoaded('res');
+          ensureLoaded('work');
+        } else {
+          for (var k = 0; k < instances.length; k++) {
+            if (instances[k].timer) { clearTimeout(instances[k].timer); instances[k].timer = null; }
+            instances[k].qSeq++;
+            closeDrop(instances[k]);
+            instances[k].autoCoord = '';
+            instances[k].autoForText = '';
+            instances[k].manualCoord = false;
+            hideHint(instances[k]);
+          }
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // 空闲错峰预拉两份索引并写本地缓存，二次使用离线可用
+    var preloadSchool = function () { ensureLoaded('school'); };
+    var preloadRes = function () { ensureLoaded('res'); };
+    var preloadWork = function () { ensureLoaded('work'); };
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(preloadSchool, { timeout: 3000 });
+      window.requestIdleCallback(preloadRes, { timeout: 5000 });
+      window.requestIdleCallback(preloadWork, { timeout: 8000 });
+    } else {
+      setTimeout(preloadSchool, 1500);
+      setTimeout(preloadRes, 2500);
+      setTimeout(preloadWork, 3500);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.TerminusPlaceSearch = Object.freeze({
+    ensureLoaded: function (ds) { return ensureLoaded(dsOf(ds)); },
+    search: function (q, opts) {
+      var ds = dsOf(opts && opts.ds);
+      return ensureLoaded(ds).then(function () { return searchIn(ds, q, opts || {}); });
+    },
+    searchSync: function (q, opts) {
+      return searchIn(dsOf(opts && opts.ds), q, opts || {});
+    },
+    _stats: function (ds) {
+      var st = store[dsOf(ds)];
+      return { loaded: !!st.rows, rows: st.rows ? st.rows.length : 0 };
+    }
+  });
 })();
 
 </script>
@@ -6497,7 +7056,6 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
 <script>
     // ============ 常量 ============
     /* 澳门政府入口网站公布的 2025–2027 年度公众假期及补假日（第 60/2000 号行政命令及通则第 79 条第 4 款；不含下午半天豁免） */
-    const MO_HOLIDAY_SOURCE_URL = 'https://www.gov.mo/zh-hans/public-holidays/';
     const MO_HOLIDAY_ROWS = [
             ["2025-01-01","元旦","New Year’s Day"],
             ["2025-01-29","农历正月初一","Lunar New Year's Day"],
@@ -6699,7 +7257,6 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
     });
     // 降雨分档：0 无雨 / 1 小雨 / 2 中雨 / 3 大雨暴雨
     const RAIN_TIER_PENALTY = [0, 5, 9, 15];
-    const RAIN_TIER_FEATURE = [0, 0.35, 0.65, 1.0];
     function rainTier(code) {
         if (code === null || code === undefined) return 0;
         if ([51,53,55,56,57,61,80].indexOf(code) > -1) return 1;
@@ -8032,7 +8589,6 @@ JOIE 乐行	JOIE
     }
 
     // ============ 初始化 ============
-    let firstRunChecklistPending = false; // 首次启动：设置保存后接着打开检查单
     let appStarted = false;
     let bootRemoteLoaded = false; // first-run: skip weather/port/holiday network until setup is saved
 
@@ -8089,7 +8645,6 @@ JOIE 乐行	JOIE
         }
         if (!hasSaved) {
             try { fetchHoliday(); } catch (e) {}
-            firstRunChecklistPending = true;
             if (!window.__operationGuideFirstRun && !window.__terminusRegionSwitchReturn) openSettings();
         }
 
@@ -8280,8 +8835,12 @@ JOIE 乐行	JOIE
         clearErrors();
         document.getElementById('input-origin').value = userConfig.origin;
         document.getElementById('input-destination').value = userConfig.destination;
-        document.getElementById('input-origin-coord').value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.originCoord)) || userConfig.originCoord || '';
-        document.getElementById('input-destination-coord').value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.destinationCoord)) || userConfig.destinationCoord || '';
+        const ocInput = document.getElementById('input-origin-coord');
+        const dcInput = document.getElementById('input-destination-coord');
+        ocInput.value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.originCoord)) || userConfig.originCoord || '';
+        dcInput.value = (window.TerminusGeo && window.TerminusGeo.normalize(userConfig.destinationCoord)) || userConfig.destinationCoord || '';
+        ocInput.removeAttribute('data-touched');
+        dcInput.removeAttribute('data-touched');
         document.getElementById('input-school-time').value = userConfig.schoolTime;
         if (window.syncTimeTrigger) window.syncTimeTrigger();
         document.getElementById('input-base-time').value = userConfig.baseTime;
@@ -8488,6 +9047,13 @@ JOIE 乐行	JOIE
         return '';
     }
 
+    /* 名称与坐标绑定键：去空白并统一简繁（保留括号，区分本部与分校），用于识别改名后残留的旧坐标 */
+    function coordNameKey(s) {
+        let t = String(s == null ? '' : s).trim();
+        if (window.TerminusScript && window.TerminusScript.toSimp) t = window.TerminusScript.toSimp(t);
+        return t.replace(/\s+/g, '');
+    }
+
     function saveSettings() {
         const origin = document.getElementById('input-origin').value.trim();
         const destination = document.getElementById('input-destination').value.trim();
@@ -8512,9 +9078,9 @@ JOIE 乐行	JOIE
             if (!backupPort) { errors.push('请选择备选口岸'); }
             else if (backupPort === mainPort) { errors.push('备选口岸不能与主口岸相同'); }
         }
-        const originCoord = normCoord(originCoordRaw);
+        let originCoord = normCoord(originCoordRaw);
         if (originCoordRaw && !originCoord) { errors.push('坐标格式：纬度, 经度'); }
-        const destinationCoord = normCoord(destinationCoordRaw);
+        let destinationCoord = normCoord(destinationCoordRaw);
         if (destinationCoordRaw && !destinationCoord) { errors.push('坐标格式：纬度, 经度'); }
         if (originCoord) { const el = document.getElementById('input-origin-coord'); if (el) el.value = originCoord; }
         if (destinationCoord) { const el = document.getElementById('input-destination-coord'); if (el) el.value = destinationCoord; }
@@ -8524,10 +9090,30 @@ JOIE 乐行	JOIE
             return;
         }
 
-        var nextConfig = portsRequired
+        /* 名称被改过、但坐标本次未重新填写/定位且与旧坐标相同 → 判定为旧坐标残留，清除而不是继续指向旧学校/旧家 */
+        const prevDestCoord = (userConfig && userConfig.destinationCoord) || '';
+        const originTouched = document.getElementById('input-origin-coord').getAttribute('data-touched') === '1';
+        const destTouched = document.getElementById('input-destination-coord').getAttribute('data-touched') === '1';
+        const prevOriginKey = coordNameKey((userConfig && (userConfig.originCoordName || userConfig.origin)) || '');
+        const prevDestKey = coordNameKey((userConfig && (userConfig.destinationCoordName || userConfig.destination)) || '');
+        let clearedStaleCoord = false;
+        if (originCoord && !originTouched && prevOriginKey && coordNameKey(origin) !== prevOriginKey) {
+            originCoord = '';
+            clearedStaleCoord = true;
+            document.getElementById('input-origin-coord').value = '';
+        }
+        if (destinationCoord && !destTouched && prevDestKey && coordNameKey(destination) !== prevDestKey) {
+            destinationCoord = '';
+            clearedStaleCoord = true;
+            document.getElementById('input-destination-coord').value = '';
+        }
+
+        var nextConfig = Object.assign({}, userConfig || {}, portsRequired
             ? { origin, destination, schoolTime, baseTime, mainPort, backupPort, originCoord, destinationCoord }
-            : { origin, destination, schoolTime, baseTime, originCoord, destinationCoord };
-        if (userConfig) delete userConfig.geoCommuteEnabled;
+            : { origin, destination, schoolTime, baseTime, originCoord, destinationCoord });
+        delete nextConfig.geoCommuteEnabled;
+        nextConfig.originCoordName = originCoord ? origin : '';
+        nextConfig.destinationCoordName = destinationCoord ? destination : '';
         try {
             localStorage.setItem(window.TerminusDomain.keys.config, JSON.stringify(nextConfig));
         } catch (e) {
@@ -8535,8 +9121,17 @@ JOIE 乐行	JOIE
             return;
         }
         userConfig = nextConfig;
+        if (prevDestCoord !== destinationCoord) {
+            try {
+                checkInData.geoFixAt = null;
+                checkInData.geoInFence = false;
+                fenceGeoTried = false;
+                persistCheckIn();
+            } catch (e) {}
+        }
         if (window.OmMap && window.OmMap.syncConfig) window.OmMap.syncConfig();
         closeSettings();
+        if (clearedStaleCoord) showToast(T('地点名称已更改，旧坐标已清除', 'Place name changed; old coordinates cleared'), 2800);
         renderUI();
         if (portsRequired) fetchPortQueue();
         if (!bootRemoteLoaded) {
@@ -8544,7 +9139,6 @@ JOIE 乐行	JOIE
             try { warmStartEngine(); } catch (e) {}
             try { refreshRemoteData(); } catch (e) {}
         }
-        firstRunChecklistPending = false;
     }
 
     function syncRoleChips() {
@@ -8667,7 +9261,7 @@ JOIE 乐行	JOIE
         try { tripLogs = loadTripLogsList(); } catch (e) {}
         try { portSamples = loadPortSamplesList(); portCount = portSamples.length; } catch (e) {}
         try { portEngine.loadWeights(); } catch (e) {}
-        pendingCommute = null; pendingPort = null; departurePort = null; portDemoStart = null; portReachedTrip = null;
+        pendingCommute = null; pendingPort = null; portDemoStart = null; portReachedTrip = null;
         checkInData = loadCheckIn();
         try { migrateTrips(); } catch (e) {}
         syncStorageBaselines();
@@ -8676,7 +9270,6 @@ JOIE 乐行	JOIE
         checklistItems = loadChecklist();
         checklistAdding = false;
         checklistActive = [];
-        firstRunChecklistPending = false;
     }
 
     if (window.TerminusLifecycle) {
@@ -9777,6 +10370,7 @@ JOIE 乐行	JOIE
     }
 
     function geoArrivalBlocked(now) {
+        if (!schoolFenceCenter()) return false;
         const at = Number(checkInData.geoFixAt) || 0;
         if (!at || checkInData.geoInFence) return false;
         return (now - at) <= SCHOOL_GEO_FRESH_MS;
@@ -10020,7 +10614,6 @@ JOIE 乐行	JOIE
             const portsOn = !!(window.TerminusDomain && window.TerminusDomain.mode.ports.enabled);
             checkInData.eveningPort = portsOn ? (userConfig.mainPort || '') : null;
             checkInData.eveningPortRole = portsOn ? 'entry' : null;
-            if (portsOn) departurePort = portData.main;   // 离校时刻快照口岸
             if (typeof resetPortTripTracking === 'function') resetPortTripTracking();
             if (typeof captureCommuteDeparture === 'function') captureCommuteDeparture('evening');
             if (typeof capturePortDeparture === 'function') capturePortDeparture('evening');
@@ -10344,7 +10937,6 @@ JOIE 乐行	JOIE
         checkInData.geoInFence = false;
         checkInData.geoFixAt = null;
         checkInData.date = todayYMD();
-        if (portsOn) departurePort = portData.main;   // 出门时刻快照口岸，作为「过境」代理
         if (typeof resetPortTripTracking === 'function') resetPortTripTracking();
         if (typeof captureCommuteDeparture === 'function') captureCommuteDeparture('morning');
         if (typeof capturePortDeparture === 'function') capturePortDeparture('morning');
@@ -10359,7 +10951,6 @@ JOIE 乐行	JOIE
     let engineEnabled = true;
     try { engineEnabled = localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) !== '0'; } catch (e) {}
     let engineSamples = loadEngineSamples();
-    let departurePort = null;   // 出门时刻口岸快照（训练用，用完即弃）
 
     function loadEngineSamples() {
         try {
@@ -11262,25 +11853,6 @@ JOIE 乐行	JOIE
         });
         setInterval(function () { if (!document.hidden) updatePortEta(); }, 30000);
     })();
-
-    // ===== 特征工程：客观数据 → 0.0~1.0 =====
-    function weatherFeatureNow() {
-        const code = (weatherData.shenzhen && weatherData.shenzhen.weatherCode);
-        if (code !== null && code !== undefined) return RAIN_TIER_FEATURE[rainTier(code)];
-        return (weatherData.szRain || weatherData.hkRain || weatherData.moRain) ? RAIN_TIER_FEATURE[1] : 0;
-    }
-
-    function portFeatureNow() {
-        const c = portData.main;
-        if (c === 1) return 0.5;
-        if (c === 2) return 1.0;
-        return 0;
-    }
-
-    function dayOfWeekFeature(dateObj) {
-        const map = { 0: 0.0, 1: 1.0, 2: 0.75, 3: 0.5, 4: 0.35, 5: 0.2, 6: 0.1 };
-        return map[dateObj.getDay()];
-    }
 
     // ===== 训练入口：保存记录时调用（优雅降级：数据不完整 → 静默跳过，绝不报错）=====
     function trainEngineOnTrip(duration, dateObj, isReturn, silent) {
@@ -13986,7 +14558,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         };
     })();
 
-    /* 坐标输入框“一键定位”：单次定位，不复用地图的持续定位 */
+    /* 坐标输入框「定位」：读取手机当下 GPS（不是按名称查坐标），带精度提示与分类错误提示 */
     function getCoord(inputId, errId, btnEl) {
         if (location.protocol === 'file:') {
             showToast('本地文件无法调用定位');
@@ -13999,28 +14571,37 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         const input = document.getElementById(inputId);
         const errEl = document.getElementById(errId);
         if (!input || !btnEl) return;
+        const defaultLabel = () => T('定位', 'Location');
         if (btnEl._resetTimer) { clearTimeout(btnEl._resetTimer); btnEl._resetTimer = null; }
         btnEl.classList.add('loading');
-        btnEl.textContent = '获取中';
+        btnEl.textContent = T('获取中', 'Locating');
         btnEl.disabled = true;
         navigator.geolocation.getCurrentPosition(
             function (pos) {
                 const lat = pos.coords.latitude.toFixed(5);
                 const lon = pos.coords.longitude.toFixed(5);
                 input.value = lat + ',' + lon;
+                input.setAttribute('data-touched', '1');
                 if (errEl) errEl.textContent = '';
                 btnEl.classList.remove('loading');
-                btnEl.textContent = '已获取';
+                btnEl.textContent = T('已获取', 'Got it');
                 btnEl.disabled = false;
+                const acc = Number(pos.coords && pos.coords.accuracy);
+                if (isFinite(acc) && acc > 50) {
+                    showToast(T('当前定位精度约 ' + Math.round(acc) + ' 米，建议在室外确认位置', 'Current GPS accuracy is about ' + Math.round(acc) + ' m — please verify outdoors'), 3200);
+                }
                 btnEl._resetTimer = setTimeout(function () {
-                    btnEl.textContent = '定位';
+                    btnEl.textContent = defaultLabel();
                     btnEl._resetTimer = null;
                 }, 2000);
             },
-            function () {
-                showToast('定位失败，请检查权限');
+            function (err) {
+                const code = err && err.code;
+                if (code === 1) showToast(T('定位权限被拒绝，请在系统设置中允许定位', 'Location permission denied — allow it in Settings'));
+                else if (code === 3) showToast(T('定位超时，请到室外或窗边重试', 'Location timed out — try again outdoors or near a window'));
+                else showToast(T('暂时无法获取当前位置，请稍后重试', 'Current location unavailable right now — please try again'));
                 btnEl.classList.remove('loading');
-                btnEl.textContent = '定位';
+                btnEl.textContent = defaultLabel();
                 btnEl.disabled = false;
             },
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
@@ -15178,7 +15759,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         fpRenderLine();
         if (LAST) paintFix(LAST.lat, LAST.lon, LAST.acc); else placeLabels(null);
     }
-    function drawRoute(legs) {
+    function drawRoute(legs, preserveView) {
         if (!legs || !legs.length) return false;
         var raw = [], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, cnt = 0;
         legs.forEach(function (l) {
@@ -15199,7 +15780,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         lastGeoLegs = legs.map(function (l) {
             return (l.pts || []).map(function (p) { return [p[1], p[0]]; });
         }).filter(function (arr) { return arr.length >= 2; });
-        applyMapViewport();
+        if (preserveView) renderRoutePolylines(); else applyMapViewport();
         notifyFullMap();
         return true;
     }
@@ -18271,9 +18852,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   var NLB_READY = false;
   var NLB_PAIRS = {};
   var NLB_STATIONS = [];
-  var NLB_STOP_EN = {};
   var NLB_ROUTE_SET = {};
-  var NLB_FARES = [];
   var NLB_B36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var NLB_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
@@ -18359,8 +18938,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         stations.push({ name: name, en: stopEn[name] || '', routes: rs });
       });
       stations.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'); });
-      NLB_FARES = raw.fares;
-      NLB_STOP_EN = stopEn;
       NLB_STATIONS = stations;
       NLB_PAIRS = pairMap;
       NLB_READY = true;
@@ -18369,7 +18946,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       try { console.error('[FareCalc] NLB fare data error:', e); } catch (_) {}
     }
   }
-  function nlbStopEn(name){ return NLB_STOP_EN[name] || ''; }
   /* ===== NLB 数据能力查询：通勤路径的巴士段用它判断「查看车费」是否有数据 ===== */
   function nlbStopKey(name){
     return String(name || '').replace(/[\s（）()·,，.。\-–—]/g, '').toLowerCase();
@@ -19212,7 +19788,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   var LRT_DATA = TRANSIT_DATA.lrt || {stops:{},routes:[]};
   var BUS_NETWORK_DATA = TRANSIT_DATA.bus || {stops:{},routes:[]};
   var HK_EXTRA_BUS = window.__TERMINUS_DATA__.hkPlannerExtra || {routes:[],stops:{}};
-  var HK_T2S={"牽":"牵","間":"间","顏":"颜","閣":"阁","愛":"爱","掃":"扫","鳳":"凤","徑":"径","灣":"湾","眾":"众","興":"兴","麗":"丽","協":"协","會":"会","書":"书","樓":"楼","軍":"军","廠":"厂","軒":"轩","詩":"诗","莊":"庄","發":"发","園":"园","錦":"锦","學":"学","鐘":"钟","統":"统","啟":"启","區":"区","醫":"医","樂":"乐","總":"总","銅":"铜","鑼":"锣","嶺":"岭","轉":"转","車":"车","鱲":"𫚭","窩":"窝","悅":"悦","華":"华","業":"业","龍":"龙","門":"门","黃":"黄","寶":"宝","豐":"丰","郵":"邮","廣":"广","廈":"厦","圖":"图","館":"馆","圍":"围","觀":"观","開":"开","場":"场","濕":"湿","輕":"轻","鐵":"铁","銀":"银","創":"创","紀":"纪","環":"环","鰂":"鲗","魚":"鱼","層":"层","別":"别","紅":"红","橋":"桥","風":"风","議":"议","處":"处","輋":"𪨶","雲":"云","輔":"辅","長":"长","欖":"榄","東":"东","緹":"缇","變":"变","電":"电","盧":"卢","維":"维","亞":"亚","號":"号","碼":"码","頭":"头","頌":"颂","祿":"禄","賞":"赏","昇":"升","點":"点","灘":"滩","榮":"荣","鳴":"鸣","兒":"儿","遊":"游","覺":"觉","蓮":"莲","漁":"渔","灝":"灏","頓":"顿","運":"运","動":"动","體":"体","邊":"边","覽":"览","計":"计","劃":"划","導":"导","國":"国","諾":"诺","馬":"马","訓":"训","練":"练","薈":"荟","駿":"骏","稅":"税","澤":"泽","聖":"圣","釗":"钊","聯":"联","誌":"志","崗":"岗","瀝":"沥","範":"范","鑽":"钻","鄉":"乡","員":"员","廟":"庙","島":"岛","堅":"坚","寧":"宁","樹":"树","畢":"毕","禮":"礼","賢":"贤","輸":"输","匯":"汇"};
   function hkT2s(str){
     return window.TerminusScript ? window.TerminusScript.toSimp(str) : String(str == null ? '' : str);
   }
@@ -20258,6 +20833,14 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   }
   function rtResolve(name,region,cfg){
     if(!name)return null;
+    if(/口岸/.test(name)){
+      try{
+        var G=window.TerminusRouteGeo;
+        var ck=G&&G.canonPortKey?G.canonPortKey(name):'';
+        var ps=ck&&G.PORT_SIDES?G.PORT_SIDES[ck]:null;
+        if(ps){var sd=(region==='hk')?ps.hk:ps.sz;return sd&&sd.length>=2?{lat:sd[0],lon:sd[1]}:null;}
+      }catch(e){}
+    }
     var idx=rtBuildIndex();
     var r=(region==='sz')?'sz':'hk',alt=(r==='sz')?'hk':'sz';
     var nm=rtNorm(name);
@@ -20270,7 +20853,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var v=idx[r][nm]||idx[alt][nm];
     if(!v&&/站$/.test(nm)){var n2=nm.replace(/站$/,'');v=idx[r][n2]||idx[alt][n2];}
     if(!v&&/口岸$/.test(nm)){var n3=nm.replace(/口岸$/,'');v=idx[r][n3]||idx[alt][n3];}
-    if(!v){var k=rtFuzzy(idx,nm);if(k)v=idx.sz[k]||idx.hk[k];}
+    if(!v&&nm.indexOf('口岸')<0){var k=rtFuzzy(idx,nm);if(k)v=idx.sz[k]||idx.hk[k];}
     if(v)return {lat:v[0],lon:v[1]};
     var pn=rtNorm(name);
     if(RT_PORT[pn])return {lat:RT_PORT[pn][0],lon:RT_PORT[pn][1]};
@@ -20304,10 +20887,32 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)*Math.sin(dLon/2);
     return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
   }
+  function rtSnapRailPoints(leg,pts){
+    try{
+      if(leg&&leg.type==='metro'&&pts&&pts.length>=2&&window.TerminusRouteGeo&&window.TerminusRouteGeo.snapPolylineToRail){
+        var snapped=window.TerminusRouteGeo.snapPolylineToRail(pts);
+        if(snapped&&snapped.length>=2)return snapped;
+      }
+      if(leg&&leg.type==='walk'&&pts&&pts.length>=2&&window.TerminusRouteGeo&&window.TerminusRouteGeo.snapPolylineToRoad){
+        var wsnapped=window.TerminusRouteGeo.snapPolylineToRoad(pts);
+        if(wsnapped&&wsnapped.length>=2)return wsnapped;
+      }
+    }catch(e){}
+    return pts;
+  }
   function rtLegPoints(leg,cfg,aIn,bIn){
     var a=aIn||rtResolve(leg.from,leg.region,cfg),b=bIn||rtResolve(leg.to,leg.region,cfg);
     if(!a||!b)return null;
     var pts=[[a.lat,a.lon]];
+    if(leg.type==='metro'&&window.TerminusRouteGeo&&window.TerminusRouteGeo.railSegmentPoints){
+      try{
+        var rseg=window.TerminusRouteGeo.railSegmentPoints({line:leg.line||'',from:leg.from||'',to:leg.to||'',region:leg.region||'',kind:String(leg.line||'').indexOf('轻铁')===0?'lrt':'metro'},leg.region);
+        if(rseg&&rseg.length>=2){
+          var rp=[[a.lat,a.lon]].concat(rseg.slice(1,-1),[[b.lat,b.lon]]);
+          return rtSnapRailPoints(leg,rp);
+        }
+      }catch(e){}
+    }
     if(leg.region==='mo'){
       var _dd=window.__TERMINUS_DATA__||{}, _mb=_dd.moBusData||{}, _ml=_dd.moLrtData||{};
       if(leg.type==='metro'&&leg.line){
@@ -20334,7 +20939,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
           });
         });
       }
-      pts.push([b.lat,b.lon]);return pts;
+      pts.push([b.lat,b.lon]);return rtSnapRailPoints(leg,pts);
     }
     if(leg.type==='metro'&&leg.line&&String(leg.line).indexOf('轻铁 ')!==0){
       var arr=((window.ROUTE_LINES||{})[leg.region]||{})[leg.line]||[];
@@ -20365,7 +20970,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       }
     }
     pts.push([b.lat,b.lon]);
-    return pts;
+    return rtSnapRailPoints(leg,pts);
   }
   function buildRouteGeometry(route,cfg,direction){
     var legs=(route.legs||[]).filter(function(l){return l.type!=='transfer'&&l.type!=='portArrive';});
@@ -20374,6 +20979,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var last=rtParse(isReturn?cfg.originCoord:cfg.destinationCoord);
     var info=legs.map(function(l,i){
       var a=(l.fromCoord&&l.fromCoord.length===2)?{lat:l.fromCoord[0],lon:l.fromCoord[1]}:rtResolve(l.from,l.region,cfg),b=(l.toCoord&&l.toCoord.length===2)?{lat:l.toCoord[0],lon:l.toCoord[1]}:rtResolve(l.to,l.region,cfg);
+      if(l.type==='port'){try{var PG=window.TerminusRouteGeo,pk=PG&&PG.canonPortKey?PG.canonPortKey(route.port||''):'',ps=pk&&PG.PORT_SIDES?PG.PORT_SIDES[pk]:null;if(ps){var s0=isReturn?ps.hk:ps.sz,s1=isReturn?ps.sz:ps.hk;a={lat:s0[0],lon:s0[1]};b={lat:s1[0],lon:s1[1]};}}catch(e){}}
       if(i===0&&first){a=first;}
       if(i===legs.length-1&&last){b=last;}
       return {leg:l,a:a,b:b};
@@ -20452,11 +21058,26 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       set('routeDist',dist.toFixed(1)+' km');set('routeSegs',segs+' 段');
       try { applyStaticI18n(); } catch (e) {}
       window.OmMap.drawRoute(geo);
-      RM.on=true;
+      RM.on=true; RM.route=route; RM.dir=dir;
+      // 步行道路图后台加载完成后原地刷新步行折线与里程统计，保持用户当前缩放/平移视野不变
+      try {
+        if(window.TerminusRouteGeo&&window.TerminusRouteGeo.preloadWalkGeometry){
+          window.TerminusRouteGeo.preloadWalkGeometry(function(){
+            try {
+              if(!RM.on||!RM.route)return;
+              var g2=buildRouteGeometry(RM.route,rmCfg(),RM.dir||'outbound');
+              if(g2.length&&window.OmMap)window.OmMap.drawRoute(g2,true);
+              var d2=0;g2.forEach(function(l){for(var i=1;i<l.pts.length;i++)d2+=rtHaversine(l.pts[i-1],l.pts[i]);});
+              set('routeDist',d2.toFixed(1)+' km');
+            } catch(e){}
+          });
+        }
+      } catch(e){}
       return true;
     },
     exit:function(){
       if(!RM.on)return;
+      RM.route=null;RM.dir=null;
       window.OmMap.clearRoute();
       if(window.OmMap&&window.OmMap.setPlanMode)window.OmMap.setPlanMode(false);
       if(RM.back&&RM.back.parentNode)RM.back.parentNode.removeChild(RM.back);
@@ -21278,7 +21899,6 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
      - view-mo-fare:     车费计算器 (LRT official station-count fare inquiry + bus flat-fare reference)
      Only bus detail live arrivals make network requests (DSAT routestation/bus: direct first, then CORS proxy race). */
 
-  var MLM_URL = 'https://www.mlm.com.mo/sc/route.html';
   var DSAT_LIVE_API = 'https://bis.dsat.gov.mo/macauweb/routestation/bus';
   var MACAU_ROUTES_URL = 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/macau-routes.json';
   function macauRoutesPrimaryUrl() {
@@ -22605,7 +23225,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     }
     if (!r || !(r.dirs || []).length) return false;
     var dirs = r.dirs;
-    var chosen = null, chosenFromIdx = -1, chosenToIdx = -1;
+    var chosen = null, chosenFromIdx = -1;
     for (var j = 0; j < dirs.length; j++) {
       var sts = dirs[j].stops || [];
       var fi = -1, ti = -1;
@@ -22613,8 +23233,8 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         if (fi < 0 && busStopNameMatches(sts[k], fromName)) fi = k;
         if (ti < 0 && busStopNameMatches(sts[k], toName)) ti = k;
       }
-      if (!chosen && fi >= 0) { chosen = dirs[j]; chosenFromIdx = fi; chosenToIdx = ti; }
-      if (fi >= 0 && ti >= 0) { chosen = dirs[j]; chosenFromIdx = fi; chosenToIdx = ti; break; }
+      if (!chosen && fi >= 0) { chosen = dirs[j]; chosenFromIdx = fi; }
+      if (fi >= 0 && ti >= 0) { chosen = dirs[j]; chosenFromIdx = fi; break; }
     }
     if (!chosen) {
       chosen = dirs[0];
@@ -24779,19 +25399,610 @@ window.FerryTimetable = (() => {
     }
     var names = arr.map(function (s) { return toSimp(s).replace(/\s+/g, ''); });
     var f = toSimp(sub.from).replace(/\s+/g, ''), t = toSimp(sub.to).replace(/\s+/g, '');
-    var ai = names.indexOf(f), bi = names.indexOf(t);
-    if (ai < 0 || bi < 0 || ai === bi) return null;
-    var pts = [], step = ai < bi ? 1 : -1;
-    for (var j = ai; j !== bi; j += step) {
-      var p = coSimp[names[j]];
+    if (names.indexOf(f) < 0 || names.indexOf(t) < 0 || f === t) return null;
+    // 分叉线处理：东铁线（上水→罗湖/落马洲两终点并列在数组尾部）、将军澳线（将军澳→宝琳/康城）
+    // 线性 indexOf 切片会误穿另一支线终点或漏掉分岔站，这里按真实分岔拓扑显式拼站名序列。
+    var ai0 = names.indexOf(f), bi0 = names.indexOf(t), seqNames = [];
+    for (var si = ai0, stp = ai0 < bi0 ? 1 : -1; si !== bi0; si += stp) seqNames.push(names[si]);
+    seqNames.push(names[bi0]);
+    if (r === 'hk' && (line.indexOf('东铁') >= 0 || line.indexOf('東鐵') >= 0)) {
+      var mainEal = names.filter(function (n) { return n !== '罗湖' && n !== '落马洲' && n !== '马场'; });
+      if (f === '马场') mainEal.splice(mainEal.indexOf('火炭') + 1, 0, '马场');
+      if (t === '马场') mainEal.splice(mainEal.indexOf('火炭') + 1, 0, '马场');
+      var branchLists = [mainEal, ['上水', '罗湖'], ['上水', '落马洲']];
+      seqNames = branchRouteNames(branchLists, '上水', f, t) || names;
+    } else if (r === 'hk' && (line.indexOf('将军澳') >= 0 || line.indexOf('將軍澳') >= 0)) {
+      var jIdx = names.indexOf('将军澳');
+      if (jIdx >= 0) {
+        var mainTko = names.slice(0, jIdx + 1);
+        var tkoLists = [mainTko, ['将军澳', '坑口', '宝琳'], ['将军澳', '康城']];
+        seqNames = branchRouteNames(tkoLists, '将军澳', f, t) || names;
+      }
+    }
+    var pts = [];
+    for (var j = 0; j < seqNames.length; j++) {
+      var p = coSimp[seqNames[j]];
       if (p) pushPointUnique(pts, p);
     }
-    var endP = coSimp[names[bi]];
-    if (endP) pushPointUnique(pts, endP);
     return pts.length >= 2 ? pts : null;
   }
 
+  function branchRouteNames(lists, junction, from, to) {
+    function sliceL(list, a, b) {
+      var i = list.indexOf(a), j = list.indexOf(b);
+      if (i < 0 || j < 0) return null;
+      var st = i < j ? 1 : -1, out = [];
+      for (var k = i; k !== j; k += st) out.push(list[k]);
+      out.push(list[j]);
+      return out;
+    }
+    for (var i = 0; i < lists.length; i++) {
+      if (lists[i].indexOf(from) >= 0 && lists[i].indexOf(to) >= 0) return sliceL(lists[i], from, to);
+    }
+    for (var a = 0; a < lists.length; a++) for (var b = 0; b < lists.length; b++) {
+      if (a === b) continue;
+      var sa = sliceL(lists[a], from, junction), sb = sliceL(lists[b], junction, to);
+      if (sa && sb) return sa.concat(sb.slice(1));
+    }
+    return null;
+  }
+
   function isLrtSubLine(line) { return isLrtLine(line); }
+
+  /* ---------------- 轨道真实几何吸附与折线里程投影（纯函数 + 惰性缓存，失败自动回退） ----------------
+   * 数据来自离线矢量包提取的 z15 城市轨道折线（data/rail-geometry.json → railGeometry.polys 扁平数组）。
+   * 只用于把 Dijkstra 排出的站点序列贴到真实轨道几何上：不参与、也不改变线路寻路与票价逻辑。 */
+  var RAIL_FLAT_REF = null, RAIL_LINES_CACHE = null, RAIL_GRAPH_CACHE = null;
+
+  function railPolylines() {
+    var rg = (dd() && dd().railGeometry) || null;
+    if (!rg || !Array.isArray(rg.polys) || !rg.polys.length) return null;
+    if (RAIL_LINES_CACHE && RAIL_FLAT_REF === rg.polys) return RAIL_LINES_CACHE;
+    var lines = [];
+    for (var i = 0; i < rg.polys.length; i++) {
+      var flat = rg.polys[i];
+      if (!Array.isArray(flat) || flat.length < 4) continue;
+      var pts = [];
+      for (var j = 0; j + 1 < flat.length; j += 2) {
+        if (isFinite(flat[j]) && isFinite(flat[j + 1])) pts.push([flat[j], flat[j + 1]]);
+      }
+      if (pts.length >= 2) lines.push(pts);
+    }
+    RAIL_FLAT_REF = rg.polys;
+    RAIL_LINES_CACHE = lines.length ? lines : null;
+    RAIL_GRAPH_CACHE = null;
+    return RAIL_LINES_CACHE;
+  }
+
+  /* 局部平面米制投影：返回沿线参数 t（0..1）、垂距 d（米）与投影点经纬 q */
+  function projectOnSegLocal(p, a, b) {
+    var rad = Math.PI / 180, cosLat = Math.cos(a[0] * rad);
+    var bx = (b[1] - a[1]) * cosLat * 111320, by = (b[0] - a[0]) * 110540;
+    var px = (p[1] - a[1]) * cosLat * 111320, py = (p[0] - a[0]) * 110540;
+    var l2 = bx * bx + by * by;
+    var t = l2 > 1e-6 ? (px * bx + py * by) / l2 : 0;
+    t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    var q = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    return { t: t, d: haversineM(p, q), q: q };
+  }
+
+  function polylineLengthM(pts) {
+    if (!Array.isArray(pts) || pts.length < 2) return 0;
+    var total = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var d = haversineM(pts[i - 1], pts[i]);
+      if (isFinite(d)) total += d;
+    }
+    return total;
+  }
+
+  /* 投影点 p 到折线，返回 { ratio: 沿折线里程占比 0..1, offM: 垂距米数, totalM: 折线总长, alongM: 已走里程 } */
+  function projectOnPolylineM(p, pts) {
+    var total = 0, i, segLens = [];
+    if (!Array.isArray(pts) || pts.length < 2 || !p) return { ratio: 0, offM: Infinity, totalM: 0, alongM: 0 };
+    for (i = 1; i < pts.length; i++) { var l = haversineM(pts[i - 1], pts[i]); segLens.push(isFinite(l) ? l : 0); total += segLens[i - 1]; }
+    if (total < 1) return { ratio: 0, offM: Infinity, totalM: total, alongM: 0 };
+    var bestOff = Infinity, bestAlong = 0, cum = 0;
+    for (i = 1; i < pts.length; i++) {
+      var sl = segLens[i - 1];
+      if (sl > 0.05) {
+        var r = projectOnSegLocal(p, pts[i - 1], pts[i]);
+        if (r.d < bestOff) { bestOff = r.d; bestAlong = cum + sl * r.t; }
+      }
+      cum += sl;
+    }
+    if (!isFinite(bestOff)) return { ratio: 0, offM: Infinity, totalM: total, alongM: 0 };
+    return { ratio: Math.max(0, Math.min(1, bestAlong / total)), offM: bestOff, totalM: total, alongM: bestAlong };
+  }
+
+  /* 用 CSR（紧凑数组）构建局部轨道图，避免数万对象的开销；跨瓦片重叠边通过 T 型投影切分与近端桥接连通。 */
+  function buildRailGraph(lines) {
+    if (RAIL_GRAPH_CACHE && RAIL_GRAPH_CACHE.lines === lines) return RAIL_GRAPH_CACHE;
+    var rawPts = [], keyMap = new Map(), rawPoly = [];
+    function nodeAt(p, polyIdx) {
+      var k = Math.round(p[0] * 40000) + '_' + Math.round(p[1] * 40000);
+      var id = keyMap.get(k);
+      if (id === undefined) { id = rawPts.length; keyMap.set(k, id); rawPts.push([p[0], p[1]]); rawPoly.push(polyIdx === undefined ? -1 : polyIdx); }
+      else if (polyIdx !== undefined && rawPoly[id] < 0) rawPoly[id] = polyIdx;
+      return id;
+    }
+    var eu = [], ev = [], ew = [], euPoly = [], endDirs = new Map();
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      if (line.length >= 2) {
+        for (var ep = 0; ep < 2; ep++) {
+          var eiP = ep === 0 ? line[0] : line[line.length - 1], eiN = ep === 0 ? line[1] : line[line.length - 2];
+          var eid = nodeAt(eiP, li);
+          var odx = (eiP[1] - eiN[1]) * Math.cos(eiP[0] * Math.PI / 180), ody = eiP[0] - eiN[0], odl = Math.sqrt(odx * odx + ody * ody) || 1;
+          if (!endDirs.has(eid)) endDirs.set(eid, [odx / odl, ody / odl]);
+        }
+      }
+      for (var i = 1; i < line.length; i++) {
+        var a = line[i - 1], b = line[i];
+        var u = nodeAt(a, li), v = nodeAt(b, li);
+        if (u === v) continue;
+        var w = haversineM(a, b);
+        if (w < 0.5 || w > 5000) continue;
+        eu.push(u); ev.push(v); ew.push(w); euPoly.push(li);
+      }
+    }
+    // 边空间网格（约 65m 一格）
+    var ECELL = 0.0006, eGrid = new Map();
+    function ek(x, y) { return x + ',' + y; }
+    for (var ei = 0; ei < eu.length; ei++) {
+      var pa = rawPts[eu[ei]], pb = rawPts[ev[ei]];
+      var x0 = Math.floor(Math.min(pa[0], pb[0]) / ECELL), x1 = Math.floor(Math.max(pa[0], pb[0]) / ECELL);
+      var y0 = Math.floor(Math.min(pa[1], pb[1]) / ECELL), y1 = Math.floor(Math.max(pa[1], pb[1]) / ECELL);
+      for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) {
+        var k = ek(gx, gy), arr = eGrid.get(k);
+        if (!arr) { arr = []; eGrid.set(k, arr); }
+        arr.push(ei);
+      }
+    }
+    function nearbyEdges(p) {
+      var gx = Math.floor(p[0] / ECELL), gy = Math.floor(p[1] / ECELL), set = new Set();
+      for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+        var arr = eGrid.get(ek(gx + dx, gy + dy));
+        if (arr) for (var q = 0; q < arr.length; q++) set.add(arr[q]);
+      }
+      return set;
+    }
+    var splitPts = eu.map(function () { return []; });
+    for (var ni = 0; ni < rawPts.length; ni++) {
+      var np = rawPts[ni], near = nearbyEdges(np);
+      near.forEach(function (ei2) {
+        if (ni === eu[ei2] || ni === ev[ei2]) return;
+        var r = projectOnSegLocal(np, rawPts[eu[ei2]], rawPts[ev[ei2]]);
+        if (r.d < 18 && r.t > 0.03 && r.t < 0.97) splitPts[ei2].push({ src: ni, t: r.t, q: r.q, d: r.d });
+      });
+    }
+
+    // 构建临时节点坐标数组与无向边表，再压缩为 CSR
+    var coords = rawPts.map(function (p) { return [p[0], p[1]]; }), nodePoly = rawPoly.slice();
+    var cu = [], cv = [], cw = [];
+    function addE(u, v, w) { if (u !== v && w >= 0) { cu.push(u); cv.push(v); cw.push(w); } }
+    for (var ei3 = 0; ei3 < eu.length; ei3++) {
+      var sp = splitPts[ei3], eu0 = eu[ei3], ev0 = ev[ei3], ew0 = ew[ei3];
+      if (!sp.length) { addE(eu0, ev0, ew0); continue; }
+      sp.sort(function (a, b) { return a.t - b.t; });
+      var chain = [{ id: eu0, t: 0 }], lastT = 0;
+      for (var si = 0; si < sp.length; si++) {
+        var s = sp[si];
+        if ((s.t - lastT) * ew0 < 8) continue;
+        var nid = coords.length; coords.push([s.q[0], s.q[1]]); nodePoly.push(euPoly[ei3]);
+        addE(s.src, nid, Math.max(2, s.d));
+        chain.push({ id: nid, t: s.t });
+        lastT = s.t;
+      }
+      chain.push({ id: ev0, t: 1 });
+      for (var ci = 1; ci < chain.length; ci++) addE(chain[ci - 1].id, chain[ci].id, Math.max(0.5, ew0 * (chain[ci].t - chain[ci - 1].t)));
+    }
+    // 近端桥接：针对轨道折线的真实首末死端点（endDirs），65m 以内跨接跨瓦片间隙，方向对齐防误连同向并行轨
+    var NCELL = 0.0008, nGrid = new Map();
+    var endList = Array.from(endDirs.keys());
+    for (var ni2 = 0; ni2 < coords.length; ni2++) {
+      var k2 = Math.floor(coords[ni2][0] / NCELL) + ',' + Math.floor(coords[ni2][1] / NCELL);
+      if (!nGrid.has(k2)) nGrid.set(k2, []);
+      nGrid.get(k2).push(ni2);
+    }
+    for (var ni3 = 0; ni3 < endList.length; ni3++) {
+      var uId = endList[ni3], p3 = coords[uId];
+      if (!p3) continue;
+      var gx3 = Math.floor(p3[0] / NCELL), gy3 = Math.floor(p3[1] / NCELL), odU = endDirs.get(uId);
+      for (var dx3 = -1; dx3 <= 1; dx3++) for (var dy3 = -1; dy3 <= 1; dy3++) {
+        var l3 = nGrid.get((gx3 + dx3) + ',' + (gy3 + dy3));
+        if (!l3) continue;
+        for (var z3 = 0; z3 < l3.length; z3++) {
+          var j3 = l3[z3];
+          if (j3 <= uId || !endDirs.has(j3)) continue;
+          var q3 = coords[j3];
+          if (Math.abs(q3[0] - p3[0]) > 0.0007 || Math.abs(q3[1] - p3[1]) > 0.0007) continue;
+          var d3 = haversineM(p3, q3);
+          if (d3 <= 2 || d3 >= 65) continue;
+          var wx = (q3[1] - p3[1]) * Math.cos(p3[0] * Math.PI / 180), wy = q3[0] - p3[0], wl = Math.sqrt(wx * wx + wy * wy) || 1;
+          var ux = wx / wl, uy = wy / wl;
+          var odV = endDirs.get(j3);
+          var alignU = odU ? (odU[0] * ux + odU[1] * uy) : 1;
+          var alignV = odV ? (-odV[0] * ux - odV[1] * uy) : 1;
+          if (Math.max(alignU, alignV) < 0.45) continue;
+          addE(uId, j3, d3 * 1.15);
+        }
+      }
+    }
+
+    // 转 CSR
+    var nCount = coords.length;
+    var offsets = new Uint32Array(nCount + 1);
+    for (var u1 = 0; u1 < cu.length; u1++) { offsets[cu[u1] + 1]++; offsets[cv[u1] + 1]++; }
+    for (var i2 = 1; i2 <= nCount; i2++) offsets[i2] += offsets[i2 - 1];
+    var cursor = new Uint32Array(offsets.subarray(0, nCount));
+    var adjTo = new Int32Array(offsets[nCount]), adjW = new Float32Array(offsets[nCount]);
+    for (var u2 = 0; u2 < cu.length; u2++) {
+      var a1 = cu[u2], b1 = cv[u2], w1 = cw[u2];
+      adjTo[cursor[a1]] = b1; adjW[cursor[a1]] = w1; cursor[a1]++;
+      adjTo[cursor[b1]] = a1; adjW[cursor[b1]] = w1; cursor[b1]++;
+    }
+    var lats = new Float64Array(nCount), lons = new Float64Array(nCount);
+    for (var c1 = 0; c1 < nCount; c1++) { lats[c1] = coords[c1][0]; lons[c1] = coords[c1][1]; }
+
+    // 节点空间网格（约 330m 一格，查询时查 5x5 邻域覆盖 650m）
+    var GC = 0.003, nodeGrid = new Map();
+    for (var g1 = 0; g1 < nCount; g1++) {
+      var gk = Math.floor(lats[g1] / GC) + ',' + Math.floor(lons[g1] / GC);
+      var ga = nodeGrid.get(gk);
+      if (!ga) { ga = []; nodeGrid.set(gk, ga); }
+      ga.push(g1);
+    }
+    RAIL_GRAPH_CACHE = { lines: lines, nCount: nCount, offsets: offsets, adjTo: adjTo, adjW: adjW, lats: lats, lons: lons, nodeGrid: nodeGrid, GC: GC, nodePoly: nodePoly };
+    return RAIL_GRAPH_CACHE;
+  }
+
+  /* 二叉堆 Dijkstra（多源起步、目标集合命中即停，有里程上限 maxD） */
+  function dijkstraLocalRail(g, starts, targetSet, maxD) {
+    var dist = new Float64Array(g.nCount); dist.fill(Infinity);
+    var prev = new Int32Array(g.nCount); prev.fill(-1);
+    var hD = [], hU = [];
+    function push(d, u) {
+      var i = hD.length; hD.push(d); hU.push(u);
+      while (i > 0) { var p = (i - 1) >> 1; if (hD[p] <= d) break; hD[i] = hD[p]; hU[i] = hU[p]; i = p; }
+      hD[i] = d; hU[i] = u;
+    }
+    function popItem() {
+      var topD = hD[0], topU = hU[0], ld = hD.pop(), lu = hU.pop();
+      var n = hD.length;
+      if (n > 0) {
+        var i = 0;
+        while (true) {
+          var l = i * 2 + 1, r = l + 1, m = i, minD = ld;
+          if (l < n && hD[l] < minD) { m = l; minD = hD[l]; }
+          if (r < n && hD[r] < minD) { m = r; }
+          if (m === i) break;
+          hD[i] = hD[m]; hU[i] = hU[m]; i = m;
+        }
+        hD[i] = ld; hU[i] = lu;
+      }
+      return [topD, topU];
+    }
+    for (var i = 0; i < starts.length; i++) {
+      var s = starts[i];
+      if (s.d < dist[s.id]) { dist[s.id] = s.d; push(s.d, s.id); }
+    }
+    var hit = -1;
+    while (hD.length) {
+      var item = popItem(), u = item[1], d = item[0];
+      if (d > dist[u] + 1e-6) continue;
+      if (d > maxD) break;
+      if (targetSet.has(u)) { hit = u; break; }
+      for (var e = g.offsets[u], eEnd = g.offsets[u + 1]; e < eEnd; e++) {
+        var v = g.adjTo[e], nd = d + g.adjW[e];
+        if (nd > maxD || nd >= dist[v] - 1e-6) continue;
+        dist[v] = nd; prev[v] = u; push(nd, v);
+      }
+    }
+    if (hit < 0) return null;
+    var out = [], cur = hit, guard = 0;
+    while (cur >= 0 && guard++ < 20000) { out.push([g.lats[cur], g.lons[cur]]); cur = prev[cur]; }
+    out.reverse();
+    return out;
+  }
+
+  function nearRailNodes(g, P, maxD) {
+    var gx = Math.floor(P[0] / g.GC), gy = Math.floor(P[1] / g.GC), arr = [];
+    for (var dx = -3; dx <= 3; dx++) for (var dy = -3; dy <= 3; dy++) {
+      var l = g.nodeGrid.get((gx + dx) + ',' + (gy + dy));
+      if (!l) continue;
+      for (var i = 0; i < l.length; i++) {
+        var id = l[i], d = haversineM(P, [g.lats[id], g.lons[id]]);
+        if (d <= maxD) arr.push({ id: id, d: d, poly: g.nodePoly ? g.nodePoly[id] : -1 });
+      }
+    }
+    arr.sort(function (a, b) { return a.d - b.d; });
+    // 按所属轨道折线去重挑选（每条折线最多取 2 个最近节点），避免最近 6 个节点全落在同一条交叉线/并行轨上
+    var out = [], perPoly = new Map();
+    for (var k = 0; k < arr.length && out.length < 16; k++) {
+      var c = arr[k], cnt = perPoly.get(c.poly) || 0;
+      if (c.poly >= 0 && cnt >= 2) continue;
+      perPoly.set(c.poly, cnt + 1);
+      out.push({ id: c.id, d: c.d });
+    }
+    return out.length ? out : arr.slice(0, 6).map(function (x) { return { id: x.id, d: x.d }; });
+  }
+
+  /* 去掉吸附路径的折返毛刺（内夹角 <60° 的折返尖刺且多余里程 >150m） */
+  function pruneSpurPoints(pts) {
+    if (!Array.isArray(pts) || pts.length < 3) return pts;
+    var cur = pts.slice(), changed = true, rounds = 0;
+    while (changed && rounds++ < 5) {
+      changed = false;
+      for (var i = 1; i < cur.length - 1; i++) {
+        var a = cur[i - 1], b = cur[i], c = cur[i + 1];
+        var dab = haversineM(a, b), dbc = haversineM(b, c), dac = haversineM(a, c);
+        if (dab + dbc - dac <= 150 || dab < 1 || dbc < 1) continue;
+        var cosA = Math.max(-1, Math.min(1, (dab * dab + dbc * dbc - dac * dac) / (2 * dab * dbc)));
+        if (cosA > 0.5) { cur.splice(i, 1); changed = true; i--; }
+      }
+    }
+    return cur;
+  }
+
+  /* 把有序站点锚点序列 seq（[[lat,lon],...]）贴到真实轨道几何上。
+     任意一站间段吸附失败、超界或长度不合理时仅该段回退直线连接，保证返回结果永远是 >=2 点的合法折线。 */
+  function snapPolylineToRail(seq, polysOpt) {
+    if (!Array.isArray(seq) || seq.length < 2) return seq || null;
+    var lines = polysOpt || railPolylines();
+    if (!lines || !lines.length) return seq.map(function (p) { return [p[0], p[1]]; });
+    var g = buildRailGraph(lines);
+    var out = [];
+    for (var k = 0; k < seq.length - 1; k++) {
+      var A = seq[k], B = seq[k + 1];
+      var straight = haversineM(A, B);
+      var hop = [A, B];
+      if (isFinite(straight) && straight >= 80 && straight <= 25000) {
+        var ns = nearRailNodes(g, A, 650), nt = nearRailNodes(g, B, 650);
+        if (ns.length && nt.length) {
+          var tSet = new Set();
+          for (var ti = 0; ti < nt.length; ti++) tSet.add(nt[ti].id);
+          var starts = ns.map(function (s) { return { id: s.id, d: s.d * 1.3 }; });
+          var raw = dijkstraLocalRail(g, starts, tSet, straight * 2.8 + 800);
+          if (raw && raw.length) {
+            var pts = [A].concat(raw, [B]), cand = [];
+            for (var pi = 0; pi < pts.length; pi++) {
+              if (!cand.length || haversineM(cand[cand.length - 1], pts[pi]) > 6) cand.push(pts[pi]);
+            }
+            cand = pruneSpurPoints(cand);
+            var len = polylineLengthM(cand);
+            if (len >= straight * 0.8 && len <= straight * 2.4 + 300) hop = cand;
+          }
+        }
+      }
+      for (var q = 0; q < hop.length; q++) {
+        if (!out.length || haversineM(out[out.length - 1], hop[q]) > 5) out.push(hop[q]);
+      }
+    }
+    out = pruneSpurPoints(out);
+    return out.length >= 2 ? out : seq.map(function (p) { return [p[0], p[1]]; });
+  }
+
+  /* ==================== 步行贴真实道路（按需懒加载离线预建图 walk-graph.bin） ====================
+     图文件不进首屏 all-data.js；首次需要时 fetch 本地/同源 6.2MB 紧凑二进制并解码 TypedArray。
+     未加载完成、超界、绕行不合理时一律回退原折线/直线，不影响 geoSig 与保底时间模型。 */
+  var walkState = { loading: false, ready: false, lastTry: 0, cbs: [], data: null, grid: null };
+  var WALK_CELL = 0.002; // 约 200m 空间网格（仅收录主网分量节点）
+
+  function decodeWalkGraph(ab) {
+    if (!ab || ab.byteLength < 20) return null;
+    var bytes = new Uint8Array(ab), dv = new DataView(ab);
+    if (bytes[0] !== 84 || bytes[1] !== 87 || bytes[2] !== 71 || bytes[3] !== 50) return null; // 'TWG2'
+    var N = dv.getUint32(4, true), M = dv.getUint32(8, true);
+    if (!N || !M || N > 2000000 || M > 8000000) return null;
+    var pos = 20;
+    var deg = new Uint8Array(ab, pos, N); pos += N;
+    var major = new Uint8Array(ab, pos, N); pos += N;
+    if (pos >= ab.byteLength) return null;
+    function readV() {
+      var v = 0, s = 0, b;
+      do {
+        if (pos >= ab.byteLength || s > 28) throw new Error('walk-graph varint eof');
+        b = bytes[pos++]; v |= (b & 127) << s; s += 7;
+      } while (b & 128);
+      return v >>> 0;
+    }
+    var coords = new Int32Array(2 * N);
+    for (var i = 0; i < 2 * N; i++) { var z = readV(); coords[i] = (z & 1) ? -((z + 1) >> 1) : (z >> 1); }
+    var offs = new Uint32Array(N + 1);
+    for (var u = 0; u < N; u++) offs[u + 1] = offs[u] + deg[u];
+    if (offs[N] !== M) return null;
+    var nbs = new Uint32Array(M), ws = new Uint16Array(M);
+    for (var u2 = 0; u2 < N; u2++) {
+      for (var e = offs[u2], end = offs[u2 + 1]; e < end; e++) {
+        var zz = readV(), delta = (zz & 1) ? -((zz + 1) >> 1) : (zz >> 1);
+        var nb = u2 + delta;
+        if (nb < 0 || nb >= N) return null;
+        nbs[e] = nb;
+      }
+    }
+    for (var w = 0; w < M; w++) ws[w] = readV();
+    if (pos !== ab.byteLength) return null;
+    return { N: N, M: M, coords: coords, offs: offs, nbs: nbs, ws: ws, major: major };
+  }
+
+  function buildWalkSpatialGrid(d) {
+    var gm = new Map(), c = d.coords;
+    for (var i = 0; i < d.N; i++) {
+      if (!d.major[i]) continue;
+      var k = Math.floor(c[2 * i] / 1e5 / WALK_CELL) + ',' + Math.floor(c[2 * i + 1] / 1e5 / WALK_CELL);
+      var a = gm.get(k);
+      if (!a) { a = []; gm.set(k, a); }
+      a.push(i);
+    }
+    return gm;
+  }
+
+  /* 候选接入点：限定主网分量节点、彼此至少间隔 20m，避免全挤进同一小碎块或同一节点簇 */
+  function nearWalkNodes(la, lon, maxD, limit) {
+    var st = walkState;
+    if (!st.ready || !st.grid) return [];
+    var gx = Math.floor(la / WALK_CELL), gy = Math.floor(lon / WALK_CELL);
+    var rad = Math.ceil(maxD / (111320 * WALK_CELL)), out = [];
+    for (var dx = -rad; dx <= rad; dx++) for (var dy = -rad; dy <= rad; dy++) {
+      var arr = st.grid.get((gx + dx) + ',' + (gy + dy));
+      if (!arr) continue;
+      for (var q = 0; q < arr.length; q++) {
+        var id = arr[q], c = st.data.coords;
+        var dla = (c[2 * id] / 1e5 - la) * 111320, dlo = (c[2 * id + 1] / 1e5 - lon) * 111320 * 0.92;
+        var dist = Math.sqrt(dla * dla + dlo * dlo);
+        if (dist <= maxD) out.push({ id: id, d: dist });
+      }
+    }
+    out.sort(function (a, b) { return a.d - b.d; });
+    var picked = [], max = limit || 10;
+    for (var p = 0; p < out.length && picked.length < max; p++) {
+      var cand = out[p], ok = true, cc = st.data.coords;
+      for (var j = 0; j < picked.length; j++) {
+        var pid = picked[j].id;
+        var sep = Math.sqrt(Math.pow((cc[2 * cand.id] - cc[2 * pid]) / 1e5 * 111320, 2) + Math.pow((cc[2 * cand.id + 1] - cc[2 * pid + 1]) / 1e5 * 92000, 2));
+        if (sep < 20) { ok = false; break; }
+      }
+      if (ok) picked.push(cand);
+    }
+    return picked;
+  }
+
+  var _wdist = null, _wprev = null, _wdone = null, _wstamp = null, _wRun = 0;
+
+  /* 多源 Dijkstra：起点带接入步行代价，终点附带离网步行代价，最佳总代价收敛即停。
+     返回节点下标链（含终点图节点、不含 A/B），找不到返回 null。 */
+  function dijkstraWalk(starts, tMap, maxD) {
+    var st = walkState.data, N = st.N;
+    if (!_wdist || _wdist.length !== N) {
+      _wdist = new Float64Array(N); _wprev = new Int32Array(N); _wdone = new Uint32Array(N); _wstamp = new Uint32Array(N);
+      _wRun = 0;
+    }
+    _wRun++;
+    var hd = [], hn = [];
+    function push(dd, nn) {
+      var i = hd.length; hd.push(dd); hn.push(nn);
+      while (i > 0) { var p = (i - 1) >> 1; if (hd[p] <= dd) break; hd[i] = hd[p]; hn[i] = hn[p]; i = p; }
+      hd[i] = dd; hn[i] = nn;
+    }
+    function pop() {
+      var td = hd[0], tn = hn[0], ld = hd.pop(), ln = hn.pop();
+      if (hd.length) {
+        hd[0] = ld; hn[0] = ln;
+        var i = 0, len = hd.length;
+        for (;;) {
+          var l = 2 * i + 1, r = l + 1, s = i;
+          if (l < len && hd[l] < hd[s]) s = l;
+          if (r < len && hd[r] < hd[s]) s = r;
+          if (s === i) break;
+          var x = hd[s], y = hn[s]; hd[s] = hd[i]; hn[s] = hn[i]; hd[i] = x; hn[i] = y; i = s;
+        }
+      }
+      return [td, tn];
+    }
+    for (var s = 0; s < starts.length; s++) {
+      var id = starts[s].id, d0 = starts[s].d;
+      if (d0 > maxD) continue;
+      _wstamp[id] = _wRun; _wdist[id] = d0; _wprev[id] = -1; push(d0, id);
+    }
+    var bestTot = Infinity, bestU = -1, offs = st.offs, nbs = st.nbs, ws = st.ws;
+    var iter = 0, maxIter = 180000;
+    while (hd.length && iter++ < maxIter) {
+      var pair = pop(), d = pair[0], u = pair[1];
+      if (d >= bestTot || d > maxD) break;
+      if (_wdone[u] === _wRun) continue;
+      _wdone[u] = _wRun;
+      if (tMap.has(u)) {
+        var tot = d + tMap.get(u);
+        if (tot < bestTot) { bestTot = tot; bestU = u; }
+      }
+      for (var e = offs[u], end = offs[u + 1]; e < end; e++) {
+        var v = nbs[e], nd = d + ws[e];
+        if (nd > maxD || nd >= bestTot) continue;
+        if (_wstamp[v] !== _wRun || nd < _wdist[v]) { _wstamp[v] = _wRun; _wdist[v] = nd; _wprev[v] = u; push(nd, v); }
+      }
+    }
+    if (bestU < 0) return null;
+    var chain = [], cur = bestU, guard = 0;
+    while (cur >= 0 && guard++ < 50000) { chain.push(cur); cur = _wprev[cur]; }
+    chain.reverse();
+    return chain.length ? chain : null;
+  }
+
+  function tryWalkPairRoad(A, B, straight, factor, extra) {
+    var starts = nearWalkNodes(A[0], A[1], 280, 10), tArr = nearWalkNodes(B[0], B[1], 280, 10);
+    if (!starts.length || !tArr.length) {
+      starts = nearWalkNodes(A[0], A[1], 450, 10); tArr = nearWalkNodes(B[0], B[1], 450, 10);
+    }
+    if (!starts.length || !tArr.length) return null;
+    var tMap = new Map();
+    for (var i = 0; i < tArr.length; i++) tMap.set(tArr[i].id, tArr[i].d);
+    var chain = dijkstraWalk(starts, tMap, straight * factor + extra);
+    if (!chain || !chain.length) return null;
+    var c = walkState.data.coords, raw = [A];
+    for (var k = 0; k < chain.length; k++) raw.push([c[2 * chain[k]] / 1e5, c[2 * chain[k] + 1] / 1e5]);
+    raw.push(B);
+    var cand = [];
+    for (var p = 0; p < raw.length; p++) {
+      if (!cand.length || haversineM(cand[cand.length - 1], raw[p]) > 5) cand.push(raw[p]);
+    }
+    cand = pruneSpurPoints(cand);
+    var len = polylineLengthM(cand);
+    if (len < straight * 0.8 || len > straight * 2.25 + 260) return null;
+    return cand;
+  }
+
+  function snapPolylineToRoad(seq) {
+    if (!Array.isArray(seq) || seq.length < 2) return seq || null;
+    if (!walkState.ready) return seq.map(function (p) { return [p[0], p[1]]; });
+    var out = [];
+    for (var k = 0; k < seq.length - 1; k++) {
+      var A = seq[k], B = seq[k + 1];
+      var straight = haversineM(A, B), hop = null;
+      if (isFinite(straight) && straight >= 45 && straight <= 7000) {
+        try {
+          hop = tryWalkPairRoad(A, B, straight, 1.8, 200) || tryWalkPairRoad(A, B, straight, 2.2, 450);
+        } catch (e) { hop = null; }
+      }
+      if (!hop) hop = [A, B];
+      for (var q = 0; q < hop.length; q++) {
+        if (!out.length || haversineM(out[out.length - 1], hop[q]) > 5) out.push(hop[q]);
+      }
+    }
+    return out.length >= 2 ? out : seq.map(function (p) { return [p[0], p[1]]; });
+  }
+
+  /* 触发后台加载：未就绪时登记一次性回调（加载成功后触发一次）；已就绪立即返回 true 且不调用 cb。 */
+  function preloadWalkGeometry(cb) {
+    if (walkState.ready) return true;
+    if (typeof cb === 'function') walkState.cbs.push(cb);
+    if (walkState.loading) return false;
+    var now = Date.now();
+    if (walkState.lastTry && now - walkState.lastTry < 60000) return false; // 失败冷却 60s 再重试
+    walkState.loading = true;
+    walkState.lastTry = now;
+    var done = function (ok) {
+      walkState.loading = false;
+      if (ok) walkState.ready = true;
+      var list = walkState.cbs.splice(0, walkState.cbs.length);
+      if (ok) {
+        for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
+      }
+    };
+    try {
+      fetch('data/walk-graph.bin', { cache: 'force-cache' }).then(function (r) {
+        if (!r || !r.ok) throw new Error('walk-graph http ' + (r && r.status));
+        return r.arrayBuffer();
+      }).then(function (ab) {
+        var data = decodeWalkGraph(ab);
+        if (!data) throw new Error('walk-graph decode failed');
+        walkState.data = data;
+        walkState.grid = buildWalkSpatialGrid(data);
+        done(true);
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+    return false;
+  }
 
   /* 与 reminder-engine.js normalizeLegs 同口径的合并（保留坐标与 sub 细节，保证段索引 1:1 对齐）。 */
   function groupLegs(rawLegs, opts) {
@@ -24959,19 +26170,19 @@ window.FerryTimetable = (() => {
 
       // 地铁/轻铁多段 sub：逐个子段解析坐标并拼中间站折线
       if ((it.mode === 'metro' || it.mode === 'lrt') && Array.isArray(it.sub) && it.sub.length) {
-        var wpts = [];
+        var wpts = [], anchors = [];
         it.sub.forEach(function (s) {
           if (s.kind === 'transfer') return;
           var sa = resolveCoord(s.from, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.fromCoord, allowFuzzy: false });
           var sb = resolveCoord(s.to, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.toCoord, allowFuzzy: false });
           var seg = railSegmentPoints(s, s.region || it.region);
-          if (seg && seg.length) seg.forEach(function (p) { pushPointUnique(wpts, p); });
-          else {
-            if (sa && sa.pair) pushPointUnique(wpts, sa.pair);
-            if (sb && sb.pair) pushPointUnique(wpts, sb.pair);
+          if (seg && seg.length >= 2) {
+            seg.forEach(function (p) { pushPointUnique(anchors, p); pushPointUnique(wpts, p); });
+          } else {
+            if (sa && sa.pair) { pushPointUnique(anchors, sa.pair); pushPointUnique(wpts, sa.pair); }
+            if (sb && sb.pair) { pushPointUnique(anchors, sb.pair); pushPointUnique(wpts, sb.pair); }
           }
         });
-        if (wpts.length >= 2) g.waypoints = wpts;
         var firstSub = it.sub.filter(function (s) { return s.kind !== 'transfer'; })[0];
         var lastSub = null;
         it.sub.forEach(function (s) { if (s.kind !== 'transfer') lastSub = s; });
@@ -24979,6 +26190,13 @@ window.FerryTimetable = (() => {
         var rb = lastSub ? resolveCoord(lastSub.to, lastSub.region || it.region, { mode: lastSub.kind, line: lastSub.line, explicit: lastSub.toCoord, allowFuzzy: false }) : null;
         if (ra) { g.fromCoord = ra.pair; g.fromSource = ra.source; }
         if (rb) { g.toCoord = rb.pair; g.toSource = rb.source; }
+        if (g.fromCoord && anchors.length >= 2) anchors[0] = g.fromCoord.slice();
+        if (g.toCoord && anchors.length >= 2) anchors[anchors.length - 1] = g.toCoord.slice();
+        if (anchors.length >= 2) {
+          g.waypoints = snapPolylineToRail(anchors);
+          if (!g.waypoints || g.waypoints.length < 2) g.waypoints = anchors;
+          g.railSnapped = g.waypoints.length > anchors.length + 4;
+        } else if (wpts.length >= 2) g.waypoints = wpts;
         results[i] = g;
         continue;
       }
@@ -25025,8 +26243,11 @@ window.FerryTimetable = (() => {
         var tb = resolveCoord(gm.to, gm.region, { mode: gm.mode, line: gm.line, anchor: nextAnchor || prevAnchor, maxAnchorKm: 15, allowFuzzy: true });
         if (tb) { gm.toCoord = tb.pair; gm.toSource = tb.source; }
       }
-      // 巴士段 waypoints 首末对齐最终端点
-      if (gm.mode === 'bus' && gm.fromCoord && gm.toCoord) {
+      // 巴士段 waypoints 首末对齐最终端点；步行段在道路图就绪后贴真实人行道/道路
+      if (gm.mode === 'walk' && gm.fromCoord && gm.toCoord && walkState.ready) {
+        gm.waypoints = snapPolylineToRoad([gm.fromCoord, gm.toCoord]);
+        gm.roadSnapped = !!(gm.waypoints && gm.waypoints.length > 2);
+      } else if (gm.mode === 'bus' && gm.fromCoord && gm.toCoord) {
         if (!gm.waypoints || gm.waypoints.length < 2) gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
         else { unshiftIfNeeded(gm.waypoints, gm.fromCoord); pushPointUnique(gm.waypoints, gm.toCoord); }
       } else if (!gm.waypoints && gm.fromCoord && gm.toCoord) {
@@ -25142,6 +26363,13 @@ window.FerryTimetable = (() => {
     attachCoordsToRawLegs: attachCoordsToRawLegs,
     geoSig: geoSig,
     haversineM: haversineM,
+    polylineLengthM: polylineLengthM,
+    projectOnPolylineM: projectOnPolylineM,
+    snapPolylineToRail: snapPolylineToRail,
+    railSegmentPoints: railSegmentPoints,
+    preloadWalkGeometry: preloadWalkGeometry,
+    isWalkGeoReady: function () { return walkState.ready; },
+    snapPolylineToRoad: snapPolylineToRoad,
     _clearCache: clearCaches
   });
 })();
@@ -25189,16 +26417,10 @@ function fmtHM(ms){
   return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
 function roundMin(v){ return Math.max(0, Math.round(v)); }
-function fmtMin(v){ return String(Math.round(v * 10) / 10); }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function normName(v){ return String(v == null ? '' : v).replace(/[\s（）()·\-—]/g, '').replace(/深圳灣/g,'深圳湾').replace(/口岸/g,'口岸'); }
 function isLrtLine(line){ return /^轻铁\s*/.test(String(line || '')); }
 function lrtCode(line){ const m = String(line || '').match(/(\d{3}[A-Z]?)/); return m ? m[1] : ''; }
-function modeLabelFor(mode, lang){
-  const map = { walk:['步行','Walk'], port:['口岸','Port'], bus:['巴士','Bus'], metro:['地铁','Metro'], lrt:['轻铁','Light Rail'] };
-  const x = map[mode] || [mode, mode];
-  return lang === 'en' ? x[1] : x[0];
-}
 function L(lang, zh, en){ return lang === 'en' ? en : zh; }
 
 /* ================= 线路数据与实时缓存 ================= */
@@ -25782,20 +27004,6 @@ function computeState(snap, now, ctx){
   };
 }
 
-function nextSourceMeta(nextLeg, nextPred, state, ctx){
-  const lang = ctx.lang || 'zh';
-  if (!nextLeg || !nextPred) return { cls: '', text: '' };
-  if (nextLeg.leg.mode === 'walk'){
-    const rain = nextPred.rain;
-    return rain ? { cls:'rain', text: L(lang, '雨中步速', 'Rain pace') } : { cls:'walk', text: L(lang, '步速估算', 'Pace est.') };
-  }
-  if (nextLeg.leg.mode === 'port'){
-    return { cls:'mixed', text: L(lang, '实时 + 估算', 'Live + est.') };
-  }
-  if (nextPred.source === 'live') return { cls:'live', text: L(lang, '实时班次', 'Live') };
-  return { cls:'estimate', text: L(lang, '预估', 'Est.') };
-}
-
 /* ================= 实时适配器 ================= */
 function parseWhen(raw){
   if (!raw) return NaN;
@@ -26230,7 +27438,6 @@ let snapshot = null;
 let currentTrip = null;
 let lastTrip = null;
 let lastState = null;
-let lastNext = null;
 // notice 专用的比较基线：非静默拍（及首拍建基线）才推进，避免 resume 6 秒静默期吞掉 estimate->live 等变化
 let noticeBaseNext = null;
 let noticeBaseState = null;
@@ -26239,8 +27446,6 @@ let silentUntil = 0;
 let busy = false;
 let pendingSync = false;
 let booted = false;
-let timer = null;
-let refreshTimer = null;
 let geoRouteLastSentSig = '';
 let lastGeoDrainAt = 0;
 let geoCache = null;
@@ -26371,6 +27576,16 @@ function computeGeoRouteForSnap(snap, trip){
 function syncGeoRouteDownlink(snap, trip, force){
   const b = window.TerminusNative;
   if (!b || typeof b.setRouteGeometry !== 'function') return false;
+  // 步行道路图首次加载完成后重算一次并强制下发：geoSig 不变，原生保留当前进度仅替换 waypoints
+  try {
+    const RG = window.TerminusRouteGeo;
+    if (RG && typeof RG.preloadWalkGeometry === 'function') {
+      RG.preloadWalkGeometry(function(){
+        try { geoCache = null; } catch (e) {}
+        try { if (snapshot && lastTrip && tripActive(lastTrip)) syncGeoRouteDownlink(snapshot, lastTrip, true); } catch (e) {}
+      });
+    }
+  } catch (e) {}
   if (!snap || !trip || !tripActive(trip)) return false;
   const geo = computeGeoRouteForSnap(snap, trip);
   if (!geo || !geo.geoSig) return false;
@@ -26706,7 +27921,7 @@ function sync(opts){
 
     if (!tripActive(trip)){
       active = false;
-      lastState = null; lastNext = null; noticeBaseNext = null; noticeBaseState = null; notice = null;
+      lastState = null; noticeBaseNext = null; noticeBaseState = null; notice = null;
       // 到达（手动 / GPS / 自动）时记录真实到达；只把 manual / gps 当作独立真值
       if (trip && trip.checkin && trip.checkin.morningOut && trip.checkin.morningIn) etaRecordTruth(trip, now);
       // 撤销出门：丢弃本次未到达的预测草稿
@@ -26767,7 +27982,7 @@ function sync(opts){
     if (tripAfter && tripAfter.checkin && tripAfter.checkin.morningIn && (snap.direction || 'outbound') !== 'return'){
       etaRecordTruth(tripAfter, now);
       if (nativeWasActive) nativeNotifyArrival(tripAfter);
-      active = false; lastState = null; lastNext = null; noticeBaseNext = null; noticeBaseState = null; notice = null;
+      active = false; lastState = null; noticeBaseNext = null; noticeBaseState = null; notice = null;
       lastTrip = tripAfter;
       return;
     }
@@ -26799,7 +28014,6 @@ function sync(opts){
       newNotice = { text: L(lang, '换乘时间偏紧', 'Tight transfer'), title: L(lang, '换乘时间偏紧', 'Tight transfer'), body: '', tone:'warn', kind:'tight', legIndex: curInfo.legIndex, createdAt: now, expiresAt: now + NOTICE_KEEP_MS };
     }
     notice = newNotice || null;
-    lastNext = curInfo;
     lastState = st;
     // 静默窗口（如 resume 6s）只压输出、不推进 notice 比较基线；首拍（!wasActive）照常建基线避免二次误报
     if (!silent || !wasActive){
@@ -26861,8 +28075,8 @@ function startBootTimers(){
     sync({ reason:'boot' });
     refreshLive(true);
   }, 60);
-  timer = setInterval(tick, TICK_MS);
-  refreshTimer = setInterval(function(){
+  setInterval(tick, TICK_MS);
+  setInterval(function(){
     if (!document.hidden && active) refreshLive(false);
   }, LIVE_REFRESH_MS);
   document.addEventListener('visibilitychange', function(){
@@ -26931,7 +28145,6 @@ function onRegionSwitch(){
   currentTrip = null;
   lastTrip = null;
   lastState = null;
-  lastNext = null;
   noticeBaseNext = null;
   noticeBaseState = null;
   notice = null;
@@ -27263,7 +28476,7 @@ else boot();
   var DEFAULT_PACK_BASE = 'https://terminusx.one/maps/';
   var DB_NAME = 'terminus-offline-maps';
   var DB_STORE = 'packs';
-  var PEEK_H = 54;
+  var PEEK_H = 66;
   var MAX_ZOOM = 15.5;
   var SHELL_V = (typeof window.TERMINUS_SHELL_VERSION !== 'undefined') ? window.TERMINUS_SHELL_VERSION : '1';
 
@@ -27273,7 +28486,7 @@ else boot();
       size: 12278256, bounds: [114.08, 22.215, 114.245, 22.365], center: [114.1645, 22.2828]
     },
     {
-      id: 'sz-all', zh: '深圳全市', en: 'Shenzhen', file: 'sz-all.pmtiles',
+      id: 'sz-all', zh: '深圳全境', en: 'Shenzhen', file: 'sz-all.pmtiles',
       size: 41400197, bounds: [113.75, 22.42, 114.66, 22.88], center: [114.0579, 22.5431]
     },
     {
@@ -27392,8 +28605,56 @@ else boot();
   function downloadedPackIdsForMode(modeId) {
     return candidatePackIds(modeId).filter(isDownloaded);
   }
+  /* 跨境解锁额外要求「已下载包能同时覆盖家与学校坐标」，防止只下窄带港岛北岸后跨境路线一半空白。
+     坐标顺序与全局一致：[lat, lon]；字符串优先走统一 TerminusGeo.parse，正则仅作兜底。 */
+  function validRegionLatLon(lat, lon) {
+    return isFinite(lat) && isFinite(lon) && lat > 20 && lat < 25 && lon > 111 && lon < 117;
+  }
+  function parseAnchorCoord(v) {
+    if (!v) return null;
+    var lat, lon, p;
+    if (Array.isArray(v) && v.length >= 2) { lat = Number(v[0]); lon = Number(v[1]); }
+    else if (typeof v === 'object') { lat = Number(v.lat); lon = Number(v.lon); }
+    else if (typeof v === 'string') {
+      if (window.TerminusGeo && typeof window.TerminusGeo.parse === 'function') {
+        try { p = window.TerminusGeo.parse(v); } catch (e) { p = null; }
+      }
+      if (p) { lat = Number(p.lat); lon = Number(p.lon); }
+      else {
+        var m = /(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)/.exec(v);
+        if (!m) return null;
+        lat = Number(m[1]); lon = Number(m[2]);
+      }
+    } else return null;
+    return validRegionLatLon(lat, lon) ? [lat, lon] : null;
+  }
+  function packBoundsContain(bounds, pt) {
+    var pad = 0.004; /* 约 400m 边缘容差；pt = [lat, lon]，bounds = [w, s, e, n] */
+    return !!(bounds && pt && (bounds[0] - pad) <= pt[1] && pt[1] <= (bounds[2] + pad) && (bounds[1] - pad) <= pt[0] && pt[0] <= (bounds[3] + pad));
+  }
+  function crossBorderCovered(ids) {
+    if (!ids || !ids.length) return false;
+    var cfg = {};
+    try { cfg = JSON.parse(localStorage.getItem(window.TerminusDomain.keys.config) || '{}') || {}; } catch (e) {}
+    /* 只按用户真实填写的坐标检查覆盖范围；未填坐标不再拿福田／港大默认点卡解锁 */
+    var home = parseAnchorCoord(cfg.originCoord);
+    var school = parseAnchorCoord(cfg.destinationCoord);
+    var anchors = [];
+    if (home) anchors.push(home);
+    if (school) anchors.push(school);
+    if (!anchors.length) return true;
+    for (var i = 0; i < anchors.length; i++) {
+      var hit = ids.some(function (id) { return PACK_MAP[id] && packBoundsContain(PACK_MAP[id].bounds, anchors[i]); });
+      if (!hit) return false;
+    }
+    return true;
+  }
   function isUnlockedForCurrentMode() {
-    return downloadedPackIdsForMode(currentModeId()).length > 0;
+    var mode = currentModeId();
+    var ids = downloadedPackIdsForMode(mode);
+    if (!ids.length) return false;
+    if (mode === 'cross-border') return crossBorderCovered(ids);
+    return true;
   }
   function ensureStyleUnlocked() {
     try {
@@ -27575,7 +28836,7 @@ else boot();
     ocean_label: '#8FA6BF', subplace_label: '#7D8896', subplace_label_halo: '#FFFFFF', city_label: '#4A5565', city_label_halo: '#FFFFFF',
     state_label: '#8E97A4', state_label_halo: '#FFFFFF', country_label: '#8E97A4', address_label: '#8E97A4', address_label_halo: '#FFFFFF'
   };
-  var LABEL_PRIMARY = '#3D4654', LABEL_HALO = '#FFFFFF', ACCENT = '#E4693C', RING = 'rgba(228,105,60,0.58)';
+
 
   function buildBaseLayers(lang) {
     var flavor = Object.assign({}, window.basemaps.namedFlavor('white'), FULL_COLORS);
@@ -27609,14 +28870,7 @@ else boot();
       { id: 'ov-route-glow', type: 'line', source: 'ov-route', paint: { 'line-color': '#FF3B30', 'line-opacity': 0.25, 'line-width': 6.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
       { id: 'ov-route', type: 'line', source: 'ov-route', paint: { 'line-color': '#FF3B30', 'line-opacity': 0.85, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
       { id: 'ov-fp-glow', type: 'line', source: 'ov-fp', paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.25, 'line-width': 6 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
-      { id: 'ov-fp', type: 'line', source: 'ov-fp', paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } },
-      { id: 'ov-mark-dot', type: 'circle', source: 'ov-marks', paint: { 'circle-color': '#FFFFFF', 'circle-radius': 4.2, 'circle-stroke-color': LABEL_PRIMARY, 'circle-stroke-width': 1.6 } },
-      { id: 'ov-mark-label', type: 'symbol', source: 'ov-marks',
-        layout: { 'text-field': lang === 'zh' ? ['get', 'zh'] : ['get', 'en'], 'text-font': ['Noto Sans Medium'], 'text-size': 11.5, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 8 },
-        paint: { 'text-color': LABEL_PRIMARY, 'text-halo-color': LABEL_HALO, 'text-halo-width': 2 } },
-      { id: 'ov-me-acc', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-opacity': 0.08, 'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 10, 1, 15, 32] } },
-      { id: 'ov-me-halo', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-opacity': 0.14, 'circle-radius': 24, 'circle-stroke-width': 0 } },
-      { id: 'ov-me-dot', type: 'circle', source: 'ov-me', paint: { 'circle-color': ACCENT, 'circle-radius': 6.5, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } }
+      { id: 'ov-fp', type: 'line', source: 'ov-fp', paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } }
     );
     return out;
   }
@@ -27637,7 +28891,6 @@ else boot();
         protomaps: src,
         'ov-route': { type: 'geojson', data: emptyFc() },
         'ov-fp': { type: 'geojson', data: emptyFc() },
-        'ov-marks': { type: 'geojson', data: emptyFc() },
         'ov-me': { type: 'geojson', data: emptyFc() }
       },
       layers: buildBaseLayers(isEn() ? 'en' : 'zh')
@@ -27652,6 +28905,7 @@ else boot();
       container: el,
       style: makeStyle(el.id === 'map-full' ? 'dl' : 'card', ids),
       renderWorldCopies: false,
+      trackResize: false,
       attributionControl: false,
       localIdeographFontFamily: '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
       dragRotate: false,
@@ -27672,15 +28926,32 @@ else boot();
       opts.zoom = Math.min(12, minZoomForBounds(el, mb) + 0.5);
     }
     var map = new window.maplibregl.Map(opts);
+    /* 规避 MapLibre 缺陷：其内置 ResizeObserver 会先 resize() 排帧再 redraw()，
+       而 redraw() abort _frameRequest 后不将其置 null，导致 triggerRepaint 永久不再排帧（地图假死、loaded() 恒 false）。
+       这里关闭自带 ResizeObserver（窗口/切页 resize 已由本模块显式处理），并给 redraw 加安全包装。 */
+    map.redraw = function () {
+      if (map._removed) return map;
+      if (map._frameRequest) {
+        try { map._frameRequest.abort(); } catch (e) {}
+        map._frameRequest = null;
+      }
+      return map._render ? (map._render(0), map) : map;
+    };
     map.touchZoomRotate.disableRotation();
     map.dragRotate.disable();
     return map;
   }
 
+  /* 内容签名直接挂在 source 实例上：source 重建后自然失效，避免空数据残留 */
   function setSourceData(map, id, data) {
     if (!map) return;
     var s = map.getSource(id);
-    if (s && s.setData) s.setData(data);
+    if (!s || !s.setData) return;
+    var sig = '';
+    try { sig = JSON.stringify(data); } catch (e) {}
+    if (sig && s.__omDataSig === sig) return;
+    s.__omDataSig = sig;
+    s.setData(data);
   }
 
   /* ---------- 地图 tab 的全量地图（替换底图，保留定位/足迹/路线/图例/指南针逻辑） ---------- */
@@ -27688,6 +28959,56 @@ else boot();
   var cardPackKey = '';
   var cardOverlaysTimer = 0;
   var pendingFlyToMe = false;
+  var cardMarks = [];
+  var cardMarksSig = '';
+  var cardMeMarker = null;
+  var cardMeParts = null;
+  var cardRestoreView = null;
+
+  function refreshPersonalization() {
+    try {
+      if (window.Personalization && window.Personalization.refreshStyleOptions) window.Personalization.refreshStyleOptions();
+    } catch (e) {}
+  }
+
+  /* 以样式加载完成且当前视野瓦片就绪为准；不依赖内部 _sourcesDirty 是否恰好等到一次重绘帧 */
+  function isVectorMapReady(m) {
+    if (!m || m._removed) return false;
+    try { return !!(m.isStyleLoaded() && m.areTilesLoaded()); } catch (e) { return false; }
+  }
+  /* 统一地图实例安全销毁与安全 resize（防异步回调触发时实例已销毁或已脱离 DOM） */
+  function destroyMapSafely(m) {
+    if (!m) return;
+    try { m.remove(); } catch (e) {}
+  }
+  function resizeMapSafely(m) {
+    if (!m || m._removed) return;
+    try { m.resize(); } catch (e) {}
+  }
+
+  /* 语言切换等场景重建卡片地图时恢复用户当前视野（优先于路线自动取景） */
+  function restoreViewOnLoad(map, view, fallbackFn) {
+    map.on('load', function () {
+      if (view) { try { map.jumpTo(view); } catch (e) {} }
+      else if (fallbackFn) fallbackFn(map);
+    });
+  }
+
+  function clearCardDomMarkers() {
+    cardMarks.forEach(function (it) { try { it.marker.remove(); } catch (e) {} });
+    cardMarks = [];
+    cardMarksSig = '';
+    if (cardMeMarker) { try { cardMeMarker.remove(); } catch (e) {} }
+    cardMeMarker = null;
+    cardMeParts = null;
+  }
+
+  function removeCardMap() {
+    clearCardDomMarkers();
+    destroyMapSafely(cardMap);
+    cardMap = null;
+    window.__omCardFullMap = null;
+  }
 
   function cardPackIds() { return downloadedPackIdsForMode(currentModeId()); }
 
@@ -27698,26 +29019,28 @@ else boot();
     var ids = cardPackIds();
     if (!ids.length) return;
     var key = currentModeId() + ':' + ids.join(',');
-    if (cardMap && cardPackKey === key) { cardMap.resize(); syncCardOverlays(); return; }
-    if (cardMap) { try { cardMap.remove(); } catch (e) {} cardMap = null; }
+    if (cardMap && cardPackKey === key) { resizeMapSafely(cardMap); syncCardOverlays(); return; }
+    removeCardMap();
 
     ensureEngine().then(function () {
       if (document.body.getAttribute('data-map-style') !== 'full' || !host.isConnected) return;
       if (!cardMap || cardPackKey !== key) {
-        if (cardMap) { try { cardMap.remove(); } catch (e) {} cardMap = null; }
-        cardPackIds(); // keep read consistent
+        removeCardMap();
         cardTileIds = ids.slice();
         cardMap = createVectorMap(host, ids);
         cardPackKey = key;
         window.__omCardFullMap = cardMap;
-        cardMap.on('moveend', function () { syncCardOverlays(); });
+        var viewToRestore = cardRestoreView;
+        cardRestoreView = null;
+        cardMap.on('moveend', function () { scheduleOverlaySync(); });
+        cardMap.on('move', scheduleMePinSizes);
+        restoreViewOnLoad(cardMap, viewToRestore, applyRouteViewportIfAny);
         cardMap.on('load', function () {
-          applyRouteViewportIfAny(cardMap);
           syncCardOverlays();
-          setTimeout(function () { cardMap && cardMap.resize(); }, 60);
+          setTimeout(function () { resizeMapSafely(cardMap); }, 60);
         });
       } else {
-        cardMap.resize();
+        resizeMapSafely(cardMap);
         syncCardOverlays();
       }
     }).catch(function (e) { console.warn('[OfflineMaps] card map init failed', e); });
@@ -27743,7 +29066,7 @@ else boot();
   }
 
   function syncCardOverlays() {
-    if (!cardMap || !cardMap.loaded()) return;
+    if (!cardMap) return;
     var ov = getOverlay();
     if (!ov) return;
     var routeFc = { type: 'FeatureCollection', features: [] };
@@ -27761,18 +29084,7 @@ else boot();
     }
     setSourceData(cardMap, 'ov-fp', fpFc);
 
-    var marksFc = { type: 'FeatureCollection', features: [] };
-    var langEn = isEn();
-    var portEn = { '深圳湾口岸': 'Shenzhen Bay', '福田口岸': 'Futian / Lok Ma Chau', '罗湖口岸': 'Lo Wu', '文锦渡口岸': 'Man Kam To', '莲塘口岸': 'Liantang / Heung Yuen Wai' };
-    (ov.ports || []).forEach(function (p) {
-      marksFc.features.push({ type: 'Feature', properties: { zh: p.name || '', en: portEn[p.name] || p.en || p.name || '' }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
-    });
-    (ov.personal || []).forEach(function (p) {
-      var nm = p.name || '';
-      var enNm = nm === '家' ? 'Home' : (nm.indexOf('学校') !== -1 ? 'School' : nm);
-      marksFc.features.push({ type: 'Feature', properties: { zh: nm, en: enNm, sub: 1 }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
-    });
-    setSourceData(cardMap, 'ov-marks', marksFc);
+    syncCardDomMarkers(ov);
 
     var meFc = { type: 'FeatureCollection', features: [] };
     if (!ov.planMode && ov.last && isFinite(ov.last.lat) && isFinite(ov.last.lon)) {
@@ -27785,7 +29097,119 @@ else boot();
       pendingFlyToMe = false;
     }
     setSourceData(cardMap, 'ov-me', meFc);
-    // 标记点文字随语言刷新（样式已加载图层 text-field 引用属性名无需重设）
+    syncCardMePin(ov);
+  }
+
+  /* 当前位置三层标记与离线地图 #omPin 一致：柔光晕 + 虚线精度环 + 白边小橙点（点径固定屏幕像素，精度环按米换算） */
+  var meSizeRaf = 0;
+  function scheduleMePinSizes() {
+    if (meSizeRaf) return;
+    meSizeRaf = requestAnimationFrame(function () { meSizeRaf = 0; updateMePinSizes(); });
+  }
+
+  function updateMePinSizes() {
+    if (!cardMap || !cardMeParts) return;
+    var ov = getOverlay();
+    if (!ov || !ov.last) return;
+    var W = (cardMap.getContainer() && cardMap.getContainer().clientWidth) || 324;
+    var k = W / 620;
+    var lat = ov.last.lat;
+    var mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, cardMap.getZoom());
+    var acc = (ov.last.acc != null && isFinite(ov.last.acc) && ov.last.acc > 0) ? ov.last.acc : 300;
+    var ringR = Math.max(acc / mpp, 6.5);
+    var haloR = Math.max(ringR * 1.6, 10 * k);
+    var p = cardMeParts;
+    p.dot.style.width = p.dot.style.height = (12 * k) + 'px';
+    p.dot.style.borderWidth = (1.6 * k) + 'px';
+    p.ring.style.width = p.ring.style.height = (ringR * 2) + 'px';
+    p.ring.style.borderWidth = (1.5 * k) + 'px';
+    p.halo.style.width = p.halo.style.height = (haloR * 2) + 'px';
+  }
+
+  function syncCardMePin(ov) {
+    if (!cardMap) return;
+    if (ov.planMode || !ov.last || !isFinite(ov.last.lat) || !isFinite(ov.last.lon)) {
+      if (cardMeMarker) { try { cardMeMarker.remove(); } catch (e) {} cardMeMarker = null; cardMeParts = null; }
+      return;
+    }
+    if (!cardMeMarker) {
+      var root = document.createElement('div');
+      root.className = 'omf-mepin';
+      var halo = document.createElement('span'); halo.className = 'omf-mepin-halo';
+      var ring = document.createElement('span'); ring.className = 'omf-mepin-ring';
+      var dot = document.createElement('span'); dot.className = 'omf-mepin-dot';
+      root.appendChild(halo); root.appendChild(ring); root.appendChild(dot);
+      cardMeParts = { root: root, halo: halo, ring: ring, dot: dot };
+      cardMeMarker = new window.maplibregl.Marker({ element: root, anchor: 'center', draggable: false, pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
+        .setLngLat([ov.last.lon, ov.last.lat])
+        .addTo(cardMap);
+    } else {
+      var cur = cardMeMarker.getLngLat();
+      if (!cur || Math.abs(cur.lng - ov.last.lon) > 1e-7 || Math.abs(cur.lat - ov.last.lat) > 1e-7) {
+        cardMeMarker.setLngLat([ov.last.lon, ov.last.lat]);
+      }
+    }
+    updateMePinSizes();
+  }
+
+  /* 口岸（key=0）与家/学校（key=1）按 SVG 离线地图公式换算：直径 7.2k / 10k px、描边 1.2k px、字号 19k px（k = 容器宽 / 620）。
+     使用屏幕坐标 DOM Marker，MapLibre 只更新其 translate 位置、不随地图缩放改变任何像素尺寸；缩放/平移期间也不重建节点。 */
+  function syncCardDomMarkers(ov) {
+    if (!cardMap) return;
+    var langEn = isEn();
+    var portEn = { '深圳湾口岸': 'Shenzhen Bay', '福田口岸': 'Futian / Lok Ma Chau', '罗湖口岸': 'Lo Wu', '文锦渡口岸': 'Man Kam To', '莲塘口岸': 'Liantang / Heung Yuen Wai' };
+    var list = [];
+    (ov.ports || []).forEach(function (p) {
+      list.push({
+        id: 'p:' + p.name + ':' + p.lat + ':' + p.lon,
+        text: langEn ? (portEn[p.name] || p.en || p.name || '') : (p.name || ''),
+        keyFlag: 0, lat: p.lat, lon: p.lon,
+        dx: (p.dx != null ? p.dx : -8), dy: (p.dy != null ? p.dy : -8), anchor: p.anchor || 'end'
+      });
+    });
+    (ov.personal || []).forEach(function (p) {
+      var nm = p.name || '';
+      var enNm = nm === '家' ? 'Home' : (nm.indexOf('学校') !== -1 ? 'School' : nm);
+      list.push({
+        id: 's:' + nm + ':' + p.lat + ':' + p.lon,
+        text: langEn ? enNm : nm,
+        keyFlag: 1, lat: p.lat, lon: p.lon,
+        dx: (p.dx != null ? p.dx : 9), dy: (p.dy != null ? p.dy : 6), anchor: p.anchor || 'start'
+      });
+    });
+    var W = (cardMap.getContainer() && cardMap.getContainer().clientWidth) || 324;
+    var k = W / 620;
+    var sig = (langEn ? 'en' : 'zh') + ':' + Math.round(W * 10) + ':' + list.map(function (d) { return d.id + '=' + d.text; }).join('|');
+    if (sig === cardMarksSig) return;
+    clearCardDomMarkers();
+    cardMarksSig = sig;
+
+    var fontPx = 19 * k;
+    list.forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'omf-pmark' + (d.keyFlag ? ' is-key' : '');
+      el.setAttribute('data-pmark', d.keyFlag ? 'key' : 'port');
+      var dot = document.createElement('span');
+      dot.className = 'omf-pmark-dot';
+      var dia = (d.keyFlag ? 10 : 7.2) * k;
+      dot.style.width = dia + 'px';
+      dot.style.height = dia + 'px';
+      dot.style.borderWidth = (1.2 * k) + 'px';
+      var lbl = document.createElement('span');
+      lbl.className = 'omf-pmark-lbl';
+      lbl.textContent = d.text;
+      lbl.style.fontSize = fontPx + 'px';
+      lbl.style.letterSpacing = (0.4 * k) + 'px';
+      lbl.style.left = (d.dx * k) + 'px';
+      lbl.style.top = (d.dy * k - 0.82 * fontPx) + 'px';
+      lbl.style.transform = d.anchor === 'end' ? 'translateX(-100%)' : (d.anchor === 'middle' ? 'translateX(-50%)' : 'none');
+      el.appendChild(dot);
+      el.appendChild(lbl);
+      var mk = new window.maplibregl.Marker({ element: el, anchor: 'center', draggable: false, pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
+        .setLngLat([d.lon, d.lat])
+        .addTo(cardMap);
+      cardMarks.push({ marker: mk, el: el });
+    });
   }
 
   function scheduleOverlaySync() {
@@ -27811,7 +29235,9 @@ else boot();
     try { return localStorage.getItem(LS_BASE_KEY) || DEFAULT_PACK_BASE; } catch (e) { return DEFAULT_PACK_BASE; }
   }
 
-  function SPINNER_HTML() {
+  var spinnerHtmlCache = '';
+  function spinnerHtml() {
+    if (spinnerHtmlCache) return spinnerHtmlCache;
     var spokes = '';
     for (var i = 0; i < 12; i++) {
       var a = (i * 30) * Math.PI / 180;
@@ -27819,13 +29245,14 @@ else boot();
       var x2 = (10 + Math.sin(a) * 8.2).toFixed(2), y2 = (10 - Math.cos(a) * 8.2).toFixed(2);
       spokes += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke-opacity="' + (0.22 + (i / 12) * 0.78).toFixed(2) + '"/>';
     }
-    return '<svg class="omf-spinner" viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + spokes + '</svg>';
+    spinnerHtmlCache = '<svg class="omf-spinner" viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + spokes + '</svg>';
+    return spinnerHtmlCache;
   }
 
   function packRowHtml(p) {
     var right = '';
     if (dlState[p.id] === 'loading') {
-      right = '<button type="button" class="omf-dl-btn omf-spin-btn" data-cancel="' + p.id + '" aria-label="' + L('下载中，点按取消', 'Downloading, tap to cancel') + '">' + SPINNER_HTML() + '</button>';
+      right = '<button type="button" class="omf-dl-btn omf-spin-btn" data-cancel="' + p.id + '" aria-label="' + L('下载中，点按取消', 'Downloading, tap to cancel') + '">' + spinnerHtml() + '</button>';
     } else if (isDownloaded(p.id)) {
       right = '<button type="button" class="omf-dl-btn" disabled>' + L('已下载', 'Downloaded') + '</button>' +
               '<button type="button" class="omf-rm-btn" data-rm="' + p.id + '">' + L('移除', 'Remove') + '</button>';
@@ -27841,35 +29268,67 @@ else boot();
     var list = document.getElementById('omfPackList');
     if (!sheet || !head || !list) return PEEK_H;
     var cs = getComputedStyle(sheet);
+    var padT = parseFloat(cs.paddingTop) || 0;
     var padB = parseFloat(cs.paddingBottom) || 0;
-    openH = Math.round(head.offsetHeight + list.offsetHeight + padB);
+    var safeB = Math.max(0, padB - 14);
+    var mb = parseFloat(getComputedStyle(head).marginBottom) || 0;
+    PEEK_H = Math.round(padT + head.offsetHeight + 14 + safeB);
+    openH = Math.round(padT + head.offsetHeight + mb + list.offsetHeight + padB);
     if (openH < PEEK_H) openH = PEEK_H;
     return openH;
   }
 
+  var SVG_CHEVRON_DOWN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var SVG_CHEVRON_UP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+
+  function isSheetOpenH(h) { return h > PEEK_H + 1; }
+
+  function syncSheetToggleBtn() {
+    var btn = document.getElementById('omfSideDownload');
+    if (!btn) return;
+    var isOpen = isSheetOpenH(sheetH);
+    var state = isOpen ? 'open' : 'closed';
+    if (btn.getAttribute('data-state') !== state) {
+      btn.setAttribute('data-state', state);
+      btn.innerHTML = isOpen ? SVG_CHEVRON_DOWN : SVG_CHEVRON_UP;
+    }
+    var label = isOpen ? L('收起', 'Close') : L('展开', 'Open');
+    if (btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+
   function applySheetH(h, animate) {
-    var sheet = document.getElementById('omfSheet');
-    if (!sheet) return;
-    sheet.style.transition = animate ? 'height .3s cubic-bezier(.2,.8,.2,1)' : 'none';
-    sheetH = Math.max(PEEK_H, Math.min(openH, h));
-    sheet.style.height = sheetH + 'px';
     var view = document.getElementById('view-offline-map');
-    if (view) view.style.setProperty('--omf-sheet-h', sheetH + 'px');
+    if (!view) return;
+    sheetH = Math.max(PEEK_H, Math.min(openH, h));
+    var list = document.getElementById('omfPackList');
+    if (list) list.style.visibility = isSheetOpenH(sheetH) ? 'visible' : 'hidden';
+    view.classList.toggle('omf-anim', !!animate);
+    view.style.setProperty('--omf-sheet-h', sheetH + 'px');
+    syncSheetToggleBtn();
+  }
+
+  function fitSheetToState(animate) {
+    measureOpenH();
+    applySheetH(sheetOpen ? openH : PEEK_H, animate);
   }
 
   function setSheetOpen(open, animate) {
     sheetOpen = !!open;
-    measureOpenH();
-    applySheetH(sheetOpen ? openH : PEEK_H, animate !== false);
+    fitSheetToState(animate !== false);
   }
 
   function renderPackList() {
     var list = document.getElementById('omfPackList');
     if (!list) return;
+    var title = document.querySelector('#view-offline-map .omf-sheet-title');
+    if (title) title.textContent = L('离线全量地图', 'Offline Full Maps');
+    var view = document.getElementById('view-offline-map');
+    if (view) view.setAttribute('aria-label', L('离线全量地图', 'Offline Full Maps'));
     list.innerHTML = PACKS.map(packRowHtml).join('');
-    var keep = sheetOpen ? openH : sheetH;
+    var keep = sheetH;
     measureOpenH();
-    applySheetH(sheetOpen ? openH : Math.min(keep, openH), false);
+    applySheetH(sheetOpen ? openH : keep, false);
   }
 
   function downloadPack(id) {
@@ -27929,63 +29388,70 @@ else boot();
     delete blobCache[id];
     delete pmInstances[id];
     saveMeta();
-    var idbP = idbDel(id).catch(function () {});
+    idbDel(id).catch(function () {});
     renderPackList();
-    idbP.then(function () { onPacksChanged(false); });
     onPacksChanged(false);
   }
 
-  function onPacksChanged(fitNew, fitPackId) {
-    if (window.Personalization && window.Personalization.refreshStyleOptions) {
-      try { window.Personalization.refreshStyleOptions(); } catch (e) {}
-    }
+  function refreshCardMapForCurrentState() {
     ensureStyleUnlocked();
-    if (currentView === 'view-offline-map') refreshDlMap(fitNew ? fitPackId : null);
-    if (document.body.getAttribute('data-map-style') === 'full') {
-      cardPackKey = '';
-      if (currentView === 'view-map') ensureCardMap();
+    if (document.body.getAttribute('data-map-style') !== 'full') return;
+    cardPackKey = '';
+    if (currentView === 'view-map') ensureCardMap();
+  }
+
+  function onPacksChanged(fitNew, fitPackId) {
+    refreshPersonalization();
+    if (currentView === 'view-offline-map') {
+      ensureStyleUnlocked();
+      refreshDlMap(fitNew ? fitPackId : null);
     }
+    refreshCardMapForCurrentState();
   }
 
   function allDownloadedIds() {
     return PACKS.map(function (p) { return p.id; }).filter(isDownloaded);
   }
 
-  function refreshDlMap(fitPackId) {
+  function removeDlMap() {
+    dlGen++; /* 同时作废尚未完成的异步建图回调 */
+    destroyMapSafely(dlMap);
+    dlMap = null;
+    dlMapKey = '';
+    window.__omDlFullMap = null;
+  }
+
+  function refreshDlMap(fitPackId, restoreView) {
     var host = document.getElementById('map-full');
     if (!host) return;
     var ids = allDownloadedIds();
     dlTileIds = ids.slice();
-    var key = ids.join(',');
-    if (!key) {
-      if (dlMap) {
-        try { dlMap.remove(); } catch (e) {}
-        dlMap = null; dlMapKey = '';
-      }
-      host.style.background = '#E8EDF3';
-      return;
-    }
     host.style.background = '#E8EDF3';
-    var focusBounds = fitPackId && PACK_MAP[fitPackId] ? PACK_MAP[fitPackId].bounds : null;
+    var key = ids.join(',');
+    if (!key) { removeDlMap(); return; }
+    var focusBounds = !restoreView && fitPackId && PACK_MAP[fitPackId] ? PACK_MAP[fitPackId].bounds : null;
     if (dlMap && dlMapKey === key) {
-      dlMap.resize();
-      if (focusBounds) { try { dlMap.fitBounds(focusBounds, { padding: 28, duration: 450, maxZoom: 14 }); } catch (e) {} }
+      resizeMapSafely(dlMap);
+      if (restoreView) { try { dlMap.jumpTo(restoreView); } catch (e) {} }
+      else if (focusBounds) { try { dlMap.fitBounds(focusBounds, { padding: 28, duration: 450, maxZoom: 14 }); } catch (e) {} }
       return;
     }
-    if (dlMap) { try { dlMap.remove(); } catch (e) {} dlMap = null; dlMapKey = ''; }
-    var gen = ++dlGen;
+    removeDlMap();
+    var gen = dlGen;
     ensureEngine().then(function () {
       if (gen !== dlGen || currentView !== 'view-offline-map') return;
       var latestIds = allDownloadedIds();
       if (!latestIds.length) return;
       dlTileIds = latestIds.slice();
-      if (dlMap) { try { dlMap.remove(); } catch (e) {} }
+      destroyMapSafely(dlMap);
       dlMap = createVectorMap(host, latestIds);
       dlMapKey = latestIds.join(',');
       window.__omDlFullMap = dlMap;
+      restoreViewOnLoad(dlMap, restoreView, focusBounds ? function (m) {
+        try { m.fitBounds(focusBounds, { padding: 28, duration: 0, maxZoom: 14 }); } catch (e) {}
+      } : null);
       dlMap.on('load', function () {
-        if (focusBounds) { try { dlMap.fitBounds(focusBounds, { padding: 28, duration: 0, maxZoom: 14 }); } catch (e) {} }
-        setTimeout(function () { if (dlMap) dlMap.resize(); }, 60);
+        setTimeout(function () { resizeMapSafely(dlMap); }, 60);
       });
     }).catch(function (e) { console.warn('[OfflineMaps] dl map init failed', e); });
   }
@@ -27995,13 +29461,6 @@ else boot();
     if (back) back.addEventListener('click', function () {
       try { switchView('view-settings'); } catch (e) { if (typeof window.goBack === 'function') window.goBack(); }
     });
-    var langSeg = document.getElementById('omfLangSeg');
-    if (langSeg) langSeg.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-lang]');
-      if (!b) return;
-      try { if (typeof window.applyLang === 'function') window.applyLang(b.dataset.lang); } catch (e2) {}
-    });
-
     document.getElementById('omfZoomIn').addEventListener('click', function () { if (dlMap) dlMap.zoomIn({ duration: 220 }); });
     document.getElementById('omfZoomOut').addEventListener('click', function () { if (dlMap) dlMap.zoomOut({ duration: 220 }); });
     document.getElementById('omfSideDownload').addEventListener('click', function () { setSheetOpen(!sheetOpen, true); });
@@ -28045,38 +29504,29 @@ else boot();
 
     window.addEventListener('resize', function () {
       if (currentView === 'view-offline-map') {
-        measureOpenH();
-        applySheetH(sheetOpen ? openH : PEEK_H, false);
-        if (dlMap) dlMap.resize();
+        fitSheetToState(false);
+        resizeMapSafely(dlMap);
       }
-      if (cardMap && currentView === 'view-map') cardMap.resize();
+      if (currentView === 'view-map') resizeMapSafely(cardMap);
     });
-  }
-
-  function syncLangButtons() {
-    var seg = document.getElementById('omfLangSeg');
-    if (!seg) return;
-    var en = isEn();
-    seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', (b.dataset.lang === 'en') === en); });
   }
 
   function onDownloadViewShow() {
     currentView = 'view-offline-map';
     document.body.style.overflow = 'hidden';
-    syncLangButtons();
+    sheetOpen = true;
     renderPackList();
-    setSheetOpen(false, false);
     refreshDlMap(null);
     setTimeout(function () {
-      measureOpenH();
-      applySheetH(sheetOpen ? openH : PEEK_H, false);
-      if (dlMap) dlMap.resize();
+      if (currentView !== 'view-offline-map') return;
+      fitSheetToState(false);
+      resizeMapSafely(dlMap);
     }, 80);
   }
 
   function onMapTabShow() {
     if (document.body.getAttribute('data-map-style') === 'full') {
-      if (cardMap) { setTimeout(function () { cardMap && cardMap.resize(); }, 40); }
+      setTimeout(function () { resizeMapSafely(cardMap); }, 40);
       ensureCardMap();
     }
   }
@@ -28097,21 +29547,13 @@ else boot();
     });
 
     if (window.TerminusLifecycle) window.TerminusLifecycle.register('offline-maps', function () {
-      ensureStyleUnlocked();
-      if (window.Personalization && window.Personalization.refreshStyleOptions) {
-        try { window.Personalization.refreshStyleOptions(); } catch (e) {}
-      }
-      if (document.body.getAttribute('data-map-style') === 'full') {
-        cardPackKey = '';
-        if (currentView === 'view-map') ensureCardMap();
-      }
+      refreshPersonalization();
+      refreshCardMapForCurrentState();
     }, 65);
 
     verifyStoredBlobs();
     ensureStyleUnlocked();
-    if (window.Personalization && window.Personalization.refreshStyleOptions) {
-      try { window.Personalization.refreshStyleOptions(); } catch (e) {}
-    }
+    refreshPersonalization();
   }
 
   function onBodyMapStyleChange() {
@@ -28130,37 +29572,34 @@ else boot();
       currentView = targetId;
       if (targetId !== 'view-offline-map' && prev === 'view-offline-map') {
         document.body.style.overflow = '';
-        if (dlMap) { try { dlMap.remove(); } catch (e) {} dlMap = null; dlMapKey = ''; }
+        removeDlMap();
       }
-      if (targetId === 'view-map' && document.body.getAttribute('data-map-style') === 'full') {
-        setTimeout(onMapTabShow, 30);
+      if (targetId === 'view-map') {
+        ensureStyleUnlocked();
+        if (document.body.getAttribute('data-map-style') === 'full') setTimeout(onMapTabShow, 30);
       }
     },
     onShow: onDownloadViewShow,
     onMapTabShow: onMapTabShow,
     applyLang: function () {
-      syncLangButtons();
-      var title = document.querySelector('#view-offline-map .omf-sheet-title');
-      if (title) title.textContent = L('离线全量地图', 'Offline Full Maps');
       renderPackList();
       // MapLibre 对相同 tiles URL 的 setStyle 会复用已按旧语言排版的符号分桶；用本地 Blob 缓存直接重建实例最干净
+      // 重建后在 load 事件里一次性恢复视野，避免固定延时与慢设备加载竞态
       if (cardMap && document.body.getAttribute('data-map-style') === 'full' && currentView === 'view-map') {
-        var center = cardMap.getCenter(), zoom = cardMap.getZoom();
-        try { cardMap.remove(); } catch (e) {}
-        cardMap = null; cardPackKey = '';
+        var c = cardMap.getCenter();
+        cardRestoreView = { center: [c.lng, c.lat], zoom: cardMap.getZoom() };
+        removeCardMap();
+        cardPackKey = '';
         ensureCardMap();
-        setTimeout(function () { if (cardMap) { try { cardMap.jumpTo({ center: center, zoom: zoom }); } catch (e) {} } }, 700);
       }
       if (dlMap && currentView === 'view-offline-map') {
         var dc = dlMap.getCenter(), dz = dlMap.getZoom();
-        try { dlMap.remove(); } catch (e) {}
-        dlMap = null; dlMapKey = ''; dlGen++;
-        refreshDlMap(null);
-        setTimeout(function () { if (dlMap) { try { dlMap.jumpTo({ center: dc, zoom: dz }); } catch (e) {} } }, 700);
+        removeDlMap();
+        refreshDlMap(null, { center: [dc.lng, dc.lat], zoom: dz });
       }
     },
     getState: function () {
-      return { downloaded: Object.keys(metaMap), cardReady: !!(cardMap && cardMap.loaded()), dlReady: !!(dlMap && dlMap.loaded()) };
+      return { downloaded: Object.keys(metaMap), cardReady: isVectorMapReady(cardMap), dlReady: isVectorMapReady(dlMap) };
     }
   };
 
@@ -28886,8 +30325,6 @@ else boot();
     var SOURCE_NAMES = { manual: ['手动', 'Manual'], gps: ['定位', 'GPS'], eta: ['自动', 'ETA'] };
     var CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
     var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    var WEEKDAY_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-    var WEEKDAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     var state = {
         options: { trips: true, calendar: true, routes: true, learning: true, raw: true, private: false }
@@ -28896,7 +30333,6 @@ else boot();
     var data = null;
     var currentReport = null;
     var lastReport = null;
-    var lastDelivery = '';
     var el = {};
     var ready = false;
 
@@ -29008,7 +30444,6 @@ else boot();
         return m ? L(m[0], m[1]) : data.footprintColor;
     }
     function autoLabel() { return isWorker() ? L('自动到岗', 'Auto arrival') : L('自动到校', 'Auto arrival'); }
-    function schoolWord() { return isWorker() ? L('上班', 'work') : L('上学', 'school'); }
     function schoolPlaceWord() { return isWorker() ? L('公司', 'Company') : L('学校', 'School'); }
     function portLabel(name) {
         var s = String(name == null ? '' : name);
@@ -29019,7 +30454,6 @@ else boot();
         var m = SOURCE_NAMES[src] || [src || '—', src || '—'];
         return L(m[0], m[1]);
     }
-    function weekLabel(dow) { return currentLang() === 'en' ? WEEKDAY_EN[dow] : WEEKDAY_ZH[dow]; }
     function monthLabel(m) { return currentLang() === 'en' ? MONTH_EN[m - 1] : (m + ' 月'); }
     function planLabel(min) {
         if (min == null || !isFinite(min)) return '';
@@ -29634,7 +31068,6 @@ else boot();
         }
 
         /* 七、基本设置与检查单 */
-        var coordHidden = false;
         var sLines = [];
         sLines.push(L('身份：', 'Role: ') + roleLabel());
         sLines.push(L('住宅：', 'Home: ') + (d.config.origin || '—') + (opts.private ? (d.config.originCoord ? paren(L('坐标：', 'coords: ') + d.config.originCoord) : '') : paren(L('坐标已隐藏', 'coordinates hidden'))));
@@ -29756,9 +31189,7 @@ else boot();
     }
 
     /* ---------- 复用主应用模态框：预览 / 结果（同一层，不新增弹层） ---------- */
-    var modalMode = '';
     function setModalMode(mode) {
-        modalMode = mode;
         var isPreview = mode === 'preview';
         el.modalTitle.setAttribute('data-ex-zh', isPreview ? 'TXT 预览' : 'TXT 已生成');
         el.modalTitle.setAttribute('data-ex-en', isPreview ? 'TXT preview' : 'TXT ready');
@@ -29794,7 +31225,7 @@ else boot();
     function doExport() {
         var rep = buildReport();
         lastReport = rep;
-        lastDelivery = deliverTxt(rep.filename, rep.text);
+        deliverTxt(rep.filename, rep.text);
         showResult(rep);
     }
     function copyAll(text) {
@@ -29836,7 +31267,7 @@ else boot();
         $('exPreviewExport').addEventListener('click', doExport);
         $('exResultAgain').addEventListener('click', function () {
             if (!lastReport) lastReport = buildReport();
-            lastDelivery = deliverTxt(lastReport.filename, lastReport.text);
+            deliverTxt(lastReport.filename, lastReport.text);
         });
         $('exResultCopy').addEventListener('click', function () {
             if (!lastReport) lastReport = buildReport();
@@ -29913,7 +31344,6 @@ else boot();
     return false;
   }
   function L(zh, en){ return isEn() ? (en == null ? zh : en) : zh; }
-  function targetL(lang, zh, en){ return lang === 'en' ? (en == null ? zh : en) : zh; }
 
   function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsJSON(k, fallback){
@@ -30069,6 +31499,11 @@ else boot();
   function parseCoord(v, bounds){
     var s = str(v).trim();
     if (!s) return '';
+    /* 优先走统一坐标解析：自动识别经纬顺序并使用统一的深港澳宽边界，不受当前地区模式 bounds 限制 */
+    if (window.TerminusGeo && typeof window.TerminusGeo.normalize === 'function') {
+      var n = window.TerminusGeo.normalize(s);
+      return n || null;
+    }
     var nums = s.split(/[,\s]+/).map(Number);
     if (nums.length !== 2 || !isFinite(nums[0]) || !isFinite(nums[1])) return null;
     var lat = nums[0], lon = nums[1];
@@ -30159,6 +31594,8 @@ else boot();
         if (oc === null || dc === null) throw userErr('CONFIG_INVALID', 'TXT 中的坐标格式无效，未导入', 'Coordinates in this TXT are invalid; nothing imported');
         mergedCfg.originCoord = oc;
         mergedCfg.destinationCoord = dc;
+        mergedCfg.originCoordName = oc ? str(mergedCfg.origin || s.origin).trim() : '';
+        mergedCfg.destinationCoordName = dc ? str(mergedCfg.destination || s.destination).trim() : '';
       }
       if (existingCfg.origin !== mergedCfg.origin) configChangedFields++;
       if (existingCfg.destination !== mergedCfg.destination) configChangedFields++;
