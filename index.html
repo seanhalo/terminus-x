@@ -21408,32 +21408,43 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     };
   }
 
+  var lastChartHourly = null, lastChartW = 0;
   function chart(hourly){
-    var n = hourly.length;
+    lastChartHourly = hourly;
+    var svg = $('wcChart');
+    var n = hourly ? hourly.length : 0;
     if (!n) {
-      $('wcChart').innerHTML = '';
+      svg.innerHTML = '';
       $('wcHours').innerHTML = '';
       return;
     }
+    // viewBox 与真实像素尺寸保持 1:1，避免 preserveAspectRatio="none" 把圆拉成椭圆
+    var w = Math.round(svg.clientWidth) || 320, h = 116, padX = 16;
+    lastChartW = w;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     var vals = hourly.map(function(x){ return x.temp == null ? 0 : x.temp; });
     var min = Math.min.apply(null, vals) - 1, max = Math.max.apply(null, vals) + 1;
-    var x = function(i){ return 14 + i * (292 / Math.max(1, n - 1)); };
-    var y = function(v){ return 86 - ((v - min) / Math.max(1, max - min)) * 64; };
-    var d = 'M ' + x(0) + ' ' + y(vals[0]);
+    var x = function(i){ return padX + i * ((w - padX * 2) / Math.max(1, n - 1)); };
+    var y = function(v){ return 98 - ((v - min) / Math.max(1, max - min)) * 74; };
+    var d = 'M ' + x(0).toFixed(2) + ' ' + y(vals[0]).toFixed(2);
     for (var i = 1; i < n; i++) {
       var x0 = x(i - 1), x1 = x(i), y0 = y(vals[i - 1]), y1 = y(vals[i]), cx = (x0 + x1) / 2;
-      d += ' C ' + cx + ' ' + y0 + ', ' + cx + ' ' + y1 + ', ' + x1 + ' ' + y1;
+      d += ' C ' + cx.toFixed(2) + ' ' + y0.toFixed(2) + ', ' + cx.toFixed(2) + ' ' + y1.toFixed(2) + ', ' + x1.toFixed(2) + ' ' + y1.toFixed(2);
     }
-    var area = d + ' L ' + x(n - 1) + ' 96 L ' + x(0) + ' 96 Z';
-    var dots = vals.map(function(v, i){ return '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3" fill="currentColor" opacity=".42"/>'; }).join('');
-    $('wcChart').innerHTML = '<defs><linearGradient id="wcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'
+    var area = d + ' L ' + x(n - 1).toFixed(2) + ' 112 L ' + x(0).toFixed(2) + ' 112 Z';
+    var dots = vals.map(function(v, i){ return '<circle cx="' + x(i).toFixed(2) + '" cy="' + y(v).toFixed(2) + '" r="2.8" fill="currentColor"/>'; }).join('');
+    svg.innerHTML = '<defs><linearGradient id="wcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'
       + '<path d="' + area + '" fill="url(#wcArea)"/>'
-      + '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".86"/>' + dots;
-    $('wcHours').innerHTML = hourly.map(function(x, i){
-      var left = (14 + i * (292 / Math.max(1, n - 1))) / 320 * 100;
-      return '<span style="left:' + left.toFixed(3) + '%">' + x.hour.replace(':00','') + '</span>';
+      + '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".86"/>' + dots;
+    $('wcHours').innerHTML = hourly.map(function(it, i){
+      var left = x(i) / w * 100;
+      return '<span style="left:' + left.toFixed(3) + '%">' + String(it.hour || '').replace(':00','') + '</span>';
     }).join('');
   }
+  window.addEventListener('resize', function(){
+    var svg = $('wcChart');
+    if (lastChartHourly && svg && svg.clientWidth && Math.abs(svg.clientWidth - lastChartW) >= 1) chart(lastChartHourly);
+  });
 
   function syncHomeHK(){
     if (window.TerminusDomain.weather.defaultCity === 'mo') {
