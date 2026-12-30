@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.20">
-    <meta name="shell-version" content="v415">
+    <meta name="shell-version" content="v417">
     <meta name="app-mode" content="cross-border">
     <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
@@ -2797,7 +2797,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v415';
+window.TERMINUS_SHELL_VERSION = 'v417';
 window.TERMINUS_DATA_SCHEMA = 1;
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
@@ -8295,6 +8295,8 @@ JOIE 乐行	JOIE
     const PORT_MAP = window.TerminusDomain.portMap;
     const PORT_COORDS = window.TerminusDomain.portCoords;
 
+    function haversineM(a, b, c, d) { return window.TerminusUtil.haversineM(a, b, c, d); }
+
 
     // Open-Meteo 有雨 WMO 码
     const RAIN_CODES = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 85, 86, 95, 96, 99];
@@ -11068,7 +11070,7 @@ JOIE 乐行	JOIE
     }
 
     // ============ 自学习端侧推理引擎（LocalInferenceEngine / Tiny MLP）============
-    const EDGE_IN = 8, EDGE_HIDDEN = 6, EDGE_LR = 0.01;
+    const EDGE_IN = 12, EDGE_HIDDEN = 10, EDGE_LR = 0.02;
 
     let engineEnabled = true;
     try { engineEnabled = localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) !== '0'; } catch (e) {}
@@ -11081,38 +11083,84 @@ JOIE 乐行	JOIE
         } catch (e) { return 0; }
     }
 
-    /* 冷启动预热：仅当尚未训练过（samples===0）时回放最近最多 20 条早间日志一次，持久化计数后不再重复回放 */
-    function warmStartEngine() {
+    /* 确定性 LCG：回放样本打乱顺序可复现 */
+    function makeSeededRng(seed) {
+        let s = (seed >>> 0) || 1;
+        return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+    }
+    /* 样本时间衰减半衰期权重，均值归一到 1，样本增多时学习率尺度保持稳定 */
+    function decayWeightsFor(rows, tsOf, halfLifeDays) {
+        const now = Date.now(), hl = halfLifeDays || 45;
+        const ws = rows.map(function (r) {
+            const ts = tsOf(r);
+            const ageDays = Math.max(0, (now - (isFinite(ts) ? ts : now)) / 86400000);
+            return Math.pow(0.5, ageDays / hl);
+        });
+        const mean = ws.reduce(function (a, b) { return a + b; }, 0) / (ws.length || 1);
+        return mean > 0 ? ws.map(function (w) { return w / mean; }) : ws.map(function () { return 1; });
+    }
+    /* 多 epoch 小批量回放：Huber 损失抗异常值，不再按误差阈值丢弃大偏差样本 */
+    function replayMiniBatch(model, rows, weightArr, featureFn, targetFn, epochs) {
+        const valid = [];
+        rows.forEach(function (r, i) {
+            const f = featureFn(r), t = targetFn(r);
+            if (!f || !isFinite(t)) return;
+            valid.push({ f: f, t: t, w: (weightArr && isFinite(weightArr[i])) ? weightArr[i] : 1 });
+        });
+        if (!valid.length) return 0;
+        const rng = makeSeededRng(valid.length * 7919 + valid.reduce(function (a, x) { return a + Math.round(x.t * 10); }, 0));
+        for (let ep = 0; ep < (epochs || 3); ep++) {
+            const order = valid.slice();
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+            }
+            for (let i = 0; i < order.length; i++) model.train(order[i].f, order[i].t, order[i].w);
+        }
+        return valid.length;
+    }
+
+    /* 从本地最近 120 条早间样本回放重训 MLP-A；晚间日志不参与训练也不触碰 edgeWeights */
+    function replayCommuteEngine() {
         try {
-            if (!engineEnabled || engineSamples > 0) return;
-            const rows = (tripLogs || []).filter(function (l) {
+            if (!engineEnabled || !engine) return 0;
+            const all = (tripLogs || []).filter(function (l) {
                 return l && l.kind === 'commute' && l.dir === 'morning' && l.context && isFinite(l.actual) && l.actual > 0 && l.actual <= 300 && l.baseline != null && isFinite(l.baseline);
-            }).slice(-20);
-            if (!rows.length) return;
-            let count = 0;
-            rows.forEach(function (l) {
-                const target = l.actual - l.baseline;
-                if (Math.abs(target) > 60) return;
-                engine.train(buildAFeatures(l.context, l.baseline), target);
-                count++;
-            });
-            if (count > 0) {
-                engineSamples = count;
+            }).slice(-120);
+            if (!all.length) return 0;
+            const ws = decayWeightsFor(all, function (l) { return l.outTs || l.createdAt || l.ts; }, 45);
+            const n = replayMiniBatch(engine, all, ws,
+                function (l) { return buildAFeatures(l.context, l.baseline, l.recentRes); },
+                function (l) { return l.actual - l.baseline; }, 4);
+            if (n > 0) {
+                engineSamples = n;
                 engine.saveWeights();
                 try { localStorage.setItem(window.TerminusDomain.keys.edgeMeta, JSON.stringify({ samples: engineSamples })); } catch (e) {}
             }
+            return n;
+        } catch (e) { return 0; }
+    }
+    function warmStartEngine() {
+        try {
+            if (!engineEnabled || (engine && engine.trained)) return;
+            replayCommuteEngine();
         } catch (e) {}
     }
 
-    // A/B 共用的端侧 Tiny MLP：1 隐层 ReLU + 线性输出，在线 SGD；存储键运行时动态读取以跟随地区切换
+    // A/B 共用的端侧 Tiny MLP：1 隐层 ReLU + 线性输出，Huber 损失 + 梯度裁剪 + L2 + 时间衰减回放训练
     class TinyMLP {
-        constructor(cfg) { this.cfg = cfg; this.initWeights(); }
+        constructor(cfg) {
+            this.cfg = Object.assign({ scale: 1, huberDelta: 1, l2: 0.0002, clip: 5 }, cfg);
+            this.trained = false;
+            this.initWeights();
+        }
         initWeights() {
             this.W1 = new Float32Array(this.cfg.inSize * this.cfg.hiddenSize);
             this.b1 = new Float32Array(this.cfg.hiddenSize);
             this.W2 = new Float32Array(this.cfg.hiddenSize);
             this.b2 = new Float32Array(1);
-            for (let i = 0; i < this.W1.length; i++) this.W1[i] = (Math.random() - 0.5) * 0.1;
+            // 确定性小扰动初始化：避免随机种子差异导致回放结果不可复现
+            for (let i = 0; i < this.W1.length; i++) this.W1[i] = ((((i + 1) * 1103515245 + 12345) >>> 9) % 2001 - 1000) / 10000;
+            this.trained = false;
         }
         loadWeights() {
             try {
@@ -11122,17 +11170,21 @@ JOIE 乐行	JOIE
                 if (!Array.isArray(raw.b1) || raw.b1.length !== this.cfg.hiddenSize) return false;
                 if (!Array.isArray(raw.W2) || raw.W2.length !== this.cfg.hiddenSize) return false;
                 if (!Array.isArray(raw.b2) || raw.b2.length !== 1) return false;
+                const all = raw.W1.concat(raw.b1, raw.W2, raw.b2);
+                for (let i = 0; i < all.length; i++) if (typeof all[i] !== 'number' || !isFinite(all[i])) return false;
                 this.W1 = new Float32Array(raw.W1);
                 this.b1 = new Float32Array(raw.b1);
                 this.W2 = new Float32Array(raw.W2);
                 this.b2 = new Float32Array(raw.b2);
+                this.trained = raw.trained !== false;
                 return true;
             } catch (e) { return false; }
         }
         saveWeights() {
             try {
                 localStorage.setItem(window.TerminusDomain.keys[this.cfg.keyName], JSON.stringify({
-                    version: this.cfg.version,
+                    version: this.cfg.version, inSize: this.cfg.inSize, hiddenSize: this.cfg.hiddenSize,
+                    trained: !!this.trained,
                     W1: Array.from(this.W1), b1: Array.from(this.b1),
                     W2: Array.from(this.W2), b2: Array.from(this.b2)
                 }));
@@ -11150,11 +11202,14 @@ JOIE 乐行	JOIE
             return out;
         }
         predict(inputs) {
-            const raw = this.forward(inputs);
+            const raw = this.forward(inputs) * this.cfg.scale;
             if (!isFinite(raw)) return 0;
             return Math.max(this.cfg.minOut, Math.min(this.cfg.maxOut, raw));
         }
-        train(inputs, target) {
+        /* Huber 损失（尺度内 delta 默认 1.0，对应约 scale 分钟）：小误差 L2、大误差 L1 线性增长，不丢弃异常拥堵样本 */
+        train(inputs, target, sampleWeight) {
+            const tScaled = target / this.cfg.scale;
+            if (!isFinite(tScaled)) return 0;
             const pre = new Float32Array(this.cfg.hiddenSize);
             const h = new Float32Array(this.cfg.hiddenSize);
             for (let j = 0; j < this.cfg.hiddenSize; j++) {
@@ -11166,20 +11221,36 @@ JOIE 乐行	JOIE
             let out = this.b2[0];
             for (let j = 0; j < this.cfg.hiddenSize; j++) out += this.W2[j] * h[j];
 
-            const dOut = 2 * (out - target);
+            const diff = out - tScaled, absD = Math.abs(diff), hd = this.cfg.huberDelta;
+            const w = (isFinite(sampleWeight) && sampleWeight > 0) ? sampleWeight : 1;
+            const dOut = (absD <= hd ? 2 * diff : 2 * hd * (diff < 0 ? -1 : 1)) * w;
+
+            const gW1 = new Float32Array(this.W1.length), gb1 = new Float32Array(this.b1.length);
+            const gW2 = new Float32Array(this.W2.length), gb2 = dOut;
+            let normSq = gb2 * gb2;
             for (let j = 0; j < this.cfg.hiddenSize; j++) {
-                const w2old = this.W2[j];
-                const dh = dOut * w2old * (pre[j] > 0 ? 1 : 0);
+                const dh = dOut * this.W2[j] * (pre[j] > 0 ? 1 : 0);
+                gb1[j] = dh;
+                normSq += dh * dh;
+                const g2 = dOut * h[j];
+                gW2[j] = g2;
+                normSq += g2 * g2;
                 for (let i = 0; i < this.cfg.inSize; i++) {
-                    this.W1[i * this.cfg.hiddenSize + j] -= this.cfg.lr * dh * inputs[i];
+                    const gw = dh * inputs[i];
+                    gW1[i * this.cfg.hiddenSize + j] = gw;
+                    normSq += gw * gw;
                 }
-                this.b1[j] -= this.cfg.lr * dh;
-                this.W2[j] -= this.cfg.lr * dOut * h[j];
             }
-            this.b2[0] -= this.cfg.lr * dOut;
+            const norm = Math.sqrt(normSq), clipScale = (norm > this.cfg.clip && norm > 0) ? this.cfg.clip / norm : 1;
+            const lr = this.cfg.lr, wd = 1 - lr * this.cfg.l2;
+            for (let k = 0; k < this.W1.length; k++) this.W1[k] = this.W1[k] * wd - lr * gW1[k] * clipScale;
+            for (let k = 0; k < this.W2.length; k++) this.W2[k] = this.W2[k] * wd - lr * gW2[k] * clipScale;
+            for (let j = 0; j < this.cfg.hiddenSize; j++) this.b1[j] -= lr * gb1[j] * clipScale;
+            this.b2[0] -= lr * gb2 * clipScale;
 
             if (this._hasNaN()) { this.initWeights(); return 0; }
-            return out - target;
+            this.trained = true;
+            return (out - tScaled) * this.cfg.scale;
         }
         _hasNaN() {
             for (let i = 0; i < this.W1.length; i++) if (!isFinite(this.W1[i])) return true;
@@ -11192,7 +11263,7 @@ JOIE 乐行	JOIE
 
     class LocalInferenceEngine extends TinyMLP {
         constructor() {
-            super({ inSize: EDGE_IN, hiddenSize: EDGE_HIDDEN, lr: EDGE_LR, minOut: -15, maxOut: 60, keyName: 'edgeWeights', version: '1.0' });
+            super({ inSize: EDGE_IN, hiddenSize: EDGE_HIDDEN, lr: EDGE_LR, minOut: -15, maxOut: 60, scale: 10, huberDelta: 1, l2: 0.0002, clip: 5, keyName: 'edgeWeights', version: '2.0' });
         }
     }
 
@@ -11361,20 +11432,33 @@ JOIE 乐行	JOIE
         if (!rows.length) return 0;
         return rows.reduce(function(a,l){ return a + (l.actual - l.baseline); }, 0) / rows.length;
     }
-    function buildAFeatures(ctx, baseline){
+    function buildAFeatures(ctx, baseline, recentResOverride){
+        const hour = isFinite(ctx.hour) ? ctx.hour : 7.5;
+        const dow = isFinite(ctx.weekday) ? ctx.weekday : 1;
+        const wTier = Math.max(0, Math.min(3, ctx.weatherTier || 0)) / 3;
+        const pKnown = (ctx.portLevel === 0 || ctx.portLevel === 1 || ctx.portLevel === 2) ? 1 : 0;
+        const pVal = ctx.portLevel === 1 ? 0.5 : (ctx.portLevel === 2 ? 1 : 0);
+        const baseScaled = Math.max(0, Math.min(2, (isFinite(baseline) ? baseline : 60) / 120));
+        const recentVal = (typeof recentResOverride === 'number' && isFinite(recentResOverride))
+            ? Math.max(-1, Math.min(1, recentResOverride / 30))
+            : Math.max(-1, Math.min(1, recentCommuteResidual(ctx.dir) / 30));
         return [
-            Math.max(0, Math.min(1, (ctx.weatherTier || 0) / 3)),
-            ctx.portLevel == null ? 0 : (ctx.portLevel === 1 ? 0.5 : ctx.portLevel === 2 ? 1 : 0),
-            (ctx.weekday || 0) / 7,
+            Math.sin(2 * Math.PI * hour / 24),
+            Math.cos(2 * Math.PI * hour / 24),
+            Math.sin(2 * Math.PI * dow / 7),
+            Math.cos(2 * Math.PI * dow / 7),
+            wTier,
+            pKnown,
+            pVal,
             ctx.dir === 'evening' ? 1 : 0,
-            Math.max(0, Math.min(1, (ctx.hour || 0) / 24)),
-            Math.max(0, Math.min(2, (baseline || 60) / 120)),
+            baseScaled,
             ctx.dayType === 1 ? 1 : 0,
-            Math.max(-1, Math.min(1, recentCommuteResidual(ctx.dir) / 30))
+            ctx.dayType === 2 ? 1 : 0,
+            recentVal
         ];
     }
     function alphaFor(n){
-        return n > 0 ? Math.min(0.45, 0.45 * (1 - Math.exp(-n / 20))) : 0;
+        return (engine.trained && n > 0) ? Math.min(0.45, 0.45 * (1 - Math.exp(-n / 20))) : 0;
     }
     function predictA(ctx, baseObj){
         const eff = effectiveCommuteBaseline(ctx, baseObj);
@@ -11385,39 +11469,112 @@ JOIE 乐行	JOIE
         return { residual: residual, alpha: alpha, final: baseline == null ? null : baseline + alpha * residual, features: features, baseline: baseline };
     }
 
-    // ============ MLP-B：口岸分段模型 + GPS 围栏（与 MLP-A 完全独立） ============
-    // Plan C: one shared net, explicit direction interactions instead of two models.
-    const PORT_IN = 11, PORT_HIDDEN = 6;
+    // Plan D: 周期时间编码 + 口岸 one-hot + queueKnown 掩码 + 4 档雨强 + 校历日型 + Huber 时间衰减回放
+    const PORT_HIDDEN = 12, PORT_LR = 0.02;
     const PORT_W_MAX_PER_DIR = 100;
-    // 学习率 0.05：目标是「实际 − 基线」残差（常在 ±20 分钟内），兼顾收敛速度与稳定
-    const PORT_LR = 0.05;
     const PORT_TRIGGER_M = 300;
     const PORT_ACC_MAX = 300;
-    const PORT_MIN_MOVE = 0.8;   // 速度低于此值时按此值算，避免站着不动把剩余时间估成无穷大
-    // 模型介入的上限权重：样本越多越信模型，但永不完全接管
+    const PORT_MIN_MOVE = 0.8;
     const PORT_BLEND_MAX = 0.45;
     const PORT_BLEND_STEP = 20;
-    // 在途估算只在口岸前这个半径内成立，更远处按整段模型走
     const PORT_WALK_ZONE_M = 3000;
-    // 已超时仍要给一个保底，避免明明还在路上却显示“现在”
     const PORT_REST_FLOOR_MIN = 2;
-    // 当天关过定位后全天停算（跨天自动解除）
+    const PORT_PORTS = Object.keys(PORT_MAP || {});
+
+    function portFeatureVec(port, congestionCode, dir, dateObj, sample){
+        const d = dateObj || new Date();
+        const hour = d.getHours() + d.getMinutes() / 60;
+        const dow = d.getDay();
+        const evening = dir === 'evening' ? 1 : 0;
+        const congKnown = (typeof congestionCode === 'number' && isFinite(congestionCode) && congestionCode >= 0 && congestionCode <= 2) ? 1 : 0;
+        const congVal = congKnown ? Math.max(0, Math.min(1, congestionCode / 2)) : 0;
+        const wTierVal = (sample && typeof sample.weatherTier === 'number' && isFinite(sample.weatherTier))
+            ? sample.weatherTier : weatherTierNow();
+        const wTier = Math.max(0, Math.min(3, wTierVal)) / 3;
+        const dType = (sample && typeof sample.dayType === 'number' && isFinite(sample.dayType))
+            ? sample.dayType : dayTypeFor(d);
+        let customSchool = 0;
+        try {
+            if (window.CommuteCalendarCore && typeof window.CommuteCalendarCore.schoolOverrideFor === 'function'
+                && window.CommuteCalendarCore.schoolOverrideFor(d) === true) customSchool = 1;
+        } catch (e) {}
+        const sinH = Math.sin(2 * Math.PI * hour / 24), cosH = Math.cos(2 * Math.PI * hour / 24);
+        const vec = [sinH, cosH, Math.sin(2 * Math.PI * dow / 7), Math.cos(2 * Math.PI * dow / 7)];
+        for (let i = 0; i < PORT_PORTS.length; i++) vec.push(PORT_PORTS[i] === port ? 1 : 0);
+        vec.push(congKnown, congVal, wTier, dType === 2 ? 1 : 0, dType === 1 ? 1 : 0, customSchool, evening,
+            evening * congVal, evening * sinH, evening * cosH);
+        return vec;
+    }
+    const PORT_IN = portFeatureVec(PORT_PORTS[0] || '', null, 'morning', new Date(2026, 0, 5, 7, 30), { weatherTier: 0, dayType: 0 }).length;
+
+    window.TerminusEdgeModelMeta = Object.freeze({
+        edge: Object.freeze({ version: '2.0', inSize: EDGE_IN, hiddenSize: EDGE_HIDDEN }),
+        port: Object.freeze({ version: '3.0', inSize: PORT_IN, hiddenSize: PORT_HIDDEN })
+    });
+
     class PortInferenceEngine extends TinyMLP {
         constructor() {
-            super({ inSize: PORT_IN, hiddenSize: PORT_HIDDEN, lr: PORT_LR, minOut: 0, maxOut: 300, keyName: 'portWeights', version: '2.0' });
+            super({ inSize: PORT_IN, hiddenSize: PORT_HIDDEN, lr: PORT_LR, minOut: 0, maxOut: 300, scale: 10, huberDelta: 1, l2: 0.0002, clip: 5, keyName: 'portWeights', version: '3.0' });
         }
     }
 
     const portEngine = new PortInferenceEngine();
-    portEngine.loadWeights();
+    const portWeightsLoaded = portEngine.loadWeights();
+    let portModelReady = portWeightsLoaded && portEngine.trained;
+    let portHydrated = portEngine.trained;
 
+    function portSampleStartTs(s) {
+        const st = Number(s && s.startTs);
+        if (isFinite(st) && st > 0) return st;
+        return (Number(s && s.ts) || Date.now()) - (Number(s && s.duration) || 0) * 60000;
+    }
+    function portSampleFeatures(s) {
+        const cong = (s && typeof s.congestion === 'number' && isFinite(s.congestion)) ? s.congestion : null;
+        const port = (s && PORT_MAP[s.port]) ? s.port : (userConfig.mainPort || '深圳湾口岸');
+        const dir = (s && s.dir === 'evening') ? 'evening' : 'morning';
+        return portFeatureVec(port, cong, dir, new Date(portSampleStartTs(s)), s);
+    }
+    function replayPortModel() {
+        if (!engineEnabled || !portModelEnabled()) return 0;
+        const rows = portSamples.filter(function (s) {
+            return s && typeof s.duration === 'number' && s.duration > 0 && s.duration <= 300 && isFinite(s.ts)
+                && s.baseline != null && isFinite(s.baseline);
+        }).slice(-(PORT_W_MAX_PER_DIR * 2));
+        if (!rows.length) return 0;
+        const ws = decayWeightsFor(rows, portSampleStartTs, 45);
+        const n = replayMiniBatch(portEngine, rows, ws, portSampleFeatures, function (s) { return s.duration - s.baseline; }, 4);
+        if (n > 0) {
+            portModelReady = portEngine.trained;
+            portHydrated = true;
+            portEngine.saveWeights();
+        }
+        return n;
+    }
+    /* 懒加载修复：无有效权重但有历史样本时自动回放重训，杜绝「随机权重 × 高 alpha」 */
+    function ensurePortModelReady() {
+        if (portEngine.trained) { portModelReady = true; return true; }
+        if (!portHydrated && engineEnabled && portModelEnabled()) {
+            portHydrated = true;
+            try { replayPortModel(); } catch (e) {}
+        }
+        portModelReady = !!portEngine.trained;
+        return portModelReady;
+    }
     function portSampleCount(dir) {
         return portSamples.reduce(function (n, s) {
             return n + (s && (!dir || s.dir === dir) ? 1 : 0);
         }, 0);
     }
     function portAlphaFor(dir) {
-        const n = portSampleCount(dir);
+        if (!ensurePortModelReady()) return 0;
+        const now = Date.now(), windowMs = 90 * 86400000;
+        let n = 0;
+        for (let i = 0; i < portSamples.length; i++) {
+            const s = portSamples[i];
+            if (!s || (dir && s.dir !== dir)) continue;
+            const ts = s.ts || 0;
+            if (!ts || (now - ts) <= windowMs) n++;
+        }
         return n > 0
             ? Math.min(PORT_BLEND_MAX, PORT_BLEND_MAX * (1 - Math.exp(-n / PORT_BLEND_STEP)))
             : 0;
@@ -11512,68 +11669,40 @@ JOIE 乐行	JOIE
     }
     function portQueueLevel(port, dir) {
         const meta = PORT_MAP[port];
-        const src = fetchPortData._cache;
-        if (!meta || !src || !src[meta.apiKey]) return null;
+        if (!meta) return null;
+        // 修复：旧代码误读 fetchPortData._cache[apiKey]（实际在 portData.raw / _cache.queues 下）导致拥堵特征恒为 null
+        // 新鲜度：超过 PORT_STALE_MS（15 分钟）未更新的数据视为无实时排队信息，不喂给模型
+        const now = Date.now();
+        let raw = portData && portData.raw, tsMs = Number(portData && portData.fetchedAt) || 0;
+        if (!raw || !raw[meta.apiKey]) {
+            const c = (typeof fetchPortData !== 'undefined' && fetchPortData._cache) || null;
+            raw = c && c.queues;
+            tsMs = Number(c && c.fetchedAt) * 1000 || tsMs;
+        }
+        if (!raw || !raw[meta.apiKey] || !(tsMs > 0) || now - tsMs > PORT_STALE_MS || tsMs - now > 60000) return null;
         const key = (dir === 'evening') ? 'depQueue' : 'arrQueue';
-        const v = src[meta.apiKey][key];
-        return (typeof v === 'number') ? v : null;
-    }
-
-    function haversineM(lat1, lon1, lat2, lon2) {
-        return window.TerminusUtil.haversineM(lat1, lon1, lat2, lon2);
-    }
-    function portIndex(port) {
-        const keys = Object.keys(PORT_MAP);
-        const i = keys.indexOf(port);
-        return i >= 0 ? i + 1 : 3;
-    }
-    function portCongestionFeature(code) {
-        if (code === 0) return 0;
-        if (code === 1) return 0.5;
-        if (code === 2) return 1;
-        return 0.25;
+        const v = raw[meta.apiKey][key];
+        // 官方码 4=维护中、99=非服务时间不属于拥堵程度，统一归为 null（由 congKnown 掩码告知模型）
+        return (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 2) ? v : null;
     }
     function portCongestionNow(port, dir) {
-        return portQueueLevel(port, dir || 'morning');
+        return portQueueLevel(port, dir);
     }
     function portTidalFallback(port, hour, dir) {
         const rows = portSamples.filter(function (s) {
             if (!s || s.port !== port || typeof s.ts !== 'number') return false;
             if (dir && s.dir && s.dir !== dir) return false;
-            const h = new Date(s.ts).getHours();
+            const st = portSampleStartTs(s);
+            const h = new Date(st || s.ts).getHours();
             return Math.abs(h - hour) <= 1;
         });
         if (!rows.length) return null;
-        const sum = rows.reduce(function (a, s) { return a + (typeof s.congestion === 'number' ? s.congestion : 0); }, 0);
-        return sum / rows.length;
+        let sum = 0, cnt = 0;
+        rows.forEach(function (s) {
+            if (typeof s.congestion === 'number' && isFinite(s.congestion) && s.congestion >= 0 && s.congestion <= 2) { sum += s.congestion; cnt++; }
+        });
+        return cnt ? sum / cnt : null;
     }
-    // For MLP-B, "origin = Hong Kong" and "queue = departure" are both the
-    // evening direction. Encode direction once, then give the net explicit
-    // evening × context interactions instead of duplicating three identical bits.
-    function portFeatureVec(port, congestionCode, dir, dateObj) {
-        const d = dateObj || new Date();
-        const hour = d.getHours() + d.getMinutes() / 60;
-        const hourNorm = hour / 24;
-        const dow = d.getDay();
-        const rain = (weatherData.szRain || weatherData.hkRain || weatherData.moRain) ? 1 : 0;
-        const weekend = (dow === 0 || dow === 6) ? 1 : 0;
-        const evening = dir === 'evening' ? 1 : 0;
-        const congestion = portCongestionFeature(congestionCode);
-        return [
-            hourNorm,
-            dow / 7,
-            portIndex(port) / 7,
-            congestion,
-            rain,
-            weekend,
-            evening,
-            evening * congestion,   // return-trip queue pressure
-            evening * hourNorm,     // return-trip departure-time profile
-            evening * rain,         // return-trip weather response
-            evening * weekend       // return-trip weekend response
-        ];
-    }
-
     function onGlobalFix(pos, virtualNow) {
         const c = pos.coords;
         const lat = c.latitude, lon = c.longitude, acc = c.accuracy;
@@ -11635,56 +11764,78 @@ JOIE 乐行	JOIE
         onPortArrival(bestPort, now, acc, trip.id, trip.dir);
     }
 
-    function onPortArrival(port, now, acc, tripId, dir) {
-        if (!engineEnabled || !portModelEnabled()) return;
-        const start = tripId;
-        if (!start) return;
-        if (portSampledTrip(tripId, dir)) return;
-        const duration = Math.round((now - start) / 60000);
-        if (!isFinite(duration) || duration <= 0 || duration > 300) return;
-        const pending = (pendingPort && pendingPort.dir === dir) ? pendingPort : null;
-        const ctx = pending ? pending.context : buildPortContext(dir, port, new Date(start), portQueueLevel(port, dir));
-        let cong = pending ? pending.queue : portQueueLevel(port, dir);
-        if (cong == null) cong = portTidalFallback(port, new Date(start).getHours(), dir);
-        let baseObj = pending ? pending.baseline : conditionalMedian('port', ctx);
-        let baseline = baseObj ? baseObj.value : portColdEstimate(dir);
-        const features = portFeatureVec(port, cong, dir, new Date(start));
-        const predicted = portEngine.predict(features);
-        const alpha = portAlphaFor(dir);
-        const final = (baseline == null) ? null : baseline + alpha * predicted;
-        portSamples.push({
-            version: 3, ts: now, port: port, dir: dir, duration: duration,
-            congestion: cong, accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
-            tripId: tripId, baseline: baseline,
-            baselineLevel: baseObj ? baseObj.level : -1,
-            baselineSamples: baseObj ? baseObj.sampleCount : 0,
-            queueSide: (dir === 'evening') ? 'dep' : 'arr'
-        });
-        trimPortSamples();
-        try { localStorage.setItem(window.TerminusDomain.keys.portSamples, JSON.stringify(portSamples)); } catch (e) {}
-        portReachedTrip = tripId;
-        let trained = false;
-        if (baseline != null) {
-            const target = duration - baseline;
-            if (Math.abs(target - predicted) <= 45) {
-                try { portEngine.train(features, target); portEngine.saveWeights(); trained = true; } catch (e) {}
-            }
-        }
-        appendTripLog({
-            version: 1, kind: 'port', tripId: tripId, dir: dir,
-            outTs: start, inTs: now, actual: duration,
-            context: ctx, baseline: baseline,
-            baselineLevel: baseObj ? baseObj.level : -1,
-            baselineSamples: baseObj ? baseObj.sampleCount : 0,
-            mlpResidual: predicted, alpha: alpha,
-            final: final, modelVersion: 3,
-            port: port, queue: cong, accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
-            trained: trained, createdAt: now
-        });
-        pendingPort = null;
-        try { console.info('[PortETA] arrival', port, dir, duration + 'min', 'trip=' + tripId, 'cong=' + cong); } catch (e) {}
-        updatePortEta();
+    /* MLP-B 样本入库统一入口：前台 GPS 围栏（source=gps）与原生后台观测补记（source=native）共用 */
+    function ingestPortSample(port, now, acc, tripId, dir, source) {
+        try {
+            if (!engineEnabled || !portModelEnabled()) return false;
+            const pName = PORT_MAP[port] ? port : (userConfig.mainPort || '深圳湾口岸');
+            const dirKey = dir === 'evening' ? 'evening' : 'morning';
+            const start = Number(tripId);
+            if (!isFinite(start) || start <= 0 || !isFinite(now)) return false;
+            if (now - Date.now() > 10 * 60000) return false;
+            const duration = Math.round((now - start) / 60000);
+            if (!isFinite(duration) || duration <= 0 || duration > 300) return false;
+            if (portSampledTrip(tripId, dirKey)) return false;
+
+            ensurePortModelReady();
+            const fresh = (Date.now() - now) < 3 * 60000;
+            const pending = (pendingPort && pendingPort.dir === dirKey && Math.abs((pendingPort.outTs || 0) - start) < 10 * 60000 && fresh) ? pendingPort : null;
+            const liveQueue = fresh ? portQueueLevel(pName, dirKey) : null;
+            const ctx = pending ? pending.context : buildPortContext(dirKey, pName, new Date(start), liveQueue);
+            let cong = pending && typeof pending.queue === 'number' ? pending.queue : liveQueue;
+            if (cong == null) cong = portTidalFallback(pName, new Date(start).getHours(), dirKey);
+            const congKnown = (typeof cong === 'number' && isFinite(cong) && cong >= 0 && cong <= 2);
+            const baseObj = pending && pending.baseline ? pending.baseline : conditionalMedian('port', ctx);
+            const baseline = baseObj ? baseObj.value : portColdEstimate(dirKey);
+            const startDate = new Date(start);
+            const wTier = weatherTierNow(), dType = dayTypeFor(startDate);
+            const features = portFeatureVec(pName, congKnown ? cong : null, dirKey, startDate, { weatherTier: wTier, dayType: dType });
+            const predicted = portEngine.trained ? portEngine.predict(features) : 0;
+            const alpha = portAlphaFor(dirKey);
+            const final = (baseline == null) ? null : baseline + alpha * predicted;
+
+            portSamples.push({
+                version: 4, ts: now, startTs: start, port: pName, dir: dirKey, duration: duration,
+                congestion: congKnown ? cong : null, weatherTier: wTier, dayType: dType,
+                accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
+                tripId: tripId, baseline: baseline,
+                baselineLevel: baseObj ? baseObj.level : -1,
+                baselineSamples: baseObj ? baseObj.sampleCount : 0,
+                queueSide: (dirKey === 'evening') ? 'dep' : 'arr',
+                source: source || 'gps'
+            });
+            trimPortSamples();
+            try { localStorage.setItem(window.TerminusDomain.keys.portSamples, JSON.stringify(portSamples)); } catch (e) {}
+            portReachedTrip = tripId;
+            // 样本落库后统一做时间衰减 Huber 回放；baseline 缺失的样本只沉淀不训练残差
+            const trainedCount = baseline != null ? replayPortModel() : 0;
+            appendTripLog({
+                version: 1, kind: 'port', tripId: tripId, dir: dirKey,
+                outTs: start, inTs: now, actual: duration,
+                context: ctx, baseline: baseline,
+                baselineLevel: baseObj ? baseObj.level : -1,
+                baselineSamples: baseObj ? baseObj.sampleCount : 0,
+                mlpResidual: predicted, alpha: alpha,
+                final: final, modelVersion: 4,
+                port: pName, queue: congKnown ? cong : null, accuracy: Number.isFinite(acc) ? Math.round(acc) : null,
+                source: source || 'gps', trained: trainedCount > 0, createdAt: now
+            });
+            pendingPort = null;
+            try { console.info('[PortETA] arrival', pName, dirKey, duration + 'min', 'source=' + (source || 'gps'), 'trip=' + tripId, 'cong=' + (congKnown ? cong : 'na')); } catch (e) {}
+            updatePortEta();
+            return true;
+        } catch (e) { return false; }
     }
+    function onPortArrival(port, now, acc, tripId, dir) {
+        return ingestPortSample(port, now, acc, tripId, dir, 'gps');
+    }
+    // 原生后台锁屏观测补记入口：由 reminder-engine 消费原生 leg_advanced / portExit 事件时回调
+    window.__portMlpNativeInbound = function (info) {
+        try {
+            if (!info) return false;
+            return ingestPortSample(info.port, Number(info.inboundAt), null, Number(info.tripId), info.dir, 'native');
+        } catch (e) { return false; }
+    };
 
     function startGlobalWatch() {
         if (globalWatchId != null || document.hidden) return;
@@ -11805,22 +11956,40 @@ JOIE 乐行	JOIE
         const baseObj = conditionalMedian('port', ctx);
         const baseline = baseObj ? baseObj.value : portColdEstimate(dir);
         if (baseline == null) return null;
+        ensurePortModelReady();
         const alpha = portAlphaFor(dir);
-        let totalMin = baseline + alpha * portEngine.predict(portFeatureVec(port, queue, dir, new Date()));
+        let totalMin = baseline + alpha * portEngine.predict(portFeatureVec(port, queue, dir, new Date(), null));
         if (!isFinite(totalMin) || totalMin <= 0) totalMin = null;
 
-        // 剩余时间：以「还剩多远」为主，先验做兜底与平滑
+        // 剩余时间：以「还剩多远」为主，先验做兜底与平滑；优先用本地步行路网真实距离替代直线穿海距离
+        let routeDistM = distToPort;
+        if (fix && distToPort != null && distToPort > 120 && window.TerminusRouteGeo) {
+            try {
+                const RG = window.TerminusRouteGeo;
+                if (typeof RG.preloadWalkGeometry === 'function' && typeof RG.isWalkGeoReady === 'function' && !RG.isWalkGeoReady()) {
+                    RG.preloadWalkGeometry(function () { try { updatePortEta(); } catch (e) {} });
+                }
+                if (typeof RG.walkNetworkDistanceM === 'function') {
+                    const cKey = port + '|' + Math.round(fix.lat * 2000) + '|' + Math.round(fix.lon * 2000);
+                    if (!computePortEta._wdCache || computePortEta._wdCache.key !== cKey || Date.now() - computePortEta._wdCache.ts > 20000) {
+                        computePortEta._wdCache = { key: cKey, ts: Date.now(), m: RG.walkNetworkDistanceM([fix.lat, fix.lon], [PORT_COORDS[port].lat, PORT_COORDS[port].lng]) };
+                    }
+                    const wm = computePortEta._wdCache.m;
+                    if (typeof wm === 'number' && isFinite(wm) && wm > 0) routeDistM = wm;
+                }
+            } catch (e) {}
+        }
         const speed = portSpeedMedian();
         const priorRest = totalMin == null ? null : Math.max(0, totalMin - elapsedMin);
-        // 速度低于步行下限时不再整段丢弃这条信息，只把速度钳到 0.25 m/s，避免"一停就换算法"
-        const distRest = (distToPort != null && speed != null)
-            ? (distToPort / Math.min(15, Math.max(PORT_MIN_MOVE, speed))) / 60
+        // 速度低于步行下限时不再整段丢弃这条信息，只把速度钳到 PORT_MIN_MOVE，避免"一停就换算法"
+        const distRest = (routeDistM != null && speed != null)
+            ? (routeDistM / Math.min(15, Math.max(PORT_MIN_MOVE, speed))) / 60
             : null;
 
         let restMin;
         if (distRest != null && priorRest != null) {
             // 越靠近口岸越信「还剩多远」，越接近 3 km 越信历史先验，避免近处被先验拖晚
-            let w = 1 - Math.min(1, distToPort / PORT_WALK_ZONE_M);
+            let w = 1 - Math.min(1, routeDistM / PORT_WALK_ZONE_M);
             const capped = Math.max(0, Math.min(1.6 * totalMin, distRest));
             // 今天明显比平时慢（按距离算出的剩余大于先验剩余）时，改成更信距离
             if (distRest > priorRest) w = Math.max(w, 0.75);
@@ -11932,6 +12101,7 @@ JOIE 乐行	JOIE
                 watch: globalWatchId != null,
                 gpsOff: portGpsOffToday(),
                 engine: engineEnabled,
+                modelReady: ensurePortModelReady(),
                 count: portCount,
                 samples: portSamples.length,
                 samplesByDir: {
@@ -11957,7 +12127,9 @@ JOIE 乐行	JOIE
             try { localStorage.setItem(window.TerminusDomain.keys.portCount, '0'); } catch (e) {}
             try { localStorage.removeItem(window.TerminusDomain.keys.portWeights); } catch (e) {}
             try { localStorage.removeItem(window.TerminusDomain.keys.portWeightsOld); } catch (e) {}
-            try { portEngine.initWeights(); portEngine.saveWeights(); } catch (e) {}
+            try { portEngine.initWeights(); portEngine.trained = false; } catch (e) {}
+            portModelReady = false;
+            portHydrated = true; // 清空后不再从空样本自动重训写权重
             updatePortEta();
             return window.__portEta.state();
         }
@@ -11994,29 +12166,28 @@ JOIE 乐行	JOIE
                 context: ctx, baseline: baselineVal, baselineRaw: baseObj ? baseObj.value : null,
                 baselineLevel: baseObj ? baseObj.level : -1,
                 baselineSamples: baseObj ? baseObj.sampleCount : 0,
+                recentRes: recentCommuteResidual(dir),
                 mlpResidual: null, alpha: 0,
                 final: baselineVal,
-                modelVersion: 2, createdAt: inTs
+                modelVersion: 3, createdAt: inTs
             };
             // 只有早间样本训练 MLP-A 并计入 alpha 样本数；晚间只沉淀基线日志，不推高早高峰权重混合比
             if (!isReturn && dir === 'morning' && baselineVal != null) {
-                const features = buildAFeatures(ctx, baselineVal);
+                if (!engine.trained) { try { warmStartEngine(); } catch (e) {} }
+                const features = buildAFeatures(ctx, baselineVal, entry.recentRes);
                 const predicted = engine.predict(features);
-                const target = duration - baselineVal;
-                const alpha = alphaFor(engineSamples);
+                const alpha = alphaFor(engine.trained ? Math.max(1, engineSamples) : 0);
                 entry.mlpResidual = predicted;
                 entry.alpha = alpha;
                 entry.final = baselineVal + alpha * predicted;
-                if (Math.abs(target - predicted) <= 45) {
-                    engine.train(features, target);
-                    engine.saveWeights();
-                    engineSamples += 1;
-                    entry.trained = true;
-                    try { localStorage.setItem(window.TerminusDomain.keys.edgeMeta, JSON.stringify({ samples: engineSamples })); } catch (e) {}
-                }
+                entry.trained = true;
             }
             if (entry.trained === undefined) entry.trained = false;
             appendTripLog(entry);
+            // 新早间样本入库后做本地时间衰减回放重训（Huber 抗异常，不再按 |err|<=45 拒学）
+            if (entry.trained && baselineVal != null) {
+                try { replayCommuteEngine(); } catch (e) {}
+            }
             pendingCommute = null;
         } catch (e) {
             // 任何异常静默吞掉，不影响打卡主流程
@@ -12044,11 +12215,13 @@ JOIE 乐行	JOIE
 
     function resetEngine() {
         engine.reset();
+        engine.trained = false;
         engine.saveWeights();
         engineSamples = 0;
         try { localStorage.setItem(window.TerminusDomain.keys.edgeMeta, JSON.stringify({ samples: 0 })); } catch (e) {}
         // MLP-B is a sub-engine: the single reset must clear both models.
         try { if (window.__portEta && window.__portEta.clear) window.__portEta.clear(); } catch (e) {}
+        try { if (window.TerminusSegmentModel) window.TerminusSegmentModel.clear(); } catch (e) {}
         renderUI();
         showToast('推理引擎已重置');
     }
@@ -26811,6 +26984,22 @@ window.FerryTimetable = (() => {
     return cand;
   }
 
+  /* 点到点本地步行路网距离（米）：沿道路图最短路径折线长度；图未就绪或距离过近/过远时返回 null 由调用方回退 */
+  function walkNetworkDistanceM(fromPair, toPair) {
+    if (!walkState.ready || !Array.isArray(fromPair) || !Array.isArray(toPair)) return null;
+    var A = [Number(fromPair[0]), Number(fromPair[1])], B = [Number(toPair[0]), Number(toPair[1])];
+    if (!isFinite(A[0]) || !isFinite(A[1]) || !isFinite(B[0]) || !isFinite(B[1])) return null;
+    var straight = haversineM(A, B);
+    if (!isFinite(straight) || straight <= 80 || straight > 6000) return null;
+    try {
+      var hop = tryWalkPairRoad(A, B, straight, 1.5, 120) || tryWalkPairRoad(A, B, straight, 1.9, 320);
+      if (!hop || hop.length < 2) return null;
+      var len = polylineLengthM(hop);
+      if (!isFinite(len) || len < straight * 0.85 || len > straight * 2.4 + 350) return null;
+      return len;
+    } catch (e) { return null; }
+  }
+
   function snapPolylineToRoad(seq) {
     if (!Array.isArray(seq) || seq.length < 2) return seq || null;
     if (!walkState.ready) return seq.map(function (p) { return [p[0], p[1]]; });
@@ -27505,6 +27694,7 @@ window.FerryTimetable = (() => {
     preloadWalkGeometry: preloadWalkGeometry,
     isWalkGeoReady: function () { return walkState.ready; },
     snapPolylineToRoad: snapPolylineToRoad,
+    walkNetworkDistanceM: walkNetworkDistanceM,
     preloadBusGeometry: preloadBusGeometry,
     isBusGeoReady: function () { return busRoadState.ready; },
     snapBusPolylineToRoad: snapBusPolylineToRoad,
@@ -27857,6 +28047,136 @@ function pickDeparture(deps, notBefore){
   return null;
 }
 
+/* ================= 段级通勤耗时学习（bus / metro / lrt） =================
+   真值来源：原生 GPS 确认的已完成段 obs.completed[i] = {start, end}。
+   completed 时长含上车站台候车，先扣除固定参考候车还原为与 leg.plan 同口径的「计划段时长」，
+   再用近 12 样本中位数 + 样本量收缩（shrinkage）+ 上下限裁剪融合进 basePlan。
+   口岸段归 MLP-B、步行段归原生步速平滑，此处均不介入；geoSig 不随学习变化。 */
+const SEG_STORE_KEY = 'terminus_segment_ride_v1';
+const SEG_REF_WAIT = { bus: 5, metro: 3, lrt: 3 };
+const SEG_MAX_PER_KEY = 16, SEG_MEDIAN_WINDOW = 12, SEG_MAX_KEYS = 80;
+let segStoreCache = null;
+
+function segLearningOn() {
+  try { return localStorage.getItem(window.TerminusDomain.keys.edgeEnabled) !== '0'; } catch (e) { return true; }
+}
+function segLoadStore() {
+  if (segStoreCache) return segStoreCache;
+  let obj = null;
+  try { obj = JSON.parse(localStorage.getItem(SEG_STORE_KEY) || 'null'); } catch (e) {}
+  if (!obj || obj.v !== 1 || !obj.segs || typeof obj.segs !== 'object' || Array.isArray(obj.segs)) obj = { v: 1, segs: {} };
+  segStoreCache = obj;
+  return obj;
+}
+function segSaveStore() {
+  if (!segStoreCache) return;
+  try {
+    const keys = Object.keys(segStoreCache.segs);
+    if (keys.length > SEG_MAX_KEYS) {
+      keys.sort(function(a, b){ return (segStoreCache.segs[a].updatedAt || 0) - (segStoreCache.segs[b].updatedAt || 0); });
+      keys.slice(0, keys.length - SEG_MAX_KEYS).forEach(function(k){ delete segStoreCache.segs[k]; });
+    }
+    localStorage.setItem(SEG_STORE_KEY, JSON.stringify(segStoreCache));
+  } catch (e) {}
+}
+function segKeyFor(leg, dir) {
+  if (!leg) return '';
+  const mode = leg.mode;
+  if (mode !== 'bus' && mode !== 'metro' && mode !== 'lrt') return '';
+  const line = leg.line || (Array.isArray(leg.lines) && leg.lines.length ? leg.lines.join('>') : '');
+  const from = normName(leg.from || ''), to = normName(leg.to || '');
+  if (!line || !to) return '';
+  return [mode, String(line), from, to, dir === 'return' ? 'return' : 'outbound'].join('|');
+}
+function segAddObservation(leg, startMs, endMs, dir) {
+  if (!segLearningOn()) return false;
+  const key = segKeyFor(leg, dir);
+  if (!key) return false;
+  const st = Number(startMs), en = Number(endMs);
+  if (!isFinite(st) || !isFinite(en) || en <= st) return false;
+  const now = Date.now();
+  if (en - now > 10 * 60000 || now - en > 14 * 86400000) return false;
+  const durMin = (en - st) / 60000;
+  if (durMin < 1.5 || durMin > 150) return false;
+  const plan = Number(leg.plan) || 0;
+  if (plan <= 0) return false;
+  const rideMin = durMin - SEG_REF_WAIT[leg.mode];
+  if (!isFinite(rideMin) || rideMin < Math.max(1, plan * 0.3) || rideMin > plan * 3 + 20) return false;
+  const store = segLoadStore();
+  let entry = store.segs[key];
+  if (!entry || !Array.isArray(entry.samples)) entry = { samples: [], updatedAt: 0 };
+  if (entry.samples.some(function(s){ return s && s.e === en; })) return false;
+  entry.samples.push({ e: en, m: Math.round(rideMin * 10) / 10 });
+  entry.samples.sort(function(a, b){ return a.e - b.e; });
+  if (entry.samples.length > SEG_MAX_PER_KEY) entry.samples = entry.samples.slice(-SEG_MAX_PER_KEY);
+  entry.updatedAt = now;
+  store.segs[key] = entry;
+  segSaveStore();
+  return true;
+}
+function segLearnFromMap(legs, completed, dir) {
+  if (!segLearningOn() || !Array.isArray(legs) || !completed || typeof completed !== 'object') return 0;
+  const d = dir === 'return' ? 'return' : 'outbound';
+  let added = 0;
+  for (const k in completed) {
+    if (!Object.prototype.hasOwnProperty.call(completed, k)) continue;
+    const i = Number(k);
+    if (!isFinite(i) || i < 0 || i >= legs.length || Math.floor(i) !== i) continue;
+    const rec = completed[k];
+    if (!rec || typeof rec !== 'object') continue;
+    if (segAddObservation(legs[i], rec.start, rec.end, d)) added++;
+  }
+  return added;
+}
+function segMedian(arr) {
+  if (!arr.length) return null;
+  const s = arr.slice().sort(function(a, b){ return a - b; }), m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+function segPlanDuration(leg, baseMin, dir) {
+  const base = Number(baseMin);
+  if (!leg || !isFinite(base) || base <= 0) return base;
+  const key = segKeyFor(leg, dir);
+  if (!key || !segLearningOn()) return base;
+  const entry = segLoadStore().segs[key];
+  if (!entry || !Array.isArray(entry.samples) || !entry.samples.length) return base;
+  const recent = entry.samples.slice(-SEG_MEDIAN_WINDOW).map(function(s){ return Number(s.m); }).filter(function(x){ return isFinite(x); });
+  if (!recent.length) return base;
+  const med = segMedian(recent);
+  const n = recent.length;
+  const w = Math.min(n, 10) / (Math.min(n, 10) + 5);
+  let est = base + w * (med - base);
+  est = Math.max(base * 0.5, Math.min(base * 1.8, est));
+  est = Math.round(est * 2) / 2;
+  return (est > 0 && isFinite(est)) ? est : base;
+}
+function segSampleCount(leg, dir) {
+  const key = segKeyFor(leg, dir);
+  if (!key) return 0;
+  const entry = segLoadStore().segs[key];
+  return entry && Array.isArray(entry.samples) ? entry.samples.length : 0;
+}
+
+window.TerminusSegmentModel = {
+  version: 1,
+  storeKey: SEG_STORE_KEY,
+  keyFor: segKeyFor,
+  estimate: function(leg, dir) {
+    const base = Number(leg && leg.plan) || 0;
+    return { base: base, eff: segPlanDuration(leg, base, dir), n: segSampleCount(leg, dir) };
+  },
+  observeSnapshot: function(snap) {
+    if (!snap || !Array.isArray(snap.legs) || !snap.obs) return 0;
+    return segLearnFromMap(snap.legs, snap.obs.completed, snap.direction);
+  },
+  stats: function() { return JSON.parse(JSON.stringify(segLoadStore())); },
+  clear: function() {
+    segStoreCache = { v: 1, segs: {} };
+    try { localStorage.removeItem(SEG_STORE_KEY); } catch (e) {}
+    try { geoCache = null; } catch (e) {}
+  }
+};
+
 function predictLeg(leg, startMs, ctx, now){
   const lang = ctx.lang || 'zh';
   if (leg.mode === 'walk'){
@@ -27887,7 +28207,7 @@ function predictLeg(leg, startMs, ctx, now){
       dep = startMs + WAIT_EST.bus * 60000;
     }
     const wait = Math.max(0, (dep - startMs) / 60000);
-    const ride = leg.plan;
+    const ride = segPlanDuration(leg, leg.plan, ctx && ctx.direction);
     const risk = wait < 2;
     const detail = src === 'live'
       ? L(lang, '下一班 ' + fmtHM(dep) + ' · 等候 ' + roundMin(wait) + ' 分钟 · 车程 ' + roundMin(ride) + ' 分钟',
@@ -27905,6 +28225,15 @@ function predictLeg(leg, startMs, ctx, now){
     let rideTotal = 0, transferTotal = 0, anyLive = false, transferTight = false, afterTransfer = false;
     const timings = [];
     const subs = leg.sub && leg.sub.length ? leg.sub : [{ kind: leg.mode, line: leg.line, from: leg.from, to: leg.to, plan: leg.plan }];
+    const nonTransBase = subs.reduce(function(a, x){ return a + (x.kind === 'transfer' ? 0 : (x.plan || 0)); }, 0);
+    const transferPlanSum = subs.reduce(function(a, x){ return a + (x.kind === 'transfer' ? (x.plan || 0) : 0); }, 0);
+    const baseLegPlan = Number(leg.plan) || subs.reduce(function(a, x){ return a + (x.plan || 0); }, 0);
+    const effLegPlan = segPlanDuration(leg, baseLegPlan, ctx && ctx.direction);
+    let rideScale = 1;
+    if (nonTransBase > 0 && effLegPlan !== baseLegPlan) {
+      const rs = (effLegPlan - transferPlanSum) / nonTransBase;
+      if (isFinite(rs) && rs > 0.2 && rs < 3) rideScale = rs;
+    }
     for (let i = 0; i < subs.length; i++){
       const sub = subs[i];
       if (sub.kind === 'transfer'){
@@ -27925,8 +28254,9 @@ function predictLeg(leg, startMs, ctx, now){
       if (afterTransfer && wait < 2) transferTight = true;
       afterTransfer = false;
       if (subLive) anyLive = true;
-      cursor = dep + (sub.plan || 0) * 60000;
-      rideTotal += sub.plan || 0;
+      const sp = (sub.plan || 0) * rideScale;
+      cursor = dep + sp * 60000;
+      rideTotal += sp;
       timings.push({ line: sub.line, kind: sub.kind, to: sub.to || '', segStart: segStart, segEnd: cursor, dep: dep, subLive: subLive, wait: wait });
     }
     let nextSub = null;
@@ -28664,6 +28994,20 @@ function computeGeoRouteForSnap(snap, trip){
     route.lang = (trip && trip.lang) || 'zh';
     geoCache = { snap: snap, route: route };
   }
+  // 段级学习修正 effPlanMin 每次计算刷新（不触碰 planMin 与 geoSig，原生收到同 geoSig 仅更新先验、保留进度）
+  try {
+    const segDir = snap.direction === 'return' ? 'return' : 'outbound';
+    route.legs.forEach(function(gl, i){
+      if (!gl || typeof gl !== 'object') return;
+      const src = snap.legs[i] || {};
+      if (src.mode === 'bus' || src.mode === 'metro' || src.mode === 'lrt') {
+        const base = Number(gl.planMin) || Number(src.plan) || 0;
+        const eff = segPlanDuration(src, base, segDir);
+        if (isFinite(eff) && eff > 0 && Math.abs(eff - base) >= 0.01) gl.effPlanMin = eff;
+        else if ('effPlanMin' in gl) delete gl.effPlanMin;
+      } else if ('effPlanMin' in gl) delete gl.effPlanMin;
+    });
+  } catch (e) {}
   // 撤销抑制与上学日标记随每次计算刷新（缓存命中也刷新），供原生学校/到家圈拦截自动补记
   const ck = (trip && trip.checkin) || {};
   const isRet = (route.direction || snap.direction) === 'return';
@@ -28715,7 +29059,7 @@ function syncGeoRouteDownlink(snap, trip, force){
   const geo = computeGeoRouteForSnap(snap, trip);
   if (!geo || !geo.geoSig) return false;
   // autoCanceled / schoolDay 不在几何 geoSig 内，纳入下发缓存键保证撤销状态变化一定同步到原生
-  const sendSig = geo.geoSig + '|ac:' + (geo.autoCanceled ? 1 : 0) + '|sd:' + (geo.schoolDay === false ? 0 : 1);
+  const sendSig = geo.geoSig + '|ac:' + (geo.autoCanceled ? 1 : 0) + '|sd:' + (geo.schoolDay === false ? 0 : 1) + '|ep:' + geo.legs.map(function(l){ return (l && l.effPlanMin) || 0; }).join(',');
   if (!force && geoRouteLastSentSig === sendSig) return false;
   geoRouteLastSentSig = sendSig;
   return nativeCall('setRouteGeometry', JSON.stringify(geo));
@@ -29335,6 +29679,15 @@ function handleGeoEvents(list){
       const dirArrived = evDir === 'return' ? !!(ck.eveningIn || ck.eveningSaved) : !!(ck.morningIn || ck.morningSaved);
       // 已结束/当前方向已到达/方向不符/已换一趟行程的旧事件：确认丢弃，不卡队列也不污染当前行程
       if (!tripActive(trip) || !evDir || evDir !== curDir || dirArrived || (evStart && expStart && evStart !== expStart)){
+        // 提醒不再重放，但若属同一趟同一几何路线，仍把 completed 里的真实段耗时采进段模型（按完成时间戳幂等去重）
+        try {
+          const snapForLearn = snapshot || loadSnapshot();
+          if (snapForLearn && evt.obs && evt.obs.completed && evStart && snapForLearn.morningOut === evStart
+              && (snapForLearn.direction || 'outbound') === (evDir || 'outbound')
+              && (!evt.obs.geoSig || !snapForLearn.geoSig || evt.obs.geoSig === snapForLearn.geoSig)) {
+            segLearnFromMap(snapForLearn.legs, evt.obs.completed, snapForLearn.direction);
+          }
+        } catch (e) {}
         doneIds.push(id); rememberGeoEventId(id); res.skipped++;
         continue;
       }
@@ -29358,6 +29711,7 @@ function handleGeoEvents(list){
         ? mergeObs(prevObs, evt.obs || {}, evtAt, obsGeoSig)
         : Object.assign({}, prevObs, { completed: Object.assign({}, prevObs.completed || {}, (evt.obs && evt.obs.completed) || {}) });
       snapshot.obs.geoSig = obsGeoSig;
+      try { segLearnFromMap(snapshot.legs, snapshot.obs.completed, snapshot.direction); } catch (e) {}
       saveSnapshot(snapshot);
       const isPortExitEvt = (type === 'portExit') || (type === 'leg_advanced' && evt.advanceKind === 'portExit');
       if (isPortExitEvt){
@@ -29373,6 +29727,23 @@ function handleGeoEvents(list){
           } catch (e) {}
         }
       }
+      // 原生后台口岸 300m 进圈时间补记给 MLP-B：portExit 用 at - durationMs 精确还原进圈时刻，其它事件用 obs.portInboundAt
+      try {
+        if (window.TerminusDomain && window.TerminusDomain.mode.ports && window.TerminusDomain.mode.ports.enabled
+            && typeof window.__portMlpNativeInbound === 'function' && snapshot) {
+          let inboundMs = null;
+          if (isPortExitEvt && Number(evt.durationMs) > 0) inboundMs = evtAt - Number(evt.durationMs);
+          else if (snapshot.obs && Number(snapshot.obs.portInboundAt) > 0) inboundMs = Number(snapshot.obs.portInboundAt);
+          if (inboundMs && isFinite(inboundMs)) {
+            window.__portMlpNativeInbound({
+              tripId: snapshot.morningOut || Number(evt.morningOut) || 0,
+              port: snapshot.port || '',
+              dir: snapshot.direction === 'return' ? 'evening' : 'morning',
+              inboundAt: inboundMs
+            });
+          }
+        }
+      } catch (e) {}
       rememberGeoEventId(id);
       doneIds.push(id);
       geoDirty = true;
@@ -29596,12 +29967,15 @@ window.TerminusReminder = {
     etaLoadStore: etaLoadStore,
     get etaStoreKey() { return rk('etaEvents'); },
     mergeObs: mergeObs,
+    segPlanDuration: segPlanDuration,
+    segLearnFromMap: segLearnFromMap,
     supportsNativeLegAlerts: supportsNativeLegAlerts,
     isNativeGeoDriving: isNativeGeoDriving,
     shouldDeliverJsNotice: shouldDeliverJsNotice,
     handleGeoEvents: handleGeoEvents,
     OBS_FRESH_MS: OBS_FRESH_MS,
     computeGeoRouteForSnap: computeGeoRouteForSnap,
+    syncGeoRouteDownlink: syncGeoRouteDownlink,
     syncGeoRouteDownlink: syncGeoRouteDownlink,
     carryObsOnRouteChange: carryObsOnRouteChange
   }
@@ -33020,20 +33394,21 @@ else boot();
     }
 
     /* ===== learning ===== */
-    function validWeights(w, version, w1Len){
+    function validWeights(w, version, w1Len, hiddenSize){
       if (!isObj(w) || w.version !== version) return false;
-      var vars = [['W1', w1Len], ['b1', 6], ['W2', 6], ['b2', 1]];
+      var hs = (typeof hiddenSize === 'number' && hiddenSize > 0) ? hiddenSize : 10;
+      var vars = [['W1', w1Len], ['b1', hs], ['W2', hs], ['b2', 1]];
       for (var vi = 0; vi < vars.length; vi++) {
         var arr = w[vars[vi][0]], len = vars[vi][1];
         if (!Array.isArray(arr) || arr.length !== len) return false;
         for (var ai = 0; ai < arr.length; ai++) if (typeof arr[ai] !== 'number' || !isFinite(arr[ai])) return false;
       }
       return {
-        version: w.version,
+        version: w.version, trained: w.trained !== false,
         W1: w.W1.map(Number), b1: w.b1.map(Number), W2: w.W2.map(Number), b2: w.b2.map(Number)
       };
     }
-    function mergeWeight(keyName, field, version, w1Len, resetFlag){
+    function mergeWeight(keyName, field, version, w1Len, hiddenSize, resetFlag){
       if (!has(raw.learning, field)) return;
       var incoming = raw.learning[field];
       var curRaw = lsJSON(key(keyName), null);
@@ -33041,7 +33416,7 @@ else boot();
         if (curRaw != null) { put(keyName, null); summary.learning.model++; if (resetFlag) summary.modelReset = true; }
         return;
       }
-      var clean = validWeights(incoming, version, w1Len);
+      var clean = validWeights(incoming, version, w1Len, hiddenSize);
       if (!clean) { markSkip(); return; }
       if (!deepEqual(curRaw, clean)) { put(keyName, JSON.stringify(clean)); summary.learning.model++; }
     }
@@ -33065,8 +33440,9 @@ else boot();
             if (Number(meta.samples) !== es) { meta.samples = es; put('edgeMeta', JSON.stringify(meta)); summary.learning.model++; }
           }
         }
-        mergeWeight('edgeWeights', 'edgeWeights', '1.0', 48, true);
-        mergeWeight('portWeights', 'portWeights', '2.0', 66, true);
+        var modelMeta = (typeof window !== 'undefined' && window.TerminusEdgeModelMeta) || { edge: { version: '2.0', inSize: 12, hiddenSize: 10 }, port: { version: '3.0', inSize: 20, hiddenSize: 12 } };
+        mergeWeight('edgeWeights', 'edgeWeights', modelMeta.edge.version, modelMeta.edge.inSize * modelMeta.edge.hiddenSize, modelMeta.edge.hiddenSize, true);
+        mergeWeight('portWeights', 'portWeights', modelMeta.port.version, modelMeta.port.inSize * modelMeta.port.hiddenSize, modelMeta.port.hiddenSize, true);
         /* tripLogs */
         if (has(Lr, 'tripLogs')) {
           if (!Array.isArray(Lr.tripLogs)) markSkip();
