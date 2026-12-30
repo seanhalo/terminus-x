@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="晨昏线">
     <meta name="app-version" content="1.20">
-    <meta name="shell-version" content="v408">
+    <meta name="shell-version" content="v415">
     <meta name="app-mode" content="cross-border">
     <meta name="runtime-data" content="data/runtime/all-data.js">
     <link rel="manifest" href="manifest.webmanifest">
@@ -1615,7 +1615,8 @@ html[lang="en"] #view-guide .gw-en{display:block}
     portQueuePrimary: '/api/port.json',
     holidaysPrimary: '/api/holidays.json',
     macauRoutesPrimary: '/api/macau-routes.json',
-    macauEtaPrimary: '/api/macau/eta'
+    macauEtaPrimary: '/api/macau/eta',
+    macauDsatBus: '/api/dsat/routestation/bus'
   });
 
   var CONFIG = {
@@ -1645,7 +1646,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     macauBusEta:  { serverPath: '/api/macau/eta', timeoutMs: 10000, method: 'POST' },
     macauRoutes:  { serverPath: '/api/macau-routes.json', timeoutMs: 8000 },
     holidays:     { serverPath: '/api/holidays.json', timeoutMs: 8000 },
-    aiBrief:      { serverPath: '/api/ai/brief', timeoutMs: 35000, method: 'POST' }
+    aiBrief:      { serverPath: '/api/ai/brief', timeoutMs: 35000, method: 'POST' } // 预留未上线：Caddy 未配置该路由，仅保留策略位
   };
 
   var WEATHER_POINTS = Object.freeze({
@@ -2293,14 +2294,15 @@ html[lang="en"] #view-guide .gw-en{display:block}
 
   /* Ports in the same order as the original PORT_MAP/PORT_COORDS literals (MLP feature indexes depend on it). */
   /* lng/lat（portCoords）取深侧/港侧锚点中点：300m 到口岸触发圈对去程深侧与回程港侧均覆盖；
-     routeCoord（routePortCoords）取深侧锚点，供地图画线与规划距离使用。坐标经 OSM 与 routeData 交叉核对。 */
+     routeCoord（routePortCoords）取深侧锚点，供路径画线与规划距离使用；
+     mapCoord（portMapCoords）为地图展示专用点，落在深侧联检楼/口岸主楼上（WGS84，与 OSM 离线瓦片及官方巴士站交叉核对），不影响围栏触发。 */
   var PORTS = Object.freeze([
-    { value: '深圳湾口岸', label: '深圳湾口岸', en: 'Shenzhen Bay', apiKey: 'SBC', lng: 113.94535, lat: 22.50361, routeCoord: [22.50603, 113.94535], settingsOrder: 1 },
-    { value: '福田口岸/落马洲', label: '福田口岸', en: 'Lok Ma Chau', apiKey: 'LSC', lng: 114.06487, lat: 22.51644, routeCoord: [22.51842, 114.06406], settingsOrder: 3 },
-    { value: '罗湖口岸', label: '罗湖口岸', en: 'Lo Wu', apiKey: 'LWS', lng: 114.113365, lat: 22.529595, routeCoord: [22.53101, 114.11339], settingsOrder: 4 },
-    { value: '皇岗口岸', label: '皇岗口岸', en: 'Huanggang', apiKey: 'HGP', lng: 114.07033, lat: 22.52277, routeCoord: [22.52424, 114.069], settingsOrder: 2 },
-    { value: '莲塘口岸', label: '莲塘口岸', en: 'Liantang', apiKey: 'HYW', lng: 114.152015, lat: 22.553935, routeCoord: [22.55592, 114.15023], settingsOrder: 6 },
-    { value: '文锦渡口岸', label: '文锦渡口岸', en: 'Wenjindu', apiKey: 'MKT', lng: 114.127815, lat: 22.539255, routeCoord: [22.54124, 114.12733], settingsOrder: 5 }
+    { value: '深圳湾口岸', label: '深圳湾口岸', en: 'Shenzhen Bay', apiKey: 'SBC', lng: 113.94535, lat: 22.50361, routeCoord: [22.50603, 113.94535], mapCoord: [22.50390, 113.94470], settingsOrder: 1 },
+    { value: '福田口岸/落马洲', label: '福田口岸', en: 'Lok Ma Chau', apiKey: 'LSC', lng: 114.06487, lat: 22.51644, routeCoord: [22.51842, 114.06406], mapCoord: [22.51842, 114.06406], settingsOrder: 3 },
+    { value: '罗湖口岸', label: '罗湖口岸', en: 'Lo Wu', apiKey: 'LWS', lng: 114.113365, lat: 22.529595, routeCoord: [22.53101, 114.11339], mapCoord: [22.53220, 114.11333], settingsOrder: 4 },
+    { value: '皇岗口岸', label: '皇岗口岸', en: 'Huanggang', apiKey: 'HGP', lng: 114.07033, lat: 22.52277, routeCoord: [22.52424, 114.069], mapCoord: [22.52333, 114.06771], settingsOrder: 2 },
+    { value: '莲塘口岸', label: '莲塘口岸', en: 'Liantang', apiKey: 'HYW', lng: 114.152015, lat: 22.553935, routeCoord: [22.55592, 114.15023], mapCoord: [22.55429, 114.15242], settingsOrder: 6 },
+    { value: '文锦渡口岸', label: '文锦渡口岸', en: 'Wenjindu', apiKey: 'MKT', lng: 114.127815, lat: 22.539255, routeCoord: [22.54124, 114.12733], mapCoord: [22.54124, 114.12733], settingsOrder: 5 }
   ]);
   var ROUTE_PORT_ORDER = Object.freeze(['深圳湾口岸', '福田口岸/落马洲', '罗湖口岸', '文锦渡口岸', '皇岗口岸', '莲塘口岸', '蛇口口岸']);
   var EXTRA_ROUTE_PORTS = Object.freeze({ '蛇口口岸': [22.47990, 113.90860] });
@@ -2576,6 +2578,9 @@ html[lang="en"] #view-guide .gw-en{display:block}
     if (coord) routePortCoords[name] = coord;
   });
   routePortCoords = Object.freeze(routePortCoords);
+  var portMapCoords = {};
+  PORTS.forEach(function(p){ if (p.mapCoord) portMapCoords[p.value] = p.mapCoord; });
+  portMapCoords = Object.freeze(portMapCoords);
 
   function validateConfig(value) {
     if (!value || typeof value !== 'object') return false;
@@ -2667,6 +2672,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
     portMap: portMap,
     portCoords: portCoords,
     routePortCoords: routePortCoords,
+    portMapCoords: portMapCoords,
     roles: ROLES,
     get role() { return currentRole; },
     fare: mode.fare,
@@ -2791,7 +2797,7 @@ html[lang="en"] #view-guide .gw-en{display:block}
 </script>
 <script id="terminus-bootstrap">
 /* Unified HTML / inline JS / Service Worker shell version. Validated by build-data.mjs. */
-window.TERMINUS_SHELL_VERSION = 'v408';
+window.TERMINUS_SHELL_VERSION = 'v415';
 window.TERMINUS_DATA_SCHEMA = 1;
 /* Single source of truth for persisted commuter config and first-run state. */
 (function(){
@@ -5955,6 +5961,47 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
   });
 })();
 </script>
+<script data-terminus-module="src/modules/util.js">
+/* 跨模块共享的无状态纯函数工具集（单一实现入口）。
+   通过 window.TerminusUtil 暴露；各模块保留本地同名小包装以兼容原有调用签名。 */
+(function () {
+  'use strict';
+
+  function normHex(v) {
+    var s = String(v == null ? '' : v).trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(function (c) { return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) return '';
+    return '#' + s.toUpperCase();
+  }
+
+  /* 支持两种历史签名：haversineM(lat1, lon1, lat2, lon2) 与 haversineM([lat,lon], [lat,lon]) */
+  function haversineM(a, b, c, d) {
+    var lat1, lon1, lat2, lon2, arrayForm = Array.isArray(a) && Array.isArray(b);
+    if (arrayForm) {
+      lat1 = Number(a[0]); lon1 = Number(a[1]);
+      lat2 = Number(b[0]); lon2 = Number(b[1]);
+    } else {
+      lat1 = Number(a); lon1 = Number(b); lat2 = Number(c); lon2 = Number(d);
+    }
+    if (!isFinite(lat1) || !isFinite(lon1) || !isFinite(lat2) || !isFinite(lon2)) return arrayForm ? Infinity : NaN;
+    var R = 6371008.8, rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function stripBracket(str) {
+    return String(str == null ? '' : str).replace(/[（(][^）)]*[）)]/g, '');
+  }
+
+  window.TerminusUtil = {
+    normHex: normHex,
+    haversineM: haversineM,
+    stripBracket: stripBracket
+  };
+})();
+
+</script>
 <script data-terminus-module="src/modules/text-script.js">
 (function () {
   'use strict';
@@ -5975,7 +6022,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
     return toSimp(str).replace(/[\s（）()·,，.。\-–—]/g, '').toLowerCase();
   }
   function stripBracket(str) {
-    return String(str == null ? '' : str).replace(/[（(][^）)]*[）)]/g, '');
+    return window.TerminusUtil.stripBracket(str);
   }
   function keysOf(str) {
     var raw = String(str == null ? '' : str).trim();
@@ -6469,7 +6516,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
    - 公司库：data/company-index.json（scripts/build-company-index.mjs 生成）；供上班族「公司名称」框。
    - 范围：按当前通勤地区限定——跨境模式学校只查香港、住宅只查深圳；香港本地模式只查香港；澳门本地模式只查澳门。
    - 时机：连续打字过程中不查不弹，停止输入满 IDLE_MS 或按下 Enter 才执行搜索与自动填。
-   - 加载：预拉一次并缓存原始文本到 localStorage；fetch 失败回退缓存，二次使用可完全离线。
+   - 加载：本地优先并缓存原始文本到 localStorage；本地失败且有缓存立即用缓存并后台拉远端刷新，无缓存回退服务器远端（6s 超时），二次使用可完全离线。
    - 自动填坐标唯一条件：过滤地区后 score === 100 的记录恰好 1 条，否则只弹候选下拉。
    - 只管理自己自动填入的坐标：用户改名字且未手改坐标时清掉自动坐标；用户手改坐标后绝不覆盖或清除。 */
 (function () {
@@ -6499,7 +6546,7 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
   var inited = false;
   var styleInjected = false;
 
-  function stripBracket(s) { return String(s || '').replace(/[（(][^）)]*[）)]/g, ''); }
+  function stripBracket(s) { return window.TerminusUtil.stripBracket(s); }
   function normQ(s) {
     TS = window.TerminusScript || TS;
     var base = TS && TS.toSimp ? TS.toSimp(String(s == null ? '' : s)) : String(s == null ? '' : s);
@@ -6563,29 +6610,83 @@ body.theme-chase #view-mo-fare .card {border-color:rgba(255,255,255,.10)!importa
     return out;
   }
 
+  /* 远端索引地址（原生包内缺文件时的服务器兜底；PWA 同源时不重复请求同一 URL）。 */
+  function remoteIndexUrl(def) {
+    var origin = 'https://terminusx.one';
+    try {
+      if (window.TerminusAPI && typeof window.TerminusAPI.getServerOrigin === 'function') {
+        origin = window.TerminusAPI.getServerOrigin() || origin;
+      } else if (typeof window.TERMINUS_SERVER_ORIGIN === 'string' && window.TERMINUS_SERVER_ORIGIN) {
+        origin = window.TERMINUS_SERVER_ORIGIN;
+      }
+    } catch (e) {}
+    return String(origin).replace(/\/+$/, '') + '/' + def.url;
+  }
+
+  function fetchIndexText(url, timeoutMs, cacheMode) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      }, timeoutMs);
+      var opts = { cache: cacheMode || 'default' };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function (r) {
+        if (!r || !r.ok) {
+          clearTimeout(timer);
+          reject(new Error('index http ' + (r && r.status)));
+          return;
+        }
+        r.text().then(function (txt) {
+          clearTimeout(timer);
+          resolve(txt);
+        }, function (e) { clearTimeout(timer); reject(e); });
+      }, function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function applyIndexText(dsKey, txt) {
+    var def = DATASET_DEFS[dsKey];
+    var prepared = prepare(dsKey, JSON.parse(txt));
+    if (!prepared) throw new Error(dsKey + '-index invalid');
+    try { localStorage.setItem(def.lsKey, txt); } catch (e) {}
+    return prepared;
+  }
+
   function ensureLoaded(dsName) {
     var dsKey = dsOf(dsName);
     var def = DATASET_DEFS[dsKey], st = store[dsKey];
     if (st.rows) return Promise.resolve(st.rows);
     if (st.loadPromise) return st.loadPromise;
-    st.loadPromise = fetch(def.url, { cache: 'force-cache' }).then(function (r) {
-      if (!r || !r.ok) throw new Error(dsKey + '-index http ' + (r && r.status));
-      return r.text();
-    }).then(function (txt) {
-      try { localStorage.setItem(def.lsKey, txt); } catch (e) {}
-      var prepared = prepare(dsKey, JSON.parse(txt));
-      if (!prepared) throw new Error(dsKey + '-index invalid');
-      return prepared;
+    var remoteUrl = remoteIndexUrl(def);
+    var sameUrl = false;
+    try { sameUrl = (new URL(def.url, location.href).href === remoteUrl); } catch (e) {}
+    /* 三级兜底：① 本地包内/同源文件 → ② 本地失败且有 LS 缓存：立即用缓存，后台静默拉远端刷新 → ③ 无缓存才等远端（6s） */
+    st.loadPromise = fetchIndexText(def.url, 10000, 'force-cache').then(function (txt) {
+      return applyIndexText(dsKey, txt);
     }).catch(function () {
+      if (sameUrl) {
+        st.loadPromise = null;
+        return null;
+      }
+      var cachedRows = null;
       try {
-        var cached = localStorage.getItem(def.lsKey);
-        if (cached) {
-          var prepared = prepare(dsKey, JSON.parse(cached));
-          if (prepared) return prepared;
-        }
-      } catch (e) {}
-      st.loadPromise = null;
-      return null;
+        var raw = localStorage.getItem(def.lsKey);
+        if (raw) cachedRows = prepare(dsKey, JSON.parse(raw)) || null;
+      } catch (e) { cachedRows = null; }
+      if (cachedRows && cachedRows.length) {
+        var cachedOut = st.rows || cachedRows;
+        fetchIndexText(remoteUrl, 6000, 'default').then(function (txt) {
+          try { applyIndexText(dsKey, txt); } catch (e) {}
+        }, function () {});
+        return cachedOut;
+      }
+      return fetchIndexText(remoteUrl, 6000, 'default').then(function (txt) {
+        return applyIndexText(dsKey, txt);
+      }).catch(function () {
+        st.loadPromise = null;
+        return null;
+      });
     });
     return st.loadPromise;
   }
@@ -8693,6 +8794,7 @@ JOIE 乐行	JOIE
     try {
         window.TerminusTrip = {
             get: function () {
+                syncPortQueueScalars();
                 var targetDate = getTargetDate();
                 var rest = effectiveRestStatus(targetDate);
                 return {
@@ -8723,6 +8825,7 @@ JOIE 乐行	JOIE
             },
             getPortQueue: function (portName) {
                 try {
+                    syncPortQueueScalars();
                     var key = (PORT_MAP[portName] || {}).apiKey;
                     var entry = (key && portData.raw) ? portData.raw[key] : null;
                     if (entry && typeof entry.arrQueue === 'number') {
@@ -9740,7 +9843,7 @@ JOIE 乐行	JOIE
         if (!force && fetchPortData._cache && Date.now() - fetchPortData._t < 5 * 60000) return fetchPortData._cache;
         if (!force && fetchPortData._failedAt && Date.now() - fetchPortData._failedAt < 60000) return null;
         const toOut = function (val) {
-            return { queues: val.queues, fetchedAt: Number(val.fetched_at) || 0 };
+            return { queues: val.queues, fetchedAt: Number(val.fetched_at) || 0, lastModified: Number(val.last_modified) || 0 };
         };
         const isFresh = function (out) {
             return !!(out && out.fetchedAt && Date.now() - out.fetchedAt * 1000 <= PORT_STALE_MS);
@@ -9816,10 +9919,11 @@ JOIE 乐行	JOIE
     }
 
     let portQueueSeq = 0;
-    function applyPortQueuesToUI() {
+    // 从 portData.raw 按当前主/备口岸重算派生标量（纯计算不渲染，供渲染、惩罚与上下文读取共用，避免改口岸后缓存标量滞留）
+    function syncPortQueueScalars() {
         const src = portData.raw;
-        const mainKey = (PORT_MAP[userConfig.mainPort] || {}).apiKey;
-        const backupKey = (PORT_MAP[userConfig.backupPort] || {}).apiKey;
+        const mainKey = (userConfig && PORT_MAP[userConfig.mainPort] || {}).apiKey;
+        const backupKey = (userConfig && PORT_MAP[userConfig.backupPort] || {}).apiKey;
         const queueValue = function (key, field) {
             const entry = key && src && src[key];
             return (entry && typeof entry[field] === 'number') ? entry[field] : null;
@@ -9828,10 +9932,27 @@ JOIE 乐行	JOIE
         portData.backup = queueValue(backupKey, 'arrQueue');
         portData.mainDep = queueValue(mainKey, 'depQueue');
         portData.backupDep = queueValue(backupKey, 'depQueue');
+    }
+
+    function applyPortQueuesToUI() {
+        syncPortQueueScalars();
         portData.loading = false;
         renderPorts();
         renderUI();
         if (window.TerminusTrip && window.TerminusTrip.notify) { try { window.TerminusTrip.notify('port'); } catch (e) {} }
+    }
+
+    // last_modified 未变且合并后数据内容与选中主/备口岸均未变时不重复 renderUI / notify('port')；无 last_modified 的旧响应按内容哈希签名兼容。
+    function applyPortQueuesDeduped(nextRaw, lastModified) {
+        const lm = Number(lastModified) || 0;
+        const sig = JSON.stringify([lm, nextRaw || {}, (userConfig && userConfig.mainPort) || '', (userConfig && userConfig.backupPort) || '']);
+        portData.fetchedAt = Date.now();
+        portData.lastModified = lm;
+        if (portData.raw && portData._uiSig === sig) return false;
+        portData.raw = nextRaw;
+        portData._uiSig = sig;
+        applyPortQueuesToUI();
+        return true;
     }
 
     function fetchPortQueue(force) {
@@ -9849,29 +9970,23 @@ JOIE 乐行	JOIE
             const pipeFresh = !!(res && isValidPortQueues(res.queues) && ageMs <= PORT_STALE_MS);
             if (pipeFresh) {
                 // 管道数据在 15 分钟内：按 key 合并（部分有效绝不清空其余口岸旧数据）
-                portData.raw = mergePortQueues(portData.raw, res.queues);
+                const merged = mergePortQueues(portData.raw, res.queues);
                 const mainKey = (PORT_MAP[userConfig.mainPort] || {}).apiKey;
-                const mainMissing = mainKey && !(portData.raw && portData.raw[mainKey] && typeof portData.raw[mainKey].arrQueue === 'number');
+                const mainMissing = mainKey && !(merged && merged[mainKey] && typeof merged[mainKey].arrQueue === 'number');
                 if (mainMissing) {
                     return fetchPortOfficialFallback().then(function (official) {
                         if (mySeq !== portQueueSeq) return;
-                        if (official) portData.raw = mergePortQueues(official, portData.raw);
-                        portData.fetchedAt = Date.now();
-                        applyPortQueuesToUI();
+                        applyPortQueuesDeduped(official ? mergePortQueues(official, merged) : merged, res.lastModified);
                     });
                 }
-                portData.fetchedAt = Date.now();
-                applyPortQueuesToUI();
+                applyPortQueuesDeduped(merged, res.lastModified);
                 return;
             }
             // 管道过期或管道拉取失败：临时回退官方 JSON 直查并按 key 合并；失败保留旧数据不清屏
             return fetchPortOfficialFallback().then(function (official) {
                 if (mySeq !== portQueueSeq) return;
-                if (official) {
-                    portData.raw = mergePortQueues(portData.raw, official);
-                    portData.fetchedAt = Date.now();
-                }
-                applyPortQueuesToUI();
+                const merged = official ? mergePortQueues(portData.raw, official) : (portData.raw || {});
+                applyPortQueuesDeduped(merged, official ? (res && res.lastModified) || 0 : (portData.lastModified || 0));
             });
         });
     }
@@ -9886,6 +10001,7 @@ JOIE 乐行	JOIE
     }
 
     function getPortPenalty() {
+        syncPortQueueScalars();
         if (portData.loading) return 0;
         if (portData.main === null || portData.main === undefined) return 0;
         return portStatus(portData.main).penalty;
@@ -9924,6 +10040,7 @@ JOIE 乐行	JOIE
 
     function renderPorts() {
         if (!window.TerminusDomain.mode.ports.enabled) return;
+        syncPortQueueScalars();
         renderPortCards();
         // Return mode changes semantics only; the main/backup cards keep their order.
         renderPortDirectionLabels();
@@ -10397,7 +10514,7 @@ JOIE 乐行	JOIE
         return true;
     }
 
-    function checkSchoolFence(lat, lon, acc, now) {
+    function checkSchoolFence(lat, lon, acc, now, presenceOnly) {
         const t = (typeof now === 'number' && isFinite(now)) ? now : Date.now();
         if (typeof lat !== 'number' || typeof lon !== 'number' || !isFinite(lat) || !isFinite(lon)) return false;
         if (typeof acc !== 'number' || !isFinite(acc) || acc >= SCHOOL_FENCE_ACC_MAX) return false;
@@ -10418,6 +10535,11 @@ JOIE 乐行	JOIE
 
         if (!inside) {
             if (changed) persistCheckIn();   // 记下“人在外面”，用来压制时间兜底
+            return false;
+        }
+        if (presenceOnly) {
+            // 原生 geo 跟踪活跃：到校判定归原生独占；这里只保留进圈标记供离圈抑制读取，不写 morningIn、不弹 toast
+            if (changed) persistCheckIn();
             return false;
         }
 
@@ -11127,6 +11249,7 @@ JOIE 乐行	JOIE
     }
     function halfHourBucket(hour){ return Math.round(hour * 2) / 2; }
     function buildCommuteContext(dir, dateObj){
+        syncPortQueueScalars();
         const d = dateObj || new Date();
         const hour = d.getHours() + d.getMinutes() / 60;
         return {
@@ -11397,11 +11520,7 @@ JOIE 乐行	JOIE
     }
 
     function haversineM(lat1, lon1, lat2, lon2) {
-        const R = 6371000, rad = Math.PI / 180;
-        const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
-        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                  Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+        return window.TerminusUtil.haversineM(lat1, lon1, lat2, lon2);
     }
     function portIndex(port) {
         const keys = Object.keys(PORT_MAP);
@@ -11474,7 +11593,9 @@ JOIE 乐行	JOIE
         if (speed != null) { portSpeedHist.push(speed); if (portSpeedHist.length > 3) portSpeedHist.shift(); }
         globalLastFix = { lat: lat, lon: lon, ts: now, acc: acc, speed: speed };
         try { window.__lastGeoFix = { lat: lat, lon: lon, at: now }; } catch (e) {}
-        checkSchoolFence(lat, lon, acc, now);
+        let nativeGeoDriving = false;
+        try { nativeGeoDriving = !!(window.TerminusGeoCommute && window.TerminusGeoCommute.isNativeDriving && window.TerminusGeoCommute.isNativeDriving()); } catch (e) {}
+        checkSchoolFence(lat, lon, acc, now, nativeGeoDriving);
         checkPortGeofence(lat, lon, acc, speed, now);
         updatePortEta();
         if (window.OmMap) {
@@ -15013,7 +15134,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
 </script>
 
-<script>
+<script data-terminus-module="src/modules/map-overview.js">
 /* ====== 离线地图二级页（map-1.7 合并版 · 独立作用域，不污染主程序） ====== */
 (function () {
     'use strict';
@@ -15064,35 +15185,41 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     var MAP_DATA = (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.mapData) || null;
     var MAP_DISTRICTS = (MAP_DATA && Array.isArray(MAP_DATA.districts)) ? MAP_DATA.districts : [];
 
-    /* 口岸：只显示主口岸 + 备选口岸；皇岗 / 福田合并为同一个福田口岸 */
+    /* 口岸：只显示主口岸 + 备选口岸；皇岗与福田各自独立成点 */
     var PORTS = [];
     var PORT_DEFS = {
         '深圳湾口岸': {
-            name: '深圳湾口岸', lat: 22.5134, lon: 113.9421,
+            name: '深圳湾口岸', domainKey: '深圳湾口岸', lat: 22.50390, lon: 113.94470,
             dx: -8, dy: 6, anchor: 'end', alt: { dx: 10, dy: 6, anchor: 'start' }, key: 0
         },
         '福田口岸': {
-            name: '福田口岸', lat: 22.5153, lon: 114.0686,
+            name: '福田口岸', domainKey: '福田口岸/落马洲', lat: 22.51842, lon: 114.06406,
             dx: -8, dy: -9, anchor: 'end', alt: { dx: 9, dy: 15, anchor: 'start' }, key: 0
         },
+        '皇岗口岸': {
+            name: '皇岗口岸', domainKey: '皇岗口岸', lat: 22.52333, lon: 114.06771,
+            dx: 8, dy: -8, anchor: 'start', alt: { dx: -8, dy: -12, anchor: 'end' }, key: 0
+        },
         '罗湖口岸': {
-            name: '罗湖口岸', lat: 22.5284, lon: 114.1185,
+            name: '罗湖口岸', domainKey: '罗湖口岸', lat: 22.53220, lon: 114.11333,
             dx: 8, dy: 15, anchor: 'start', alt: { dx: 8, dy: -12, anchor: 'start' }, key: 0
         },
         '文锦渡口岸': {
-            name: '文锦渡口岸', lat: 22.5440, lon: 114.1269,
+            name: '文锦渡口岸', domainKey: '文锦渡口岸', lat: 22.54124, lon: 114.12733,
             dx: 8, dy: -10, anchor: 'start', alt: { dx: 8, dy: 18, anchor: 'start' }, key: 0
         },
         '莲塘口岸': {
-            name: '莲塘口岸', lat: 22.5525, lon: 114.1591,
+            name: '莲塘口岸', domainKey: '莲塘口岸', lat: 22.55429, lon: 114.15242,
             dx: 4, dy: -11, anchor: 'start', alt: { dx: 4, dy: 16, anchor: 'start' }, key: 0
         }
     };
 
     function canonicalPort(v) {
         if (!v) return null;
-        if (String(v).indexOf('福田') !== -1 || String(v).indexOf('皇岗') !== -1) return '福田口岸';
-        return String(v);
+        var s = String(v);
+        if (s.indexOf('皇岗') !== -1) return '皇岗口岸';
+        if (s.indexOf('福田') !== -1) return '福田口岸';
+        return s;
     }
 
     function selectedPorts() {
@@ -15103,7 +15230,12 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         [main, backup].forEach(function (name) {
             if (name && PORT_DEFS[name] && list.indexOf(name) === -1) list.push(name);
         });
-        return list.map(function (name) { return PORT_DEFS[name]; });
+        var domCoords = (window.TerminusDomain && window.TerminusDomain.portMapCoords) || null;
+        return list.map(function (name) {
+            var def = PORT_DEFS[name], mc = domCoords && domCoords[def.domainKey];
+            if (!mc) return def;
+            return { name: def.name, lat: mc[0], lon: mc[1], dx: def.dx, dy: def.dy, anchor: def.anchor, alt: def.alt, key: def.key };
+        });
     }
 
     /* 自定义点位：来自设置里的「住宅坐标 / 学校坐标」，空或格式不对则不出现 */
@@ -15873,6 +16005,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
 
     syncConfig();
 })();
+
 </script>
 
 <!-- ===== 通勤备注弹窗（自绘 · 替代 prompt） ===== -->
@@ -16002,7 +16135,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     </div>
 </div>
 
-<script>
+<script data-terminus-module="src/modules/last-train-egg.js">
 /* ===== 彩蛋：末班车 ===== */
 (function () {
     'use strict';
@@ -16628,6 +16761,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
         }
     });
 })();
+
 </script>
 
 <script>
@@ -16857,7 +16991,7 @@ const LRT_DEST_SIMPLIFIED = {"三聖":"三圣","兆麟":"兆麟","安定":"安�
     /* 汇率按需加载：进入预约的士页（view-fleet）时由 switchView 调 __terminusLoadRatesOnce()，冷启动不再请求 frankfurter */
 })();
 </script>
-<script>
+<script data-terminus-module="src/modules/route-planner.js">
 (function(){
 /* ===== 通勤路径模块 ===== */
 
@@ -18776,8 +18910,9 @@ window.PathApp = {
 if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', function () { window.PathApp.onRegionSwitch(); }, 42);
 
 })();
+
 </script>
-<script>
+<script data-terminus-module="src/modules/fare-calculator.js">
 /* ===== 车费计算器（独立作用域） ===== */
 (function () {
   var FARE_DATA = Object.assign({}, (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.szFare) || {}, (window.__TERMINUS_DATA__ && window.__TERMINUS_DATA__.mtrFare) || {});
@@ -19703,10 +19838,16 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+
 </script>
 <script>
 (function () {
   if (!('serviceWorker' in navigator)) return;
+  // 原生 Capacitor 包内自带完整壳与数据文件，跳过 sw.js 注册与 SW 重载监听，避免 Web 缓存层干扰原生资源。
+  try {
+    var C = window.Capacitor;
+    if (C && ((typeof C.isNativePlatform === 'function' && C.isNativePlatform()) || C.isNative || (typeof C.getPlatform === 'function' && C.getPlatform() !== 'web'))) return;
+  } catch (e) {}
   var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!secure) return;
   var hadController = !!navigator.serviceWorker.controller;
@@ -19780,7 +19921,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
 
 
-<script>
+<script data-terminus-module="src/modules/transit-route-graph.js">
 (function(){
   var ROUTE_DATA = window.__TERMINUS_DATA__.routeData;
   var BUS_DATA = window.__TERMINUS_DATA__.busData;
@@ -19809,12 +19950,12 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   window.LRT_DATA = LRT_DATA;
   window.BUS_NETWORK_DATA = BUS_NETWORK_DATA;
   var PORTS = [
-    { name:'文锦渡口岸', lat:22.5440, lon:114.1269, szStation:'文锦', szWalkMinutes:5, fixedLine:'文锦渡快线', hkStation:'上水', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:15 },
-    { name:'罗湖口岸', lat:22.5287, lon:114.1136, szStation:'罗湖', szWalkMinutes:8, hkStation:'罗湖', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
-    { name:'福田口岸/落马洲', lat:22.5254, lon:114.0704, szStation:'福田口岸', szWalkMinutes:3, hkStation:'落马洲', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
-    { name:'深圳湾口岸', lat:22.5028, lon:113.9472, szStation:'深圳湾口岸', szWalkMinutes:8, fixedLine:'B2P', hkStation:'天水围', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:32 },
-    { name:'皇岗口岸', lat:22.5248, lon:114.0717, szStation:'皇岗口岸', szWalkMinutes:5, fixedLine:'皇巴', hkStation:'落马洲', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:8 },
-    { name:'莲塘口岸', lat:22.5545, lon:114.1616, szStation:'莲塘口岸', szWalkMinutes:5, fixedLine:'B7', hkStation:'粉岭', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:20 }
+    { name:'文锦渡口岸', lat:22.54124, lon:114.12733, szStation:'文锦', szWalkMinutes:5, fixedLine:'文锦渡快线', hkStation:'上水', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:15 },
+    { name:'罗湖口岸', lat:22.53101, lon:114.11339, szStation:'罗湖', szWalkMinutes:8, hkStation:'罗湖', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
+    { name:'福田口岸/落马洲', lat:22.51842, lon:114.06406, szStation:'福田口岸', szWalkMinutes:3, hkStation:'落马洲', crossMode:'walk', crossMinutes:8, afterMode:'walk', afterMinutes:0 },
+    { name:'深圳湾口岸', lat:22.50603, lon:113.94535, szStation:'深圳湾口岸', szWalkMinutes:8, fixedLine:'B2P', hkStation:'天水围', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:32 },
+    { name:'皇岗口岸', lat:22.52424, lon:114.069, szStation:'皇岗口岸', szWalkMinutes:5, fixedLine:'皇巴', hkStation:'落马洲', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:8 },
+    { name:'莲塘口岸', lat:22.55592, lon:114.15023, szStation:'莲塘口岸', szWalkMinutes:5, fixedLine:'B7', hkStation:'粉岭', crossMode:'bus', crossMinutes:5, afterMode:'bus', afterMinutes:20 }
   ];
   // 规划器 port 节点坐标统一对齐 TerminusDomain.routePortCoords（深侧锚点），避免与围栏/地图各写一套坐标漂移
   PORTS.forEach(function(p){ var rc = window.TerminusDomain && window.TerminusDomain.routePortCoords && window.TerminusDomain.routePortCoords[p.name]; if (rc) { p.lat = rc[0]; p.lon = rc[1]; } });
@@ -19939,6 +20080,59 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     } catch (e) {}
     MTRB_BUS_SRC = src;
     return src;
+  }
+  /* 统一巴士建边：
+     1) 有向边独立去重，杜绝反向键 b>a 抢占正向键 a>b 导致环线后续正向区间被吞；
+     2) 单向环线 / 已有对向 O/I 行覆盖的线路禁止逆行边；仅缺对向数据的非环线保留逆向兜底；
+     3) 边上携带精确站坐标 ptA/ptB，供合并后的 leg 记录完整途经站序。 */
+  function isLoopBusRow(ids){
+    if (!ids || ids.length < 3) return false;
+    if (ids[0] === ids[ids.length - 1]) return true;
+    var seen = {};
+    for (var i = 0; i < ids.length; i++) {
+      var k = String(ids[i]);
+      if (seen[k]) return true;
+      seen[k] = 1;
+    }
+    return false;
+  }
+  function buildDirectedBusEdges(g, routes, nodeMap, speedFn, includeNames, timeFactor){
+    var dirFlags = {}, loopFlags = {};
+    routes.forEach(function(r, ri){
+      var dk = r[0] + '|' + r[1] + '|' + (r[2] || 'O');
+      dirFlags[dk] = 1;
+      loopFlags[ri] = isLoopBusRow(r[3] || []);
+    });
+    var dirSeen = {};
+    routes.forEach(function(r, ri){
+      var op = r[0], route = String(r[1]), ids = r[3] || [], dir = r[2] || 'O';
+      var sp = speedFn(op, route);
+      var opLabel = planBusOpLabel(op, route);
+      var oppDir = dir === 'O' ? 'I' : 'O';
+      var allowRev = !loopFlags[ri] && !dirFlags[op + '|' + route + '|' + oppDir];
+      for (var i = 0; i < ids.length - 1; i++) {
+        var a = nodeMap[op + '|' + ids[i]], b = nodeMap[op + '|' + ids[i + 1]];
+        if (!a || !b || a.id === b.id) continue;
+        var tf = timeFactor || [1.28, 0.6];
+        var mins = Math.max(1.5, distKm(a, b) * tf[0] / sp * 60 + tf[1]);
+        var ek1 = op + '|' + route + '|' + a.id + '>' + b.id;
+        if (!dirSeen[ek1]) {
+          dirSeen[ek1] = 1;
+          var e1 = { kind:'bus', region:'hk', route:route, opCode:op, operator:opLabel, minutes:mins, ptA:[a.lat, a.lon], ptB:[b.lat, b.lon] };
+          if (includeNames) { e1.from = a.name; e1.to = b.name; }
+          addEdge(g, a.id, b.id, e1);
+        }
+        if (allowRev) {
+          var ek2 = op + '|' + route + '|' + b.id + '>' + a.id;
+          if (!dirSeen[ek2]) {
+            dirSeen[ek2] = 1;
+            var e2 = { kind:'bus', region:'hk', route:route, opCode:op, operator:opLabel, minutes:mins, ptA:[b.lat, b.lon], ptB:[a.lat, a.lon] };
+            if (includeNames) { e2.from = b.name; e2.to = a.name; }
+            addEdge(g, b.id, a.id, e2);
+          }
+        }
+      }
+    });
   }
   var HK_BUS_POOL = null;
   function combinedHkBusPool(){
@@ -20089,6 +20283,17 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       if ((l.type === 'metro' || l.type === 'bus') && last && last.type === l.type && (last.region || '') === (l.region || '') && last.line === l.line && (last.op || '') === (l.op || '')) {
         last.to = l.to; last.plan = (Number(last.plan) || 0) + (Number(l.plan) || 0);
         if (l.toCoord) last.toCoord = l.toCoord;
+        if (l.viaCoords && l.viaCoords.length) {
+          var bv = (last.viaCoords && last.viaCoords.length) ? last.viaCoords.slice() : [];
+          if (!bv.length && last.fromCoord) bv.push(last.fromCoord);
+          for (var vi = 0; vi < l.viaCoords.length; vi++) {
+            var vp = l.viaCoords[vi];
+            if (!vp) continue;
+            var tail = bv[bv.length - 1];
+            if (!tail || Math.abs(tail[0] - vp[0]) * 111320 + Math.abs(tail[1] - vp[1]) * 102000 > 8) bv.push([vp[0], vp[1]]);
+          }
+          if (bv.length >= 2) last.viaCoords = bv;
+        }
         return;
       }
       merged.push(Object.assign({}, l));
@@ -20120,14 +20325,14 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
           var a = arr[i], b = arr[i + 1];
           if (linePairBlocked(line, a.zh, b.zh)) continue;
           var mm = metroMinutes(a, b, line, region), ia = stationNode(region, line, a.zh), ib = stationNode(region, line, b.zh);
-          addEdge(regionMap, ia, ib, { kind:'metro', region:region, line:line, from:a.zh, to:b.zh, minutes:mm });
-          addEdge(regionMap, ib, ia, { kind:'metro', region:region, line:line, from:b.zh, to:a.zh, minutes:mm });
+          addEdge(regionMap, ia, ib, { kind:'metro', region:region, line:line, from:a.zh, to:b.zh, minutes:mm, ptA:[a.lat, a.lon], ptB:[b.lat, b.lon] });
+          addEdge(regionMap, ib, ia, { kind:'metro', region:region, line:line, from:b.zh, to:a.zh, minutes:mm, ptA:[b.lat, b.lon], ptB:[a.lat, a.lon] });
         }
         (LINE_EXTRA[line] || []).forEach(function(pair){
           var a2 = byZh[pair[0]], b2 = byZh[pair[1]]; if (!a2 || !b2) return;
           var mm2 = metroMinutes(a2, b2, line, region), ja = stationNode(region, line, a2.zh), jb = stationNode(region, line, b2.zh);
-          addEdge(regionMap, ja, jb, { kind:'metro', region:region, line:line, from:a2.zh, to:b2.zh, minutes:mm2 });
-          addEdge(regionMap, jb, ja, { kind:'metro', region:region, line:line, from:b2.zh, to:a2.zh, minutes:mm2 });
+          addEdge(regionMap, ja, jb, { kind:'metro', region:region, line:line, from:a2.zh, to:b2.zh, minutes:mm2, ptA:[a2.lat, a2.lon], ptB:[b2.lat, b2.lon] });
+          addEdge(regionMap, jb, ja, { kind:'metro', region:region, line:line, from:b2.zh, to:a2.zh, minutes:mm2, ptA:[b2.lat, b2.lon], ptB:[a2.lat, a2.lon] });
         });
       });
     });
@@ -20169,9 +20374,8 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       var arr = r.stops || [];
       for (var i = 0; i < arr.length - 1; i++) {
         var a = lrtNodes[arr[i]], b = lrtNodes[arr[i + 1]]; if (!a || !b) continue;
-        var k1 = r.route + '|' + a.id + '>' + b.id, k2 = r.route + '|' + b.id + '>' + a.id;
-        if (!lrtSeen[k1]) { lrtSeen[k1] = 1; addEdge(g, a.id, b.id, { kind:'lrt', region:'hk', route:r.route, from:a.name, to:b.name, minutes:lrtMinutes(a, b) }); }
-        if (!lrtSeen[k2]) { lrtSeen[k2] = 1; addEdge(g, b.id, a.id, { kind:'lrt', region:'hk', route:r.route, from:b.name, to:a.name, minutes:lrtMinutes(a, b) }); }
+        var k1 = r.route + '|' + a.id + '>' + b.id;
+        if (!lrtSeen[k1]) { lrtSeen[k1] = 1; addEdge(g, a.id, b.id, { kind:'lrt', region:'hk', route:r.route, from:a.name, to:b.name, minutes:lrtMinutes(a, b), ptA:[a.lat, a.lon], ptB:[b.lat, b.lon] }); }
       }
     });
     // 香港巴士池（与香港市内一致：BUS_NETWORK_DATA + 补充线路 + 港铁巴士）
@@ -20185,19 +20389,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       });
     });
     var BUS_SPEED = { '968':38, '968X':38, '978':38, '673':38, '960':38, '961':38, '969':38, '969B':38, '967':38, '962':38, 'E11':32, 'E21':32, 'A21':38, 'B2':32, 'B2P':32, 'B4':32, 'B6':32, '276B':30, '276P':30, '279X':35, '278X':33, '268C':30, '269C':30, '269D':30 };
-    var busEdgeSeen = {};
-    pool.routes.forEach(function(r){
-      var op = r[0], route = String(r[1]), ids = r[3] || [];
-      var sp = op === 'MTRB' ? 19 : (BUS_SPEED[route] || (/^A\d/.test(route) ? 38 : (/^E\d/.test(route) ? 30 : (op === 'NLB' ? 20 : 22))));
-      var opLabel = planBusOpLabel(op, route);
-      for (var i = 0; i < ids.length - 1; i++) {
-        var a = busNodes[op + '|' + ids[i]], b = busNodes[op + '|' + ids[i + 1]]; if (!a || !b) continue;
-        var mins = Math.max(1.5, distKm(a, b) * 1.26 / sp * 60 + 0.5);
-        var k1 = op + '|' + route + '|' + a.id + '>' + b.id, k2 = op + '|' + route + '|' + b.id + '>' + a.id;
-        if (!busEdgeSeen[k1]) { busEdgeSeen[k1] = 1; addEdge(g, a.id, b.id, { kind:'bus', region:'hk', route:route, opCode:op, operator:opLabel, from:a.name, to:b.name, minutes:mins }); }
-        if (!busEdgeSeen[k2]) { busEdgeSeen[k2] = 1; addEdge(g, b.id, a.id, { kind:'bus', region:'hk', route:route, opCode:op, operator:opLabel, from:b.name, to:a.name, minutes:mins }); }
-      }
-    });
+    buildDirectedBusEdges(g, pool.routes, busNodes, function(op, route){
+      return op === 'MTRB' ? 19 : (BUS_SPEED[route] || (/^A\d/.test(route) ? 38 : (/^E\d/.test(route) ? 30 : (op === 'NLB' ? 20 : 22))));
+    }, true, [1.26, 0.5]);
     // 空间网格加速接驳（替代 O(n²) 巴士站配对与线性找站）
     var mtrHkAnchors = [], mtrSzAnchors = [];
     Object.keys(lineNodes.hk).forEach(function(zh){ var n0 = lineNodes.hk[zh][0]; mtrHkAnchors.push({ id:'HM|' + zh, zh:zh, name:zh, lat:n0.lat, lon:n0.lon }); });
@@ -20269,6 +20463,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         var n = Object.assign({}, e);
         n.source = e.target; n.target = from; n.reverse = true;
         n.from = e.to; n.to = e.from;
+        if (e.ptA && e.ptB) { n.ptA = e.ptB; n.ptB = e.ptA; }
         if (e.epFrom || e.epTo) { n.epFrom = e.epTo || undefined; n.epTo = e.epFrom || undefined; }
         if (e.kind === 'port') {
           n.kind = 'portReturn'; n.port = e.port; n.region = 'hk';
@@ -20339,10 +20534,14 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     if (!edges) return { ok:false, port:portName, error:'没有可行路线' };
     var legs = [], arrived = false;
     function pushPortArrive(){ if (!arrived) { legs.push({ type:'portArrive', region:'port', plan:null }); arrived = true; } }
+    function withVia(leg, e){
+      if (leg && e && e.ptA && e.ptB && leg.type !== 'walk') leg.viaCoords = [[e.ptA[0], e.ptA[1]], [e.ptB[0], e.ptB[1]]];
+      return leg;
+    }
     edges.forEach(function(e){
       if (e.kind === 'portReturn') {
         if (Number(e.beforeMinutes) > 0) {
-          if (e.beforeMode === 'bus') legs.push(busLeg(e, e.line || '巴士', e.from, e.to, e.beforeMinutes));
+          if (e.beforeMode === 'bus') legs.push(withVia(busLeg(e, e.line || '巴士', e.from, e.to, e.beforeMinutes), null));
           else legs.push({ type:e.beforeMode || 'walk', region:'hk', from:e.from, to:e.to, plan:Number(e.beforeMinutes) || 0 });
         }
         pushPortArrive();
@@ -20357,11 +20556,11 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       } else if (e.kind === 'walk') {
         legs.push({ type:'walk', region:e.region || 'hk', from:legFrom(e), to:legTo(e), plan:Number(e.minutes) || 0 });
       } else if (e.kind === 'lrt') {
-        legs.push({ type:'metro', region:'hk', line:'轻铁 ' + e.route, from:e.from, to:e.to, plan:Number(e.minutes) || 0 });
+        legs.push(withVia({ type:'metro', region:'hk', line:'轻铁 ' + e.route, from:e.from, to:e.to, plan:Number(e.minutes) || 0 }, e));
       } else if (e.kind === 'bus' || e.kind === 'busnet') {
-        legs.push(busLeg(e, e.route, legFrom(e), legTo(e), e.minutes));
+        legs.push(withVia(busLeg(e, e.route, legFrom(e), legTo(e), e.minutes), e));
       } else if (e.kind === 'metro') {
-        legs.push({ type:'metro', region:e.region || 'hk', line:e.line, from:legFrom(e) || e.from, to:legTo(e) || e.to, plan:Number(e.minutes) || 0 });
+        legs.push(withVia({ type:'metro', region:e.region || 'hk', line:e.line, from:legFrom(e) || e.from, to:legTo(e) || e.to, plan:Number(e.minutes) || 0 }, e));
       } else if (e.kind === 'feeder') {
         legs.push({ type:'bus', region:'sz', line:'公交/打车接驳', from:legFrom(e), to:legTo(e), plan:Number(e.minutes) || 0 });
       } else if (e.kind === 'transfer' && Number(e.minutes) > 0) {
@@ -20453,16 +20652,16 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         if (linePairBlocked(line, a.zh, b.zh)) continue;
         var ia = 'MTR|' + line + '|' + a.zh, ib = 'MTR|' + line + '|' + b.zh;
         var mm = metroMinutes(a, b, line, 'hk');
-        addEdge(g, ia, ib, { kind:'metro', region:'hk', line:line, minutes:mm });
-        addEdge(g, ib, ia, { kind:'metro', region:'hk', line:line, minutes:mm });
+        addEdge(g, ia, ib, { kind:'metro', region:'hk', line:line, minutes:mm, ptA:[a.lat, a.lon], ptB:[b.lat, b.lon] });
+        addEdge(g, ib, ia, { kind:'metro', region:'hk', line:line, minutes:mm, ptA:[b.lat, b.lon], ptB:[a.lat, a.lon] });
       }
       (LINE_EXTRA[line] || []).forEach(function(pair){
         var a2 = byZh[pair[0]], b2 = byZh[pair[1]];
         if (!a2 || !b2) return;
         var ja = 'MTR|' + line + '|' + a2.zh, jb = 'MTR|' + line + '|' + b2.zh;
         var mm2 = metroMinutes(a2, b2, line, 'hk');
-        addEdge(g, ja, jb, { kind:'metro', region:'hk', line:line, minutes:mm2 });
-        addEdge(g, jb, ja, { kind:'metro', region:'hk', line:line, minutes:mm2 });
+        addEdge(g, ja, jb, { kind:'metro', region:'hk', line:line, minutes:mm2, ptA:[a2.lat, a2.lon], ptB:[b2.lat, b2.lon] });
+        addEdge(g, jb, ja, { kind:'metro', region:'hk', line:line, minutes:mm2, ptA:[b2.lat, b2.lon], ptB:[a2.lat, a2.lon] });
       });
     });
     Object.keys(mtrByZh).forEach(function(zh){
@@ -20496,8 +20695,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       for (var i = 0; i < arr.length - 1; i++) {
         var a = N['LRT|' + arr[i]], b = N['LRT|' + arr[i+1]];
         if (!a || !b) continue;
-        addEdge(g, a.id, b.id, { kind:'lrt', region:'hk', route:r.route, minutes:lrtMinutes(a, b) });
-        addEdge(g, b.id, a.id, { kind:'lrt', region:'hk', route:r.route, minutes:lrtMinutes(a, b) });
+        addEdge(g, a.id, b.id, { kind:'lrt', region:'hk', route:r.route, minutes:lrtMinutes(a, b), ptA:[a.lat, a.lon], ptB:[b.lat, b.lon] });
       }
     });
     var lrtGrid = makeSpatialGrid(lrtList);
@@ -20513,20 +20711,11 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       });
     });
     var BUS_CITY_SPEED = { '968':38, '968X':38, '978':38, '673':38, '960':38, '961':38, '969':38, '969B':38, '967':38, '962':38, 'E11':32, 'E21':32, 'A21':38, 'B2':32, 'B2P':32, 'B4':32, 'B6':32 };
-    var cityBusSeen = {};
-    cityBusRoutes.forEach(function(r){
-      var op = r[0], route = String(r[1]), ids = r[3] || [];
-      var sp = op === 'MTRB' ? 19 : (BUS_CITY_SPEED[route] || (/^A\d/.test(route) ? 38 : (/^E\d/.test(route) ? 30 : (op === 'NLB' ? 20 : 22))));
-      var opLabel = planBusOpLabel(op, route);
-      for (var i = 0; i < ids.length - 1; i++) {
-        var a = busById['BUS|' + op + '|' + ids[i]], b = busById['BUS|' + op + '|' + ids[i+1]];
-        if (!a || !b) continue;
-        var mins = Math.max(1.5, distKm(a, b) * 1.28 / sp * 60 + 0.6);
-        var k1 = op + '|' + route + '|' + a.id + '>' + b.id, k2 = op + '|' + route + '|' + b.id + '>' + a.id;
-        if (!cityBusSeen[k1]) { cityBusSeen[k1] = 1; addEdge(g, a.id, b.id, { kind:'bus', region:'hk', route:route, operator:opLabel, opCode:op, minutes:mins }); }
-        if (!cityBusSeen[k2]) { cityBusSeen[k2] = 1; addEdge(g, b.id, a.id, { kind:'bus', region:'hk', route:route, operator:opLabel, opCode:op, minutes:mins }); }
-      }
-    });
+    var cityBusNodeMap = {};
+    Object.keys(busById).forEach(function(k){ var n = busById[k]; cityBusNodeMap[k.slice(4)] = n; });
+    buildDirectedBusEdges(g, cityBusRoutes, cityBusNodeMap, function(op, route){
+      return op === 'MTRB' ? 19 : (BUS_CITY_SPEED[route] || (/^A\d/.test(route) ? 38 : (/^E\d/.test(route) ? 30 : (op === 'NLB' ? 20 : 22))));
+    }, false);
     var busGrid = makeSpatialGrid(busList);
     Object.keys(mtrByZh).forEach(function(zh){
       var group = mtrByZh[zh], anchor = N[group[0].id];
@@ -20585,6 +20774,9 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
         if (l) {
           if (u.lat != null) l.fromCoord = [u.lat, u.lon];
           if (v.lat != null) l.toCoord = [v.lat, v.lon];
+          if ((l.type === 'metro' || l.type === 'bus') && u.lat != null && v.lat != null && l.line !== '公交/打车接驳') {
+            l.viaCoords = [[u.lat, u.lon], [v.lat, v.lon]];
+          }
           legs.push(l);
         }
       });
@@ -20890,12 +21082,16 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   function rtSnapRailPoints(leg,pts){
     try{
       if(leg&&leg.type==='metro'&&pts&&pts.length>=2&&window.TerminusRouteGeo&&window.TerminusRouteGeo.snapPolylineToRail){
-        var snapped=window.TerminusRouteGeo.snapPolylineToRail(pts);
+        var snapped=window.TerminusRouteGeo.snapPolylineToRail(pts,null,leg.line||'',leg.region||'');
         if(snapped&&snapped.length>=2)return snapped;
       }
       if(leg&&leg.type==='walk'&&pts&&pts.length>=2&&window.TerminusRouteGeo&&window.TerminusRouteGeo.snapPolylineToRoad){
         var wsnapped=window.TerminusRouteGeo.snapPolylineToRoad(pts);
         if(wsnapped&&wsnapped.length>=2)return wsnapped;
+      }
+      if(leg&&leg.type==='bus'&&pts&&pts.length>=2&&window.TerminusRouteGeo&&window.TerminusRouteGeo.snapBusPolylineToRoad){
+        var bsnapped=window.TerminusRouteGeo.snapBusPolylineToRoad(pts);
+        if(bsnapped&&bsnapped.length>=2)return bsnapped;
       }
     }catch(e){}
     return pts;
@@ -20904,6 +21100,12 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var a=aIn||rtResolve(leg.from,leg.region,cfg),b=bIn||rtResolve(leg.to,leg.region,cfg);
     if(!a||!b)return null;
     var pts=[[a.lat,a.lon]];
+    if((leg.type==='metro'||leg.type==='bus')&&leg.viaCoords&&leg.viaCoords.length>=2){
+      var vc=leg.viaCoords;
+      for(var vi=1;vi<vc.length-1;vi++)if(vc[vi])pts.push([vc[vi][0],vc[vi][1]]);
+      pts.push([b.lat,b.lon]);
+      return rtSnapRailPoints(leg,pts);
+    }
     if(leg.type==='metro'&&window.TerminusRouteGeo&&window.TerminusRouteGeo.railSegmentPoints){
       try{
         var rseg=window.TerminusRouteGeo.railSegmentPoints({line:leg.line||'',from:leg.from||'',to:leg.to||'',region:leg.region||'',kind:String(leg.line||'').indexOf('轻铁')===0?'lrt':'metro'},leg.region);
@@ -20950,22 +21152,56 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       }
     } else if(leg.type==='metro'&&leg.line&&String(leg.line).indexOf('轻铁 ')===0){
       var lcode=String(leg.line).replace(/^轻铁 /,''), lr=(window.LRT_DATA&&window.LRT_DATA.routes)||[], ls=(window.LRT_DATA&&window.LRT_DATA.stops)||{};
+      var bestL=null, bestLScore=1e9;
       for(var li=0;li<lr.length;li++){
         if(String(lr[li].route)!==lcode)continue;
-        var lids=lr[li].stops||[],lnames=lids.map(function(id){return ls[id]?hkT2s(ls[id][0]):'';});
-        var la=lnames.indexOf(leg.from),lb=lnames.indexOf(leg.to);
-        if(la>=0&&lb>=0&&la!==lb){var lst=la<lb?1:-1;for(var lj=la+lst;lj!==lb;lj+=lst){var lsc=ls[lids[lj]];if(lsc)pts.push([lsc[1],lsc[2]]);}break;}
+        var lids=lr[li].stops||[],lnames=lids.map(function(id){return ls[id]?hkT2s(ls[id][0]).replace(/\s+/g,''):'';});
+        var fn0=hkT2s(leg.from).replace(/\s+/g,''),tn0=hkT2s(leg.to).replace(/\s+/g,'');
+        for(var la=0;la<lnames.length;la++){
+          if(lnames[la]!==fn0)continue;
+          for(var lb=0;lb<lnames.length;lb++){
+            if(lb===la||lnames[lb]!==tn0)continue;
+            var fwd=lb>la, sc=Math.abs(lb-la)+(fwd?0:40)+(li>0&&lr[li-1]&&lr[li-1].route===lr[li].route?0:0);
+            if(sc<bestLScore){bestLScore=sc;bestL={lids:lids,ls:ls,a:la,b:lb};}
+          }
+        }
+      }
+      if(bestL){
+        var lst=bestL.a<bestL.b?1:-1;
+        for(var lj=bestL.a+lst;lj!==bestL.b;lj+=lst){var lsc=bestL.ls[bestL.lids[lj]];if(lsc)pts.push([lsc[1],lsc[2]]);}
       }
     } else if(leg.type==='bus'&&leg.line){
       var extraPool=hkCityBase(), srcs=[window.BUS_NETWORK_DATA||{}, extraPool.busStops?{routes:extraPool.busRoutes,stops:extraPool.busStops}:{}];
-      var done=false;
-      for(var si=0;si<srcs.length&&!done;si++){
+      function busNmAlias(s){var t=hkT2s(s||'').replace(/\s+/g,'');var bare=t.replace(/[（(].*?[）)]/g,'');return {full:t,bare:bare};}
+      var fN=busNmAlias(leg.from),tN=busNmAlias(leg.to), bestB=null, bestBScore=1e9;
+      for(var si=0;si<srcs.length;si++){
         var brs=srcs[si].routes||[], bss=srcs[si].stops||{};
         for(var bi=0;bi<brs.length;bi++){
           var br=brs[bi];if(String(br[1])!==String(leg.line))continue;
-          var sm=bss[br[0]]||{},bids=br[3]||[],bn=bids.map(function(id){return sm[id]?hkT2s(sm[id][0]):'';});
-          var ba=bn.indexOf(hkT2s(leg.from)),bb=bn.indexOf(hkT2s(leg.to));
-          if(ba>=0&&bb>=0&&ba!==bb){var bst=ba<bb?1:-1;for(var bj=ba+bst;bj!==bb;bj+=bst){var bs=sm[bids[bj]];if(bs)pts.push([bs[1],bs[2]]);}done=true;break;}
+          if(leg.op){var rowOp=planBusOpLabel(br[0],String(br[1]));if(rowOp&&rowOp!==leg.op)continue;}
+          var sm=bss[br[0]]||{},bids=br[3]||[];
+          var aIdx=[],bIdx=[];
+          for(var ni=0;ni<bids.length;ni++){
+            var sv=sm[bids[ni]];if(!sv)continue;
+            var nm=busNmAlias(sv[0]);
+            var fHit=(nm.full===fN.full||nm.bare===fN.bare&&fN.bare.length>=2);
+            var tHit=(nm.full===tN.full||nm.bare===tN.bare&&tN.bare.length>=2);
+            if(fHit)aIdx.push({i:ni,ex:nm.full===fN.full});
+            if(tHit)bIdx.push({i:ni,ex:nm.full===tN.full});
+          }
+          for(var ai2=0;ai2<aIdx.length;ai2++)for(var bi2=0;bi2<bIdx.length;bi2++){
+            var ba=aIdx[ai2].i,bb=bIdx[bi2].i;if(ba===bb)continue;
+            var fwd2=bb>ba,score=Math.abs(bb-ba)+(fwd2?0:60)+(aIdx[ai2].ex?0:8)+(bIdx[bi2].ex?0:8)+(br[2]==='O'?0:0.5);
+            if(score<bestBScore){bestBScore=score;bestB={sm:sm,bids:bids,a:ba,b:bb,exA:aIdx[ai2].ex,exB:bIdx[bi2].ex};}
+          }
+        }
+      }
+      if(bestB){
+        var sa=bestB.sm[bestB.bids[bestB.a]], sb=bestB.sm[bestB.bids[bestB.b]];
+        var endOk=sa&&sb&&distKm({lat:sa[1],lon:sa[2]},{lat:a.lat,lon:a.lon})<0.5&&distKm({lat:sb[1],lon:sb[2]},{lat:b.lat,lon:b.lon})<0.5;
+        if(bestB.exA&&bestB.exB||endOk){
+          var bst=bestB.a<bestB.b?1:-1;
+          for(var bj=bestB.a+bst;bj!==bestB.b;bj+=bst){var bs=bestB.sm[bestB.bids[bj]];if(bs)pts.push([bs[1],bs[2]]);}
         }
       }
     }
@@ -20995,7 +21231,15 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     function push(kind,pts){
       if(!pts||pts.length<2)return;
       var dd=0;for(var i=1;i<pts.length;i++)dd+=rtHaversine(pts[i-1],pts[i]);
-      if(dd>0.02)out.push({kind:kind,pts:pts});
+      if(dd<=0.02)return;
+      if(out.length){
+        var pe=out[out.length-1].pts[out[out.length-1].pts.length-1], gap=rtHaversine(pe,pts[0]);
+        if(gap<=1500){
+          if(gap>2)pts=[pe].concat(pts);
+          else pts[0]=pe.slice();
+        }
+      }
+      out.push({kind:kind,pts:pts});
     }
     info.forEach(function(it,i){
       if(it.a&&it.b){push(it.leg.type,rtLegPoints(it.leg,cfg,it.a,it.b));return;}
@@ -21012,11 +21256,13 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   function rmCfg(){try{return window.TerminusBootstrap.readConfig()||{};}catch(e){return {};}}
   function rmHeader(){return document.querySelector('#view-map .header');}
   window.RouteMode={
+    getLastGeo:function(){return RM.lastGeo||null;},
     enter:function(route,direction){
       if(!route||!route.ok)return false;
       if(RM.on)this.exit();
       var dir=(direction==='return')?'return':'outbound';
       var geo=buildRouteGeometry(route,rmCfg(),dir);
+      RM.lastGeo=geo;
       if(!geo.length){showToast(T('这条路线缺少站点坐标','This route is missing stop coordinates'));return false;}
       RM.prev=(window.currentViewId&&window.currentViewId!=='view-map')?window.currentViewId:'view-home';
       if(window.OmMap&&window.OmMap.setPlanMode)window.OmMap.setPlanMode(true);
@@ -21050,7 +21296,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       }
       var rpLabel = RM.card ? RM.card.querySelector('.kv span') : null;
       if (rpLabel) rpLabel.textContent = (window.TerminusDomain && window.TerminusDomain.mode && !window.TerminusDomain.mode.ports.enabled) ? '方案' : '途经口岸';
-      var segs=(route.legs||[]).filter(function(l){return l.type!=='transfer';}).length;
+      var segs=geo.length;
       var dist=0;
       geo.forEach(function(l){for(var i=1;i<l.pts.length;i++){dist+=rtHaversine(l.pts[i-1],l.pts[i]);}});
       var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
@@ -21061,17 +21307,18 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       RM.on=true; RM.route=route; RM.dir=dir;
       // 步行道路图后台加载完成后原地刷新步行折线与里程统计，保持用户当前缩放/平移视野不变
       try {
-        if(window.TerminusRouteGeo&&window.TerminusRouteGeo.preloadWalkGeometry){
-          window.TerminusRouteGeo.preloadWalkGeometry(function(){
-            try {
-              if(!RM.on||!RM.route)return;
-              var g2=buildRouteGeometry(RM.route,rmCfg(),RM.dir||'outbound');
-              if(g2.length&&window.OmMap)window.OmMap.drawRoute(g2,true);
-              var d2=0;g2.forEach(function(l){for(var i=1;i<l.pts.length;i++)d2+=rtHaversine(l.pts[i-1],l.pts[i]);});
-              set('routeDist',d2.toFixed(1)+' km');
-            } catch(e){}
-          });
-        }
+        var RM_R=window.TerminusRouteGeo, rmReloadRoads=function(){
+          try {
+            if(!RM.on||!RM.route)return;
+            var g2=buildRouteGeometry(RM.route,rmCfg(),RM.dir||'outbound');
+            if(g2.length&&window.OmMap)window.OmMap.drawRoute(g2,true);
+            var d2=0;g2.forEach(function(l){for(var i=1;i<l.pts.length;i++)d2+=rtHaversine(l.pts[i-1],l.pts[i]);});
+            set('routeDist',d2.toFixed(1)+' km');
+            set('routeSegs',g2.length+' 段');
+          } catch(e){}
+        };
+        if(RM_R&&RM_R.preloadWalkGeometry) RM_R.preloadWalkGeometry(rmReloadRoads);
+        if(RM_R&&RM_R.preloadBusGeometry&&(route.legs||[]).some(function(l){return l&&l.type==='bus';})) RM_R.preloadBusGeometry(rmReloadRoads);
       } catch(e){}
       return true;
     },
@@ -21167,9 +21414,10 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   });
   overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
 })();
+
 </script>
 
-<script>
+<script data-terminus-module="src/modules/weather-view.js">
 /* Concept copy only: weather view from Open-Meteo for both Shenzhen and Hong Kong. */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -21554,6 +21802,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
   syncCity();
   render();
 })();
+
 </script>
 
 <script>
@@ -21908,7 +22157,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
      - view-mo-lrt:      轻轨时刻表 (Star-Ferry-style static frequency schedule, no fake ETAs)
      - view-mo-lrt-map:  轻轨线路图 (standalone schematic line diagram + service hours + station list)
      - view-mo-fare:     车费计算器 (LRT official station-count fare inquiry + bus flat-fare reference)
-     Only bus detail live arrivals make network requests (DSAT routestation/bus: direct first, then CORS proxy race). */
+     Only bus detail live arrivals make network requests (primary /api/macau/eta -> server DSAT reverse proxy -> public CORS proxies, within one 11s deadline). */
 
   var DSAT_LIVE_API = 'https://bis.dsat.gov.mo/macauweb/routestation/bus';
   var MACAU_ROUTES_URL = 'https://raw.githubusercontent.com/terminus-x-data-org/terminus-x-data/main/data/macau-routes.json';
@@ -22333,14 +22582,55 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
       });
   }
 
-  function fetchViaProxyRace(bodyStr, headers, valid) {
+  function fetchViaProxyRace(bodyStr, headers, valid, budgetMs) {
     var dsatBases = (window.TerminusAPI && window.TerminusAPI.config && window.TerminusAPI.config.dsatProxies) || ['https://corsproxy.net/?', 'https://proxy.corsfix.com/?url='];
     var urls = dsatBases.map(function (b) { return b + encodeURIComponent(DSAT_LIVE_API); });
+    var cap = Math.max(500, Math.min(10000, Number(budgetMs) > 0 ? Number(budgetMs) : 10000));
     return window.TerminusAPI.raceJson(urls, {
-      timeoutMs: 10000,
+      timeoutMs: cap,
+      overallMs: cap,
       options: { method: 'POST', headers: headers, body: bodyStr },
       valid: valid
     });
+  }
+
+  function macauDsatBusProxyUrl() {
+    return window.TerminusAPI ? window.TerminusAPI.serverUrl('macauDsatBus') : 'https://terminusx.one/api/dsat/routestation/bus';
+  }
+
+  /* 服务器 DSAT 反代（无浏览器 CORS 直连；携带与原 DSAT 请求一致的 token/Content-Type/body）。 */
+  function fetchDsatServerProxy(bodyStr, headers, valid, ms) {
+    var budget = Math.max(300, Number(ms) || 4000);
+    return window.TerminusAPI.fetchJson(macauDsatBusProxyUrl(), {
+      method: 'POST',
+      headers: headers,
+      body: bodyStr,
+      cache: 'no-store'
+    }, budget).then(function (j) {
+      if (!valid(j)) throw new Error('dsat server invalid');
+      return { j: j, via: 'dsat-server' };
+    });
+  }
+
+  /* 统一回退链（总 deadline 默认 11s 从主源发起时刻算起）：
+     主源 collection/info → 服务器 DSAT 反代 routestation/bus → 公共 CORS 代理竞速（灾备）。已删除浏览器直连 DSAT。 */
+  function runMacauEtaChain(chainOpts) {
+    var budgetTotal = Number(chainOpts.totalBudgetMs) > 0 ? Number(chainOpts.totalBudgetMs) : 11000;
+    var deadline = Date.now() + budgetTotal;
+    var remain = function () { return deadline - Date.now(); };
+    var primaryMs = Math.min(5000, Math.max(200, remain()));
+    return fetchMacauPrimaryEta(chainOpts.stationCode, chainOpts.r, chainOpts.dirStr, chainOpts.stopIdx, chainOpts.nStops, primaryMs)
+      .catch(function (primaryErr) {
+        var r1 = remain();
+        if (r1 < 600) throw primaryErr;
+        return fetchDsatServerProxy(chainOpts.bodyStr, chainOpts.headers, chainOpts.valid, Math.min(4500, r1))
+          .catch(function (srvErr) {
+            var r2 = remain();
+            if (r2 < 600) throw (srvErr || primaryErr);
+            return fetchViaProxyRace(chainOpts.bodyStr, chainOpts.headers, chainOpts.valid, r2)
+              .then(function (j) { return { j: j, via: 'proxy' }; });
+          });
+      });
   }
 
   function fetchBusEta(force) {
@@ -22376,20 +22666,10 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
     var reqStopCode = decodeStop(d.stops && d.stops[reqStopIdx] ? d.stops[reqStopIdx] : null).code || '';
     eta.stopCode = reqStopCode;
 
-    var legacyChain = function () {
-      var directPromise = (typeof fetchJSON === 'function')
-        ? fetchJSON(DSAT_LIVE_API, { method: 'POST', headers: headers, body: bodyStr }, 4500)
-        : Promise.reject(new Error('no fetchJSON'));
-      return directPromise.then(function (j) {
-        if (!valid(j)) throw new Error('direct invalid');
-        return { j: j, via: 'direct' };
-      }).catch(function () {
-        return fetchViaProxyRace(bodyStr, headers, valid).then(function (j) { return { j: j, via: 'proxy' }; });
-      });
-    };
-
-    return fetchMacauPrimaryEta(reqStopCode, r, d.dir, reqStopIdx, (d.stops || []).length, 5000)
-      .catch(legacyChain)
+    return runMacauEtaChain({
+      stationCode: reqStopCode, r: r, dirStr: d.dir, stopIdx: reqStopIdx, nStops: (d.stops || []).length,
+      bodyStr: bodyStr, headers: headers, valid: valid, totalBudgetMs: 11000
+    })
       .then(function (res) {
       if (mySeq !== eta.seq) return false;
       var out = res.out || deriveStopEta(res.j.data, d.stops || []);
@@ -23444,20 +23724,11 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
     var legStopIdx = stopIdx;
     var legStopCode = decodeStop(chosen.stops[legStopIdx] || null).code || '';
-    var legacyChain = function () {
-      var directPromise = (typeof fetchJSON === 'function')
-        ? fetchJSON(DSAT_LIVE_API, { method: 'POST', headers: headers, body: bodyStr }, 4500)
-        : Promise.reject(new Error('no fetchJSON'));
-      return directPromise.then(function (j) {
-        if (!valid(j)) throw new Error('direct invalid');
-        return { j: j, via: 'direct' };
-      }).catch(function () {
-        return fetchViaProxyRace(bodyStr, headers, valid).then(function (j) { return { j: j, via: 'proxy' }; });
-      });
-    };
     var entry = { ts: now, promise: null };
-    entry.promise = fetchMacauPrimaryEta(legStopCode, r, chosen.dir, legStopIdx, (chosen.stops || []).length, 5000)
-      .catch(legacyChain)
+    entry.promise = runMacauEtaChain({
+      stationCode: legStopCode, r: r, dirStr: chosen.dir, stopIdx: legStopIdx, nStops: (chosen.stops || []).length,
+      bodyStr: bodyStr, headers: headers, valid: valid, totalBudgetMs: 11000
+    })
       .then(function (res) {
       var at = Date.now();
       var out = res.out || deriveStopEta(res.j.data, chosen.stops || []);
@@ -23503,7 +23774,7 @@ if (window.TerminusLifecycle) window.TerminusLifecycle.register('path-app', func
 
 </script>
 
-<script>
+<script data-terminus-module="src/modules/ferry-schedule.js">
 /* ===== 渡轮时刻表模块 ===== */
 window.FerryTimetable = (() => {
     "use strict";
@@ -24366,9 +24637,10 @@ window.FerryTimetable = (() => {
     };
   
 })();
+
 </script>
 
-<script>
+<script data-terminus-module="src/modules/calendar-view.js">
 /* ====== 通勤日历（个人上学日 / 备注 / 颜色） ====== */
 (function () {
     'use strict';
@@ -24816,6 +25088,7 @@ window.FerryTimetable = (() => {
     if (window.TerminusLifecycle) window.TerminusLifecycle.register('calendar-view', window.CommuteCalendar.onRegionSwitch, 25);
     init();
 })();
+
 </script>
 <script id="route-geo-script" data-terminus-module="src/modules/route-geometry.js">
 /* route-geometry.js — 通勤段几何构建（纯函数、无副作用，不启动定位）
@@ -24881,6 +25154,7 @@ window.FerryTimetable = (() => {
 
   var INDEX = null;
   var RESOLVE_CACHE = Object.create(null);
+  var POI_CACHE = Object.create(null);
 
   function dd() {
     return (typeof window !== 'undefined' && window.__TERMINUS_DATA__) || {};
@@ -24900,6 +25174,13 @@ window.FerryTimetable = (() => {
       .toLowerCase();
   }
 
+  function stripExitTail(s) {
+    return String(s || '')
+      .replace(/[（(]?\s*(?:[a-zA-Z]\d{0,2}|\d{1,2})\s*(?:出口|出入口)\s*[）)]?\s*$/, '')
+      .replace(/\s*出口\s*[a-zA-Z]\d{0,2}\s*$/, '')
+      .replace(/\s+exit\s*[a-zA-Z]?\d{0,2}\s*$/i, '');
+  }
+
   function keysForName(name) {
     var raw = String(name == null ? '' : name).trim();
     if (!raw) return [];
@@ -24912,18 +25193,29 @@ window.FerryTimetable = (() => {
         var noSt = k.slice(0, -1);
         if (noSt.length >= 2 && out.indexOf(noSt) < 0) out.push(noSt);
       }
+      if (/station$/.test(k)) {
+        var noEnSt = k.slice(0, -7);
+        if (noEnSt.length >= 2 && out.indexOf(noEnSt) < 0) out.push(noEnSt);
+      }
     }
     push(normKey(raw));
     if (primary !== raw) push(normKey(primary));
+    // 括号副名与地铁出口后缀兜底键（如「天水围站B出口」「旺角(弥敦道)」）
+    var variants = [raw, primary];
+    try {
+      var ub = (window.TerminusUtil && typeof window.TerminusUtil.stripBracket === 'function') ? window.TerminusUtil.stripBracket : null;
+      if (ub) { variants.push(ub(raw), ub(primary)); }
+    } catch (e) {}
+    for (var vi = 0; vi < variants.length; vi++) {
+      var sv = stripExitTail(variants[vi]);
+      if (sv) push(normKey(sv));
+    }
     return out;
   }
 
   function haversineM(a, b) {
     if (!a || !b) return Infinity;
-    var R = 6371008.8, rad = Math.PI / 180;
-    var dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
-    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    return window.TerminusUtil.haversineM(a, b);
   }
 
   function toPair(v) {
@@ -25042,7 +25334,7 @@ window.FerryTimetable = (() => {
       szMetro: Object.create(null), hkMetro: Object.create(null), hkLrt: Object.create(null),
       hkBus: Object.create(null), moLrt: Object.create(null), moBus: Object.create(null),
       busRoutes: [], railLines: window.ROUTE_LINES || {}, lrtData: lrtData,
-      moLrtLines: moLrt.lines || [], enAlias: Object.create(null)
+      moLrtLines: moLrt.lines || [], enAlias: Object.create(null), moBusRoutes: []
     };
 
     Object.keys(routeData.sz || {}).forEach(function (n) {
@@ -25058,6 +25350,17 @@ window.FerryTimetable = (() => {
         if (s && s.zh && s.en) {
           var ek = normKey(s.en);
           if (ek && !idx.enAlias[ek]) idx.enAlias[ek] = s.zh;
+        }
+      });
+    });
+
+    // 轻铁英文名 → 中文名（lrt-data.json 的 stations 只有 zh/en，坐标在 lrtStops 池里）
+    var lrtEtaRoutes = (data.lrtData && data.lrtData.routes) || {};
+    Object.keys(lrtEtaRoutes).forEach(function (lk) {
+      ((lrtEtaRoutes[lk] || {}).stations || []).forEach(function (s) {
+        if (s && s.zh && s.en) {
+          var lek = normKey(s.en);
+          if (lek && !idx.enAlias[lek]) idx.enAlias[lek] = s.zh;
         }
       });
     });
@@ -25145,15 +25448,20 @@ window.FerryTimetable = (() => {
     (moBus.routes || []).forEach(function (r) {
       if (!r || !r.dirs) return;
       r.dirs.forEach(function (d) {
+        var mNames = [], mCoords = [];
         (d.stops || []).forEach(function (s) {
-          if (!s || !bc[s[0]]) return;
-          var c = bc[s[0]];
+          if (!s) return;
+          var c = bc[s[0]] || null;
+          mNames.push(String(s[1] || ''));
+          mCoords.push(c && c[0] != null && c[1] != null ? [Number(c[0]), Number(c[1])] : null);
+          if (!c) return;
           addPoolEntry(idx.moBus, keysForName(s[1]), c, s[1], 5, { line: String(r.id) });
           if (s[2]) {
             var ek = normKey(s[2]);
             if (ek && !idx.enAlias[ek]) idx.enAlias[ek] = s[1];
           }
         });
+        if (mNames.length >= 2) idx.moBusRoutes.push({ op: 'MO', line: String(r.id || ''), dir: String(d.dir || ''), names: mNames, coords: mCoords });
       });
     });
     // 额外补一遍 busCoords 里没挂进路线的坐标点（保持坐标池完整）
@@ -25175,14 +25483,45 @@ window.FerryTimetable = (() => {
     return idx;
   }
 
+  /* 澳门巴士按本地线路站序解析（绝不跨地区匹配香港同号巴士） */
+  function resolveMoBusPair(leg) {
+    var idx = buildIndex();
+    var line = leg.line || '';
+    if (!line) return null;
+    var best = null;
+    for (var i = 0; i < idx.moBusRoutes.length; i++) {
+      var mr = idx.moBusRoutes[i];
+      if (!lineNoMatch(mr.line, line)) continue;
+      var fa = matchNameIndex(mr.names, leg.from), ta = matchNameIndex(mr.names, leg.to);
+      if (fa < 0 && ta < 0) continue;
+      var score = (fa >= 0 && ta >= 0 && fa !== ta) ? (fa < ta ? 6 : 5) : 1;
+      if (!best || score > best.score) best = { mr: mr, fa: fa, ta: ta, score: score };
+    }
+    if (!best) return null;
+    var mrB = best.mr;
+    var fromStop = best.fa >= 0 ? mrB.coords[best.fa] : null;
+    var toStop = best.ta >= 0 ? mrB.coords[best.ta] : null;
+    var wps = null;
+    if (best.fa >= 0 && best.ta >= 0) {
+      var lo = Math.min(best.fa, best.ta), hi = Math.max(best.fa, best.ta), slice = [];
+      for (var k = lo; k <= hi; k++) pushPointUnique(slice, mrB.coords[k]);
+      if (best.fa > best.ta) slice.reverse();
+      if (slice.length >= 2) wps = slice;
+    }
+    return { fromCoord: fromStop, toCoord: toStop, waypoints: wps, routeLine: mrB.line, op: 'MO' };
+  }
+
   function resolveBusPair(leg) {
     var idx = buildIndex();
     var line = leg.line || '';
     if (!line) return null;
+    var lr = leg.region === 'mo' ? 'mo' : (leg.region === 'hk' ? 'hk' : (leg.region === 'sz' ? 'sz' : ''));
     var wantOp = opCodeOf(leg.op);
+    if (lr === 'mo' || wantOp === 'MO') return resolveMoBusPair(leg);
     var best = null;
     for (var i = 0; i < idx.busRoutes.length; i++) {
       var br = idx.busRoutes[i];
+      if (br.op === 'MO') continue;
       if (!lineNoMatch(br.line, line)) continue;
       if (wantOp && br.op !== wantOp && opCodeOf(br.op) !== wantOp) {
         // GMB 等非标准 op 或无匹配时不硬过滤，只降优先级
@@ -25250,22 +25589,23 @@ window.FerryTimetable = (() => {
   }
 
   function poolLookup(map, name, region) {
-    var keys = keysForName(name);
+    var keys = keysForName(name), i, k;
     if (!keys.length) return null;
-    var i, hit = map[keys[0]];
-    if (!hit) {
-      // 英文别名转中文再查
-      var enHit = null;
-      for (i = 0; i < keys.length && !enHit; i++) {
-        var zh = INDEX.enAlias[keys[i]];
-        if (zh) enHit = map[normKey(zh)] || map[normKey(zh).replace(/站$/, '')] || null;
-      }
-      hit = enHit;
+    for (i = 0; i < keys.length; i++) {
+      if (map[keys[i]]) return { pair: map[keys[i]].pair.slice(), source: 'index', matched: map[keys[i]].name };
     }
-    if (hit) return { pair: hit.pair.slice(), source: 'index', matched: hit.name };
+    // 英文别名转中文再查
+    for (i = 0; i < keys.length; i++) {
+      var zh = INDEX.enAlias[keys[i]];
+      if (zh) {
+        var zk = normKey(zh);
+        var hitZh = map[zk] || map[zk.replace(/站$/, '')];
+        if (hitZh) return { pair: hitZh.pair.slice(), source: 'index', matched: hitZh.name };
+      }
+    }
     // 去「站」「口岸」尾字兜底
     for (i = 0; i < keys.length; i++) {
-      var k = keys[i].replace(/(站|口岸)$/, '');
+      k = keys[i].replace(/(站|口岸|station)$/, '');
       if (k.length >= 2 && map[k]) return { pair: map[k].pair.slice(), source: 'index', matched: map[k].name };
     }
     return null;
@@ -25327,13 +25667,14 @@ window.FerryTimetable = (() => {
     if (r === 'mo') {
       pools = (mode === 'bus') ? [idx.moBus, idx.moLrt] : [idx.moLrt, idx.moBus];
     } else if (mode === 'bus') {
-      pools = (r === 'sz') ? [idx.hkBus, idx.szMetro, idx.hkMetro] : [idx.hkBus, idx.hkMetro, idx.hkLrt, idx.szMetro];
+      pools = (r === 'mo') ? [idx.moBus, idx.moLrt] : ((r === 'sz') ? [idx.hkBus, idx.szMetro, idx.hkMetro] : [idx.hkBus, idx.hkMetro, idx.hkLrt, idx.szMetro]);
     } else if (mode === 'metro' || mode === 'lrt' || isLrtLine(opts.line)) {
-      if (isLrtLine(opts.line)) pools = [idx.hkLrt, idx.hkMetro, idx.szMetro];
+      if (r === 'mo' && !isLrtLine(opts.line)) pools = [idx.moLrt, idx.moBus];
+      else if (isLrtLine(opts.line)) pools = [idx.hkLrt, idx.hkMetro, idx.szMetro];
       else pools = (r === 'sz') ? [idx.szMetro, idx.hkMetro, idx.hkLrt] : [idx.hkMetro, idx.hkLrt, idx.szMetro];
     } else {
-      // walk / 未知类型：优先轨交站（坐标干净），再查巴士站
-      pools = (r === 'sz') ? [idx.szMetro, idx.hkMetro, idx.hkLrt, idx.hkBus] : [idx.hkMetro, idx.hkLrt, idx.szMetro, idx.hkBus];
+      // walk / 未知类型：澳门段只查澳门轻轨与巴士池，避免跨城撞名
+      pools = (r === 'mo') ? [idx.moLrt, idx.moBus] : ((r === 'sz') ? [idx.szMetro, idx.hkMetro, idx.hkLrt, idx.hkBus] : [idx.hkMetro, idx.hkLrt, idx.szMetro, idx.hkBus]);
     }
     for (var i = 0; i < pools.length && !hit; i++) hit = poolLookup(pools[i], nm);
     if (!hit && opts.allowFuzzy !== false) {
@@ -25366,6 +25707,22 @@ window.FerryTimetable = (() => {
     if (!list.length || haversineM(list[list.length - 1], c) > 3) list.push([c[0], c[1]]);
   }
 
+  function zhNameForLookup(name) {
+    var raw = String(name || '').trim();
+    if (!raw) return raw;
+    var idx = buildIndex();
+    var keys = keysForName(raw);
+    for (var i = 0; i < keys.length; i++) {
+      if (idx.enAlias[keys[i]]) return idx.enAlias[keys[i]];
+    }
+    return raw;
+  }
+
+  function keyListsIntersect(ka, kb) {
+    for (var i = 0; i < ka.length; i++) for (var j = 0; j < kb.length; j++) if (ka[i] === kb[j]) return true;
+    return false;
+  }
+
   function railSegmentPoints(sub, region) {
     var r = region === 'mo' || sub.region === 'mo' ? 'mo' : (region === 'sz' || sub.region === 'sz' ? 'sz' : 'hk');
     var line = String(sub.line || '').trim();
@@ -25376,20 +25733,29 @@ window.FerryTimetable = (() => {
       var lcode = line.replace(/^轻铁\s*|^輕鐵\s*/i, '').trim();
       var routes = (idx.lrtData && idx.lrtData.routes) || [];
       var ls = (idx.lrtData && idx.lrtData.stops) || {};
+      var fLKeys = keysForName(zhNameForLookup(sub.from)), tLKeys = keysForName(zhNameForLookup(sub.to));
+      if (!fLKeys.length || !tLKeys.length) return null;
+      var bestL = null, bestLScore = 1e9;
       for (var i = 0; i < routes.length; i++) {
         var rt = routes[i];
         if (String(rt.route) !== lcode || !Array.isArray(rt.stops)) continue;
-        var lnames = rt.stops.map(function (id) { return ls[id] ? toSimp(ls[id][0]).replace(/\s+/g, '') : ''; });
-        var fn = toSimp(sub.from).replace(/\s+/g, ''), tn = toSimp(sub.to).replace(/\s+/g, '');
-        var ia = lnames.indexOf(fn), ib = lnames.indexOf(tn);
-        if (ia < 0 || ib < 0 || ia === ib) continue;
-        var out = [], st = ia < ib ? 1 : -1;
-        for (var k = ia; k !== ib; k += st) {
-          var c = ls[rt.stops[k]];
+        var lnames = rt.stops.map(function (id) { return ls[id] ? ls[id][0] : ''; });
+        var lkeys = lnames.map(function (nm) { return keysForName(nm); });
+        for (var ia = 0; ia < lnames.length; ia++) {
+          if (!lnames[ia] || !keyListsIntersect(lkeys[ia], fLKeys)) continue;
+          for (var ib = 0; ib < lnames.length; ib++) {
+            if (ib === ia || !lnames[ib] || !keyListsIntersect(lkeys[ib], tLKeys)) continue;
+            var sc = Math.abs(ib - ia) + (ib > ia ? 0 : 40);
+            if (sc < bestLScore) { bestLScore = sc; bestL = { rt: rt, a: ia, b: ib }; }
+          }
+        }
+      }
+      if (bestL) {
+        var out = [], st = bestL.a < bestL.b ? 1 : -1;
+        for (var k = bestL.a; k !== bestL.b + st; k += st) {
+          var c = ls[bestL.rt.stops[k]];
           if (c) pushPointUnique(out, [Number(c[1]), Number(c[2])]);
         }
-        var lastC = ls[rt.stops[ib]];
-        if (lastC) pushPointUnique(out, [Number(lastC[1]), Number(lastC[2])]);
         if (out.length >= 2) return out;
       }
       return null;
@@ -25398,6 +25764,15 @@ window.FerryTimetable = (() => {
     var cleanLine = line.replace(/\s+/g, '');
     var lines = (window.ROUTE_LINES && window.ROUTE_LINES[r]) || idx.railLines[r] || {};
     var arr = lines[cleanLine] || lines[line];
+    if ((!arr || !arr.length) && r === 'mo') {
+      var cleanMoLine = line.replace(/\s+/g, '');
+      (idx.moLrtLines || []).forEach(function (l) {
+        if (arr || !l || !l.zh) return;
+        if (cleanMoLine.indexOf(toSimp(l.zh).replace(/\s+/g, '')) >= 0 || toSimp(l.zh).replace(/\s+/g, '').indexOf(cleanMoLine) >= 0) {
+          arr = (l.stations || []).map(function (s) { return s && s.zh; }).filter(Boolean);
+        }
+      });
+    }
     if (!arr || !arr.length) return null;
     var coMap = (r === 'sz') ? (dd().routeData || {}).sz : (dd().routeData || {}).hk;
     var coSimp = Object.create(null), k2;
@@ -25409,13 +25784,20 @@ window.FerryTimetable = (() => {
       for (k2 in (coMap || {})) if (Object.prototype.hasOwnProperty.call(coMap, k2)) coSimp[toSimp(k2).replace(/\s+/g, '')] = coMap[k2];
     }
     var names = arr.map(function (s) { return toSimp(s).replace(/\s+/g, ''); });
-    var f = toSimp(sub.from).replace(/\s+/g, ''), t = toSimp(sub.to).replace(/\s+/g, '');
-    if (names.indexOf(f) < 0 || names.indexOf(t) < 0 || f === t) return null;
-    // 分叉线处理：东铁线（上水→罗湖/落马洲两终点并列在数组尾部）、将军澳线（将军澳→宝琳/康城）
-    // 线性 indexOf 切片会误穿另一支线终点或漏掉分岔站，这里按真实分岔拓扑显式拼站名序列。
-    var ai0 = names.indexOf(f), bi0 = names.indexOf(t), seqNames = [];
+    var arrKeys = arr.map(function (s) { return keysForName(s); });
+    var fKs = keysForName(zhNameForLookup(sub.from)), tKs = keysForName(zhNameForLookup(sub.to));
+    var aiF = -1, biF = -1;
+    for (var iaF = 0; iaF < arr.length; iaF++) {
+      if (aiF < 0 && keyListsIntersect(arrKeys[iaF], fKs)) aiF = iaF;
+      if (biF < 0 && keyListsIntersect(arrKeys[iaF], tKs)) biF = iaF;
+    }
+    if (aiF < 0 || biF < 0 || aiF === biF) return null;
+    // 保留原分支拓扑逻辑所需的规范化站名 f/t：取首个匹配站的规范化名
+    var f = names[aiF], t = names[biF];
+    var ai0 = aiF, bi0 = biF, seqNames = [];
     for (var si = ai0, stp = ai0 < bi0 ? 1 : -1; si !== bi0; si += stp) seqNames.push(names[si]);
     seqNames.push(names[bi0]);
+    // 分叉线处理：东铁线（上水→罗湖/落马洲两终点并列在数组尾部）、将军澳线（将军澳→宝琳/康城）
     if (r === 'hk' && (line.indexOf('东铁') >= 0 || line.indexOf('東鐵') >= 0)) {
       var mainEal = names.filter(function (n) { return n !== '罗湖' && n !== '落马洲' && n !== '马场'; });
       if (f === '马场') mainEal.splice(mainEal.indexOf('火炭') + 1, 0, '马场');
@@ -25463,13 +25845,13 @@ window.FerryTimetable = (() => {
   /* ---------------- 轨道真实几何吸附与折线里程投影（纯函数 + 惰性缓存，失败自动回退） ----------------
    * 数据来自离线矢量包提取的 z15 城市轨道折线（data/rail-geometry.json → railGeometry.polys 扁平数组）。
    * 只用于把 Dijkstra 排出的站点序列贴到真实轨道几何上：不参与、也不改变线路寻路与票价逻辑。 */
-  var RAIL_FLAT_REF = null, RAIL_LINES_CACHE = null, RAIL_GRAPH_CACHE = null;
+  var RAIL_FLAT_REF = null, RAIL_LINES_CACHE = null, RAIL_GRAPH_CACHE = null, RAIL_TAGS_CACHE = null, RAIL_TRACK_IDX = null;
 
   function railPolylines() {
     var rg = (dd() && dd().railGeometry) || null;
     if (!rg || !Array.isArray(rg.polys) || !rg.polys.length) return null;
     if (RAIL_LINES_CACHE && RAIL_FLAT_REF === rg.polys) return RAIL_LINES_CACHE;
-    var lines = [];
+    var lines = [], tags = [], rawTags = Array.isArray(rg.lines) ? rg.lines : [];
     for (var i = 0; i < rg.polys.length; i++) {
       var flat = rg.polys[i];
       if (!Array.isArray(flat) || flat.length < 4) continue;
@@ -25477,12 +25859,455 @@ window.FerryTimetable = (() => {
       for (var j = 0; j + 1 < flat.length; j += 2) {
         if (isFinite(flat[j]) && isFinite(flat[j + 1])) pts.push([flat[j], flat[j + 1]]);
       }
-      if (pts.length >= 2) lines.push(pts);
+      if (pts.length >= 2) { lines.push(pts); tags.push(String(rawTags[i] || '')); }
     }
     RAIL_FLAT_REF = rg.polys;
     RAIL_LINES_CACHE = lines.length ? lines : null;
+    RAIL_TAGS_CACHE = tags.length === lines.length ? tags : lines.map(function () { return ''; });
     RAIL_GRAPH_CACHE = null;
+    RAIL_TRACK_IDX = null;
     return RAIL_LINES_CACHE;
+  }
+
+  /* 线路名 -> 轨道几何标签（与 scripts/build-rail-geometry.mjs 输出一致） */
+  function railLineTagOf(line, region) {
+    var l = toSimp(String(line || '')).replace(/\s+/g, '');
+    if (!l) return region === 'mo' ? 'mo-lrt' : '';
+    if (/^轻铁/.test(l) || l === 'LRT') return 'lrt';
+    if (region === 'mo') return 'mo-lrt';
+    var m = l.match(/(\d+)号线?/) || l.match(/(\d+)号/);
+    if (region === 'sz' || m) { if (m) return 'sz:' + m[1]; }
+    var hkMap = { '东铁线':'mtr:eal', '屯马线':'mtr:tml', '观塘线':'mtr:ktl', '荃湾线':'mtr:twl', '港岛线':'mtr:isl', '将军澳线':'mtr:tkl', '南港岛线':'mtr:sil', '东涌线':'mtr:tcl', '机场快线':'mtr:aex', '迪士尼线':'mtr:drl' };
+    for (var k in hkMap) { if (l.indexOf(k) >= 0) return hkMap[k]; }
+    return '';
+  }
+
+  /* 标签兼容等级：0=本线（含东涌/机场共线段），1=无名段，2=贯通/轻铁同类，3=同系统他线（仅作平行轨过桥，高惩罚），-1=排除 */
+  function railTagClass(t, P) {
+    if (t === 'tram') return (P === 'tram' || !P) ? 1 : -1;
+    if (!P) return (t.indexOf('mtr:') === 0 || t.indexOf('sz:') === 0 || t === 'lrt') ? 1 : -1;
+    if (t === P) return 0;
+    if (!t) return 1;
+    if (t === 'mtr:lar' && (P === 'mtr:tcl' || P === 'mtr:aex')) return 0;
+    if ((P === 'sz:2' && t === 'sz:8') || (P === 'sz:8' && t === 'sz:2')) return 2;
+    if (P === 'lrt' && t.indexOf('mtr:') === 0) return -1;
+    if (P === 'sz' && t.indexOf('sz:') !== 0) return -1;
+    if (P.indexOf('sz:') === 0 && t.indexOf('sz:') === 0) return 3;
+    if (P.indexOf('mtr:') === 0 && t.indexOf('mtr:') === 0) return 3;
+    return -1;
+  }
+
+  /* 构建段级空间索引（约 220m 网格），供按走廊快速筛候选轨道段与线段投影 */
+  function getRailTrackIndex() {
+    var lines = railPolylines();
+    if (!lines || !lines.length) return null;
+    if (RAIL_TRACK_IDX && RAIL_TRACK_IDX.lines === lines) return RAIL_TRACK_IDX;
+    var tags = RAIL_TAGS_CACHE || [], segs = [], cellOfSeg = [], CELL = 0.002, grid = new Map();
+    for (var p = 0; p < lines.length; p++) {
+      var pts = lines[p], tag = tags[p] || '';
+      for (var k = 1; k < pts.length; k++) {
+        var a = pts[k - 1], b = pts[k];
+        if (haversineM(a, b) < 0.4) continue;
+        var si = segs.length;
+        segs.push({ p: p, k: k, a: a, b: b, tag: tag });
+        var x0 = Math.floor(Math.min(a[0], b[0]) / CELL), x1 = Math.floor(Math.max(a[0], b[0]) / CELL);
+        var y0 = Math.floor(Math.min(a[1], b[1]) / CELL), y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
+        var cells = [];
+        for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) {
+          var key = gx + ',' + gy, arr = grid.get(key);
+          if (!arr) { arr = []; grid.set(key, arr); }
+          arr.push(si);
+          cells.push(key);
+        }
+        cellOfSeg.push(cells);
+      }
+    }
+    RAIL_TRACK_IDX = { lines: lines, tags: tags, segs: segs, cellOfSeg: cellOfSeg, grid: grid, CELL: CELL };
+    return RAIL_TRACK_IDX;
+  }
+
+  function railSegsNear(idx, p, radiusCells) {
+    var CELL = idx.CELL, gx = Math.floor(p[0] / CELL), gy = Math.floor(p[1] / CELL), out = [], seen = new Set();
+    for (var dx = -radiusCells; dx <= radiusCells; dx++) for (var dy = -radiusCells; dy <= radiusCells; dy++) {
+      var arr = idx.grid.get((gx + dx) + ',' + (gy + dy));
+      if (!arr) continue;
+      for (var i = 0; i < arr.length; i++) if (!seen.has(arr[i])) { seen.add(arr[i]); out.push(arr[i]); }
+    }
+    return out;
+  }
+
+  /* 点到有限线段投影（局部米制），返回 { q, t, d, len } */
+  function railSegProject(p, a, b) {
+    var rad = Math.PI / 180, cosLat = Math.cos(a[0] * rad);
+    var bx = (b[1] - a[1]) * cosLat * 111320, by = (b[0] - a[0]) * 110540;
+    var px = (p[1] - a[1]) * cosLat * 111320, py = (p[0] - a[0]) * 110540;
+    var l2 = bx * bx + by * by, len = Math.sqrt(l2);
+    var t = l2 > 1e-6 ? (px * bx + py * by) / l2 : 0;
+    t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    var q = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    return { q: q, t: t, d: haversineM(p, q), len: len };
+  }
+
+  function railDistPtToSegM(p, a, b) {
+    var pr = railSegProject(p, a, b);
+    return pr.d;
+  }
+
+  /* 线路轨道寻路吸附：有序站点锚点 seq，优先本线标签轨道，无名段加权过桥；端点以轨道投影点连接。 */
+  function snapRailWithLine(seq, line, region, allowForeign) {
+    var dbgOn = (typeof window !== 'undefined' && window.__RAIL_DEBUG__) ? [] : null;
+    if (!Array.isArray(seq) || seq.length < 2) return seq || null;
+    var idx = getRailTrackIndex();
+    if (!idx) return null;
+    var P = railLineTagOf(line, region), allowForeignSet = allowForeign === true;
+    var clean = [];
+    for (var i = 0; i < seq.length; i++) {
+      var sp = toPair(seq[i]);
+      if (sp) pushPointUnique(clean, sp);
+    }
+    if (clean.length < 2) return null;
+
+    // 走廊范围（站间直线包围盒外扩，随总跨度自适应）
+    var minLa = 90, maxLa = -90, minLo = 180, maxLo = -180, totalStraight = 0;
+    for (i = 0; i < clean.length; i++) {
+      minLa = Math.min(minLa, clean[i][0]); maxLa = Math.max(maxLa, clean[i][0]);
+      minLo = Math.min(minLo, clean[i][1]); maxLo = Math.max(maxLo, clean[i][1]);
+      if (i) totalStraight += haversineM(clean[i - 1], clean[i]);
+    }
+    var padDeg = Math.max(0.012, Math.min(0.05, totalStraight / 111000 * 0.2 + 0.012));
+
+    // 1) 选候选折线：与主标签兼容，且线段中点落在走廊缓冲内（或紧贴本线已标轨道）
+    var exactPolys = {};
+    for (i = 0; i < idx.segs.length; i++) {
+      var s0 = idx.segs[i];
+      if (s0.a[0] < minLa - padDeg || s0.a[0] > maxLa + padDeg || s0.b[0] < minLa - padDeg || s0.b[0] > maxLa + padDeg) continue;
+      if (s0.a[1] < minLo - padDeg || s0.a[1] > maxLo + padDeg || s0.b[1] < minLo - padDeg || s0.b[1] > maxLo + padDeg) continue;
+      if (railTagClass(s0.tag, P) === 0) exactPolys[s0.p] = true;
+    }
+    function midNearCorridor(mid) {
+      var lim = 620;
+      for (var j = 0; j < clean.length - 1; j++) {
+        var hopLen = haversineM(clean[j], clean[j + 1]);
+        var limH = Math.max(lim, hopLen * 0.45);
+        if (railDistPtToSegM(mid, clean[j], clean[j + 1]) <= limH) return true;
+      }
+      return false;
+    }
+
+    var candPolys = {}, candArr = [];
+    for (i = 0; i < idx.segs.length; i++) {
+      var s = idx.segs[i], tc = railTagClass(s.tag, P);
+      if (!allowForeignSet && (tc < 0)) continue;
+      if (allowForeignSet && (s.tag === 'tram' || s.tag === 'mo-lrt') && P !== 'tram' && P !== 'mo-lrt') continue;
+      if (s.a[0] < minLa - padDeg || s.a[0] > maxLa + padDeg || s.a[1] < minLo - padDeg || s.a[1] > maxLo + padDeg) continue;
+      if (s.b[0] < minLa - padDeg || s.b[0] > maxLa + padDeg || s.b[1] < minLo - padDeg || s.b[1] > maxLo + padDeg) continue;
+      var mid = [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2];
+      var ok = midNearCorridor(mid);
+      if (!ok && tc === 0) ok = true; // 本线轨道弯头略偏离站间弦时也保留
+      if (ok && !candPolys[s.p]) { candPolys[s.p] = true; candArr.push(s.p); }
+    }
+    if (!candArr.length) return null;
+
+    // 2) 建无向局部图（顶点按 1e-5 精度共享节点合并；跨折线用端点向邻近线段投影切分桥接）
+    var nodeMap = new Map(), nodeLat = [], nodeLon = [], edgeList = [], bridgeEdges = [];
+    var polyNodes = new Map();
+    function getNode(pt) {
+      var key = Math.round(pt[0] * 1e5) + '_' + Math.round(pt[1] * 1e5);
+      var id = nodeMap.get(key);
+      if (id === undefined) { id = nodeLat.length; nodeMap.set(key, id); nodeLat.push(pt[0]); nodeLon.push(pt[1]); }
+      return id;
+    }
+    for (var ci = 0; ci < candArr.length; ci++) {
+      var pi = candArr[ci], pl = idx.lines[pi], tagP = (idx.tags && idx.tags[pi]) || '';
+      var ids = [];
+      for (var vi = 0; vi < pl.length; vi++) ids.push(getNode(pl[vi]));
+      polyNodes.set(pi, { pi: pi, ids: ids, pts: pl, tag: tagP });
+      for (var ei = 1; ei < ids.length; ei++) {
+        if (ids[ei] === ids[ei - 1]) continue;
+        edgeList.push({ u: ids[ei - 1], v: ids[ei], segKey: pi + ':' + (ei - 1), w: haversineM(pl[ei - 1], pl[ei]), tag: tagP });
+      }
+    }
+    // 端点→任意邻近线段（<=38m，非同 poly 且标签兼容）投影桥接，兼容跨瓦片重叠/T 字交接/平行轨微小错位
+    var splitProjs = {};
+    function addSplit(segKey, id, t) {
+      if (!splitProjs[segKey]) splitProjs[segKey] = [];
+      splitProjs[segKey].push({ id: id, t: Math.max(0, Math.min(1, t)) });
+    }
+    polyNodes.forEach(function (rec) {
+      var nEnd = rec.ids.length - 1;
+      if (nEnd < 1) return;
+      var ends = [[rec.ids[0], rec.pts[0], rec.pts[1]], [rec.ids[nEnd], rec.pts[nEnd], rec.pts[nEnd - 1]]];
+      for (var eK = 0; eK < ends.length; eK++) {
+        var eid = ends[eK][0], ep = ends[eK][1], inward = ends[eK][2];
+        // 端点外指切向 = ep - inward（沿 poly 向外延伸的方向），桥接投影不得落在端点身后或侧后方远处
+        var tLat = (ep[0] - inward[0]) * 110540, tLon = (ep[1] - inward[1]) * 111320 * Math.cos(ep[0] * Math.PI / 180);
+        var tLen = Math.sqrt(tLat * tLat + tLon * tLon) || 1;
+        var uOx = tLon / tLen, uOy = tLat / tLen, cosLa = Math.cos(ep[0] * Math.PI / 180);
+        var near = railSegsNear(idx, ep, 1), cands = [];
+        for (var ni2 = 0; ni2 < near.length; ni2++) {
+          var sg = idx.segs[near[ni2]];
+          if (sg.p === rec.pi || !candPolys[sg.p]) continue;
+          if (!allowForeignSet && railTagClass(sg.tag, P) < 0) continue;
+          var spr = railSegProject(ep, sg.a, sg.b);
+          if (spr.d > 60) continue;
+          var vx = (spr.q[1] - ep[1]) * 111320 * cosLa, vy = (spr.q[0] - ep[0]) * 110540;
+          var along = vx * uOx + vy * uOy;
+          if (spr.d >= 4 && along < -4) continue; // 投影在端点行进方向身后，连上必然回折
+          var sgx = (sg.b[1] - sg.a[1]) * 111320 * cosLa, sgy = (sg.b[0] - sg.a[0]) * 110540, sgLen = Math.sqrt(sgx * sgx + sgy * sgy) || 1;
+          if (spr.d >= 4 && Math.abs((sgx * uOx + sgy * uOy) / sgLen) < 0.35) continue; // 避免横向搭上垂直交叉的另一条线
+          cands.push({ sg: sg, pr: spr, along: along });
+        }
+        cands.sort(function (x, y) { return x.pr.d - y.pr.d; });
+        for (var bK = 0; bK < Math.min(3, cands.length); bK++) {
+          var cb = cands[bK], sk = cb.sg.p + ':' + (cb.sg.k - 1), tid = nodeLat.length;
+          nodeLat.push(cb.pr.q[0]); nodeLon.push(cb.pr.q[1]);
+          addSplit(sk, tid, cb.pr.t);
+          bridgeEdges.push({ u: eid, v: tid, w: Math.max(0.5, cb.pr.d), tag: cb.sg.tag });
+        }
+      }
+    });
+
+    // 3) 各锚点投影到候选轨道线段：本线(tc0) 500m 内严格优先，绝不被更近的邻线轨道抢走；虚拟节点按 t 插入宿主段链
+    var anchorV = [];
+    for (i = 0; i < clean.length; i++) {
+      var pt = clean[i], best = null, bestScore = Infinity;
+      function scanAnchors(strictOwn) {
+        polyNodes.forEach(function (rec) {
+          var tc2 = railTagClass(rec.tag, P);
+          if (allowForeignSet) { if (tc2 < 0) return; }
+          else if (strictOwn) { if (tc2 !== 0) return; }
+          else if (tc2 < 0 || tc2 === 3) return;
+          var maxD = allowForeignSet ? 650 : (strictOwn ? 500 : 420);
+          var prIds = rec.ids;
+          for (var k2 = 1; k2 < prIds.length; k2++) {
+            var r = railSegProject(pt, rec.pts[k2 - 1], rec.pts[k2]);
+            if (r.d > maxD) continue;
+            var pen = (strictOwn || allowForeignSet) ? 0 : (tc2 === 0 ? 0 : (tc2 === 1 ? 25 : 45));
+            var sc = r.d + pen;
+            if (sc < bestScore) {
+              bestScore = sc;
+              best = { segKey: rec.pi + ':' + (k2 - 1), u: prIds[k2 - 1], v: prIds[k2], t: r.t, q: r.q, len: r.len, d: r.d, tc: tc2 };
+            }
+          }
+        });
+      }
+      if (allowForeignSet) scanAnchors(false);
+      else { scanAnchors(true); if (!best) scanAnchors(false); }
+
+      if (!best) {
+        // 该站附近找不到候选轨道：退化用距站最近的图节点，无节点则用原站点并接入 180m 内邻近节点
+        var nearId = -1, nearD = 1e9;
+        for (var gi = 0; gi < nodeLat.length; gi++) {
+          var gd = haversineM(pt, [nodeLat[gi], nodeLon[gi]]);
+          if (gd < nearD) { nearD = gd; nearId = gi; }
+        }
+        if (nearId >= 0 && nearD < 900) anchorV.push({ virtual: false, id: nearId, q: [nodeLat[nearId], nodeLon[nearId]], offM: nearD });
+        else {
+          var nid = nodeLat.length; nodeLat.push(pt[0]); nodeLon.push(pt[1]);
+          anchorV.push({ virtual: true, id: nid, q: pt.slice(), u: nid, v: nid, t: 0, segKey: '', segLen: 0, offM: 0, isolated: true });
+        }
+        continue;
+      }
+      var vid = nodeLat.length;
+      nodeLat.push(best.q[0]); nodeLon.push(best.q[1]);
+      anchorV.push({ virtual: true, id: vid, q: best.q, u: best.u, v: best.v, t: best.t, segKey: best.segKey, segLen: best.len, offM: best.d });
+      addSplit(best.segKey, vid, best.t);
+    }
+
+    // 组装邻接表（含被投影切分的段链）
+    var adj = Array.from({ length: nodeLat.length }, function () { return []; });
+    function link(a, b, w, tag, extraCost) {
+      if (a === b || w < 0 || adj.length <= Math.max(a, b)) return;
+      var tcL = railTagClass(tag, P);
+      var mul = allowForeignSet ? 1.0 : (tcL === 0 ? 1.0 : (tcL === 1 ? 1.08 : (tcL === 2 ? 1.15 : 1.38)));
+      var cw = w * mul + (tcL === 1 && !allowForeignSet ? 1.5 : 0) + (extraCost || 0);
+      adj[a].push({ to: b, w: w, cw: cw });
+      adj[b].push({ to: a, w: w, cw: cw });
+    }
+    var dbgChains = dbgOn ? {} : null;
+    for (var el = 0; el < edgeList.length; el++) {
+      var ed = edgeList[el], grp = splitProjs[ed.segKey];
+      if (!grp || !grp.length) { link(ed.u, ed.v, ed.w, ed.tag, 0); if (dbgChains) dbgChains[ed.segKey] = [ed.u, ed.v]; continue; }
+      grp.sort(function (x, y) { return x.t - y.t; });
+      var prevId = ed.u, prevT = 0, seqIds = [ed.u];
+      for (var g = 0; g < grp.length; g++) {
+        var av = grp[g], dt = Math.max(0, av.t - prevT);
+        link(prevId, av.id, ed.w * dt, ed.tag, 0);
+        seqIds.push(av.id);
+        prevId = av.id; prevT = av.t;
+      }
+      link(prevId, ed.v, ed.w * Math.max(0, 1 - prevT), ed.tag, 0);
+      seqIds.push(ed.v);
+      if (dbgChains) dbgChains[ed.segKey] = seqIds;
+    }
+    for (var be = 0; be < bridgeEdges.length; be++) {
+      var bed = bridgeEdges[be];
+      link(bed.u, bed.v, bed.w, bed.tag, 45);
+    }
+    // 孤立兜底虚拟点接入 180m 内已有图节点
+    anchorV.forEach(function (av) {
+      if (!av.isolated) return;
+      for (var gi2 = 0; gi2 < av.id; gi2++) {
+        var gd2 = haversineM(av.q, [nodeLat[gi2], nodeLon[gi2]]);
+        if (gd2 <= 180) { adj[av.id].push({ to: gi2, w: gd2, cw: gd2 }); adj[gi2].push({ to: av.id, w: gd2, cw: gd2 }); }
+      }
+    });
+    // 同段或极近（<12m）投影点互连，防止两条平行轨在锚点处拆成不连通孤岛
+    for (i = 0; i < anchorV.length; i++) for (var j2 = i + 1; j2 < anchorV.length; j2++) {
+      var avA = anchorV[i], avB = anchorV[j2];
+      if (!avA.virtual || !avB.virtual) continue;
+      var dv = haversineM(avA.q, avB.q);
+      if (dv < 12) {
+        // 仅无向短边（避免跨段大跳）
+        adj[avA.id].push({ to: avB.id, w: dv, cw: dv });
+        adj[avB.id].push({ to: avA.id, w: dv, cw: dv });
+      }
+    }
+
+    // 连通块缺口桥（瓦片数据缺小段轨道几何时，仅在不同连通块之间补 <=260m 最短缺口边，避免整站弦回退）
+    (function bridgeComponents() {
+      var N = adj.length, comp = new Int32Array(N).fill(-1), cid = 0, members = [];
+      for (var n0 = 0; n0 < N; n0++) {
+        if (comp[n0] !== -1) continue;
+        var list = [n0]; comp[n0] = cid;
+        for (var qi = 0; qi < list.length; qi++) {
+          var u = list[qi], nb = adj[u];
+          for (var k = 0; k < nb.length; k++) if (comp[nb[k].to] === -1) { comp[nb[k].to] = cid; list.push(nb[k].to); }
+        }
+        members.push(list); cid++;
+      }
+      if (cid <= 1) return;
+      var uf = []; for (var f0 = 0; f0 < cid; f0++) uf.push(f0);
+      function find(x) { while (uf[x] !== x) { uf[x] = uf[uf[x]]; x = uf[x]; } return x; }
+      var CELL2 = 0.0025, buckets = new Map();
+      function bk(la, lo) { return Math.floor(la / CELL2) + '_' + Math.floor(lo / CELL2); }
+      for (var b0 = 0; b0 < cid; b0++) {
+        for (var j0 = 0; j0 < members[b0].length; j0++) {
+          var id0 = members[b0][j0], key = bk(nodeLat[id0], nodeLon[id0]);
+          if (!buckets.has(key)) buckets.set(key, []);
+          buckets.get(key).push(id0);
+        }
+      }
+      for (var iter = 0; iter < 40; iter++) {
+        var bestPair = null, bestD = 520;
+        buckets.forEach(function (arr, key) {
+          var parts = key.split('_'), gx = +parts[0], gy = +parts[1];
+          for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
+            var oth = buckets.get((gx + ox) + '_' + (gy + oy));
+            if (!oth) continue;
+            for (var i0 = 0; i0 < arr.length; i0++) {
+              var aId = arr[i0], ca = find(comp[aId]);
+              for (var j1 = 0; j1 < oth.length; j1++) {
+                var bId = oth[j1]; if (aId >= bId) continue;
+                if (find(comp[bId]) === ca) continue;
+                var d = haversineM([nodeLat[aId], nodeLon[aId]], [nodeLat[bId], nodeLon[bId]]);
+                if (d < bestD) { bestD = d; bestPair = [aId, bId]; }
+              }
+            }
+          }
+        });
+        if (!bestPair) break;
+        var u0 = bestPair[0], v0 = bestPair[1], d0 = bestD;
+        adj[u0].push({ to: v0, w: d0, cw: d0 + 120 }); adj[v0].push({ to: u0, w: d0, cw: d0 + 120 });
+        var ra = find(comp[u0]), rb = find(comp[v0]);
+        if (ra !== rb) uf[rb] = ra;
+      }
+    })();
+
+    // 4) 逐相邻站区间 Dijkstra（保证按站序经过、不甩站不越站）
+    var full = [], hopFail = 0;
+    for (i = 0; i < anchorV.length - 1; i++) {
+      var sV = anchorV[i], tV = anchorV[i + 1];
+      var Aq = sV.q, Bq = tV.q, straight = haversineM(Aq, Bq);
+      if (straight < 8) { pushPointUnique(full, Aq); continue; }
+      var sId = sV.id, tId = tV.id;
+      var chain = dijkstraTrackGraph(adj, sId, tId, nodeLat, nodeLon, straight * 3.2 + 2000);
+      var hopPts = null, hl = 0, reason = '';
+      if (chain && chain.length) {
+        hopPts = [];
+        for (var c = 0; c < chain.length; c++) hopPts.push(chain[c]);
+        hopPts[0] = Aq.slice();
+        hopPts[hopPts.length - 1] = Bq.slice();
+        hl = polylineLengthM(hopPts);
+        var maxOK = straight * 1.85 + 350;
+        if (hl > maxOK || hl < straight * 0.55) { hopPts = null; reason = 'len'; }
+      } else reason = 'nochain';
+      if (!hopPts) {
+        hopFail++; hopPts = [Aq.slice(), Bq.slice()];
+        if (dbgOn) dbgOn.push({ i: i, st: Math.round(straight), hl: Math.round(hl), reason: reason, offA: Math.round(sV.offM || 0), offB: Math.round(tV.offM || 0), sInfo: { id: sId, segKey: sV.segKey, u: sV.u, v: sV.v, deg: (adj[sId] || []).length }, tInfo: { id: tId, segKey: tV.segKey, u: tV.u, v: tV.v, deg: (adj[tId] || []).length }, degU: (adj[sV.u] || []).length, degV: (adj[sV.v] || []).length, degTU: (adj[tV.u] || []).length, degTV: (adj[tV.v] || []).length, rejected: chain ? chain.map(p => [+p[0].toFixed(5), +p[1].toFixed(5)]) : null });
+      }
+      for (var hp = 0; hp < hopPts.length; hp++) pushPointUnique(full, hopPts[hp]);
+    }
+    if (dbgOn && typeof window !== 'undefined') { window.__railSnapLast = { line: line, region: region, hops: clean.length - 1, fails: dbgOn, candPolys: candArr.length }; window.__railDebugGraph = { adj: adj, lat: nodeLat, lon: nodeLon, chains: dbgChains }; }
+    if (full.length < 2) return null;
+    // 首尾保持轨道上的投影点，不硬拉回偏离轨道的站圆点（避免 90° 折角/假支线）
+    full = pruneSpurPoints(full);
+    full = cleanCollinearPoints(full);
+    return full.length >= 2 ? full : null;
+  }
+
+  function dijkstraTrackGraph(adj, startId, endId, lats, lons, maxCost) {
+    if (startId === endId) return [[lats[startId], lons[startId]]];
+    var n = adj.length, dist = new Float64Array(n), prev = new Int32Array(n);
+    dist.fill(Infinity); prev.fill(-1);
+    var hd = [], hu = [];
+    function push(d, u) {
+      var i = hd.length; hd.push(d); hu.push(u);
+      while (i > 0) { var p = (i - 1) >> 1; if (hd[p] <= d) break; hd[i] = hd[p]; hu[i] = hu[p]; i = p; }
+      hd[i] = d; hu[i] = u;
+    }
+    function pop() {
+      var td = hd[0], tu = hu[0], ld = hd.pop(), lu = hu.pop(), m = hd.length;
+      if (m) {
+        hd[0] = ld; hu[0] = lu;
+        var i = 0;
+        while (true) {
+          var l = i * 2 + 1, r = l + 1, s = i, sv = hd[i];
+          if (l < m && hd[l] < sv) { s = l; sv = hd[l]; }
+          if (r < m && hd[r] < sv) s = r;
+          if (s === i) break;
+          hd[i] = hd[s]; hd[s] = ld;
+          hu[i] = hu[s]; hu[s] = lu;
+          i = s;
+        }
+      }
+      return [td, tu];
+    }
+    dist[startId] = 0; push(0, startId);
+    var found = false;
+    while (hd.length) {
+      var it = pop(), d = it[0], u = it[1];
+      if (d > dist[u] + 1e-6) continue;
+      if (d > maxCost) break;
+      if (u === endId) { found = true; break; }
+      var list = adj[u];
+      for (var k = 0; k < list.length; k++) {
+        var e = list[k], nd = d + e.cw;
+        if (nd >= dist[e.to] - 1e-6 || nd > maxCost) continue;
+        dist[e.to] = nd; prev[e.to] = u; push(nd, e.to);
+      }
+    }
+    if (!found) return null;
+    var out = [], cur = endId, guard = 0;
+    while (cur >= 0 && guard++ < 30000) { out.push([lats[cur], lons[cur]]); if (cur === startId) break; cur = prev[cur]; }
+    if (cur !== startId) return null;
+    out.reverse();
+    return out;
+  }
+
+  /* 去掉近共线冗余点（垂距 <2m 且转角很小），让轨道曲线干净平滑 */
+  function cleanCollinearPoints(pts) {
+    if (!Array.isArray(pts) || pts.length <= 2) return pts;
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var a = out[out.length - 1], b = pts[i], c = pts[i + 1];
+      var dab = haversineM(a, b), dbc = haversineM(b, c);
+      if (dab < 6 && dbc < 25) continue;
+      if (railDistPtToSegM(b, a, c) < 1.8 && dab + dbc < 90) continue;
+      out.push(b);
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
   }
 
   /* 局部平面米制投影：返回沿线参数 t（0..1）、垂距 d（米）与投影点经纬 q */
@@ -25743,14 +26568,23 @@ window.FerryTimetable = (() => {
   function pruneSpurPoints(pts) {
     if (!Array.isArray(pts) || pts.length < 3) return pts;
     var cur = pts.slice(), changed = true, rounds = 0;
-    while (changed && rounds++ < 5) {
+    while (changed && rounds++ < 8) {
       changed = false;
       for (var i = 1; i < cur.length - 1; i++) {
         var a = cur[i - 1], b = cur[i], c = cur[i + 1];
         var dab = haversineM(a, b), dbc = haversineM(b, c), dac = haversineM(a, c);
-        if (dab + dbc - dac <= 150 || dab < 1 || dbc < 1) continue;
+        if (dab < 0.5 || dbc < 0.5) { cur.splice(i, 1); changed = true; i--; continue; }
         var cosA = Math.max(-1, Math.min(1, (dab * dab + dbc * dbc - dac * dac) / (2 * dab * dbc)));
-        if (cosA > 0.5) { cur.splice(i, 1); changed = true; i--; }
+        if (cosA > 0.65 && Math.min(dab, dbc) < 150) { cur.splice(i, 1); changed = true; i--; continue; }
+        if (cosA > 0.5 && dab + dbc - dac > 55) { cur.splice(i, 1); changed = true; i--; continue; }
+        // 平行轨/桥接造成的短横向微跳（b 突出侧方，去掉 b 后 a→c 更顺直）
+        if (dbc < 30 && dab > dbc * 2 && dac <= dab + 6 && cosA < 0.45 && cosA > -0.3) {
+          cur.splice(i, 1); changed = true; i--; continue;
+        }
+        // 短段微折角（内角 >117° 且短边 <90m、经 b 仅多走 <60m，非真实大弯）：去 b 直连消除锯齿
+        if (cosA > -0.45 && Math.min(dab, dbc) < 90 && dab + dbc - dac < 60) {
+          cur.splice(i, 1); changed = true; i--;
+        }
       }
     }
     return cur;
@@ -25758,8 +26592,18 @@ window.FerryTimetable = (() => {
 
   /* 把有序站点锚点序列 seq（[[lat,lon],...]）贴到真实轨道几何上。
      任意一站间段吸附失败、超界或长度不合理时仅该段回退直线连接，保证返回结果永远是 >=2 点的合法折线。 */
-  function snapPolylineToRail(seq, polysOpt) {
+  function snapPolylineToRail(seq, polysOpt, line, region) {
     if (!Array.isArray(seq) || seq.length < 2) return seq || null;
+    var lineSnap = null;
+    try { lineSnap = snapRailWithLine(seq, line || '', region || '', false); } catch (eLine) { lineSnap = null; }
+    if (lineSnap && lineSnap.length >= 2) return lineSnap;
+    if (!line || !lineSnap) {
+      // 无线路标签提示或本线候选吸附为空时：非 custom polys 情况下再尝试放宽到全轨道候选一次
+      try {
+        var wide = snapRailWithLine(seq, line || '', region || '', true);
+        if (wide && wide.length >= 2) return wide;
+      } catch (eWide) {}
+    }
     var lines = polysOpt || railPolylines();
     if (!lines || !lines.length) return seq.map(function (p) { return [p[0], p[1]]; });
     var g = buildRailGraph(lines);
@@ -25850,9 +26694,8 @@ window.FerryTimetable = (() => {
   }
 
   /* 候选接入点：限定主网分量节点、彼此至少间隔 20m，避免全挤进同一小碎块或同一节点簇 */
-  function nearWalkNodes(la, lon, maxD, limit) {
-    var st = walkState;
-    if (!st.ready || !st.grid) return [];
+  function nearWalkNodes(st, la, lon, maxD, limit, sepMin) {
+    if (!st || !st.ready || !st.grid) return [];
     var gx = Math.floor(la / WALK_CELL), gy = Math.floor(lon / WALK_CELL);
     var rad = Math.ceil(maxD / (111320 * WALK_CELL)), out = [];
     for (var dx = -rad; dx <= rad; dx++) for (var dy = -rad; dy <= rad; dy++) {
@@ -25872,55 +26715,60 @@ window.FerryTimetable = (() => {
       for (var j = 0; j < picked.length; j++) {
         var pid = picked[j].id;
         var sep = Math.sqrt(Math.pow((cc[2 * cand.id] - cc[2 * pid]) / 1e5 * 111320, 2) + Math.pow((cc[2 * cand.id + 1] - cc[2 * pid + 1]) / 1e5 * 92000, 2));
-        if (sep < 20) { ok = false; break; }
+        if (sep < (sepMin || 20)) { ok = false; break; }
       }
       if (ok) picked.push(cand);
     }
     return picked;
   }
 
-  var _wdist = null, _wprev = null, _wdone = null, _wstamp = null, _wRun = 0;
-
-  /* 多源 Dijkstra：起点带接入步行代价，终点附带离网步行代价，最佳总代价收敛即停。
+  /* 多源 Dijkstra：起点带接入代价，终点附带离网代价，最佳总代价收敛即停。
+     缓冲挂在各自图状态 st._q 上，步行图与巴士道路图并发查询互不覆盖。
      返回节点下标链（含终点图节点、不含 A/B），找不到返回 null。 */
-  function dijkstraWalk(starts, tMap, maxD) {
-    var st = walkState.data, N = st.N;
-    if (!_wdist || _wdist.length !== N) {
-      _wdist = new Float64Array(N); _wprev = new Int32Array(N); _wdone = new Uint32Array(N); _wstamp = new Uint32Array(N);
-      _wRun = 0;
+  function dijkstraWalk(gstate, starts, tMap, maxD, maxIterOpt, goalPt) {
+    var st = gstate.data, N = st.N, q = gstate._q;
+    if (!q || q.dist.length !== N) {
+      q = gstate._q = { dist: new Float64Array(N), prev: new Int32Array(N), done: new Uint32Array(N), stamp: new Uint32Array(N), run: 0 };
     }
-    _wRun++;
-    var hd = [], hn = [];
-    function push(dd, nn) {
-      var i = hd.length; hd.push(dd); hn.push(nn);
-      while (i > 0) { var p = (i - 1) >> 1; if (hd[p] <= dd) break; hd[i] = hd[p]; hn[i] = hn[p]; i = p; }
-      hd[i] = dd; hn[i] = nn;
+    var _wdist = q.dist, _wprev = q.prev, _wdone = q.done, _wstamp = q.stamp, _wRun = ++q.run;
+    var c = st.coords, useAStar = !!(goalPt && goalPt.length >= 2);
+    var gla = useAStar ? goalPt[0] : 0, glo = useAStar ? goalPt[1] : 0, gcos = Math.cos(gla * Math.PI / 180) * 111320;
+    function heur(u) {
+      if (!useAStar) return 0;
+      var dy = (c[2 * u] / 1e5 - gla) * 110540, dx = (c[2 * u + 1] / 1e5 - glo) * gcos;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    var hd = [], hg = [], hn = [];
+    function push(f, g, nn) {
+      var i = hd.length; hd.push(f); hg.push(g); hn.push(nn);
+      while (i > 0) { var p = (i - 1) >> 1; if (hd[p] <= f) break; hd[i] = hd[p]; hg[i] = hg[p]; hn[i] = hn[p]; i = p; }
+      hd[i] = f; hg[i] = g; hn[i] = nn;
     }
     function pop() {
-      var td = hd[0], tn = hn[0], ld = hd.pop(), ln = hn.pop();
+      var td = hd[0], tg = hg[0], tn = hn[0], ld = hd.pop(), lg = hg.pop(), ln = hn.pop();
       if (hd.length) {
-        hd[0] = ld; hn[0] = ln;
+        hd[0] = ld; hg[0] = lg; hn[0] = ln;
         var i = 0, len = hd.length;
         for (;;) {
           var l = 2 * i + 1, r = l + 1, s = i;
           if (l < len && hd[l] < hd[s]) s = l;
           if (r < len && hd[r] < hd[s]) s = r;
           if (s === i) break;
-          var x = hd[s], y = hn[s]; hd[s] = hd[i]; hn[s] = hn[i]; hd[i] = x; hn[i] = y; i = s;
+          var x = hd[s], y = hg[s], z = hn[s]; hd[s] = hd[i]; hg[s] = hg[i]; hn[s] = hn[i]; hd[i] = x; hg[i] = y; hn[i] = z; i = s;
         }
       }
-      return [td, tn];
+      return [td, tg, tn];
     }
     for (var s = 0; s < starts.length; s++) {
       var id = starts[s].id, d0 = starts[s].d;
       if (d0 > maxD) continue;
-      _wstamp[id] = _wRun; _wdist[id] = d0; _wprev[id] = -1; push(d0, id);
+      _wstamp[id] = _wRun; _wdist[id] = d0; _wprev[id] = -1; push(d0 + heur(id), d0, id);
     }
     var bestTot = Infinity, bestU = -1, offs = st.offs, nbs = st.nbs, ws = st.ws;
-    var iter = 0, maxIter = 180000;
+    var iter = 0, maxIter = maxIterOpt || 180000;
     while (hd.length && iter++ < maxIter) {
-      var pair = pop(), d = pair[0], u = pair[1];
-      if (d >= bestTot || d > maxD) break;
+      var pair = pop(), f = pair[0], d = pair[1], u = pair[2];
+      if (f >= bestTot || d > maxD) break;
       if (_wdone[u] === _wRun) continue;
       _wdone[u] = _wRun;
       if (tMap.has(u)) {
@@ -25930,7 +26778,7 @@ window.FerryTimetable = (() => {
       for (var e = offs[u], end = offs[u + 1]; e < end; e++) {
         var v = nbs[e], nd = d + ws[e];
         if (nd > maxD || nd >= bestTot) continue;
-        if (_wstamp[v] !== _wRun || nd < _wdist[v]) { _wstamp[v] = _wRun; _wdist[v] = nd; _wprev[v] = u; push(nd, v); }
+        if (_wstamp[v] !== _wRun || nd < _wdist[v]) { _wstamp[v] = _wRun; _wdist[v] = nd; _wprev[v] = u; push(nd + heur(v), nd, v); }
       }
     }
     if (bestU < 0) return null;
@@ -25941,14 +26789,14 @@ window.FerryTimetable = (() => {
   }
 
   function tryWalkPairRoad(A, B, straight, factor, extra) {
-    var starts = nearWalkNodes(A[0], A[1], 280, 10), tArr = nearWalkNodes(B[0], B[1], 280, 10);
+    var starts = nearWalkNodes(walkState, A[0], A[1], 280, 10), tArr = nearWalkNodes(walkState, B[0], B[1], 280, 10);
     if (!starts.length || !tArr.length) {
-      starts = nearWalkNodes(A[0], A[1], 450, 10); tArr = nearWalkNodes(B[0], B[1], 450, 10);
+      starts = nearWalkNodes(walkState, A[0], A[1], 450, 10); tArr = nearWalkNodes(walkState, B[0], B[1], 450, 10);
     }
     if (!starts.length || !tArr.length) return null;
     var tMap = new Map();
     for (var i = 0; i < tArr.length; i++) tMap.set(tArr[i].id, tArr[i].d);
-    var chain = dijkstraWalk(starts, tMap, straight * factor + extra);
+    var chain = dijkstraWalk(walkState, starts, tMap, straight * factor + extra);
     if (!chain || !chain.length) return null;
     var c = walkState.data.coords, raw = [A];
     for (var k = 0; k < chain.length; k++) raw.push([c[2 * chain[k]] / 1e5, c[2 * chain[k] + 1] / 1e5]);
@@ -25983,6 +26831,79 @@ window.FerryTimetable = (() => {
     return out.length >= 2 ? out : seq.map(function (p) { return [p[0], p[1]]; });
   }
 
+  /* 拉取道路图二进制：先试本地包内/同源相对路径；失败且非同源 URL 时回退服务器远端（15s 超时保护）。 */
+  var graphManifestFiles = null, graphManifestAt = 0, graphManifestPromise = null;
+  function loadGraphManifest() {
+    var now = Date.now();
+    if (graphManifestFiles && now - graphManifestAt < 5 * 60000) return Promise.resolve(graphManifestFiles);
+    if (graphManifestPromise) return graphManifestPromise;
+    graphManifestPromise = timeoutGraphText('data/runtime/manifest.json', 4000).then(function (txt) {
+      var j = JSON.parse(txt);
+      graphManifestFiles = (j && j.files) || {};
+      graphManifestAt = Date.now();
+      graphManifestPromise = null;
+      return graphManifestFiles;
+    }).catch(function () {
+      graphManifestPromise = null;
+      return graphManifestFiles || {};
+    });
+    return graphManifestPromise;
+  }
+
+  function timeoutGraphText(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, ms);
+      var opts = { cache: 'no-cache' };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function (r) {
+        if (!r || !r.ok) { clearTimeout(timer); reject(new Error('manifest http ' + (r && r.status))); return; }
+        r.text().then(function (txt) { clearTimeout(timer); resolve(txt); }, function (e) { clearTimeout(timer); reject(e); });
+      }, function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function fetchGraphBinArrayBuffer(localRel) {
+    var timeoutFetch = function (url, ms, cacheMode) {
+      return new Promise(function (resolve, reject) {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, ms);
+        var opts = { cache: cacheMode || 'default' };
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(url, opts).then(function (r) {
+          if (!r || !r.ok) {
+            clearTimeout(timer);
+            reject(new Error('graph http ' + (r && r.status)));
+            return;
+          }
+          r.arrayBuffer().then(function (ab) { clearTimeout(timer); resolve(ab); }, function (e) { clearTimeout(timer); reject(e); });
+        }, function (e) { clearTimeout(timer); reject(e); });
+      });
+    };
+    var remoteBase = 'https://terminusx.one';
+    try {
+      if (window.TerminusAPI && typeof window.TerminusAPI.getServerOrigin === 'function') {
+        remoteBase = window.TerminusAPI.getServerOrigin() || remoteBase;
+      } else if (typeof window.TERMINUS_SERVER_ORIGIN === 'string' && window.TERMINUS_SERVER_ORIGIN) {
+        remoteBase = window.TERMINUS_SERVER_ORIGIN;
+      }
+    } catch (e) {}
+    var remoteBaseUrl = String(remoteBase).replace(/\/+$/, '') + '/' + localRel;
+    var sameUrl = false;
+    try { sameUrl = (new URL(localRel, location.href).href === remoteBaseUrl); } catch (e) {}
+    return loadGraphManifest().then(function (files) {
+      var entry = files && files[localRel];
+      var hash = entry && entry.sha256 ? String(entry.sha256) : '';
+      var suffix = hash ? ('?h=' + encodeURIComponent(hash)) : '';
+      var localUrl = localRel + suffix;
+      var remoteUrl = remoteBaseUrl + suffix;
+      return timeoutFetch(localUrl, 15000, 'default').catch(function (localErr) {
+        if (sameUrl) throw localErr;
+        return timeoutFetch(remoteUrl, 15000, 'default');
+      });
+    });
+  }
+
   /* 触发后台加载：未就绪时登记一次性回调（加载成功后触发一次）；已就绪立即返回 true 且不调用 cb。 */
   function preloadWalkGeometry(cb) {
     if (walkState.ready) return true;
@@ -26001,10 +26922,7 @@ window.FerryTimetable = (() => {
       }
     };
     try {
-      fetch('data/walk-graph.bin', { cache: 'force-cache' }).then(function (r) {
-        if (!r || !r.ok) throw new Error('walk-graph http ' + (r && r.status));
-        return r.arrayBuffer();
-      }).then(function (ab) {
+      fetchGraphBinArrayBuffer('data/walk-graph.bin').then(function (ab) {
         var data = decodeWalkGraph(ab);
         if (!data) throw new Error('walk-graph decode failed');
         walkState.data = data;
@@ -26015,7 +26933,98 @@ window.FerryTimetable = (() => {
     return false;
   }
 
-  /* 与 reminder-engine.js normalizeLegs 同口径的合并（保留坐标与 sub 细节，保证段索引 1:1 对齐）。 */
+  /* ==================== 巴士贴真实机动车道路（按需懒加载离线预建图 bus-graph.bin） ====================
+     与步行图同为 TWG2 格式（复用 decodeWalkGraph），但只含机动车可行驶道路（不含铁路/轮渡/步道）。
+     仅在离线预建道路图就绪后吸附；未加载、超界或绕行不合理时保持原站点折线/两点直线，geoSig 不变。 */
+  var busRoadState = { loading: false, ready: false, lastTry: 0, cbs: [], data: null, grid: null };
+
+  function tryBusPairHop(A, B, straight, factor, extra) {
+    var starts = nearWalkNodes(busRoadState, A[0], A[1], 380, 12, 65), tArr = nearWalkNodes(busRoadState, B[0], B[1], 380, 12, 65);
+    if (!starts.length || !tArr.length) {
+      starts = nearWalkNodes(busRoadState, A[0], A[1], 700, 14, 70); tArr = nearWalkNodes(busRoadState, B[0], B[1], 700, 14, 70);
+    }
+    if (!starts.length || !tArr.length) {
+      starts = nearWalkNodes(busRoadState, A[0], A[1], 1100, 16, 80); tArr = nearWalkNodes(busRoadState, B[0], B[1], 1100, 16, 80);
+    }
+    if (!starts.length || !tArr.length) return null;
+    var tMap = new Map();
+    for (var i = 0; i < tArr.length; i++) tMap.set(tArr[i].id, tArr[i].d);
+    var chain = dijkstraWalk(busRoadState, starts, tMap, straight * factor + extra, 250000, B);
+    if (!chain || !chain.length) return null;
+    var c = busRoadState.data.coords, raw = [A];
+    for (var k = 0; k < chain.length; k++) raw.push([c[2 * chain[k]] / 1e5, c[2 * chain[k] + 1] / 1e5]);
+    raw.push(B);
+    var cand = [];
+    for (var p = 0; p < raw.length; p++) {
+      if (!cand.length || haversineM(cand[cand.length - 1], raw[p]) > 5) cand.push(raw[p]);
+    }
+    cand = pruneSpurPoints(cand);
+    var len = polylineLengthM(cand);
+    if (len < straight * 0.75 || len > straight * 2.4 + 320) return null;
+    return cand;
+  }
+
+  /* 把有序巴士锚点折线 seq（首末为段起终点，中间为经停站）逐跳贴到机动车道路上；
+     锚点过多时均匀抽稀中间站（最多 16 跳）以限制寻路耗时；单跳失败只回退该跳直线。 */
+  function snapBusPolylineToRoad(seq) {
+    if (!Array.isArray(seq) || seq.length < 2) return seq || null;
+    if (!busRoadState.ready) return seq.map(function (p) { return [p[0], p[1]]; });
+    var anchors = seq.slice();
+    if (anchors.length > 17) {
+      var picked = [anchors[0]], span = (anchors.length - 1) / 16;
+      for (var ai = 1; ai < 16; ai++) picked.push(anchors[Math.round(ai * span)]);
+      picked.push(anchors[anchors.length - 1]);
+      anchors = picked;
+    }
+    var out = [];
+    for (var k = 0; k < anchors.length - 1; k++) {
+      var A = anchors[k], B = anchors[k + 1];
+      var straight = haversineM(A, B), hop = null;
+      if (isFinite(straight) && straight >= 40 && straight <= 30000) {
+        try {
+          hop = tryBusPairHop(A, B, straight, 2.2, 450) || tryBusPairHop(A, B, straight, 2.5, 800);
+        } catch (e) { hop = null; }
+      }
+      if (!hop) hop = [A, B];
+      for (var q = 0; q < hop.length; q++) {
+        if (!out.length || haversineM(out[out.length - 1], hop[q]) > 5) out.push(hop[q]);
+      }
+    }
+    return out.length >= 2 ? out : seq.map(function (p) { return [p[0], p[1]]; });
+  }
+
+  /* 触发巴士道路图后台加载：与 preloadWalkGeometry 同语义（已就绪返回 true 不调 cb；成功后回调一次；失败冷却 60s）。 */
+  function preloadBusGeometry(cb) {
+    if (busRoadState.ready) return true;
+    if (typeof cb === 'function') busRoadState.cbs.push(cb);
+    if (busRoadState.loading) return false;
+    var now = Date.now();
+    if (busRoadState.lastTry && now - busRoadState.lastTry < 60000) return false;
+    busRoadState.loading = true;
+    busRoadState.lastTry = now;
+    var done = function (ok) {
+      busRoadState.loading = false;
+      if (ok) busRoadState.ready = true;
+      var list = busRoadState.cbs.splice(0, busRoadState.cbs.length);
+      if (ok) {
+        for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
+      }
+    };
+    try {
+      fetchGraphBinArrayBuffer('data/bus-graph.bin').then(function (ab) {
+        var data = decodeWalkGraph(ab);
+        if (!data) throw new Error('bus-graph decode failed');
+        busRoadState.data = data;
+        busRoadState.grid = buildWalkSpatialGrid(data);
+        done(true);
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+    return false;
+  }
+
+  /* 唯一权威 raw 段归一化解析器（reminder-engine.normalizeLegs 仅对本函数结果做展示字段投影）。
+     输出统一结构字段：mode/plan/from/to/line/lines/sub/region/op/routeKey/port/fromCoord/toCoord，
+     坐标字段同步到顶层与 sub，保证几何侧与提醒侧段索引 1:1、字段完全一致。 */
   function groupLegs(rawLegs, opts) {
     opts = opts || {};
     var defaultPort = opts.port || '';
@@ -26025,8 +27034,7 @@ window.FerryTimetable = (() => {
       if (r.type === 'portArrive') return;
       var plan = Number(r.plan);
       if (!isFinite(plan) || plan <= 0) return;
-      var c = Object.assign({}, r, { plan: plan });
-      clean.push(c);
+      clean.push(Object.assign({}, r, { plan: plan }));
     });
 
     var items = [];
@@ -26039,24 +27047,28 @@ window.FerryTimetable = (() => {
           if (x.type === 'metro') {
             var line = String(x.line || '地铁');
             var kind = isLrtSubLine(line) ? 'lrt' : 'metro';
-            sub.push({ kind: kind, line: line, from: x.from || '', to: x.to || '', plan: x.plan || 0, region: x.region || '', fromCoord: x.fromCoord || null, toCoord: x.toCoord || null });
+            sub.push({ kind: kind, line: line, from: x.from || '', to: x.to || '', plan: x.plan || 0, region: x.region || '', fromCoord: x.fromCoord || null, toCoord: x.toCoord || null, viaCoords: x.viaCoords || null });
             lines.push(line);
             if (!from) from = x.from || '';
             if (x.to) to = x.to;
             valid = true;
           } else if (valid) {
-            sub.push({ kind: 'transfer', station: x.station || x.from || '', to: x.to || '', plan: x.plan || 3, region: x.region || '' });
+            sub.push({ kind: 'transfer', station: x.station || x.from || '', from: x.station || x.from || '', to: x.to || x.toStation || '', plan: x.plan || 3, region: x.region || '', fromCoord: x.fromCoord || null, toCoord: x.toCoord || null });
           }
           j++;
         }
         while (sub.length && sub[sub.length - 1].kind === 'transfer') sub.pop();
         if (!valid || !sub.some(function (s) { return s.kind !== 'transfer'; })) { i = j; continue; }
         var total = sub.reduce(function (a, s) { return a + (s.plan || 0); }, 0);
-        var allLrt = sub.filter(function (s) { return s.kind !== 'transfer'; }).every(function (s) { return s.kind === 'lrt'; });
+        var rides = sub.filter(function (s) { return s.kind !== 'transfer'; });
+        var allLrt = rides.every(function (s) { return s.kind === 'lrt'; });
+        var firstRide = rides[0] || null, lastRide = rides[rides.length - 1] || null;
         items.push({
           mode: allLrt ? 'lrt' : 'metro', plan: total, from: from, to: to,
           line: lines.length === 1 ? lines[0] : '', lines: lines, sub: sub,
-          region: (sub[0] && sub[0].region) || '', op: '', port: ''
+          region: (sub[0] && sub[0].region) || '', op: '', routeKey: '', port: '',
+          fromCoord: (firstRide && firstRide.fromCoord) || null,
+          toCoord: (lastRide && lastRide.toCoord) || null
         });
         i = j;
         continue;
@@ -26066,22 +27078,28 @@ window.FerryTimetable = (() => {
         var k = i + 1;
         while (k < clean.length && clean[k].type === 'walk') {
           wPlan += clean[k].plan;
-          if (clean[k].to) { wTo = clean[k].to; wRegion = clean[k].region || wRegion; wToC = clean[k].toCoord || wToC; }
+          if (clean[k].to) { wTo = clean[k].to; wToC = clean[k].toCoord || wToC; }
           wRegion = clean[k].region || wRegion;
           k++;
         }
-        items.push({ mode: 'walk', plan: wPlan, from: wFrom, to: wTo, region: wRegion, line: '', sub: null, fromCoord: wFromC, toCoord: wToC, port: '' });
+        items.push({ mode: 'walk', plan: wPlan, from: wFrom, to: wTo, region: wRegion, line: '', lines: [], sub: null, fromCoord: wFromC, toCoord: wToC, op: '', routeKey: '', port: '' });
         i = k;
         continue;
       }
       if (r.type === 'port') {
-        items.push({ mode: 'port', plan: r.plan || 10, from: r.from || '', to: r.to || '', port: defaultPort || r.port || '', region: r.region || 'port', line: '', sub: null });
+        items.push({
+          mode: 'port', plan: r.plan || 10, from: r.from || '', to: r.to || '',
+          port: defaultPort || r.port || '', region: r.region || 'port',
+          line: '', lines: [], sub: null, op: '', routeKey: '',
+          fromCoord: r.fromCoord || null, toCoord: r.toCoord || null
+        });
         i++;
         continue;
       }
       if (r.type === 'bus') {
+        var bLine = String(r.line || '巴士');
         items.push({
-          mode: 'bus', plan: r.plan || 5, line: String(r.line || '巴士'),
+          mode: 'bus', plan: r.plan || 5, line: bLine, lines: [bLine],
           from: r.from || '', to: r.to || '', region: r.region || '', op: r.op || '', routeKey: r.routeKey || '',
           fromCoord: r.fromCoord || null, toCoord: r.toCoord || null, port: '', sub: null
         });
@@ -26111,10 +27129,10 @@ window.FerryTimetable = (() => {
     var isNormalized = opts.normalized === true || (opts.normalized !== false && legsArr.length > 0 && legsArr[0] && !!legsArr[0].mode && !legsArr[0].type);
     var tripCk = (opts.trip && opts.trip.checkin) || {};
     var tripCfg = (opts.trip && opts.trip.config) || {};
-    var defaultPort = opts.port || (dir === 'return' ? (tripCk.eveningPort || tripCk.morningPort) : tripCk.morningPort) || tripCfg.mainPort || '';
-    var items = isNormalized ? normalizedToItems(legsArr) : groupLegs(legsArr, { port: defaultPort });
-    var cfg = opts.cfg || (opts.trip && opts.trip.config) || {};
     var dir = opts.dir === 'return' ? 'return' : 'outbound';
+    var defaultPort = opts.port || (dir === 'return' ? (tripCk.eveningPort || tripCk.morningPort) : tripCk.morningPort) || tripCfg.mainPort || '';
+    var items = isNormalized ? normalizedToItems(legsArr) : groupLegs(legsArr, { port: defaultPort, dir: dir });
+    var cfg = opts.cfg || (opts.trip && opts.trip.config) || {};
     var morningOut = Number(opts.morningOut) || (opts.trip && opts.trip.checkin && (dir === 'return' ? opts.trip.checkin.eveningOut : opts.trip.checkin.morningOut)) || 0;
 
     var homeCoord = toPair(cfg.originCoord);
@@ -26181,33 +27199,39 @@ window.FerryTimetable = (() => {
 
       // 地铁/轻铁多段 sub：逐个子段解析坐标并拼中间站折线
       if ((it.mode === 'metro' || it.mode === 'lrt') && Array.isArray(it.sub) && it.sub.length) {
-        var wpts = [], anchors = [];
-        it.sub.forEach(function (s) {
-          if (s.kind === 'transfer') return;
-          var sa = resolveCoord(s.from, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.fromCoord, allowFuzzy: false });
-          var sb = resolveCoord(s.to, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.toCoord, allowFuzzy: false });
-          var seg = railSegmentPoints(s, s.region || it.region);
-          if (seg && seg.length >= 2) {
-            seg.forEach(function (p) { pushPointUnique(anchors, p); pushPointUnique(wpts, p); });
-          } else {
-            if (sa && sa.pair) { pushPointUnique(anchors, sa.pair); pushPointUnique(wpts, sa.pair); }
-            if (sb && sb.pair) { pushPointUnique(anchors, sb.pair); pushPointUnique(wpts, sb.pair); }
-          }
-        });
-        var firstSub = it.sub.filter(function (s) { return s.kind !== 'transfer'; })[0];
+        var wpts = [], firstSub = it.sub.filter(function (s) { return s.kind !== 'transfer'; })[0];
         var lastSub = null;
         it.sub.forEach(function (s) { if (s.kind !== 'transfer') lastSub = s; });
+        it.sub.forEach(function (s) {
+          if (s.kind === 'transfer') {
+            // 换乘步行连接（含中环↔香港、尖沙咀↔尖东异站换乘 toStation）：补进地铁折线，防两站间跳点
+            var ta = resolveCoord(s.station || s.from || '', s.region || it.region, { mode: 'walk', explicit: s.fromCoord, allowFuzzy: false });
+            var tb = resolveCoord(s.to || '', s.region || it.region, { mode: 'walk', explicit: s.toCoord, allowFuzzy: false });
+            if (ta && ta.pair) pushPointUnique(wpts, ta.pair);
+            if (tb && tb.pair) pushPointUnique(wpts, tb.pair);
+            return;
+          }
+          var sa = resolveCoord(s.from, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.fromCoord, allowFuzzy: false });
+          var sb = resolveCoord(s.to, s.region || it.region, { mode: s.kind, line: s.line, explicit: s.toCoord, allowFuzzy: false });
+          var seg = (s.viaCoords && s.viaCoords.length >= 2) ? s.viaCoords : railSegmentPoints(s, s.region || it.region);
+          var anchorsS = [];
+          if (seg && seg.length >= 2) seg.forEach(function (p) { var pr = toPair(p); if (pr) pushPointUnique(anchorsS, pr); });
+          if (sa && sa.pair) { if (anchorsS.length) anchorsS[0] = sa.pair.slice(); else pushPointUnique(anchorsS, sa.pair); }
+          if (sb && sb.pair) { if (anchorsS.length) { pushPointUnique(anchorsS, sb.pair); anchorsS[anchorsS.length - 1] = sb.pair.slice(); } else pushPointUnique(anchorsS, sb.pair); }
+          var snappedS = anchorsS.length >= 2 ? snapPolylineToRail(anchorsS, null, s.line, s.region || it.region) : null;
+          var usePts = (snappedS && snappedS.length >= 2) ? snappedS : anchorsS;
+          usePts.forEach(function (p) { pushPointUnique(wpts, p); });
+        });
         var ra = firstSub ? resolveCoord(firstSub.from, firstSub.region || it.region, { mode: firstSub.kind, line: firstSub.line, explicit: firstSub.fromCoord, allowFuzzy: false }) : null;
         var rb = lastSub ? resolveCoord(lastSub.to, lastSub.region || it.region, { mode: lastSub.kind, line: lastSub.line, explicit: lastSub.toCoord, allowFuzzy: false }) : null;
         if (ra) { g.fromCoord = ra.pair; g.fromSource = ra.source; }
         if (rb) { g.toCoord = rb.pair; g.toSource = rb.source; }
-        if (g.fromCoord && anchors.length >= 2) anchors[0] = g.fromCoord.slice();
-        if (g.toCoord && anchors.length >= 2) anchors[anchors.length - 1] = g.toCoord.slice();
-        if (anchors.length >= 2) {
-          g.waypoints = snapPolylineToRail(anchors);
-          if (!g.waypoints || g.waypoints.length < 2) g.waypoints = anchors;
-          g.railSnapped = g.waypoints.length > anchors.length + 4;
-        } else if (wpts.length >= 2) g.waypoints = wpts;
+        if (g.fromCoord && wpts.length >= 2) { if (haversineM(wpts[0], g.fromCoord) < 500) wpts[0] = g.fromCoord.slice(); else wpts.unshift(g.fromCoord.slice()); }
+        if (g.toCoord && wpts.length >= 2) { if (haversineM(wpts[wpts.length - 1], g.toCoord) < 500) wpts[wpts.length - 1] = g.toCoord.slice(); else wpts.push(g.toCoord.slice()); }
+        if (wpts.length >= 2) {
+          g.waypoints = pruneSpurPoints(wpts);
+          g.railSnapped = g.waypoints.length > it.sub.length + 4;
+        }
         results[i] = g;
         continue;
       }
@@ -26254,18 +27278,48 @@ window.FerryTimetable = (() => {
         var tb = resolveCoord(gm.to, gm.region, { mode: gm.mode, line: gm.line, anchor: nextAnchor || prevAnchor, maxAnchorKm: 15, allowFuzzy: true });
         if (tb) { gm.toCoord = tb.pair; gm.toSource = tb.source; }
       }
-      // 巴士段 waypoints 首末对齐最终端点；步行段在道路图就绪后贴真实人行道/道路
-      if (gm.mode === 'walk' && gm.fromCoord && gm.toCoord && walkState.ready) {
-        gm.waypoints = snapPolylineToRoad([gm.fromCoord, gm.toCoord]);
-        gm.roadSnapped = !!(gm.waypoints && gm.waypoints.length > 2);
-      } else if (gm.mode === 'bus' && gm.fromCoord && gm.toCoord) {
-        if (!gm.waypoints || gm.waypoints.length < 2) gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
-        else { unshiftIfNeeded(gm.waypoints, gm.fromCoord); pushPointUnique(gm.waypoints, gm.toCoord); }
-      } else if (!gm.waypoints && gm.fromCoord && gm.toCoord) {
-        gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
-      }
+      finalizeNonPortWaypoints(gm);
       gm.geoReady = !!(gm.fromCoord && gm.toCoord);
     }
+
+    // 第三遍：住宅/学校/公司 POI 兜底（带邻段距离约束），再按通勤连续性做相邻段首尾互链与行程起终点兜底
+    for (var p3 = 0; p3 < n; p3++) {
+      var gp = results[p3];
+      if (!gp || gp.mode === 'port') continue;
+      var pAnchorA = prevResolved(results, p3) || tripStartCoord;
+      var pAnchorB = nextResolved(results, p3) || tripEndCoord;
+      if (!gp.fromCoord && gp.from) {
+        var pa3 = poiLookup(gp.from, gp.region, pAnchorA, 8);
+        if (pa3) { gp.fromCoord = pa3.pair; gp.fromSource = pa3.source; }
+      }
+      if (!gp.toCoord && gp.to) {
+        var pb3 = poiLookup(gp.to, gp.region, pAnchorB, 8);
+        if (pb3) { gp.toCoord = pb3.pair; gp.toSource = pb3.source; }
+      }
+    }
+    // 正向补 fromCoord（优先行程起点或前段终点）
+    for (var cf = 0; cf < n; cf++) {
+      var gcf = results[cf];
+      if (!gcf || gcf.mode === 'port' || gcf.fromCoord) continue;
+      if (cf === 0 && tripStartCoord) { gcf.fromCoord = tripStartCoord.slice(); gcf.fromSource = 'endpoint'; }
+      else {
+        var prevC = prevResolved(results, cf);
+        if (prevC) { gcf.fromCoord = prevC.slice(); gcf.fromSource = 'chain'; }
+      }
+    }
+    // 反向补 toCoord（优先后段起点或行程终点）
+    for (var cb = n - 1; cb >= 0; cb--) {
+      var gcb = results[cb];
+      if (!gcb || gcb.mode === 'port' || gcb.toCoord) continue;
+      var nextC = nextResolved(results, cb);
+      if (nextC) { gcb.toCoord = nextC.slice(); gcb.toSource = 'chain'; }
+      else if (cb === n - 1 && tripEndCoord) { gcb.toCoord = tripEndCoord.slice(); gcb.toSource = 'endpoint'; }
+    }
+    results.forEach(function (gr) {
+      if (!gr || gr.mode === 'port') return;
+      finalizeNonPortWaypoints(gr);
+      gr.geoReady = !!(gr.fromCoord && gr.toCoord);
+    });
 
     var byMode = {};
     results.forEach(function (g) {
@@ -26293,6 +27347,67 @@ window.FerryTimetable = (() => {
       }
     };
     out.geoSig = geoSig(out);
+    return out;
+  }
+
+  /* 统一非口岸段 waypoints 收尾：巴士段对齐端点并贴道路图，步行段贴道路图（未就绪时先给直线），其余段保底直线 */
+  function finalizeNonPortWaypoints(gm) {
+    if (!gm || !gm.fromCoord || !gm.toCoord) return;
+    if (gm.mode === 'walk') {
+      if (walkState.ready) {
+        gm.waypoints = snapPolylineToRoad([gm.fromCoord, gm.toCoord]);
+        gm.roadSnapped = !!(gm.waypoints && gm.waypoints.length > 2);
+      } else if (!gm.waypoints || gm.waypoints.length < 2) {
+        gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
+      }
+      return;
+    }
+    if (gm.mode === 'bus') {
+      if (!gm.waypoints || gm.waypoints.length < 2) gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
+      else { unshiftIfNeeded(gm.waypoints, gm.fromCoord); pushPointUnique(gm.waypoints, gm.toCoord); }
+      if (busRoadState.ready) {
+        var bsn = snapBusPolylineToRoad(gm.waypoints);
+        if (bsn && bsn.length >= 2) {
+          bsn[0] = gm.fromCoord.slice(); bsn[bsn.length - 1] = gm.toCoord.slice();
+          if (bsn.length > 2 && haversineM(bsn[0], bsn[1]) < 1) bsn.splice(1, 1);
+          if (bsn.length > 2 && haversineM(bsn[bsn.length - 1], bsn[bsn.length - 2]) < 1) bsn.splice(bsn.length - 2, 1);
+          gm.waypoints = bsn;
+          gm.busRoadSnapped = bsn.length > 2;
+        }
+      }
+      return;
+    }
+    if (!gm.waypoints || gm.waypoints.length < 2) gm.waypoints = [gm.fromCoord.slice(), gm.toCoord.slice()];
+  }
+
+  var GENERIC_PLACE_NAMES = { '家': 1, '家里': 1, '学校': 1, '公司': 1, '单位': 1, '地铁口': 1, '地铁站': 1, '口岸': 1, '起点': 1, '终点': 1, '上车点': 1, '下车点': 1, '我的位置': 1 };
+
+  /* 本地住宅/学校/公司索引兜底（仅查已加载缓存，限定高分命中与锚点 8km 内，防同名跨城误配） */
+  function poiLookup(name, region, anchor, maxAnchorKm) {
+    var raw = String(name || '').trim();
+    if (raw.length < 2) return null;
+    var simp = toSimp(raw);
+    if (GENERIC_PLACE_NAMES[simp]) return null;
+    var ps = (typeof window !== 'undefined') ? window.TerminusPlaceSearch : null;
+    if (!ps || typeof ps.searchSync !== 'function') return null;
+    var regNum = region === 'sz' ? 1 : (region === 'mo' ? 2 : (region === 'hk' ? 0 : null));
+    var datasets = region === 'hk' ? ['school', 'res', 'work'] : ['res', 'school', 'work'];
+    var cacheKey = simp + '|' + (region || '') + '|' + (anchor ? Number(anchor[0]).toFixed(3) + ',' + Number(anchor[1]).toFixed(3) : '');
+    if (Object.prototype.hasOwnProperty.call(POI_CACHE, cacheKey)) return POI_CACHE[cacheKey];
+    var out = null;
+    try {
+      for (var i = 0; i < datasets.length && !out; i++) {
+        var r = ps.searchSync(simp, { ds: datasets[i], limit: 1, regFilter: regNum !== null ? [regNum] : null });
+        if (r && r.loaded && r.items && r.items.length) {
+          var it = r.items[0];
+          if (!it || !(it.score >= 80) || !isFinite(it.lat) || !isFinite(it.lon)) continue;
+          var pair = [Number(it.lat), Number(it.lon)];
+          if (anchor && haversineM(anchor, pair) / 1000 > (maxAnchorKm || 8)) continue;
+          out = { pair: pair, source: 'poi', matched: it.name };
+        }
+      }
+    } catch (e) { out = null; }
+    POI_CACHE[cacheKey] = out;
     return out;
   }
 
@@ -26362,6 +27477,12 @@ window.FerryTimetable = (() => {
   function clearCaches() {
     INDEX = null;
     RESOLVE_CACHE = Object.create(null);
+    POI_CACHE = Object.create(null);
+  }
+
+  function clearResolveCache() {
+    RESOLVE_CACHE = Object.create(null);
+    POI_CACHE = Object.create(null);
   }
 
   window.TerminusRouteGeo = Object.freeze({
@@ -26370,6 +27491,8 @@ window.FerryTimetable = (() => {
     canonPortKey: canonPortKey,
     strictPortKey: strictPortKey,
     resolveCoord: resolveCoord,
+    parseLegs: groupLegs,
+    groupLegs: groupLegs,
     buildGeoRoute: buildGeoRoute,
     attachCoordsToRawLegs: attachCoordsToRawLegs,
     geoSig: geoSig,
@@ -26377,10 +27500,15 @@ window.FerryTimetable = (() => {
     polylineLengthM: polylineLengthM,
     projectOnPolylineM: projectOnPolylineM,
     snapPolylineToRail: snapPolylineToRail,
+    snapRailWithLine: snapRailWithLine,
     railSegmentPoints: railSegmentPoints,
     preloadWalkGeometry: preloadWalkGeometry,
     isWalkGeoReady: function () { return walkState.ready; },
     snapPolylineToRoad: snapPolylineToRoad,
+    preloadBusGeometry: preloadBusGeometry,
+    isBusGeoReady: function () { return busRoadState.ready; },
+    snapBusPolylineToRoad: snapBusPolylineToRoad,
+    clearResolveCache: clearResolveCache,
     _clearCache: clearCaches
   });
 })();
@@ -26430,7 +27558,6 @@ function fmtHM(ms){
 function roundMin(v){ return Math.max(0, Math.round(v)); }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function normName(v){ return String(v == null ? '' : v).replace(/[\s（）()·\-—]/g, '').replace(/深圳灣/g,'深圳湾').replace(/口岸/g,'口岸'); }
-function isLrtLine(line){ return /^轻铁\s*/.test(String(line || '')); }
 function lrtCode(line){ const m = String(line || '').match(/(\d{3}[A-Z]?)/); return m ? m[1] : ''; }
 function L(lang, zh, en){ return lang === 'en' ? en : zh; }
 
@@ -26552,132 +27679,69 @@ function inferSavedPort(rawLegs, fallback, trip){
   }
   return fallback || '';
 }
+/* 纯展示字段投影：段合并/坐标/sub 解析全部由 route-geometry.js parseLegs 单一权威完成，
+   此处只按已解析的结构化段投影出 modeLabel/name/nameEn 等提醒展示文案，不再遍历组装 rawLegs。 */
 function normalizeLegs(rawLegs, opts){
-  const trip = opts.trip;
+  opts = opts || {};
+  const RG = window.TerminusRouteGeo;
+  if (!RG || typeof RG.parseLegs !== 'function') return [];
+  const trip = opts.trip || {};
   const lang = trip.lang || 'zh';
   const dir = opts.dir === 'return' ? 'return' : 'outbound';
+  const ck = trip.checkin || {}, cfg = trip.config || {};
   const dest = destLabels(trip, dir);
-  const portName = opts.port || (dir === 'return' ? (trip.checkin.eveningPort || trip.checkin.morningPort) : trip.checkin.morningPort) || trip.config.mainPort || '';
+  const portName = opts.port || (dir === 'return' ? (ck.eveningPort || ck.morningPort) : ck.morningPort) || cfg.mainPort || '';
   const portLabel = portName ? portLabelOf(portName) : '';
   const portEnName = portName ? portEnOf(portName) : '';
   const destZh = dest.zh, destEn = dest.en;
+  const parsed = RG.parseLegs(rawLegs, { port: portName, dir: dir });
+  const count = parsed.length;
 
-  const clean = [];
-  (rawLegs || []).forEach(function(r){
-    if (!r || typeof r !== 'object') return;
-    if (r.type === 'portArrive') return;
-    const plan = Number(r.plan);
-    if (!isFinite(plan) || plan <= 0) return;
-    clean.push(Object.assign({}, r, { plan: plan }));
-  });
-
-  let items = [];
-  for (let i = 0; i < clean.length; ){
-    const r = clean[i];
-    if (r.type === 'metro' || r.type === 'transfer'){
-      let j = i, sub = [], lines = [], from = '', to = '', valid = false;
-      while (j < clean.length && (clean[j].type === 'metro' || clean[j].type === 'transfer')){
-        const x = clean[j];
-        if (x.type === 'metro'){
-          const line = String(x.line || '地铁');
-          const kind = isLrtLine(line) ? 'lrt' : 'metro';
-          sub.push({ kind: kind, line: line, from: x.from || '', to: x.to || '', plan: x.plan || 0, region: x.region || '' });
-          lines.push(line);
-          if (!from) from = x.from || '';
-          if (x.to) to = x.to;
-          valid = true;
-        } else if (valid){
-          sub.push({ kind: 'transfer', station: x.station || x.from || '', to: x.to || '', plan: x.plan || 3 });
-        }
-        j++;
-      }
-      while (sub.length && sub[sub.length - 1].kind === 'transfer') sub.pop();
-      if (!valid || !sub.some(function(x){ return x.kind !== 'transfer'; })){ i = j; continue; }
-      const total = sub.reduce(function(a, x){ return a + (x.plan || 0); }, 0);
-      const allLrt = sub.filter(function(x){ return x.kind !== 'transfer'; }).every(function(x){ return x.kind === 'lrt'; });
-      const mode = allLrt ? 'lrt' : 'metro';
+  return parsed.map(function(it, idx){
+    let modeLabel = '', modeLabelEn = '', short = '', shortEn = '', name = '', nameEn = '';
+    if (it.mode === 'metro' || it.mode === 'lrt'){
+      const lines = it.lines || [], sub = it.sub || [];
+      const allLrt = it.mode === 'lrt';
       const isMoLrt = !allLrt && (sub[0] && sub[0].region) === 'mo';
-      const labelZh = allLrt ? '轻铁' : (isMoLrt ? '轻轨' : '地铁');
-      const labelEn = allLrt ? 'Light Rail' : (isMoLrt ? 'LRT' : 'Metro');
-      const linesEn = lines.map(lineEn);
-      let nameZh, nameEn;
+      modeLabel = short = allLrt ? '轻铁' : (isMoLrt ? '轻轨' : '地铁');
+      modeLabelEn = shortEn = allLrt ? 'Light Rail' : (isMoLrt ? 'LRT' : 'Metro');
+      const linesEn = lines.map(lineEn), to = it.to || '';
       if (lines.length === 1){
-        nameZh = lines[0] + (to ? ' 往' + to : '');
+        name = lines[0] + (to ? ' 往' + to : '');
         nameEn = linesEn[0] + (to ? ' to ' + placeEn(to) : '');
       } else if (lines.length === 2){
-        nameZh = lines[0] + ' → ' + lines[1];
+        name = lines[0] + ' → ' + lines[1];
         nameEn = linesEn[0] + ' → ' + linesEn[1];
-      } else {
-        // 三线以上只显示首末线，避免窄屏下一段标题被挤成多行；换乘细节留在路线内。
-        nameZh = lines[0] + ' → ' + lines[lines.length - 1];
+      } else if (lines.length > 2){
+        name = lines[0] + ' → ' + lines[lines.length - 1];
         nameEn = linesEn[0] + ' → ' + linesEn[linesEn.length - 1];
       }
-      items.push({
-        mode: mode, modeLabel: labelZh, modeLabelEn: labelEn, short: labelZh, shortEn: labelEn,
-        name: nameZh, nameEn: nameEn, plan: total, from: from, to: to,
-        lines: lines, sub: sub, region: (sub[0] && sub[0].region) || ''
-      });
-      i = j;
-      continue;
-    }
-    if (r.type === 'walk'){
-      let plan = r.plan, from = r.from || '', to = r.to || '', region = r.region || '';
-      let k = i + 1;
-      while (k < clean.length && clean[k].type === 'walk'){
-        plan += clean[k].plan;
-        if (clean[k].to) { to = clean[k].to; region = clean[k].region || region; }
-        k++;
+    } else if (it.mode === 'walk'){
+      modeLabel = short = '步行'; modeLabelEn = shortEn = 'Walk';
+      if (idx === 0){
+        const toName = it.to || portLabel || '口岸';
+        name = '步行到' + toName; nameEn = 'Walk to ' + placeEn(toName);
+      } else if (idx === count - 1){
+        name = '步行到' + destZh; nameEn = 'Walk to ' + destEn;
+      } else {
+        const toName = it.to || '下一站';
+        name = '步行到' + toName; nameEn = 'Walk to ' + placeEn(toName);
       }
-      items.push({ mode:'walk', modeLabel:'步行', modeLabelEn:'Walk', short:'步行', shortEn:'Walk', name:'', nameEn:'', plan: plan, from: from, to: to, region: region });
-      i = k;
-      continue;
+    } else if (it.mode === 'port'){
+      modeLabel = short = '口岸'; modeLabelEn = shortEn = 'Port';
+      name = portLabel ? portLabel + '过关' : '口岸过关';
+      nameEn = portEnName ? 'Cross ' + portEnName : (portLabel ? 'Cross ' + placeEn(portLabel) : 'Border crossing');
+    } else if (it.mode === 'bus'){
+      modeLabel = short = '巴士'; modeLabelEn = shortEn = 'Bus';
+      const line = it.line || '巴士', to = it.to || '';
+      name = line + (to ? ' 往' + to : '');
+      nameEn = line + (to ? ' to ' + placeEn(to) : '');
     }
-    if (r.type === 'port'){
-      items.push({
-        mode:'port', modeLabel:'口岸', modeLabelEn:'Port', short:'口岸', shortEn:'Port',
-        name: portLabel ? portLabel + '过关' : '口岸过关',
-        nameEn: portEnName ? 'Cross ' + portEnName : (portLabel ? 'Cross ' + placeEn(portLabel) : 'Border crossing'),
-        plan: r.plan || 10, from: r.from || '', to: r.to || '', port: portName || r.port || '', region: r.region || ''
-      });
-      i++;
-      continue;
-    }
-    if (r.type === 'bus'){
-      const line = String(r.line || '巴士');
-      const to = r.to || '';
-      items.push({
-        mode:'bus', modeLabel:'巴士', modeLabelEn:'Bus', short:'巴士', shortEn:'Bus',
-        name: line + (to ? ' 往' + to : ''), nameEn: line + (to ? ' to ' + placeEn(to) : ''),
-        plan: r.plan || 5, line: line, from: r.from || '', to: to, region: r.region || '', op: r.op || '', routeKey: r.routeKey || ''
-      });
-      i++;
-      continue;
-    }
-    i++;
-  }
-
-  // 步行命名
-  items.forEach(function(it, idx){
-    if (it.mode !== 'walk') return;
-    if (idx === 0){
-      const toName = it.to || portLabel || '口岸';
-      it.name = '步行到' + toName;
-      it.nameEn = 'Walk to ' + placeEn(toName);
-    } else if (idx === items.length - 1){
-      it.name = '步行到' + destZh;
-      it.nameEn = 'Walk to ' + destEn;
-    } else {
-      const toName = it.to || '下一站';
-      it.name = '步行到' + toName;
-      it.nameEn = 'Walk to ' + placeEn(toName);
-    }
+    return Object.assign({}, it, {
+      modeLabel: modeLabel, modeLabelEn: modeLabelEn, short: short, shortEn: shortEn,
+      name: name, nameEn: nameEn
+    });
   });
-
-  // 末端短接驳保持独立段：相邻步行已在上方合并；巴士段不再并入步行，避免丢失巴士线名与实时 ETA。
-
-  // 去掉异常短段 / 空段
-  items = items.filter(function(it){ return it.plan > 0 || it.mode === 'port'; });
-  return items;
 }
 
 function readSavedRoute(dir){
@@ -27460,7 +28524,32 @@ let booted = false;
 let geoRouteLastSentSig = '';
 let lastGeoDrainAt = 0;
 let geoCache = null;
-const geoEventSeen = new Set();
+const geoEventSeen = (function loadPersistedGeoIds(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(rk('geoEventSeenIds')) || '[]');
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { return new Set(); }
+})();
+function persistGeoEventIds(){
+  try {
+    localStorage.setItem(rk('geoEventSeenIds'), JSON.stringify(Array.from(geoEventSeen).slice(-300)));
+  } catch (e) {}
+}
+/* 通知职责划分：iOS 原生开启 supportsNativeLegAlerts 时，「下一段/段推进」仅由原生发送，
+   JS 只保留数据型提示（延误/班次变动/口岸轮候/雨天步行/ETA 调整）；PWA 与无标记桥（Android）维持原行为。 */
+function supportsNativeLegAlerts(){
+  try { return !!(window.TerminusNative && window.TerminusNative.supportsNativeLegAlerts === true); } catch (e) { return false; }
+}
+/* 自包含（不依赖模块级外部常量），便于桥接单测直接提取运行 */
+function shouldDeliverJsNotice(n){
+  if (!n) return false;
+  const k = String(n.kind || '');
+  const nextKinds = { next:1, 'next-leg':1, legAdvance:1, leg_advanced:1 };
+  const dataKinds = { tight:1, live:1, depart:1, port:1, rain:1, 'rain-stop':1, eta:1 };
+  if (nextKinds[k]) return false;
+  if (supportsNativeLegAlerts() && !dataKinds[k]) return false;
+  return true;
+}
 
 function tripStartMs(trip, dir){
   if (!trip || !trip.checkin) return 0;
@@ -27572,6 +28661,7 @@ function computeGeoRouteForSnap(snap, trip){
       if (gl && typeof gl === 'object'){ gl.name = src.name || ''; gl.nameEn = src.nameEn || ''; }
     });
     route.schoolRadiusM = 200;
+    route.lang = (trip && trip.lang) || 'zh';
     geoCache = { snap: snap, route: route };
   }
   // 撤销抑制与上学日标记随每次计算刷新（缓存命中也刷新），供原生学校/到家圈拦截自动补记
@@ -27584,6 +28674,14 @@ function computeGeoRouteForSnap(snap, trip){
   return route;
 }
 
+let poiGeoPreloadStarted = false;
+function PSPlaceEnsure(ds){
+  try {
+    const PS = window.TerminusPlaceSearch;
+    if (PS && typeof PS.ensureLoaded === 'function') return PS.ensureLoaded(ds);
+  } catch (e) {}
+  return Promise.resolve(null);
+}
 function syncGeoRouteDownlink(snap, trip, force){
   const b = window.TerminusNative;
   if (!b || typeof b.setRouteGeometry !== 'function') return false;
@@ -27593,6 +28691,22 @@ function syncGeoRouteDownlink(snap, trip, force){
     if (RG && typeof RG.preloadWalkGeometry === 'function') {
       RG.preloadWalkGeometry(function(){
         try { geoCache = null; } catch (e) {}
+        try { if (snapshot && lastTrip && tripActive(lastTrip)) syncGeoRouteDownlink(snapshot, lastTrip, true); } catch (e) {}
+      });
+    }
+    // 仅当当前行程包含巴士段时才懒加载巴士道路图；就绪后清几何缓存重算并强制重下发（geoSig 不变，原生保留进度）
+    const hasBus = !!(snap && Array.isArray(snap.legs) && snap.legs.some(function (l) { return l && l.mode === 'bus'; }));
+    if (hasBus && RG && typeof RG.preloadBusGeometry === 'function') {
+      RG.preloadBusGeometry(function(){
+        try { geoCache = null; } catch (e) {}
+        try { if (snapshot && lastTrip && tripActive(lastTrip)) syncGeoRouteDownlink(snapshot, lastTrip, true); } catch (e) {}
+      });
+    }
+    // 本地住宅/学校/公司索引首次加载完成后重算一次手动段地名坐标；geoSig 若因坐标补齐变化会下发新几何，否则仅刷新缓存
+    if (RG && typeof RG.clearResolveCache === 'function' && typeof PSPlaceEnsure === 'function' && !poiGeoPreloadStarted) {
+      poiGeoPreloadStarted = true;
+      Promise.all(['res', 'school', 'work'].map(function(ds){ return Promise.resolve(PSPlaceEnsure(ds)).catch(function(){ return null; }); })).then(function(){
+        try { RG.clearResolveCache(); geoCache = null; } catch (e) {}
         try { if (snapshot && lastTrip && tripActive(lastTrip)) syncGeoRouteDownlink(snapshot, lastTrip, true); } catch (e) {}
       });
     }
@@ -27821,7 +28935,7 @@ function nativeSyncActive(trip, st, opts){
       const fp = (rawFence && window.TerminusGeo && typeof window.TerminusGeo.parse === 'function') ? window.TerminusGeo.parse(rawFence) : null;
       if (fp && isFinite(fp.lat) && isFinite(fp.lon)) { fenceLat = Number(fp.lat); fenceLon = Number(fp.lon); }
     } catch (e) {}
-    const noticePayload = notice ? { text: notice.text || '', title: notice.title || '', body: notice.body || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
+    const noticePayload = shouldDeliverJsNotice(notice) ? { text: notice.text || '', title: notice.title || '', body: notice.body || '', tone: notice.tone || 'warn', kind: notice.kind || '' } : null;
     const routeSig = (snapshot && snapshot.savedRouteSig) || '';
     const outTs = (dir === 'return' ? (trip.checkin.eveningOut || 0) : (trip.checkin.morningOut || 0)) || trip.checkin.morningOut;
     const payload = {
@@ -28188,11 +29302,12 @@ function mergeObs(prev, o, defaultAt, geoSigVal){
 function rememberGeoEventId(id){
   if (!id) return;
   geoEventSeen.add(id);
-  if (geoEventSeen.size > 500){
+  if (geoEventSeen.size > 300){
     const it = geoEventSeen.values();
     const first = it.next();
     if (!first.done) geoEventSeen.delete(first.value);
   }
+  persistGeoEventIds();
 }
 function handleGeoEvents(list){
   const res = { ok: true, applied: 0, acked: 0, skipped: 0 };
@@ -28209,7 +29324,7 @@ function handleGeoEvents(list){
     const id = String(evt.id || (type + '|' + (evt.morningOut || 0) + '|' + (evt.at || 0)));
     if (geoEventSeen.has(id)){ doneIds.push(id); continue; }
 
-    if (type === 'legAdvance' || type === 'portExit'){
+    if (type === 'legAdvance' || type === 'portExit' || type === 'leg_advanced'){
       trip = refreshTrip();
       const ck = (trip && trip.checkin) || {};
       // 方向感知过滤：回程不再因早间已 morningIn 或 eveningOut!==morningOut 被误判为旧行程
@@ -28244,7 +29359,8 @@ function handleGeoEvents(list){
         : Object.assign({}, prevObs, { completed: Object.assign({}, prevObs.completed || {}, (evt.obs && evt.obs.completed) || {}) });
       snapshot.obs.geoSig = obsGeoSig;
       saveSnapshot(snapshot);
-      if (type === 'portExit'){
+      const isPortExitEvt = (type === 'portExit') || (type === 'leg_advanced' && evt.advanceKind === 'portExit');
+      if (isPortExitEvt){
         const durMin = Number(evt.durationMs) / 60000;
         if (isFinite(durMin) && durMin >= 2 && durMin <= 90 && window.TerminusTrip && typeof window.TerminusTrip.recordGeoPortExit === 'function'){
           try {
@@ -28362,6 +29478,21 @@ function flushGeoDrainWaiters(){
   for (let i = 0; i < list.length; i++){ try { list[i](); } catch (e) {} }
 }
 
+/* 原生路线模型已在本页面会话中下发且行程仍活跃时，学校圈自动到校由原生独占判定；
+   JS 前台定位只维护离圈抑制状态（geoFixAt/geoInFence），不再并行写 morningIn / 弹到校 toast。
+   PWA、安卓（无 supportsNativeLegAlerts）及原生已停跟踪时自动回落 JS 判定。 */
+function isNativeGeoDriving(){
+  try {
+    const b = window.TerminusNative;
+    if (!b || b.supportsNativeLegAlerts !== true) return false;
+    if (!active || !nativeWasActive) return false;
+    const trip = currentTrip || lastTrip;
+    if (!tripActive(trip)) return false;
+    if (!snapshot || !snapshot.geoSig || !geoRouteLastSentSig) return false;
+    return geoRouteLastSentSig.indexOf(snapshot.geoSig + '|') === 0;
+  } catch (e) { return false; }
+}
+
 window.TerminusGeoCommute = {
   onBatch: function(jsonOrArray){
     try {
@@ -28422,6 +29553,7 @@ window.TerminusGeoCommute = {
     } catch (e) { return false; }
   },
   isEnabled: function(){ return true; },
+  isNativeDriving: isNativeGeoDriving,
   getState: function(){
     return { enabled: this.isEnabled(), obs: (snapshot && snapshot.obs) || null, geoSig: (snapshot && snapshot.geoSig) || '', geoRouteLastSentSig: geoRouteLastSentSig, seenCount: geoEventSeen.size };
   }
@@ -28464,6 +29596,10 @@ window.TerminusReminder = {
     etaLoadStore: etaLoadStore,
     get etaStoreKey() { return rk('etaEvents'); },
     mergeObs: mergeObs,
+    supportsNativeLegAlerts: supportsNativeLegAlerts,
+    isNativeGeoDriving: isNativeGeoDriving,
+    shouldDeliverJsNotice: shouldDeliverJsNotice,
+    handleGeoEvents: handleGeoEvents,
     OBS_FRESH_MS: OBS_FRESH_MS,
     computeGeoRouteForSnap: computeGeoRouteForSnap,
     syncGeoRouteDownlink: syncGeoRouteDownlink,
@@ -28921,6 +30057,9 @@ else boot();
       localIdeographFontFamily: '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
       dragRotate: false,
       pitchWithRotate: false,
+      touchPitch: false,
+      minPitch: 0,
+      maxPitch: 0,
       maxZoom: MAX_ZOOM
     };
     if (b) {
@@ -28950,6 +30089,7 @@ else boot();
     };
     map.touchZoomRotate.disableRotation();
     map.dragRotate.disable();
+    if (map.touchPitch) map.touchPitch.disable();
     return map;
   }
 
@@ -28968,6 +30108,8 @@ else boot();
   /* ---------- 地图 tab 的全量地图（替换底图，保留定位/足迹/路线/图例/指南针逻辑） ---------- */
   var cardMap = null;
   var cardPackKey = '';
+  var cardMapLang = '';
+  var cardGen = 0;
   var cardOverlaysTimer = 0;
   var pendingFlyToMe = false;
   var cardMarks = [];
@@ -29000,7 +30142,7 @@ else boot();
   /* 语言切换等场景重建卡片地图时恢复用户当前视野（优先于路线自动取景） */
   function restoreViewOnLoad(map, view, fallbackFn) {
     map.on('load', function () {
-      if (view) { try { map.jumpTo(view); } catch (e) {} }
+      if (view) { try { map.jumpTo(Object.assign({ bearing: 0, pitch: 0 }, view)); } catch (e) {} }
       else if (fallbackFn) fallbackFn(map);
     });
   }
@@ -29015,9 +30157,11 @@ else boot();
   }
 
   function removeCardMap() {
+    cardGen++; /* 作废尚未完成的异步建图回调，防连续切换语言/样式竞态 */
     clearCardDomMarkers();
     destroyMapSafely(cardMap);
     cardMap = null;
+    cardMapLang = '';
     window.__omCardFullMap = null;
   }
 
@@ -29030,16 +30174,24 @@ else boot();
     var ids = cardPackIds();
     if (!ids.length) return;
     var key = currentModeId() + ':' + ids.join(',');
-    if (cardMap && cardPackKey === key) { resizeMapSafely(cardMap); syncCardOverlays(); return; }
+    var langNow = isEn() ? 'en' : 'zh';
+    if (cardMap && cardPackKey === key && cardMapLang === langNow) { resizeMapSafely(cardMap); syncCardOverlays(); return; }
+    if (cardMap) {
+      try { var oc = cardMap.getCenter(); cardRestoreView = { center: [oc.lng, oc.lat], zoom: cardMap.getZoom() }; } catch (e) {}
+    }
     removeCardMap();
+    var gen = cardGen;
 
     ensureEngine().then(function () {
+      if (gen !== cardGen) return;
       if (document.body.getAttribute('data-map-style') !== 'full' || !host.isConnected) return;
-      if (!cardMap || cardPackKey !== key) {
+      var curLang = isEn() ? 'en' : 'zh';
+      if (!cardMap || cardPackKey !== key || cardMapLang !== curLang) {
         removeCardMap();
         cardTileIds = ids.slice();
         cardMap = createVectorMap(host, ids);
         cardPackKey = key;
+        cardMapLang = curLang;
         window.__omCardFullMap = cardMap;
         var viewToRestore = cardRestoreView;
         cardRestoreView = null;
@@ -29168,7 +30320,7 @@ else boot();
   function syncCardDomMarkers(ov) {
     if (!cardMap) return;
     var langEn = isEn();
-    var portEn = { '深圳湾口岸': 'Shenzhen Bay', '福田口岸': 'Futian / Lok Ma Chau', '罗湖口岸': 'Lo Wu', '文锦渡口岸': 'Man Kam To', '莲塘口岸': 'Liantang / Heung Yuen Wai' };
+    var portEn = { '深圳湾口岸': 'Shenzhen Bay', '福田口岸': 'Futian / Lok Ma Chau', '皇岗口岸': 'Huanggang', '罗湖口岸': 'Lo Wu', '文锦渡口岸': 'Man Kam To', '莲塘口岸': 'Liantang / Heung Yuen Wai' };
     var list = [];
     (ov.ports || []).forEach(function (p) {
       list.push({
@@ -29342,17 +30494,56 @@ else boot();
     applySheetH(sheetOpen ? openH : keep, false);
   }
 
+  function fetchPackManifestEntry(id, p) {
+    var base = getDownloadBase();
+    var mUrl = (base.slice(-1) === '/' ? base : base + '/') + 'manifest.json';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 5000);
+    return fetch(mUrl, { cache: 'no-cache', signal: ctrl.signal }).then(function (r) {
+      clearTimeout(timer);
+      if (!r || !r.ok) throw new Error('manifest http');
+      return r.json();
+    }).then(function (m) {
+      if (!m || !m.packs) return null;
+      var ent = m.packs[id];
+      if (!ent) {
+        Object.keys(m.packs).forEach(function (k) { if (!ent && m.packs[k] && m.packs[k].file === p.file) ent = m.packs[k]; });
+      }
+      return ent && typeof ent.size === 'number' ? ent : null;
+    }).catch(function () {
+      clearTimeout(timer);
+      return null; // 拉不到 manifest 时回退现有 PACKS 常量
+    });
+  }
+
+  function hexSha256(buf) {
+    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error('subtle crypto unavailable'));
+    return window.crypto.subtle.digest('SHA-256', buf).then(function (digest) {
+      var b = new Uint8Array(digest), s = '';
+      for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
+      return s;
+    });
+  }
+
   function downloadPack(id) {
     var p = PACK_MAP[id];
     if (!p || dlState[id] === 'loading' || isDownloaded(id)) return;
-    var url = getDownloadBase() + p.file;
+    var base = getDownloadBase();
+    var url = (base.slice(-1) === '/' ? base : base + '/') + p.file;
     var ctrl = new AbortController();
     dlState[id] = 'loading';
     dlControllers[id] = ctrl;
     renderPackList();
     if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
 
-    fetch(url, { signal: ctrl.signal, cache: 'no-store' }).then(function (res) {
+    var expectedSize = p.size, expectedSha = null;
+    fetchPackManifestEntry(id, p).then(function (entry) {
+      if (entry) {
+        expectedSize = entry.size;
+        if (entry.sha256) expectedSha = String(entry.sha256).toLowerCase();
+      }
+      return fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       if (!res.body || !res.body.getReader) return res.arrayBuffer().then(function (ab) { return [new Uint8Array(ab)]; });
       var reader = res.body.getReader();
@@ -29368,10 +30559,16 @@ else boot();
     }).then(function (chunks) {
       var blob = new Blob(chunks, { type: 'application/octet-stream' });
       if (blob.size < 1024 * 100) return Promise.reject(new Error('pack too small'));
-      return blob.slice(0, 7).arrayBuffer().then(function (ab) {
-        var magic = String.fromCharCode.apply(null, new Uint8Array(ab));
+      if (typeof expectedSize === 'number' && blob.size !== expectedSize) return Promise.reject(new Error('pack byte size mismatch'));
+      return blob.arrayBuffer().then(function (ab) {
+        var head = new Uint8Array(ab.slice(0, 7));
+        var magic = String.fromCharCode.apply(null, head);
         if (magic !== 'PMTiles') throw new Error('invalid PMTiles archive');
-        return idbPutBlob(id, blob).then(function () { return blob; });
+        var checkSha = expectedSha ? hexSha256(ab).then(function (hex) {
+          if (hex !== expectedSha) throw new Error('pack sha256 mismatch');
+          return true;
+        }) : Promise.resolve(true);
+        return checkSha.then(function () { return idbPutBlob(id, blob).then(function () { return blob; }); });
       });
     }).then(function (blob) {
       blobCache[id] = blob;
@@ -29596,12 +30793,18 @@ else boot();
       renderPackList();
       // MapLibre 对相同 tiles URL 的 setStyle 会复用已按旧语言排版的符号分桶；用本地 Blob 缓存直接重建实例最干净
       // 重建后在 load 事件里一次性恢复视野，避免固定延时与慢设备加载竞态
-      if (cardMap && document.body.getAttribute('data-map-style') === 'full' && currentView === 'view-map') {
-        var c = cardMap.getCenter();
-        cardRestoreView = { center: [c.lng, c.lat], zoom: cardMap.getZoom() };
-        removeCardMap();
-        cardPackKey = '';
-        ensureCardMap();
+      if (document.body.getAttribute('data-map-style') === 'full') {
+        if (cardMap && currentView === 'view-map') {
+          var c = cardMap.getCenter();
+          cardRestoreView = { center: [c.lng, c.lat], zoom: cardMap.getZoom() };
+          removeCardMap();
+          cardPackKey = '';
+          ensureCardMap();
+        } else if (cardMap && cardMapLang !== (isEn() ? 'en' : 'zh')) {
+          // 在设置/个性化等其它页切换语言时，立即作废旧语言实例；回到地图页时 ensureCardMap 按新语言重建
+          removeCardMap();
+          cardPackKey = '';
+        }
       }
       if (dlMap && currentView === 'view-offline-map') {
         var dc = dlMap.getCenter(), dz = dlMap.getZoom();
@@ -29686,12 +30889,7 @@ else boot();
     function storage() {
         try { return window.TerminusDomain && window.TerminusDomain.storage; } catch (e) { return null; }
     }
-    function normHex(v) {
-        v = String(v == null ? '' : v).trim().replace(/^#/, '');
-        if (/^[0-9a-fA-F]{3}$/.test(v)) v = v.split('').map(function (c) { return c + c; }).join('');
-        if (!/^[0-9a-fA-F]{6}$/.test(v)) return '';
-        return '#' + v.toUpperCase();
-    }
+    function normHex(v) { return window.TerminusUtil.normHex(v); }
     function presetOf(hex) {
         var h = normHex(hex);
         for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].hex === h) return PRESETS[i];
@@ -30375,12 +31573,7 @@ else boot();
         try { var st = store(); if (st && typeof st.get === 'function') return st.get(name); } catch (e) {}
         return null;
     }
-    function normHex(v) {
-        var s = String(v == null ? '' : v).trim().replace(/^#/, '');
-        if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(function (c) { return c + c; }).join('');
-        if (!/^[0-9a-fA-F]{6}$/.test(s)) return '';
-        return '#' + s.toUpperCase();
-    }
+    function normHex(v) { return window.TerminusUtil.normHex(v); }
     function mean(arr) { if (!arr || !arr.length) return null; var s = 0; arr.forEach(function (v) { s += v; }); return s / arr.length; }
     function median(arr) {
         if (!arr || !arr.length) return null;
