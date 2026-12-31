@@ -8,7 +8,7 @@
      .bin graphs (exact URL including ?h=<sha256> cache-first, legacy hash entries pruned after storing new),
      and offline index JSON files (stale-while-revalidate). */
 const APP_VERSION = '1.20'; // rendered from version.json by build-data.mjs
-const SHELL_VERSION = 'v417'; // rendered from version.json by build-data.mjs
+const SHELL_VERSION = 'v425'; // rendered from version.json by build-data.mjs
 const CACHE_PREFIX = 'terminus-shell-';
 const CACHE = CACHE_PREFIX + SHELL_VERSION;
 const DATA_CACHE = 'terminus-data-v1';
@@ -34,7 +34,7 @@ const DATA_INDEX_ASSETS = [
   './data/company-index.json'
 ];
 
-const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v417</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
+const OFFLINE_HTML = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晨昏线</title><style>html,body{margin:0;min-height:100%;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}.box{max-width:360px;width:100%;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 12px}p{font-size:15px;line-height:1.7;color:#515154;margin:0 0 10px}.tag{display:inline-block;font-size:12px;color:#8e8e93;margin-bottom:16px;letter-spacing:.08em}button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600}</style><body><div class="box"><div class="tag">TERMINUS X · v425</div><h1>还没有缓存，暂时无法离线打开</h1><p>请先在有网络时打开一次本页，等页面完整加载后，之后在口岸、地铁或弱网环境就能直接打开。</p><p>如果当前网络跳到了登录页或门户页，请先完成网络认证再重试。</p><button onclick="location.reload()">重新加载</button></div></body></html>';
 
 function fetchWithTimeout(input, init, ms) {
   const ctrl = new AbortController();
